@@ -10,7 +10,10 @@
     "typecheck": "next typegen && tsc --noEmit",
     "check": "npm run lint && npm run typecheck && npm run format:check",
     "format": "prettier . --write",
-    "format:check": "prettier . --check"
+    "format:check": "prettier . --check",
+    "test:security": "node tests/security/scan-secrets.test.mjs",
+    "security:test": "node tests/security/scan-secrets.test.mjs",
+    "security:scan": "node scripts/security/scan-secrets.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
