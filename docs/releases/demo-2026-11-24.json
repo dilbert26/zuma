@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "kind": "demonstration",
+  "project": "zumas",
+  "productionUrl": "https://zumas.vercel.app/",
+  "deploymentId": "dpl_F5h8WuQ66GpJwu5eoZCToKq33jVX",
+  "approvedPreviewId": "dpl_37AvoWrVkkrqDYw8NHafUKMda4ZN",
+  "localHeadAtDeployment": "ab1bb9af449bf22a44ccf394c1b266e23071351b",
+  "sourceCommittedAtDeployment": false,
+  "localNodeVersion": "24.19.0",
+  "vercelNodeSetting": "26.x",
+  "vercelCliVersion": "66.6.0",
+  "buildCommand": "npm run build",
+  "applicationEnvironmentRequired": false,
+  "sourceFileCount": 38,
+  "files": [
+    {
+      "path": ".vercelignore",
+      "sha256": "3f824880dcbc22562e7eb30abda81d7331e0f4f62e4d1c54741922008d980b5a"
+    },
+    {
+      "path": "next.config.ts",
+      "sha256": "63033295d1dfe4e24696f4b3ef68a71d319d307f5b33a808debb0f1d7c2a4d4f"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "b5b3b1adddd6938af1ff379792f4ccac80dba227c06a83c5f7419d39eb92cd4e"
+    },
+    {
+      "path": "package.json",
+      "sha256": "8edc506de59fa6db9d5ec824f871cfad5bcdbfee05f4e98b937a8e12068ec9fa"
+    },
+    {
+      "path": "public/demo/bag.svg",
+      "sha256": "056019d2f4cb24c466741c411b7a6631396fb4c5476349703a6cf10d7db4af41"
+    },
+    {
+      "path": "public/demo/lipstick.svg",
+      "sha256": "71a622ef981f72180f1f400c076d169e41adefd5134401e744e6cd224fb81f57"
+    },
+    {
+      "path": "public/demo/perfume.svg",
+      "sha256": "36e3c2c3da428658f65f84543c0498a8f0adafa80e2e34510b43c3ec3027ebb4"
+    },
+    {
+      "path": "public/demo/ritual.svg",
+      "sha256": "7fa4484eb693361559f60da36a63170676026d24cceb8c59baefa240842c52fd"
+    },
+    {
+      "path": "public/demo/serum.svg",
+      "sha256": "bfb7ed9a8b4b4c5641e400d4bfce2004570972a86b335f656318ce37ad454d93"
+    },
+    {
+      "path": "public/file.svg",
+      "sha256": "2b67812c325c199a02536cdbeea0c593a72f707d323b72ee3e08dbab06753bd4"
+    },
+    {
+      "path": "public/globe.svg",
+      "sha256": "b614b9bf183925957661ac851498fe1d8029fd43a62fbfed86f9e2624a57e7cf"
+    },
+    {
+      "path": "public/next.svg",
+      "sha256": "55995dfad6ecb4945a1e856ddca03c5e16aa5bf13fd21b4df6a74ae79357bcfc"
+    },
+    {
+      "path": "public/vercel.svg",
+      "sha256": "f081337b2fee635b455b63275406a3e7f39d6a014e25ad90dab5a67e62a12ac4"
+    },
+    {
+      "path": "public/window.svg",
+      "sha256": "644768c4aaeb4767bce293344eeb0c125fb804a94d801440424072202d85e3a1"
+    },
+    {
+      "path": "src/app/catalogo/page.tsx",
+      "sha256": "4b611c4bd155e4379cd79bbb1bba278b9e058dfa0cd398a9e5d66e3eb2e96fdc"
+    },
+    {
+      "path": "src/app/favicon.ico",
+      "sha256": "c28fdd2a4f31e2dc64f653962286da5c82a4cdfc518b242d32812c624e9a19a4"
+    },
+    {
+      "path": "src/app/globals.css",
+      "sha256": "8e046499763775f1f1d1d5a074b6597a8c7e0cc4adb4fcdd2e9484eab616e60d"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "sha256": "ce2197e2f99da107965decf33c76ab428927bbb385734fac91aba597230de819"
+    },
+    {
+      "path": "src/app/not-found.tsx",
+      "sha256": "959c1cbc3a3bb477d982838344b006c8c99ac9a58c199585ad819c49c0957e93"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "sha256": "6af14606e2c27d32d6b8bcd6a78fbc5ec2ac9b484ac99eec942e88426bc9df50"
+    },
+    {
+      "path": "src/app/producto/[slug]/page.tsx",
+      "sha256": "ca6bf7c305ed3aabc91ceb4f0edcbfb6319036ba191fbdf472727d34f48fd9e6"
+    },
+    {
+      "path": "src/app/solicitud/page.tsx",
+      "sha256": "9e7819390baeadf69e55ac2a33422f20178839ab7f72f1c907f8d90ce182cbaa"
+    },
+    {
+      "path": "src/components/storefront/catalog-preview.tsx",
+      "sha256": "03a6660722a7b3572fef21dcc6ba47053cd339f027d57e2ce2170dcb8e73c3fb"
+    },
+    {
+      "path": "src/components/storefront/icon.tsx",
+      "sha256": "aed8b44d2a1a017a55bdb0fda39a623856cd0f8bba3a9f76755e96370569103c"
+    },
+    {
+      "path": "src/components/storefront/product-card.tsx",
+      "sha256": "6187197a902765621d1aeab69a5f756dee9dfe2e084c5872510e50af4d7eb3a6"
+    },
+    {
+      "path": "src/components/storefront/site-footer.tsx",
+      "sha256": "2af112523a898bd6e4a10cfa19eba8906f7db7ce33712cac9cb90d594d075992"
+    },
+    {
+      "path": "src/components/storefront/site-header.tsx",
+      "sha256": "b892abce53ccb337de4ddfa02e6cd8d89d17e1ebc889b12488d76d5874bcdacc"
+    },
+    {
+      "path": "src/components/storefront/variant-preview.tsx",
+      "sha256": "f212bb9ed019d7d2b2efa9e4898ee4b3561d66d0eb8a7026e3ad1c438d218271"
+    },
+    {
+      "path": "src/config/demo-catalog.ts",
+      "sha256": "f30004316c2949399946137b03dcf1143e9dbdd5af2a5189ec5c6dba199b3f7c"
+    },
+    {
+      "path": "src/db/migrations/0001_catalog.sql",
+      "sha256": "68e80acf4981335e2b9c062e8670c0afb5f2001a8958ef347895aaa7a8d32feb"
+    },
+    {
+      "path": "src/lib/db.ts",
+      "sha256": "7beb6c4bcb41436ab8173e2375045ba37580c0416fdc8c12a47650c49feaf52a"
+    },
+    {
+      "path": "src/repositories/catalog.ts",
+      "sha256": "f30f5b824a5f0d7498f1bfbf95850c8cfe2899a652cbb4e263066c178bbe2f06"
+    },
+    {
+      "path": "src/repositories/database.ts",
+      "sha256": "787df6847eff5e715a6ac3e43096b72b84922491d88dc5412931050d90aaa542"
+    },
+    {
+      "path": "src/schemas/catalog.ts",
+      "sha256": "aa75afbed4608323d5f54f033117ef334599c68a5e4146d470217fe04cb7c881"
+    },
+    {
+      "path": "src/services/catalog/public-product.ts",
+      "sha256": "c1d85489bc0272f74aa4cba1169d2f378aa7d7e75cfedd7bae3da5f74370a394"
+    },
+    {
+      "path": "src/services/pricing/money.ts",
+      "sha256": "43eef62c385f0cc883062a802eef9cf51ff463da628877e8c8d693dd014013c7"
+    },
+    {
+      "path": "src/types/catalog.ts",
+      "sha256": "95bd3fbb5300c97b9ffe55fd34aed2d763ee1dc68b3556704de9095f9dbf6202"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "b53b3180947a68a9d69521b5185b2081afc33658acfbf91fa154f7456fcf74f6"
+    }
+  ]
+}

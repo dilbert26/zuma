@@ -11,6 +11,8 @@
     "check": "npm run lint && npm run typecheck && npm run format:check",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
+    "test:unit": "node --conditions=react-server --test tests/unit/money.test.mjs tests/unit/catalog.test.mjs tests/unit/catalog-repository.test.mjs tests/unit/remote-target.test.mjs",
+    "test:integration": "node --conditions=react-server --test tests/integration/catalog.test.mjs",
     "test:security": "node tests/security/scan-secrets.test.mjs",
     "security:test": "node tests/security/scan-secrets.test.mjs",
     "security:scan": "node scripts/security/scan-secrets.mjs"
@@ -20,7 +22,8 @@
     "pg": "^8.23.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
