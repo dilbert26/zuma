@@ -1,0 +1,21 @@
+# La vista previa es demostrativa y no necesita credenciales ni certificados.
+.env*
+*.env
+*.env.*
+certs/
+*.crt
+*.cer
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.netrc
+.aws/
+.ssh/
+.git/
+node_modules/
+.next/
+coverage/
+docs/
+tests/

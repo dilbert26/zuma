@@ -1,69 +1,163 @@
 import Image from "next/image";
+import Link from "next/link";
+import { demoProducts } from "../config/demo-catalog.ts";
+import { ProductCard } from "../components/storefront/product-card";
+import { Icon } from "../components/storefront/icon";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main id="contenido">
+      <section className="hero">
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <p className="eyebrow">
+              <span />
+              BELLEZA, CON UN TOQUE TUYO
+            </p>
+            <h1>
+              Tu esencia,
+              <br />
+              <em>a tu manera.</em>
+            </h1>
+            <p className="hero-description">
+              Perfumes que inspiran, belleza que acompaña y pequeños detalles para celebrar quién
+              eres.
+            </p>
+            <Link href="/catalogo" className="button button-wine">
+              Descubre la colección
+              <Icon name="arrow" size={19} />
+            </Link>
+            <div className="hero-signature">
+              <span className="signature-line" />
+              Pensado para ti, desde Santa Cruz.
+            </div>
+          </div>
+          <div className="hero-visual">
+            <Image
+              src="/demo/ritual.svg"
+              alt="Composición ilustrativa de perfumes y belleza en tonos rosados y crema; productos de demostración"
+              width={740}
+              height={700}
+              preload
+              sizes="(max-width: 760px) 100vw, 55vw"
+            />
+            <div className="hero-caption">
+              <Icon name="spark" size={19} />
+              <span>Lo especial está en los detalles.</span>
+            </div>
+            <span className="art-credit">ILUSTRACIÓN DE MUESTRA</span>
+          </div>
+        </div>
+      </section>
+      <div className="brand-strip">
+        <div className="container">
+          <span>Perfumes &amp; fragancias</span>
+          <span className="strip-star">✧</span>
+          <span>Cuidado personal</span>
+          <span className="strip-star">✧</span>
+          <span>Maquillaje</span>
+          <span className="strip-star">✧</span>
+          <span>Accesorios que enamoran</span>
+        </div>
+      </div>
+      <section id="ofertas" className="section container">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">UN POCO DE INSPIRACIÓN</p>
+            <h2>
+              Detalles que <em>te encantarán.</em>
+            </h2>
+            <p>Una primera mirada a la colección que estamos imaginando.</p>
+          </div>
+          <Link href="/catalogo" className="text-link">
+            Ver la colección
+            <Icon name="arrow" size={18} />
+          </Link>
+        </div>
+        <div className="product-grid">
+          {demoProducts.map((product) => (
+            <ProductCard key={product.slug} product={product} />
+          ))}
+        </div>
+        <p className="section-disclaimer">
+          Los conceptos, presentaciones y precios son ficticios. Las ofertas mostradas son ejemplos
+          visuales, no promociones vigentes de Zuma.
+        </p>
+      </section>
+      <section className="editorial-section">
+        <div className="container editorial-grid">
+          <div className="editorial-art" aria-hidden="true">
+            <div className="editorial-orbit" />
+            <Image
+              src="/demo/perfume.svg"
+              width={400}
+              height={430}
+              alt=""
+              sizes="(max-width: 760px) 80vw, 35vw"
+            />
+            <span>
+              un momento
+              <br />
+              <em>solo para ti.</em>
+            </span>
+          </div>
+          <div className="editorial-copy">
+            <p className="eyebrow">EL ARTE DE ELEGIRTE</p>
+            <h2>
+              No es solo belleza.
+              <br />
+              Es cómo <em>te hace sentir.</em>
+            </h2>
+            <p>
+              Una fragancia que se vuelve tuya. Un color que habla por ti. Ese detalle que
+              transforma un día cualquiera.
+            </p>
+            <p>
+              En Zuma estamos preparando una selección para acompañar tus pequeños y grandes
+              momentos.
+            </p>
+            <Link className="text-link" href="/catalogo">
+              Encuentra tu inspiración
+              <Icon name="arrow" size={18} />
+            </Link>
+          </div>
+        </div>
+      </section>
+      <section id="experiencia" className="section container experience">
+        <div className="center-heading">
+          <p className="eyebrow">CERCA DE TI</p>
+          <h2>
+            Así será tu <em>experiencia Zuma.</em>
+          </h2>
+          <p>Un proceso sencillo y atención personal. Próximamente.</p>
+        </div>
+        <div className="experience-grid">
+          <article>
+            <span className="step-number">01</span>
+            <h3>Descubre tu favorito</h3>
+            <p>Explora perfumes, belleza y accesorios, y elige tu presentación.</p>
+          </article>
+          <article>
+            <span className="step-number">02</span>
+            <h3>Prepara tu selección</h3>
+            <p>
+              Cuando el flujo esté habilitado, podrás registrar tu solicitud sin crear una cuenta.
+            </p>
+          </article>
+          <article>
+            <span className="step-number">03</span>
+            <h3>Conversemos por WhatsApp</h3>
+            <p>Coordinaremos los detalles personalmente antes de confirmar la compra.</p>
+          </article>
+        </div>
+        <div className="preview-note">
+          <Icon name="spark" size={22} />
+          <p>
+            <strong>Hoy estamos revisando el diseño.</strong> Esta vista no registra pedidos,
+            reservas ni pagos. Las políticas comerciales y el catálogo real siguen en preparación.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }

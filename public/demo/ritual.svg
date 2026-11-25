@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="700" viewBox="0 0 740 700" fill="none">
+  <defs>
+    <linearGradient id="arch" x1="200" y1="80" x2="640" y2="630" gradientUnits="userSpaceOnUse"><stop stop-color="#f8eee4"/><stop offset="1" stop-color="#d8b5a6"/></linearGradient>
+    <linearGradient id="gold" x1="250" y1="100" x2="445" y2="200" gradientUnits="userSpaceOnUse"><stop stop-color="#92704a"/><stop offset=".25" stop-color="#e7d4b3"/><stop offset=".6" stop-color="#b18a57"/><stop offset=".85" stop-color="#f5e7cb"/><stop offset="1" stop-color="#a78151"/></linearGradient>
+    <linearGradient id="glass" x1="260" y1="270" x2="475" y2="470" gradientUnits="userSpaceOnUse"><stop stop-color="#fffaf4" stop-opacity=".85"/><stop offset=".18" stop-color="#dfb9a8" stop-opacity=".65"/><stop offset=".65" stop-color="#d4a299" stop-opacity=".9"/><stop offset="1" stop-color="#f0d5c2"/></linearGradient>
+    <linearGradient id="amber" x1="500" y1="340" x2="625" y2="490" gradientUnits="userSpaceOnUse"><stop stop-color="#c08d5b"/><stop offset=".45" stop-color="#8a5336"/><stop offset=".9" stop-color="#d4a36a"/><stop offset="1" stop-color="#8d5b3a"/></linearGradient>
+    <linearGradient id="stone" x1="180" y1="490" x2="600" y2="620" gradientUnits="userSpaceOnUse"><stop stop-color="#f5e8d8"/><stop offset="1" stop-color="#cfb6a1"/></linearGradient>
+    <filter id="shadow" x="-50%" y="-30%" width="200%" height="190%"><feDropShadow dx="14" dy="18" stdDeviation="13" flood-color="#805c4a" flood-opacity=".2"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="13"/></filter>
+  </defs>
+  <path d="M192 590V245a193 193 0 0 1 386 0v345H192Z" fill="url(#arch)" opacity=".65"/>
+  <path d="M184 536V241a201 201 0 0 1 402 0v295" stroke="#b99b77" stroke-opacity=".45"/>
+  <ellipse cx="424" cy="594" rx="244" ry="35" fill="#8d6958" opacity=".15" filter="url(#soft)"/>
+  <path d="M206 516h410v53c0 24-410 24-410 0v-53Z" fill="url(#stone)"/>
+  <ellipse cx="411" cy="517" rx="205" ry="36" fill="#f7ecdc"/>
+  <path d="M146 556h377v48c0 23-377 23-377 0v-48Z" fill="url(#stone)"/>
+  <ellipse cx="334" cy="557" rx="188" ry="31" fill="#f6eadb"/>
+  <g filter="url(#shadow)" transform="rotate(-6 365 320)">
+    <rect x="316" y="185" width="90" height="55" rx="9" fill="#d8bca0"/>
+    <rect x="304" y="127" width="114" height="77" rx="6" fill="url(#gold)"/>
+    <path d="M316 137v56M324 137v56M332 137v56M340 137v56M348 137v56M356 137v56M364 137v56M372 137v56M380 137v56M388 137v56M396 137v56M404 137v56" stroke="#71502d" stroke-opacity=".16"/>
+    <rect x="260" y="228" width="204" height="282" rx="27" fill="url(#glass)" stroke="#e8ccbd" stroke-width="3"/>
+    <rect x="272" y="242" width="180" height="253" rx="20" stroke="#fff9ed" stroke-opacity=".55"/>
+    <path d="M285 265v188" stroke="#fffaf2" stroke-opacity=".65" stroke-width="9" stroke-linecap="round"/>
+    <path d="M442 269v209" stroke="#8e5c56" stroke-opacity=".16" stroke-width="4"/>
+    <rect x="292" y="321" width="140" height="120" fill="#fff9ed" stroke="#cdb59b" stroke-width=".8"/>
+    <text x="362" y="354" text-anchor="middle" font-family="Georgia,serif" font-size="28" letter-spacing="3" fill="#68473e">zuma</text>
+    <path d="M323 367h77" stroke="#baa17c" stroke-width=".7"/>
+    <text x="362" y="390" text-anchor="middle" font-family="Georgia,serif" font-size="16" letter-spacing="4" fill="#8e6b60">ROSA</text>
+    <text x="362" y="419" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" letter-spacing="2" fill="#ac9280">CONCEPTO DE MUESTRA</text>
+  </g>
+  <g filter="url(#shadow)" transform="rotate(8 555 410)">
+    <path d="M526 322v-27a25 25 0 0 1 50 0v27" fill="#ece4d5"/>
+    <rect x="516" y="317" width="70" height="36" rx="4" fill="url(#gold)"/>
+    <rect x="500" y="350" width="104" height="163" rx="19" fill="url(#amber)"/>
+    <path d="M513 371v117" stroke="#ffe0ab" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
+    <rect x="518" y="398" width="69" height="77" rx="1" fill="#f7efde"/>
+    <text x="552" y="425" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#7c5d40">zuma</text>
+    <text x="552" y="448" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" letter-spacing="1.7" fill="#a08462">ÁMBAR</text>
+    <text x="552" y="463" text-anchor="middle" font-family="Arial,sans-serif" font-size="5" fill="#aa947c">MUESTRA</text>
+  </g>
+  <path d="M104 567c55-60 43-157 87-225" stroke="#a39472" stroke-width="2"/>
+  <path d="M164 430c-67-7-70-61-60-87 45 5 75 40 60 87Z" fill="#c0b293"/>
+  <path d="M157 461c48-49 83-28 96-8-30 37-69 41-96 8Z" fill="#cdbca0"/>
+  <g transform="translate(190 322)"><ellipse rx="18" ry="40" fill="#e6c4bf" transform="rotate(-20)"/><ellipse rx="18" ry="40" fill="#eacec6" transform="rotate(45)"/><ellipse rx="18" ry="40" fill="#eddbcc" transform="rotate(110)"/><circle r="10" fill="#c2a17a"/></g>
+  <path d="M76 605c87-39 166 45 253 10" stroke="#e0c4ba" stroke-width="25" stroke-linecap="round" opacity=".7"/>
+</svg>

@@ -13,6 +13,8 @@
     "format:check": "prettier . --check",
     "test:unit": "node --conditions=react-server --test tests/unit/money.test.mjs tests/unit/catalog.test.mjs tests/unit/catalog-repository.test.mjs tests/unit/remote-target.test.mjs",
     "test:integration": "node --conditions=react-server --test tests/integration/catalog.test.mjs",
+    "test:preview": "node --test tests/unit/storefront-preview.test.mjs",
+    "test:preview:http": "node --test tests/smoke/storefront-preview.test.mjs",
     "test:security": "node tests/security/scan-secrets.test.mjs",
     "security:test": "node tests/security/scan-secrets.test.mjs",
     "security:scan": "node scripts/security/scan-secrets.mjs"
