@@ -1,6 +1,7 @@
 import "server-only";
 import type { BetterAuthOptions } from "better-auth";
 import { Pool } from "pg";
+import { administrativeSessionExpiry } from "../services/auth/session-policy.ts";
 import {
   developmentPoolConfig,
   DevelopmentConfigurationError,
@@ -85,6 +86,15 @@ export function buildDevelopmentAuthOptions(
       freshAge: ADMIN_FRESH_SECONDS,
       cookieCache: { enabled: false },
     },
+    databaseHooks: {
+      session: {
+        create: {
+          before: async (session) => ({
+            data: { expiresAt: administrativeSessionExpiry(session) },
+          }),
+        },
+      },
+    },
     account: {
       modelName: "admin_auth_account",
       fields: {
@@ -131,6 +141,10 @@ export function buildDevelopmentAuthOptions(
       "/delete-user",
       "/sign-in/social",
       "/link-social",
+      "/update-user",
+      "/update-session",
+      "/verify-email",
+      "/send-verification-email",
     ],
     logger: { disabled: true },
     telemetry: { enabled: false },

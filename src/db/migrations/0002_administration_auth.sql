@@ -24,7 +24,7 @@ CREATE TABLE zuma.admin_auth_session (
     ip_address text,
     user_agent text,
     user_id text NOT NULL REFERENCES zuma.admin_auth_user(id) ON DELETE CASCADE,
-    CHECK (expires_at > created_at)
+    CHECK (expires_at > created_at AND expires_at <= created_at + interval '8 hours')
 );
 CREATE INDEX admin_auth_session_user_idx ON zuma.admin_auth_session(user_id);
 CREATE INDEX admin_auth_session_expiry_idx ON zuma.admin_auth_session(expires_at);
@@ -100,9 +100,10 @@ REVOKE ALL ON zuma.admin_auth_user, zuma.admin_auth_session, zuma.admin_auth_acc
     zuma.admin_identity, zuma.admin_audit_events FROM zuma_app;
 
 -- El runtime no puede crear identidades, modificar el vínculo ni borrar auditoría.
-GRANT SELECT, UPDATE ON zuma.admin_auth_user, zuma.admin_auth_account TO zuma_app;
+GRANT SELECT ON zuma.admin_auth_user, zuma.admin_auth_account TO zuma_app;
 GRANT SELECT, INSERT, UPDATE, DELETE ON zuma.admin_auth_session,
-    zuma.admin_auth_verification, zuma.admin_auth_rate_limit TO zuma_app;
+    zuma.admin_auth_rate_limit TO zuma_app;
+-- Recuperación y modificación de identidad deshabilitadas: verification sin permisos runtime.
 GRANT SELECT ON zuma.admin_identity TO zuma_app;
 GRANT SELECT, INSERT ON zuma.admin_audit_events TO zuma_app;
 

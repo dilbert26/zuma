@@ -1,10 +1,15 @@
-import { readFile, lstat, open } from "node:fs/promises";
+import { readFile, lstat } from "node:fs/promises";
 import { existsSync } from "node:fs";
-import { createHash, randomBytes } from "node:crypto";
 import { parseEnv } from "node:util";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
+import {
+  resolveSchemaContract,
+  verifyMigrationSource,
+  verifyRuntimePrivilege,
+} from "./schema-contract.mjs";
+import { removeCreatedCatalogRows } from "./catalog-cleanup.mjs";
 import { installDestinationGuard } from "./destination-guard.mjs";
 import {
   DevelopmentTargetError,
@@ -18,7 +23,6 @@ const passwordFile = path.join(root, ".env.zuma-development.runtime.local");
 const targetFile = new URL("./development-target.json", import.meta.url);
 const targetSource = await readFile(targetFile, "utf8");
 const target = JSON.parse(targetSource);
-const tables = ["product_variants", "products", "brands", "categories"];
 const fail = (reason) => {
   throw new DevelopmentTargetError(reason);
 };
@@ -31,13 +35,12 @@ async function localFile(file, maximum) {
   return readFile(file, "utf8");
 }
 
-let configuration;
-export const integrationSkip = !target.projectRef
-  ? "Prueba pendiente: referencia de zuma-development no fijada por el propietario"
-  : !existsSync(configFile)
-    ? "Prueba pendiente: configuración local de zuma-development ausente"
-    : !(configuration = parseEnv(await localFile(configFile, 16384))).ZUMA_DEV_ADMIN_URL
-      ? "Prueba pendiente: conexión de zuma-development no configurada"
+// Opt-in explícito: importar el fixture nunca lee archivos privados ni conecta.
+export const integrationSkip =
+  process.env.ZUMA_RUN_REMOTE_INTEGRATION !== "emdbwbiybqbotwdtlula"
+    ? "Prueba pendiente: falta autorización explícita del entorno de desarrollo"
+    : !existsSync(configFile)
+      ? "Prueba pendiente: configuración local de zuma-development ausente"
       : false;
 
 /** Solo el proyecto remoto fijado; nunca utiliza DATABASE_URL ni inicia PostgreSQL local. */
@@ -70,6 +73,7 @@ export async function startPostgresFixture() {
     }
   }
   try {
+    const configuration = parseEnv(await localFile(configFile, 16384));
     const connection = validateDevelopmentConnection(target, configuration.ZUMA_DEV_ADMIN_URL);
     const caFile = path.resolve(root, configuration.ZUMA_DEV_CA_FILE ?? "");
     if (caFile !== path.join(root, ".secrets", "zuma-development-ca.crt")) {
@@ -90,7 +94,7 @@ export async function startPostgresFixture() {
       query_timeout: 20000,
       application_name: "zuma_development_integration",
       options:
-        "-c statement_timeout=15000 -c lock_timeout=3000 -c idle_in_transaction_session_timeout=30000",
+        "-c search_path=zuma -c statement_timeout=15000 -c lock_timeout=3000 -c idle_in_transaction_session_timeout=30000",
     };
     function guard(client, expectedRole, expectedUser) {
       installDestinationGuard(client, async (query) => {
@@ -141,19 +145,16 @@ export async function startPostgresFixture() {
       new URL("../../src/db/migrations/0001_catalog.sql", import.meta.url),
       "utf8",
     );
-    if (createHash("sha256").update(migration).digest("hex") !== target.migrationSha256) {
-      fail("migration_changed");
-    }
-    const marker = JSON.stringify({
-      purpose: "zuma-development",
-      projectRef: target.projectRef,
-      migrationSha256: target.migrationSha256,
-    });
-    if (schema && (schema.marker !== marker || schema.owner !== "postgres")) {
-      fail("existing_schema_not_owned");
-    }
-    if (!schema && role) {
-      fail("existing_runtime_role_not_owned");
+    verifyMigrationSource("0001_catalog.sql", migration);
+    verifyMigrationSource(
+      "0002_administration_auth.sql",
+      await readFile(
+        new URL("../../src/db/migrations/0002_administration_auth.sql", import.meta.url),
+        "utf8",
+      ),
+    );
+    if (!schema || !role) {
+      fail("development_schema_or_role_not_prepared");
     }
     await admin.query("ROLLBACK");
     if (
@@ -164,35 +165,23 @@ export async function startPostgresFixture() {
     // Revisión posterior al bloqueo; otro ejecutor no debe cambiar la preparación observada.
     const actualSchema = (
       await admin.query(
-        "SELECT obj_description(oid,'pg_namespace') AS marker FROM pg_namespace WHERE nspname=$1",
+        "SELECT obj_description(oid,'pg_namespace') AS marker,pg_get_userbyid(nspowner) AS owner FROM pg_namespace WHERE nspname=$1",
         ["zuma"],
       )
     ).rows[0];
-    if (!!actualSchema !== !!schema || actualSchema?.marker !== schema?.marker) {
+    if (
+      !!actualSchema !== !!schema ||
+      actualSchema?.marker !== schema?.marker ||
+      actualSchema?.owner !== schema?.owner
+    ) {
       fail("schema_changed_during_preflight");
-    }
-    if (!schema) {
-      phase = "migration";
-      // Este archivo fijado por hash solo tiene comentarios de línea completos;
-      // no contiene semicolones dentro de literales ni funciones.
-      // Cada sentencia se envía por separado para verificar el destino antes de cada escritura.
-      for (const statement of migration
-        .replace(/^\s*--.*$/gm, "")
-        .split(";")
-        .map((part) => part.trim())
-        .filter(Boolean)) {
-        await admin.query(statement);
-      }
-      await admin.query(`COMMENT ON SCHEMA zuma IS ${pg.escapeLiteral(marker)}`);
     }
     const actualTables = (
       await admin.query("SELECT tablename FROM pg_tables WHERE schemaname=$1 ORDER BY tablename", [
         "zuma",
       ])
     ).rows.map((r) => r.tablename);
-    if (actualTables.join(",") !== [...tables].sort().join(",")) {
-      fail("schema_tables_unexpected");
-    }
+    const contract = resolveSchemaContract(schema, actualTables);
     const unexpectedObjects = (
       await admin.query(`SELECT
       EXISTS(SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
@@ -205,14 +194,6 @@ export async function startPostgresFixture() {
     if (unexpectedObjects.unexpected) {
       fail("schema_objects_unexpected");
     }
-    for (const table of tables) {
-      if (
-        (await admin.query(`SELECT EXISTS(SELECT 1 FROM zuma.${table}) AS occupied`)).rows[0]
-          .occupied
-      ) {
-        fail("development_schema_contains_data");
-      }
-    }
     let runtimePassword = configuration.ZUMA_DEV_RUNTIME_PASSWORD;
     phase = "runtime_configuration";
     if (existsSync(passwordFile)) {
@@ -223,15 +204,6 @@ export async function startPostgresFixture() {
       // La comprobación anterior exige coincidencia; solo completar el valor ausente.
       runtimePassword ||= saved;
     }
-    if (!role && !runtimePassword) {
-      runtimePassword = randomBytes(32).toString("hex");
-      const handle = await open(passwordFile, "wx", 0o600);
-      try {
-        await handle.writeFile(`ZUMA_DEV_RUNTIME_PASSWORD="${runtimePassword}"\n`);
-      } finally {
-        await handle.close();
-      }
-    }
     if (
       typeof runtimePassword !== "string" ||
       runtimePassword.length < 24 ||
@@ -239,11 +211,6 @@ export async function startPostgresFixture() {
       /[\x00-\x1f\x7f]/.test(runtimePassword)
     ) {
       fail("runtime_password_missing_or_invalid");
-    }
-    if (!role) {
-      await admin.query(
-        `CREATE ROLE zuma_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS NOINHERIT PASSWORD ${pg.escapeLiteral(runtimePassword)}`,
-      );
     }
     const permissions = (
       await admin.query(
@@ -267,8 +234,26 @@ export async function startPostgresFixture() {
     ) {
       fail("runtime_privileges_unsafe");
     }
-    await admin.query("GRANT USAGE ON SCHEMA zuma TO zuma_app");
-    await admin.query("GRANT SELECT,INSERT,UPDATE ON ALL TABLES IN SCHEMA zuma TO zuma_app");
+    // Solo comprobar permisos ya aprovisionados. Nunca corregirlos desde las pruebas.
+    for (const table of contract.tables) {
+      for (const privilege of [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "REFERENCES",
+        "TRIGGER",
+      ]) {
+        const result = await admin.query(
+          `SELECT has_table_privilege($1,$2,$3) AS "tableAllowed",
+          CASE WHEN $3 IN ('SELECT','INSERT','UPDATE','REFERENCES')
+          THEN has_any_column_privilege($1,$2,$3) ELSE false END AS "columnAllowed"`,
+          ["zuma_app", "zuma." + table, privilege],
+        );
+        verifyRuntimePrivilege(table, privilege, result.rows[0]);
+      }
+    }
     pool = new pg.Pool({
       ...options,
       user: connection.runtimeUser,
@@ -297,7 +282,8 @@ export async function startPostgresFixture() {
       OR EXISTS(SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
         WHERE c.relkind IN ('r','p','v','m','f') AND n.nspname !~ '^pg_'
         AND n.nspname NOT IN ('information_schema','zuma') AND has_schema_privilege(n.oid,'USAGE')
-        AND has_table_privilege(c.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE')) AS unsafe`)
+        AND (has_table_privilege(c.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE')
+          OR has_any_column_privilege(c.oid,'SELECT,INSERT,UPDATE,REFERENCES'))) AS unsafe`)
     ).rows[0];
     if (outside.unsafe) {
       fail("runtime_cross_schema_privileges_unsafe");
@@ -306,6 +292,7 @@ export async function startPostgresFixture() {
       admin,
       pool,
       migration,
+      contract,
       get cleaned() {
         return cleaned;
       },
@@ -313,8 +300,9 @@ export async function startPostgresFixture() {
         return {
           projectRef: target.projectRef,
           migrationSha256: target.migrationSha256,
-          schemaCreated: !schema,
-          runtimeRoleCreated: !role,
+          schemaCreated: false,
+          runtimeRoleCreated: false,
+          schemaContractVersion: contract.version,
           destinationChecks,
           syntheticRowsRemoved: removedRows,
           cleaned,
@@ -327,27 +315,7 @@ export async function startPostgresFixture() {
             fail("runtime_pool_error");
           }
           await admin.query("BEGIN");
-          for (const table of tables) {
-            const ids = created?.[table];
-            if (!Array.isArray(ids) || ids.some((id) => !/^[a-f0-9-]{36}$/.test(id))) {
-              fail("cleanup_identifiers_invalid");
-            }
-            if (ids.length) {
-              const removed = await admin.query(
-                `DELETE FROM zuma.${table} WHERE id=ANY($1::uuid[])`,
-                [ids],
-              );
-              removedRows += removed.rowCount;
-            }
-          }
-          for (const table of tables) {
-            if (
-              (await admin.query(`SELECT EXISTS(SELECT 1 FROM zuma.${table}) AS occupied`)).rows[0]
-                .occupied
-            ) {
-              fail("cleanup_unknown_data_preserved");
-            }
-          }
+          removedRows += await removeCreatedCatalogRows(admin, created);
           await admin.query("COMMIT");
           cleaned = true;
         } catch {

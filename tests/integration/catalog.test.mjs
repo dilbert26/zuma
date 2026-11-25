@@ -13,6 +13,7 @@ const integration = (name, work) => test(name, { skip: integrationSkip }, work);
 const code = (expected) => (error) => error instanceof RepositoryError && error.code === expected;
 const pgCode = (expected) => (error) => error?.code === expected;
 const created = { brands: [], categories: [], products: [], product_variants: [] };
+const runId = randomUUID();
 before(async () => {
   if (!integrationSkip) {
     fixture = await startPostgresFixture();
@@ -44,22 +45,22 @@ async function seed(twoVariants = false) {
   const number = ++sequence;
   const brand = await repo.brands.create({
     name: `Marca sintética ${number}`,
-    slug: `marca-${number}`,
+    slug: `marca-${runId}-${number}`,
   });
   const category = await repo.categories.create({
     name: `Categoría sintética ${number}`,
-    slug: `categoria-${number}`,
+    slug: `categoria-${runId}-${number}`,
   });
   const input = {
     name: `Producto sintético ${number}`,
-    slug: `producto-${number}`,
+    slug: `producto-${runId}-${number}`,
     brandId: brand.id,
     categoryId: category.id,
     primaryImage: image,
   };
   const product = await repo.createProduct(input);
   const variantInput = {
-    sku: `SYN-${number}-1`,
+    sku: `SYN-${runId}-${number}-1`,
     label: "50 ml",
     acquisitionCostCents: "4321",
     regularPriceCents: "12990",
@@ -70,7 +71,7 @@ async function seed(twoVariants = false) {
   const second = twoVariants
     ? await repo.createVariant(product.id, {
         ...variantInput,
-        sku: `SYN-${number}-2`,
+        sku: `SYN-${runId}-${number}-2`,
         label: "100 ml",
       })
     : null;
@@ -84,10 +85,13 @@ integration("PostgreSQL: migración crea tablas, claves y relaciones", async () 
   );
   assert.deepEqual(
     result.rows.map((r) => r.table_name),
-    ["brands", "categories", "product_variants", "products"],
+    fixture.contract.tables,
   );
   const keys = await fixture.admin.query(
-    "SELECT contype,count(*)::integer AS count FROM pg_constraint WHERE connamespace='zuma'::regnamespace GROUP BY contype",
+    `SELECT contype,count(*)::integer AS count FROM pg_constraint
+     WHERE connamespace='zuma'::regnamespace
+     AND conrelid IN (SELECT oid FROM pg_class WHERE relnamespace='zuma'::regnamespace
+       AND relname IN ('brands','categories','products','product_variants')) GROUP BY contype`,
   );
   assert.equal(keys.rows.find((r) => r.contype === "p").count, 4);
   assert.equal(keys.rows.find((r) => r.contype === "f").count, 3);
@@ -114,7 +118,7 @@ integration("PostgreSQL: migración repetida falla y conserva esquema", async ()
         ["zuma"],
       )
     ).rows[0].count,
-    4,
+    fixture.contract.tables.length,
   );
 });
 integration("PostgreSQL: rol runtime sin DDL ni borrado físico", async () => {
