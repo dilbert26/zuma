@@ -11,7 +11,7 @@
     "check": "npm run lint && npm run typecheck && npm run format:check",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
-    "test:unit": "node --conditions=react-server --test tests/unit/money.test.mjs tests/unit/catalog.test.mjs tests/unit/catalog-repository.test.mjs tests/unit/remote-target.test.mjs tests/unit/auth-foundations.test.mjs tests/unit/admin-authorization.test.mjs tests/unit/admin-transaction.test.mjs tests/unit/auth-runtime.test.mjs tests/unit/integration-contract.test.mjs tests/unit/auth-engine.test.mjs",
+    "test:unit": "node --conditions=react-server --test tests/unit/money.test.mjs tests/unit/catalog.test.mjs tests/unit/catalog-repository.test.mjs tests/unit/remote-target.test.mjs tests/unit/auth-foundations.test.mjs tests/unit/admin-authorization.test.mjs tests/unit/admin-transaction.test.mjs tests/unit/auth-runtime.test.mjs tests/unit/integration-contract.test.mjs tests/unit/auth-engine.test.mjs tests/unit/admin-provisioning.test.mjs",
     "test:integration": "node --conditions=react-server --test tests/integration/catalog.test.mjs",
     "test:preview": "node --test tests/unit/storefront-preview.test.mjs",
     "test:preview:http": "node --test tests/smoke/storefront-preview.test.mjs",
