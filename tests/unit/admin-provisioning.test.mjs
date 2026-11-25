@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { EventEmitter } from "node:events";
+import { PassThrough } from "node:stream";
 import { spawnSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -203,6 +203,8 @@ test("aprovisionamiento: hash oficial, tres INSERT parametrizados y un COMMIT si
   assert.equal(result.code, 0);
   assert.equal(result.commitConfirmed, true);
   assert.equal(result.connectionClosed, true);
+  assert.equal(result.connectionAttempted, true);
+  assert.equal(result.connectionOpened, true);
   const inserts = f.calls.filter((c) => c.text.startsWith("INSERT"));
   assert.equal(inserts.length, 3);
   assert.equal(f.state.commits, 1);
@@ -232,12 +234,20 @@ test("aprovisionamiento: hash oficial, tres INSERT parametrizados y un COMMIT si
   assert.equal(JSON.stringify(result).includes(credentials().email), false);
   assert.equal(f.state.closes, 1);
 });
-for (const [name, change] of [
-  ["correo inválido", { email: "invalid" }],
-  ["campo adicional", { role: "admin" }],
-  ["contraseña corta", { password: "placeholder", confirmation: "placeholder" }],
-  ["confirmación distinta", { confirmation: "different" }],
-  ["contraseña demasiado larga", { password: "x".repeat(129), confirmation: "x".repeat(129) }],
+for (const [name, change, reason] of [
+  ["correo inválido", { email: "invalid" }, "email_invalid"],
+  ["campo adicional", { role: "admin" }, "credentials_invalid"],
+  [
+    "contraseña corta",
+    { password: "placeholder", confirmation: "placeholder" },
+    "password_too_short",
+  ],
+  ["confirmación distinta", { confirmation: "different" }, "password_confirmation_mismatch"],
+  [
+    "contraseña demasiado larga",
+    { password: "x".repeat(129), confirmation: "x".repeat(129) },
+    "password_too_long",
+  ],
 ]) {
   test(`aprovisionamiento: rechaza ${name} antes de conectar`, async () => {
     const f = fixture();
@@ -246,9 +256,12 @@ for (const [name, change] of [
       { ...credentials(), ...change },
       f.factory,
     );
-    assert.equal(r.reason, "credentials_invalid");
+    assert.equal(r.reason, reason);
     assert.equal(r.code, 2);
     assert.equal(f.state.connections, 0);
+    assert.equal(r.connectionAttempted, false);
+    assert.equal(r.connectionOpened, false);
+    assert.equal(r.connectionClosed, null);
   });
 }
 test("aprovisionamiento: normaliza solo el correo y preserva la contraseña", async () => {
@@ -321,6 +334,8 @@ for (const change of [
     assert.equal(r.reason, "destination_or_client_tls_unverified");
     assert.equal(f.state.commits, 0);
     assert.equal(f.state.closes, 1);
+    assert.equal(r.connectionAttempted, true);
+    assert.equal(r.connectionOpened, true);
   });
 }
 for (const change of [
@@ -362,6 +377,8 @@ for (const [name, settings] of [
     assert.deepEqual(f.shared.rows, {});
     assert.equal(f.state.closes, 1);
     assert.equal(JSON.stringify(r).includes(credentials().password), false);
+    assert.equal(r.connectionAttempted, true);
+    assert.equal(r.connectionOpened, !settings.connectError);
     if (!settings.connectError) {
       assert.equal(r.rollbackConfirmed, true);
     }
@@ -449,15 +466,13 @@ test("limpieza: COMMIT confirmado y cierre fallido no autoriza reintento", async
 });
 
 function terminal() {
-  const input = new EventEmitter();
+  const input = new PassThrough();
   input.isTTY = true;
   input.isRaw = false;
   input.setRawMode = (value) => {
     input.isRaw = value;
   };
-  input.isPaused = () => true;
-  input.pause = () => {};
-  input.resume = () => {};
+  input.pause();
   let visible = "";
   const output = {
     isTTY: true,
@@ -468,21 +483,18 @@ function terminal() {
   return { input, output, visible: () => visible };
 }
 function typeLine(input, text) {
-  input.emit("keypress", text, { name: "text" });
-  input.emit("keypress", "\r", { name: "return" });
+  input.write(Buffer.from(text + "\r"));
 }
 test("terminal: entrada y retroceso sin eco; restaura raw y listeners", async () => {
   const t = terminal(),
     signals = process.listenerCount("SIGTERM");
   const promise = readHiddenLine(t.input, t.output, "Entrada privada: ");
   const text = credentials().password;
-  t.input.emit("keypress", text + "x", {});
-  t.input.emit("keypress", null, { name: "backspace" });
-  t.input.emit("keypress", "\r", { name: "return" });
+  t.input.write(Buffer.from(text + "x\u007f\r"));
   assert.equal((await promise) === text, true);
   assert.equal(t.visible().includes(text), false);
   assert.equal(t.input.isRaw, false);
-  assert.equal(t.input.listenerCount("keypress"), 0);
+  assert.equal(t.input.listenerCount("data"), 0);
   assert.equal(process.listenerCount("SIGTERM"), signals);
 });
 for (const mode of ["cancel", "eof", "error", "signal", "limit", "control", "timeout"]) {
@@ -495,9 +507,18 @@ for (const mode of ["cancel", "eof", "error", "signal", "limit", "control", "tim
       5,
       mode === "timeout" ? 5 : 1000,
     );
-    const rejected = assert.rejects(promise, /interactive_input_cancelled/);
+    const reasons = {
+      cancel: "input_cancelled",
+      eof: "input_ended",
+      error: "input_terminal_error",
+      signal: "input_cancelled",
+      limit: "input_too_long",
+      control: "input_control_unsupported",
+      timeout: "input_timed_out",
+    };
+    const rejected = assert.rejects(promise, (error) => error.reason === reasons[mode]);
     if (mode === "cancel") {
-      t.input.emit("keypress", null, { ctrl: true, name: "c" });
+      t.input.write(Buffer.from("\u0003"));
     }
     if (mode === "eof") {
       t.input.emit("end");
@@ -509,14 +530,14 @@ for (const mode of ["cancel", "eof", "error", "signal", "limit", "control", "tim
       process.emit("SIGTERM");
     }
     if (mode === "limit") {
-      t.input.emit("keypress", "x".repeat(6), {});
+      t.input.write(Buffer.from("x".repeat(6) + "\r"));
     }
     if (mode === "control") {
-      t.input.emit("keypress", "\u0000", {});
+      t.input.write(Buffer.from("\u0000\r"));
     }
     await rejected;
     assert.equal(t.input.isRaw, false);
-    assert.equal(t.input.listenerCount("keypress"), 0);
+    assert.equal(t.input.listenerCount("data"), 0);
   });
 }
 test("terminal: entrada redirigida bloqueada sin fallback", async () => {
@@ -524,7 +545,7 @@ test("terminal: entrada redirigida bloqueada sin fallback", async () => {
   t.input.isTTY = false;
   await assert.rejects(
     readHiddenLine(t.input, t.output, "Entrada: "),
-    /interactive_terminal_required/,
+    (error) => error.reason === "interactive_terminal_required",
   );
 });
 test("CLI: exige flag único; no acepta secretos por argumentos", async () => {
@@ -605,11 +626,11 @@ for (const args of [[], ["--execute-development"]]) {
     );
     assert.equal(child.error === undefined, true);
     assert.equal(child.status, 2);
-    const result = JSON.parse(child.stdout.trim());
+    const result = JSON.parse(child.stdout.trim().split(/\r?\n/).at(-1));
     assert.equal(result.code, 2);
     assert.equal(
       result.reason,
-      args.length ? "private_provisioning_failed" : "explicit_execution_required",
+      args.length ? "interactive_terminal_required" : "explicit_execution_required",
     );
   });
 }

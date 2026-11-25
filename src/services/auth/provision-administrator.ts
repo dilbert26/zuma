@@ -27,19 +27,45 @@ const authTables = [
   "admin_identity",
 ];
 const tables = [...authTables, "brands", "categories", "product_variants", "products"].sort();
-const credentialsSchema = administratorLoginSchema.extend({ confirmation: z.string() });
+const credentialsSchema = z.strictObject({
+  email: z.string(),
+  password: z.string(),
+  confirmation: z.string(),
+});
 const configurationSchema = z.strictObject({
   projectRef: z.literal(DEVELOPMENT_PROJECT_REF),
   connectionUrl: z.string().min(1).max(4096),
   ca: z.string().min(1).max(65536),
 });
 
-class ProvisioningError extends Error {
+export class ProvisioningError extends Error {
   readonly reason: string;
   constructor(reason: string) {
     super("Aprovisionamiento bloqueado");
     this.reason = reason;
   }
+}
+
+/** Los errores solo contienen motivos constantes; no propagar issues con entradas. */
+export function parseProvisioningEmail(value: unknown): string {
+  const parsed = administratorLoginSchema.shape.email.safeParse(value);
+  requireCondition(parsed.success, "email_invalid");
+  return parsed.data;
+}
+
+export function parseProvisioningPassword(value: unknown): string {
+  requireCondition(typeof value === "string", "credentials_invalid");
+  // Better Auth 1.7.28 limita con String.length; no ampliar ese máximo.
+  requireCondition(value.length <= 128, "password_too_long");
+  const parsed = administratorLoginSchema.shape.password.safeParse(value);
+  requireCondition(parsed.success, "password_too_short");
+  return value;
+}
+
+export function parseProvisioningConfirmation(value: unknown, password: string): string {
+  requireCondition(typeof value === "string", "credentials_invalid");
+  requireCondition(value === password, "password_confirmation_mismatch");
+  return value;
 }
 function requireCondition(value: unknown, reason: string): asserts value {
   if (!value) {
@@ -226,23 +252,27 @@ export async function provisionAdministrator(
   let commitAttempted = false;
   let commitConfirmed = false;
   let rollbackConfirmed = false;
-  let connectionClosed = false;
+  let connectionAttempted = false;
+  let connectionOpened = false;
+  let connectionClosed: boolean | null = null;
   let reason = "provisioning_failed";
   try {
     const options = provisioningConnectionConfig(configuration);
     const parsed = credentialsSchema.safeParse(credentials);
-    requireCondition(
-      parsed.success && parsed.data.password === parsed.data.confirmation,
-      "credentials_invalid",
-    );
+    requireCondition(parsed.success, "credentials_invalid");
+    const email = parseProvisioningEmail(parsed.data.email);
+    const password = parseProvisioningPassword(parsed.data.password);
+    parseProvisioningConfirmation(parsed.data.confirmation, password);
     // Hash/verificación oficiales. Nunca construir o registrar manualmente su formato.
-    const passwordHash = await hashPassword(parsed.data.password);
+    const passwordHash = await hashPassword(password);
     requireCondition(
-      await verifyPassword({ hash: passwordHash, password: parsed.data.password }),
+      await verifyPassword({ hash: passwordHash, password }),
       "password_hash_unverified",
     );
     client = createClient(options);
+    connectionAttempted = true;
     await client.connect();
+    connectionOpened = true;
     await verifyDestination(client, options);
     await client.query("BEGIN");
     transaction = true;
@@ -263,7 +293,7 @@ export async function provisionAdministrator(
       [
         `INSERT INTO zuma.admin_auth_user (id,name,email,email_verified)
          VALUES ($1,$2,$3,false)`,
-        [userId, "Administrador de Zuma", parsed.data.email],
+        [userId, "Administrador de Zuma", email],
       ],
       [
         `INSERT INTO zuma.admin_auth_account (id,account_id,provider_id,user_id,password)
@@ -290,7 +320,7 @@ export async function provisionAdministrator(
        WHERE u.id=$1 AND u.email=$2 AND u.email_verified=false
        AND a.id=$3 AND a.provider_id='credential' AND a.account_id=u.id
        AND a.password=$4 AND i.singleton=true AND i.enabled=true`,
-      [userId, parsed.data.email, accountId, passwordHash],
+      [userId, email, accountId, passwordHash],
     );
     requireCondition(linked.rows[0]?.count === "1", "administrator_binding_unverified");
     for (const table of authTables) {
@@ -339,6 +369,8 @@ export async function provisionAdministrator(
     commitAttempted,
     commitConfirmed,
     rollbackConfirmed,
+    connectionAttempted,
+    connectionOpened,
     connectionClosed,
   };
 }
