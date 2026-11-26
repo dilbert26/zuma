@@ -1,0 +1,178 @@
+import "server-only";
+import { administratorLoginSchema, authenticationSessionSchema } from "../../schemas/auth.ts";
+import { requireAdministrator, requireFreshAdministrator } from "./authorization.ts";
+import type { AdministrationAccess } from "../../types/administration.ts";
+
+export class AdminHttpError extends Error {
+  readonly status: number;
+  constructor(status = 400) {
+    super("Solicitud no permitida");
+    this.status = status;
+  }
+}
+
+export function safeJson(value: unknown, status = 200): Response {
+  return Response.json(value, {
+    status,
+    headers: { "Cache-Control": "no-store, private", "X-Content-Type-Options": "nosniff" },
+  });
+}
+
+export function assertSameOrigin(request: Request, origin: string): void {
+  if (
+    new URL(request.url).origin !== origin ||
+    request.headers.get("origin") !== origin ||
+    request.headers.get("sec-fetch-site") === "cross-site" ||
+    request.headers.get("content-type")?.split(";")[0].trim() !== "application/json"
+  ) {
+    throw new AdminHttpError(403);
+  }
+}
+
+/** Límite durante la lectura, incluso sin Content-Length. No se registran entradas. */
+export async function readAdminJson(request: Request, limit = 65536): Promise<unknown> {
+  const reader = request.body?.getReader();
+  if (!reader) {
+    throw new AdminHttpError();
+  }
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  try {
+    while (true) {
+      const part = await reader.read();
+      if (part.done) {
+        break;
+      }
+      size += part.value.byteLength;
+      if (size > limit) {
+        throw new AdminHttpError(413);
+      }
+      chunks.push(part.value);
+    }
+    return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks)));
+  } catch (error) {
+    await reader.cancel().catch(() => {});
+    if (error instanceof AdminHttpError) {
+      throw error;
+    }
+    throw new AdminHttpError();
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+export interface AuthHttpDependencies {
+  origin: string;
+  handler(request: Request): Promise<Response>;
+  access(headers: Headers): AdministrationAccess;
+  revoke(sessionId: string, userId: string, all: boolean): Promise<void>;
+  sessionExists(sessionId: string, userId: string, all: boolean): Promise<boolean>;
+}
+
+function copyCookies(source: Response, target: Response) {
+  for (const cookie of source.headers.getSetCookie()) {
+    target.headers.append("Set-Cookie", cookie);
+  }
+  return target;
+}
+
+/** Lista cerrada: no se publica el router completo de Better Auth. */
+export async function handleAdministrativeAuth(
+  request: Request,
+  operation: string,
+  dependencies: AuthHttpDependencies,
+): Promise<Response> {
+  if (
+    request.method !== "POST" ||
+    !["sign-in/email", "sign-out", "revoke-all"].includes(operation)
+  ) {
+    return safeJson({ error: "Ruta no disponible" }, 404);
+  }
+  try {
+    assertSameOrigin(request, dependencies.origin);
+    const body = await readAdminJson(request, 4096);
+    if (operation === "sign-in/email") {
+      const parsed = administratorLoginSchema.safeParse(body);
+      if (!parsed.success) {
+        return safeJson({ error: "Revisa el correo y la contraseña" }, 400);
+      }
+      const result = await dependencies.handler(
+        new Request(`${dependencies.origin}/api/auth/sign-in/email`, {
+          method: "POST",
+          headers: { "content-type": "application/json", origin: dependencies.origin },
+          body: JSON.stringify({ ...parsed.data, rememberMe: false }),
+        }),
+      );
+      if (!result.ok) {
+        return safeJson(
+          {
+            error:
+              result.status === 429
+                ? "Demasiados intentos. Espera un minuto"
+                : "No se pudo iniciar sesión",
+          },
+          result.status === 429 ? 429 : result.status >= 500 ? 503 : 401,
+        );
+      }
+      const cookies = result.headers
+        .getSetCookie()
+        .map((value) => value.split(";")[0])
+        .join("; ");
+      if (!cookies) {
+        throw new AdminHttpError(503);
+      }
+      const headers = new Headers({ cookie: cookies });
+      const candidate = authenticationSessionSchema.parse(
+        await dependencies.access(headers).readSession(),
+      );
+      try {
+        await requireAdministrator(dependencies.access(headers));
+      } catch {
+        await dependencies.revoke(candidate.session.id, candidate.user.id, false);
+        if (await dependencies.sessionExists(candidate.session.id, candidate.user.id, false)) {
+          throw new AdminHttpError(503);
+        }
+        throw new AdminHttpError(403);
+      }
+      // El token de la respuesta original nunca se envía como JSON al navegador.
+      return copyCookies(result, safeJson({ success: true }));
+    }
+    if (!body || typeof body !== "object" || Object.keys(body).length) {
+      throw new AdminHttpError();
+    }
+    const access = dependencies.access(request.headers);
+    const all = operation === "revoke-all";
+    const session = authenticationSessionSchema.safeParse(await access.readSession());
+    if (session.success) {
+      if (all) {
+        await requireFreshAdministrator(access);
+      }
+      await dependencies.revoke(session.data.session.id, session.data.user.id, all);
+      // Consulta independiente: un HTTP 200 del motor no demuestra revocación.
+      if (await dependencies.sessionExists(session.data.session.id, session.data.user.id, all)) {
+        throw new AdminHttpError(503);
+      }
+      if (await access.readSession()) {
+        throw new AdminHttpError(503);
+      }
+    } else if (all) {
+      throw new AdminHttpError(401);
+    }
+    const result = await dependencies.handler(
+      new Request(`${dependencies.origin}/api/auth/sign-out`, {
+        method: "POST",
+        headers: request.headers,
+        body: "{}",
+      }),
+    );
+    if (!result.ok) {
+      throw new AdminHttpError(503);
+    }
+    return copyCookies(result, safeJson({ success: true, revoked: true }));
+  } catch (error) {
+    return safeJson(
+      { error: "No se pudo completar la operación de acceso" },
+      error instanceof AdminHttpError ? error.status : 503,
+    );
+  }
+}

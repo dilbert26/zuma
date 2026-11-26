@@ -1,0 +1,58 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { adminPageContext } from "../../../../lib/admin-page";
+import { AdminNavigation } from "../../../../components/admin/navigation";
+import { ProductForm } from "../../../../components/admin/product-form";
+import { catalogIdSchema } from "../../../../schemas/catalog";
+import { administrativeProductForm } from "../../../../services/administration/catalog";
+export default async function EditProductPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ guardado?: string }>;
+}) {
+  const { runtime } = await adminPageContext();
+  const id = catalogIdSchema.safeParse((await params).id);
+  if (!id.success) {
+    notFound();
+  }
+  const [product, brands, categories] = await Promise.all([
+    runtime.catalog.getAdminProduct(id.data),
+    runtime.catalog.brands.list(),
+    runtime.catalog.categories.list(),
+  ]);
+  if (!product) {
+    notFound();
+  }
+  const form = administrativeProductForm(product);
+  return (
+    <>
+      <AdminNavigation />
+      <div className="admin-content">
+        <Link href="/admin">← Productos</Link>
+        <h1>
+          Edita tu <em>colección.</em>
+        </h1>
+        {(await searchParams).guardado === "1" && (
+          <p className="admin-notice" role="status">
+            Producto y variantes guardados.{" "}
+            {product.status === "published" ? (
+              <Link href={`/desarrollo/producto/${product.slug}`} target="_blank">
+                Ver publicación ↗
+              </Link>
+            ) : (
+              "Todavía no aparece en el catálogo público."
+            )}
+          </p>
+        )}
+        <ProductForm
+          key={JSON.stringify(form)}
+          product={form}
+          brands={brands}
+          categories={categories}
+        />
+      </div>
+    </>
+  );
+}

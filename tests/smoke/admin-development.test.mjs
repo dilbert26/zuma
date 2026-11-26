@@ -1,0 +1,233 @@
+import test, { before, after } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtemp, writeFile, rm, cp, mkdir, realpath } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { createServer } from "node:net";
+import { setTimeout as pause } from "node:timers/promises";
+import { execute, environment, disposeRuntime } from "../../scripts/security/scan-secrets.mjs";
+
+const root = fileURLToPath(new URL("../../", import.meta.url));
+let directory, running, base, finished, workbench;
+const controller = new AbortController();
+function http(url, options = {}) {
+  return globalThis.fetch(url, {
+    ...options,
+    signal: options.signal ?? AbortSignal.timeout(15000),
+  });
+}
+
+// No son pruebas de login con PostgreSQL: bloquean archivos privados y toda conexión pg.
+before(async () => {
+  directory = await realpath(await mkdtemp(path.join(tmpdir(), "zuma-admin-http-tests-")));
+  workbench = path.join(directory, "project");
+  await mkdir(workbench);
+  for (const entry of ["src", "public", "package.json", "tsconfig.json", "next.config.ts"]) {
+    await cp(path.join(root, entry), path.join(workbench, entry), {
+      recursive: true,
+      verbatimSymlinks: true,
+    });
+  }
+  if (process.platform === "win32") {
+    const copied = await execute(
+      path.join(process.env.SystemRoot, "System32", "Robocopy.exe"),
+      [
+        path.join(root, "node_modules"),
+        path.join(workbench, "node_modules"),
+        "/E",
+        "/XJ",
+        "/R:0",
+        "/W:0",
+        "/NFL",
+        "/NDL",
+        "/NJH",
+        "/NJS",
+        "/NP",
+      ],
+      { cwd: root, env: environment(directory), timeoutMs: 120000, cap: 65536 },
+    );
+    assert.ok(
+      !copied.failure && copied.status >= 0 && copied.status < 8,
+      "No se pudieron copiar dependencias instaladas",
+    );
+  } else {
+    await cp(path.join(root, "node_modules"), path.join(workbench, "node_modules"), {
+      recursive: true,
+      verbatimSymlinks: true,
+    });
+  }
+  const guard = path.join(directory, "guard.mjs");
+  await writeFile(
+    guard,
+    `
+import { createRequire, syncBuiltinESMExports } from "node:module";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const require = createRequire(path.join(process.cwd(), "package.json"));
+const pg = require("pg");
+pg.Client.prototype.connect = function () { throw new Error("PostgreSQL bloqueado en prueba HTTP"); };
+const filename = require.resolve("@next/env");
+const original = require("@next/env");
+require.cache[filename].exports = { ...original, loadEnvConfig: () => ({ combinedEnv: { ...process.env }, parsedEnv: {}, loadedEnvFiles: [] }) };
+function forbidden(value) {
+  if (value instanceof URL) value = fileURLToPath(value);
+  if (typeof value !== "string") return false;
+  const relative = path.relative(process.cwd(), path.resolve(value)).replaceAll("\\\\", "/");
+  return /^(?:\\.env[^/]*|\\.secrets(?:\\/|$)|certs(?:\\/|$)|\\.npmrc$)/.test(relative);
+}
+for (const method of ["readFileSync", "openSync", "statSync", "lstatSync"]) {
+  const original = fs[method]; fs[method] = function (file, ...args) { if (forbidden(file)) throw Object.assign(new Error("Archivo privado bloqueado"), { code: "ENOENT" }); return original.call(this, file, ...args); };
+}
+for (const method of ["readFile", "open", "stat", "lstat"]) {
+  const original = fs.promises[method]; fs.promises[method] = async function (file, ...args) { if (forbidden(file)) throw Object.assign(new Error("Archivo privado bloqueado"), { code: "ENOENT" }); return original.call(this, file, ...args); };
+}
+syncBuiltinESMExports();
+`,
+  );
+  const listener = createServer();
+  await new Promise((resolve, reject) => {
+    listener.once("error", reject);
+    listener.listen(0, "127.0.0.1", resolve);
+  });
+  const port = listener.address().port;
+  await new Promise((resolve) => listener.close(resolve));
+  base = `http://127.0.0.1:${port}`;
+  running = execute(
+    process.execPath,
+    [
+      path.join(workbench, "node_modules", "next", "dist", "bin", "next"),
+      "dev",
+      "--hostname",
+      "127.0.0.1",
+      "--port",
+      String(port),
+    ],
+    {
+      cwd: workbench,
+      env: {
+        ...environment(directory),
+        NODE_ENV: "development",
+        ZUMA_ADMIN_ENABLED: "true",
+        NEXT_TELEMETRY_DISABLED: "1",
+        NODE_OPTIONS: `--import=${pathToFileURL(guard).href}`,
+      },
+      signal: controller.signal,
+      timeoutMs: 120000,
+      cap: 2 * 1024 * 1024,
+    },
+  ).then((result) => {
+    finished = result;
+    return result;
+  });
+  const start = Date.now();
+  while (Date.now() - start < 60000) {
+    if (finished) {
+      const diagnostic = Buffer.concat([finished.stdout, finished.stderr]).toString("utf8");
+      const categories = [
+        "lock",
+        "EADDRINUSE",
+        "EPERM",
+        "MODULE_NOT_FOUND",
+        "ENOENT",
+        "Cannot find",
+        "Error",
+        "TypeError",
+      ].filter((value) => diagnostic.includes(value));
+      throw new Error(
+        "Servidor no iniciado: " +
+          JSON.stringify({ status: finished.status, failure: finished.failure, categories }),
+      );
+    }
+    try {
+      const response = await http(base + "/admin/login", { signal: AbortSignal.timeout(5000) });
+      if (response.ok) {
+        return;
+      }
+    } catch {
+      /* Esperar inicio, sin publicar los logs del servidor. */
+    }
+    await pause(200);
+  }
+  throw new Error("No se inició el servidor de prueba aislado");
+});
+
+after(async () => {
+  try {
+    controller.abort();
+    const result = running ? await running : null;
+    if (result) {
+      assert.ok(
+        !["cleanup_error", "cleanup_timeout"].includes(result.failure),
+        "No se confirmó la limpieza del árbol de procesos",
+      );
+    }
+    if (base) {
+      await assert.rejects(
+        http(base, { signal: AbortSignal.timeout(1000) }),
+        "El servidor no debe sobrevivir a la cancelación",
+      );
+    }
+  } finally {
+    await disposeRuntime();
+    if (directory) {
+      await rm(directory, { recursive: true, force: true });
+    }
+  }
+});
+
+test("Next HTTP: login local sin registro, con contraseña privada y sin datos internos", async () => {
+  const response = await http(base + "/admin/login");
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.ok(html.includes('type="password"') && html.includes('autoComplete="current-password"'));
+  assert.ok(!html.includes("ZUMA_DEV_RUNTIME_URL") && !html.includes("acquisitionCostCents"));
+  assert.ok(html.includes("Sin registro público"));
+});
+test("Next HTTP: páginas administrativas sin sesión no entregan formularios ni costos", async () => {
+  for (const route of [
+    "/admin",
+    "/admin/productos/nuevo",
+    "/admin/clasificaciones",
+    "/admin/productos/10000000-0000-4000-8000-000000000001",
+  ]) {
+    const response = await http(base + route, { redirect: "manual" });
+    const html = await response.text();
+    assert.ok(
+      response.headers.get("location")?.includes("/admin/login") ||
+        (html.includes("NEXT_REDIRECT") && html.includes("/admin/login")),
+    );
+    assert.ok(!html.includes('name="imageUrl"') && !html.includes('name="v0.cost"'));
+  }
+});
+test("Next HTTP: endpoints no autorizados bloqueados sin configuración ni conexiones", async () => {
+  for (const operation of ["sign-up/email", "reset-password", "update-user", "get-session"]) {
+    const response = await http(`${base}/api/auth/${operation}`, {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: base },
+      body: "{}",
+    });
+    assert.equal(response.status, 404);
+  }
+  const response = await http(base + "/api/admin/catalog", {
+    method: "POST",
+    headers: { "content-type": "application/json", origin: base },
+    body: "{}",
+  });
+  assert.equal(response.status, 503);
+  assert.equal(response.headers.get("cache-control"), "no-store, private");
+  const result = await response.json();
+  assert.ok(!JSON.stringify(result).includes("postgres"));
+});
+test("Next HTTP: catálogo sin configuración no se sustituye por productos ficticios", async () => {
+  const response = await http(base + "/desarrollo/catalogo");
+  const html = await response.text();
+  assert.ok(!html.includes("Rosa de seda") && !html.includes("Luz de ámbar"));
+});
+test("Next HTTP: demostración pública conserva sus muestras independientes", async () => {
+  const response = await http(base + "/catalogo");
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.ok(html.includes("Rosa de seda") && html.includes("Colección de demostración"));
+});

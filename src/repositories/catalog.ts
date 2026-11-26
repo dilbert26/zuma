@@ -31,11 +31,25 @@ const VARIANT_COLUMNS = `id, product_id AS "productId", sku, label,
   availability_mode AS "availabilityMode", is_active AS "isActive"`;
 
 // Los únicos identificadores interpolados son estas dos tablas constantes del código.
-class TaxonomyRepository {
-  private readonly table: "zuma.brands" | "zuma.categories";
-  private readonly pool: CatalogPool;
-  constructor(pool: CatalogPool, kind: "brands" | "categories") {
+class CatalogConnection {
+  protected readonly pool: CatalogPool;
+  private readonly client?: PoolClient;
+  constructor(pool: CatalogPool, client?: PoolClient) {
     this.pool = pool;
+    this.client = client;
+  }
+  protected read<T>(work: (client: PoolClient) => Promise<T>): Promise<T> {
+    return this.client ? work(this.client) : withClient(this.pool, work);
+  }
+  protected transaction<T>(work: (client: PoolClient) => Promise<T>): Promise<T> {
+    return this.client ? work(this.client) : withTransaction(this.pool, work);
+  }
+}
+
+class TaxonomyRepository extends CatalogConnection {
+  private readonly table: "zuma.brands" | "zuma.categories";
+  constructor(pool: CatalogPool, kind: "brands" | "categories", client?: PoolClient) {
+    super(pool, client);
     this.table = kind === "brands" ? "zuma.brands" : "zuma.categories";
   }
   private input(value: unknown, update = false) {
@@ -47,7 +61,7 @@ class TaxonomyRepository {
   }
   async create(value: unknown) {
     const input = this.input(value);
-    return withClient(this.pool, async (client) => {
+    return this.read(async (client) => {
       const result = await client.query<Record<string, unknown>>(
         `INSERT INTO ${this.table} (id, name, slug, is_active) VALUES ($1,$2,$3,$4)
          RETURNING id, name, slug, is_active AS "isActive"`,
@@ -58,7 +72,7 @@ class TaxonomyRepository {
   }
   async get(identifier: string) {
     const id = catalogIdSchema.parse(identifier);
-    return withClient(this.pool, async (client) => {
+    return this.read(async (client) => {
       const result = await client.query<Record<string, unknown>>(
         `SELECT id,name,slug,is_active AS "isActive" FROM ${this.table} WHERE id=$1`,
         [id],
@@ -68,7 +82,7 @@ class TaxonomyRepository {
   }
   async list(limit = 100) {
     pageSize.parse(limit);
-    return withClient(this.pool, async (client) => {
+    return this.read(async (client) => {
       const result = await client.query<Record<string, unknown>>(
         `SELECT id,name,slug,is_active AS "isActive" FROM ${this.table} ORDER BY slug LIMIT $1`,
         [limit],
@@ -79,7 +93,7 @@ class TaxonomyRepository {
   async update(identifier: string, value: unknown) {
     const id = catalogIdSchema.parse(identifier);
     const input = this.input(value, true);
-    return withClient(this.pool, async (client) => {
+    return this.read(async (client) => {
       const result = await client.query<Record<string, unknown>>(
         `UPDATE ${this.table} SET name=$2,slug=$3,is_active=$4 WHERE id=$1
          RETURNING id,name,slug,is_active AS "isActive"`,
@@ -94,7 +108,7 @@ class TaxonomyRepository {
   async setActive(identifier: string, value: boolean) {
     const id = catalogIdSchema.parse(identifier);
     active.parse(value);
-    return withClient(this.pool, async (client) => {
+    return this.read(async (client) => {
       const result = await client.query<Record<string, unknown>>(
         `UPDATE ${this.table} SET is_active=$2 WHERE id=$1
          RETURNING id,name,slug,is_active AS "isActive"`,
@@ -192,21 +206,20 @@ const PUBLIC_PRODUCT_SQL = `SELECT jsonb_build_object(
  AND EXISTS(SELECT 1 FROM zuma.product_variants v WHERE v.product_id=p.id AND v.is_active)`;
 
 /** No conecta al construirse. El servidor inyectará el pool existente; no se importa db.ts. */
-export class CatalogRepository {
+export class CatalogRepository extends CatalogConnection {
   readonly brands: TaxonomyRepository;
   readonly categories: TaxonomyRepository;
-  private readonly pool: CatalogPool;
-  constructor(pool: CatalogPool) {
-    this.pool = pool;
-    this.brands = new TaxonomyRepository(pool, "brands");
-    this.categories = new TaxonomyRepository(pool, "categories");
+  constructor(pool: CatalogPool, client?: PoolClient) {
+    super(pool, client);
+    this.brands = new TaxonomyRepository(pool, "brands", client);
+    this.categories = new TaxonomyRepository(pool, "categories", client);
   }
   async createProduct(value: unknown) {
     const input = productInputSchema.parse(value);
     if (input.status === "published") {
       throw new RepositoryError("publication_invalid");
     }
-    return withClient(this.pool, async (client) => {
+    return this.read(async (client) => {
       const result = await client.query<Record<string, unknown>>(
         `INSERT INTO zuma.products (id,brand_id,category_id,name,slug,description,status,
           is_featured,primary_image_url,primary_image_alt) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
@@ -230,7 +243,7 @@ export class CatalogRepository {
   async updateProduct(identifier: string, value: unknown) {
     const id = catalogIdSchema.parse(identifier),
       input = productInputSchema.parse(value);
-    return withTransaction(this.pool, async (client) => {
+    return this.transaction(async (client) => {
       await lockProduct(client, id);
       await checkPublication(client, id, input);
       const result = await client.query<Record<string, unknown>>(
@@ -255,7 +268,7 @@ export class CatalogRepository {
   }
   async deactivateProduct(identifier: string) {
     const id = catalogIdSchema.parse(identifier);
-    return withTransaction(this.pool, async (client) => {
+    return this.transaction(async (client) => {
       await lockProduct(client, id);
       const result = await client.query<Record<string, unknown>>(
         `UPDATE zuma.products SET status='disabled' WHERE id=$1 RETURNING ${PRODUCT_COLUMNS}`,
@@ -267,7 +280,7 @@ export class CatalogRepository {
   async createVariant(productIdentifier: string, value: unknown) {
     const productId = catalogIdSchema.parse(productIdentifier),
       input = variantInputSchema.parse(value);
-    return withTransaction(this.pool, async (client) => {
+    return this.transaction(async (client) => {
       await lockProduct(client, productId);
       const count = await client.query<{ count: number }>(
         "SELECT count(*)::integer AS count FROM zuma.product_variants WHERE product_id=$1",
@@ -299,7 +312,7 @@ export class CatalogRepository {
     const input = deactivateOnly
       ? null
       : variantInputSchema.extend({ isActive: active }).parse(value);
-    return withTransaction(this.pool, async (client) => {
+    return this.transaction(async (client) => {
       const owner = await client.query<{ productId: string }>(
         'SELECT product_id AS "productId" FROM zuma.product_variants WHERE id=$1',
         [id],
@@ -341,14 +354,14 @@ export class CatalogRepository {
   }
   async getAdminProduct(identifier: string) {
     const id = catalogIdSchema.parse(identifier);
-    return withClient(this.pool, async (client) => {
+    return this.read(async (client) => {
       const result = await client.query<Record<string, unknown>>(ADMIN_PRODUCT_SQL, [id]);
       return result.rows[0] ? adminCatalogProductSchema.parse(result.rows[0]) : null;
     });
   }
   async getPublicProduct(identifier: string): Promise<PublicProduct | null> {
     const id = catalogIdSchema.parse(identifier);
-    return withClient(this.pool, async (client) => {
+    return this.read(async (client) => {
       const result = await client.query<{ product: unknown }>(PUBLIC_PRODUCT_SQL + " AND p.id=$1", [
         id,
       ]);
@@ -357,12 +370,60 @@ export class CatalogRepository {
   }
   async listPublicProducts(limit = 100): Promise<PublicProduct[]> {
     pageSize.parse(limit);
-    return withClient(this.pool, async (client) => {
+    return this.read(async (client) => {
       const result = await client.query<{ product: unknown }>(
         PUBLIC_PRODUCT_SQL + " ORDER BY p.slug LIMIT $1",
         [limit],
       );
       return result.rows.map((row) => publicProductSchema.parse(row.product));
+    });
+  }
+
+  async listAdminProducts(search = "", offset = 0) {
+    const term = z.string().trim().max(100).parse(search);
+    z.number().int().min(0).max(1000000).parse(offset);
+    return this.read(async (client) => {
+      const result = await client.query<{
+        id: string;
+        name: string;
+        slug: string;
+        status: "draft" | "published" | "disabled";
+        variantCount: number;
+      }>(
+        `SELECT p.id,p.name,p.slug,p.status,(SELECT count(*)::integer FROM zuma.product_variants v WHERE v.product_id=p.id) AS "variantCount"
+         FROM zuma.products p LEFT JOIN zuma.brands b ON b.id=p.brand_id
+         WHERE $1='' OR strpos(lower(p.name),lower($1))>0 OR strpos(lower(COALESCE(b.name,'')),lower($1))>0
+         OR EXISTS(SELECT 1 FROM zuma.product_variants v WHERE v.product_id=p.id AND strpos(lower(v.sku),lower($1))>0)
+         ORDER BY p.name,p.id LIMIT 21 OFFSET $2`,
+        [term, offset],
+      );
+      return { items: result.rows.slice(0, 20), hasMore: result.rows.length > 20 };
+    });
+  }
+
+  async administrativeSummary() {
+    return this.read(async (client) => {
+      const result = await client.query(`SELECT count(*)::integer AS total,
+        count(*) FILTER(WHERE status='published')::integer AS published,
+        count(*) FILTER(WHERE status='draft')::integer AS draft FROM zuma.products`);
+      return z
+        .strictObject({
+          total: z.number().int().nonnegative(),
+          published: z.number().int().nonnegative(),
+          draft: z.number().int().nonnegative(),
+        })
+        .parse(result.rows[0]);
+    });
+  }
+
+  async getPublicProductBySlug(slug: string): Promise<PublicProduct | null> {
+    const value = productInputSchema.shape.slug.parse(slug);
+    return this.read(async (client) => {
+      const result = await client.query<{ product: unknown }>(
+        PUBLIC_PRODUCT_SQL + " AND p.slug=$1",
+        [value],
+      );
+      return result.rows[0] ? publicProductSchema.parse(result.rows[0].product) : null;
     });
   }
 }
