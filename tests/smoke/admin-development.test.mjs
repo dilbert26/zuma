@@ -1,15 +1,20 @@
 import test, { before, after } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, writeFile, rm, cp, mkdir, realpath } from "node:fs/promises";
+import { mkdtemp, writeFile, readFile, rm, cp, mkdir, realpath } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createServer } from "node:net";
 import { setTimeout as pause } from "node:timers/promises";
+import { createRequire } from "node:module";
 import { execute, environment, disposeRuntime } from "../../scripts/security/scan-secrets.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
-let directory, running, base, finished, workbench;
+const projectRequire = createRequire(import.meta.url);
+const { computeCacheBustingSearchParam } = projectRequire(
+  "next/dist/shared/lib/router/utils/cache-busting-search-param.js",
+);
+let directory, running, base, finished, workbench, validationFile;
 const controller = new AbortController();
 function http(url, options = {}) {
   return globalThis.fetch(url, {
@@ -29,6 +34,18 @@ before(async () => {
       verbatimSymlinks: true,
     });
   }
+  // Control intencionalmente incorrecto, solo en la copia de ensayo. Prueba que la
+  // validación sigue activa y detecta el patrón que motivó esta regresión.
+  const control = path.join(workbench, "src", "app", "navigation-control");
+  await mkdir(control);
+  await writeFile(
+    path.join(control, "layout.tsx"),
+    'import { Suspense } from "react"; export default function Layout({ children }: { children: React.ReactNode }) { return <Suspense fallback={<p>Control de prueba</p>}>{children}</Suspense>; }',
+  );
+  await writeFile(
+    path.join(control, "page.tsx"),
+    'import { connection } from "next/server"; export default async function Page() { await connection(); return <p>Control sintético</p>; }',
+  );
   if (process.platform === "win32") {
     const copied = await execute(
       path.join(process.env.SystemRoot, "System32", "Robocopy.exe"),
@@ -58,6 +75,7 @@ before(async () => {
     });
   }
   const guard = path.join(directory, "guard.mjs");
+  validationFile = path.join(directory, "validation-events.jsonl");
   await writeFile(
     guard,
     `
@@ -66,6 +84,25 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const require = createRequire(path.join(process.cwd(), "package.json"));
+const recordFile = ${JSON.stringify(validationFile)};
+const append = fs.appendFileSync.bind(fs);
+for (const method of ["log", "error"]) {
+  const original = console[method].bind(console);
+  console[method] = (...args) => {
+    for (const arg of args) {
+      const message = typeof arg?.message === "string" ? arg.message : typeof arg === "string" ? arg : "";
+      const marker = /^<VALIDATION_MESSAGE>(.*)<\\/VALIDATION_MESSAGE>$/.exec(message);
+      if (marker) {
+        const event = JSON.parse(marker[1]);
+        append(recordFile, JSON.stringify({ type: event.type, requestId: event.requestId, route: new URL(event.url, "http://localhost").pathname }) + "\\n");
+      }
+      if (/Next.js encountered (?:uncached|runtime|URL) data during|An unexpected error occurred during validation/.test(message)) {
+        append(recordFile, JSON.stringify({ type: "blocking_diagnostic", route: /^Route "([^"]+)":/.exec(message)?.[1] ?? null }) + "\\n");
+      }
+    }
+    original(...args);
+  };
+}
 const pg = require("pg");
 pg.Client.prototype.connect = function () { throw new Error("PostgreSQL bloqueado en prueba HTTP"); };
 const filename = require.resolve("@next/env");
@@ -111,6 +148,8 @@ syncBuiltinESMExports();
         NODE_ENV: "development",
         ZUMA_ADMIN_ENABLED: "true",
         NEXT_TELEMETRY_DISABLED: "1",
+        __NEXT_TEST_MODE: "1",
+        NEXT_TEST_LOG_VALIDATION: "1",
         NODE_OPTIONS: `--import=${pathToFileURL(guard).href}`,
       },
       signal: controller.signal,
@@ -230,4 +269,114 @@ test("Next HTTP: demostración pública conserva sus muestras independientes", a
   const html = await response.text();
   assert.equal(response.status, 200);
   assert.ok(html.includes("Rosa de seda") && html.includes("Colección de demostración"));
+});
+
+async function validationEvents() {
+  try {
+    return (await readFile(validationFile, "utf8"))
+      .trim()
+      .split("\n")
+      .filter(Boolean)
+      .map((line) => JSON.parse(line));
+  } catch (error) {
+    if (error.code === "ENOENT") {
+      return [];
+    }
+    throw error;
+  }
+}
+
+async function validateRoute(route) {
+  const before = (await validationEvents()).length;
+  const response = await http(base + route);
+  await response.text();
+  const start = Date.now();
+  while (Date.now() - start < 15000) {
+    const events = (await validationEvents()).slice(before);
+    if (events.some((event) => event.type === "validation_end" && event.route === route)) {
+      return;
+    }
+    await pause(50);
+  }
+  assert.fail(`Next debe completar su validación real de ${route}`);
+}
+
+async function flightRequest(route, headers) {
+  // Protocolo de la versión instalada, sin eludir la validación _rsc de Next.js.
+  const value = await computeCacheBustingSearchParam(
+    headers["Next-Router-Prefetch"],
+    headers["Next-Router-Segment-Prefetch"],
+    headers["Next-Router-State-Tree"],
+    headers["Next-Url"],
+  );
+  const url = new URL(route, base);
+  url.searchParams.set("_rsc", value);
+  return http(url, { headers, redirect: "manual" });
+}
+
+test("Next: el control negativo conserva la detección del patrón original", async () => {
+  await validateRoute("/navigation-control");
+  const events = await validationEvents();
+  assert.ok(
+    events.some(
+      (event) => event.type === "blocking_diagnostic" && event.route === "/navigation-control",
+    ),
+  );
+});
+
+test("Next RSC: navegar entre segmentos del panel conserva la autorización", async () => {
+  const tree = [
+    "",
+    { children: ["admin", { children: ["login", { children: ["__PAGE__", {}] }] }] },
+  ];
+  for (const route of [
+    "/admin",
+    "/admin/clasificaciones",
+    "/admin/productos/nuevo",
+    "/admin/productos/10000000-0000-4000-8000-000000000001",
+  ]) {
+    const response = await flightRequest(route, {
+      RSC: "1",
+      "Next-Router-State-Tree": encodeURIComponent(JSON.stringify(tree)),
+    });
+    const flight = await response.text();
+    assert.equal(response.status, 200);
+    assert.ok(response.headers.get("content-type")?.includes("text/x-component"));
+    assert.ok(flight.includes("NEXT_REDIRECT") && flight.includes("/admin/login"));
+    assert.ok(!flight.includes('"name":"v0.cost"') && !flight.includes('"name":"imageUrl"'));
+  }
+});
+
+test("Next prefetch: el shell ofrece una espera estática sin adelantar contenido privado", async () => {
+  for (const route of ["/admin/login", "/admin", "/admin/productos/nuevo"]) {
+    const response = await flightRequest(route, {
+      RSC: "1",
+      "Next-Router-Prefetch": "1",
+      "Next-Router-Segment-Prefetch": "/_full",
+    });
+    const shell = await response.text();
+    assert.equal(response.status, 200);
+    assert.ok(shell.includes("data-route-loading"));
+    assert.ok(!shell.includes('"name":"v0.cost"') && !shell.includes('"name":"imageUrl"'));
+  }
+});
+
+test("Next: valida las navegaciones administrativas reales sin diagnósticos de Suspense", async () => {
+  for (const route of [
+    "/admin/login",
+    "/admin",
+    "/admin/clasificaciones",
+    "/admin/productos/nuevo",
+    "/admin/productos/10000000-0000-4000-8000-000000000001",
+  ]) {
+    await validateRoute(route);
+  }
+  const errors = (await validationEvents()).filter(
+    (event) => event.type === "blocking_diagnostic" && event.route !== "/navigation-control",
+  );
+  assert.equal(
+    errors.length,
+    0,
+    "No debe haber lecturas dinámicas fuera de un límite de navegación",
+  );
 });
