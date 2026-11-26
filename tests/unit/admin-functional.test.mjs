@@ -172,6 +172,47 @@ function editingFixture() {
   return f;
 }
 
+test("galería: formulario desactualizado no reemplaza la principal del servidor", async () => {
+  const f = editingFixture(),
+    query = f.client.query.bind(f.client);
+  const url =
+    "https://emdbwbiybqbotwdtlula.supabase.co/storage/v1/object/public/zuma-product-images/products/10000000-0000-4000-8000-000000000001/40000000-0000-4000-8000-000000000001.webp";
+  f.client.query = async (text, values) => {
+    if (text.startsWith("SELECT id FROM zuma.product_photos")) {
+      f.calls.push({ text, values });
+      return { rows: [{ id: "40000000-0000-4000-8000-000000000001" }] };
+    }
+    const result = await query(text, values);
+    if (text.startsWith('SELECT p.id,p.brand_id AS "brandId"')) {
+      return {
+        rows: result.rows.map((row) => ({
+          ...row,
+          primaryImage: { url, alt: "Principal administrada" },
+        })),
+      };
+    }
+    return result;
+  };
+  const value = input();
+  value.id = id;
+  value.variants[0].id = variantId;
+  await saveAdministrativeProduct(f.pool, access(), value, true);
+  assert.equal(
+    f.calls.filter((call) => call.text.startsWith("UPDATE zuma.products")).at(-1).values[8],
+    url,
+  );
+});
+
+test("galería: no se aceptan referencias manuales a objetos del proyecto no vinculados", async () => {
+  for (const host of ["emdbwbiybqbotwdtlula.supabase.co", "EMDBWBIYBQBOTWDTLULA.supabase.co:443"]) {
+    const f = fixture(),
+      value = input();
+    value.product.primaryImage.url = `https://${host}/storage/v1/object/public/zuma-product-images/unregistered.webp`;
+    await assert.rejects(saveAdministrativeProduct(f.pool, access(), value, true));
+    assert.ok(!f.calls.some((call) => call.text.startsWith("INSERT INTO zuma.products")));
+  }
+});
+
 test("agregado: guardar producto publicado y variantes confirma una sola transacción con auditoría", async () => {
   const f = fixture();
   const result = await saveAdministrativeProduct(f.pool, access(), input());

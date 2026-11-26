@@ -18,6 +18,7 @@ import {
 } from "../schemas/catalog.ts";
 import { RepositoryError, withClient, withTransaction } from "./database.ts";
 import type { CatalogPool } from "./database.ts";
+import { ProductPhotoRepository } from "./product-photos.ts";
 
 const pageSize = z.number().int().min(1).max(100);
 const active = z.boolean();
@@ -207,10 +208,12 @@ const PUBLIC_PRODUCT_SQL = `SELECT jsonb_build_object(
 
 /** No conecta al construirse. El servidor inyectará el pool existente; no se importa db.ts. */
 export class CatalogRepository extends CatalogConnection {
+  private readonly photosEnabled: boolean;
   readonly brands: TaxonomyRepository;
   readonly categories: TaxonomyRepository;
-  constructor(pool: CatalogPool, client?: PoolClient) {
+  constructor(pool: CatalogPool, client?: PoolClient, photosEnabled = false) {
     super(pool, client);
+    this.photosEnabled = photosEnabled;
     this.brands = new TaxonomyRepository(pool, "brands", client);
     this.categories = new TaxonomyRepository(pool, "categories", client);
   }
@@ -418,12 +421,16 @@ export class CatalogRepository extends CatalogConnection {
 
   async getPublicProductBySlug(slug: string): Promise<PublicProduct | null> {
     const value = productInputSchema.shape.slug.parse(slug);
-    return this.read(async (client) => {
+    const product = await this.read(async (client) => {
       const result = await client.query<{ product: unknown }>(
         PUBLIC_PRODUCT_SQL + " AND p.slug=$1",
         [value],
       );
       return result.rows[0] ? publicProductSchema.parse(result.rows[0].product) : null;
     });
+    if (product && this.photosEnabled) {
+      product.images = await new ProductPhotoRepository(this.pool).publicGallery(product.id);
+    }
+    return product;
   }
 }

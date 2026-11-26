@@ -29,7 +29,7 @@ export async function POST(request: Request) {
     const result =
       new URL(request.url).searchParams.get("kind") === "taxonomy"
         ? await saveAdministrativeTaxonomy(runtime.pool, access, value)
-        : await saveAdministrativeProduct(runtime.pool, access, value);
+        : await saveAdministrativeProduct(runtime.pool, access, value, runtime.photosEnabled);
     return safeJson({ success: true, ...result });
   } catch (error) {
     if (error instanceof ZodError) {

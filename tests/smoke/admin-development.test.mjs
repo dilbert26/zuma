@@ -325,6 +325,25 @@ test("Next HTTP: alias, puertos, esquemas y encabezados falsificados no autoriza
   }
 });
 
+test("Next HTTP: galería sin runtime privado bloquea sin emitir cookies ni subir archivos", async () => {
+  const route = base + "/api/admin/products/10000000-0000-4000-8000-000000000001/photos";
+  for (const method of ["GET", "POST", "PATCH", "DELETE"]) {
+    const response = await http(route, {
+      method,
+      headers: {
+        origin: base,
+        "content-type": method === "POST" ? "image/png" : "application/json",
+      },
+      ...(method === "GET" ? {} : { body: method === "POST" ? "synthetic-not-an-image" : "{}" }),
+    });
+    assert.equal(response.status, 503);
+    assert.equal(response.headers.getSetCookie().length, 0);
+    assert.deepEqual(await response.json(), {
+      error: "Administración de desarrollo no disponible",
+    });
+  }
+});
+
 async function validationEvents() {
   try {
     return (await readFile(validationFile, "utf8"))

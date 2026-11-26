@@ -18,7 +18,11 @@ export function safeJson(value: unknown, status = 200): Response {
   });
 }
 
-export function assertSameOrigin(request: Request, origin: string): void {
+export function assertSameOrigin(
+  request: Request,
+  origin: string,
+  contentTypes: readonly string[] = ["application/json"],
+): void {
   const expected = new URL(origin);
   const incoming = new URL(request.url);
   // NextRequest 16.4.6 normaliza la URL interna, no Origin ni Host. Solo se
@@ -36,7 +40,7 @@ export function assertSameOrigin(request: Request, origin: string): void {
     request.headers.get("host") !== expected.host ||
     request.headers.get("origin") !== origin ||
     request.headers.get("sec-fetch-site") === "cross-site" ||
-    request.headers.get("content-type")?.split(";")[0].trim() !== "application/json"
+    !contentTypes.includes(request.headers.get("content-type")?.split(";")[0].trim() ?? "")
   ) {
     throw new AdminHttpError(403);
   }

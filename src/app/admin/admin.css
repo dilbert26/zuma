@@ -272,3 +272,42 @@ body:has([data-admin]) > .site-footer {
     flex-direction: column;
   }
 }
+.admin-photos {
+  display: grid;
+  gap: 16px;
+  margin-block: 20px;
+}
+.admin-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 16px;
+}
+.admin-photo-grid img,
+.admin-photos > img {
+  width: 100%;
+  max-width: 240px;
+  height: 180px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #faf6f0;
+}
+.admin-photo {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #ead6dc;
+  border-radius: 12px;
+}
+.admin-photo button,
+.admin-photos .admin-notice button {
+  padding: 8px 12px;
+  border: 1px solid #b98f9a;
+  border-radius: 8px;
+  background: #fff9fa;
+  color: #71354b;
+  cursor: pointer;
+}
+.admin-photo button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

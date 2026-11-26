@@ -11,3 +11,13 @@ export const DEVELOPMENT_SCHEMA_MARKER = JSON.stringify({
       "dac45a51c8eeb37476468db8296623e728acc08f4f1b6b1db8515d13e274b2aa",
   },
 });
+
+// Contrato futuro: únicamente después de aplicar 0003 con autorización expresa.
+export const DEVELOPMENT_PHOTO_SCHEMA_MARKER = JSON.stringify({
+  ...JSON.parse(DEVELOPMENT_SCHEMA_MARKER),
+  contractVersion: 3,
+  migrations: {
+    ...JSON.parse(DEVELOPMENT_SCHEMA_MARKER).migrations,
+    "0003_product_photos.sql": "2393ccdce8056c221ef1b194ae30f9812d18d67369204c786fe4d1232d2facdc",
+  },
+});

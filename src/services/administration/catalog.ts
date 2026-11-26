@@ -1,9 +1,11 @@
 import "server-only";
 import { z } from "zod";
-import type { PoolClient } from "pg";
 import { CatalogRepository } from "../../repositories/catalog.ts";
 import { withTransaction, RepositoryError, type CatalogPool } from "../../repositories/database.ts";
-import { appendAdministratorAudit } from "../../repositories/administration.ts";
+import {
+  appendAdministratorAudit,
+  lockAdministrativeAuthorization,
+} from "../../repositories/administration.ts";
 import { adminProductSaveSchema } from "../../schemas/admin-catalog.ts";
 import {
   brandInputSchema,
@@ -12,7 +14,8 @@ import {
 } from "../../schemas/catalog.ts";
 import type { AdministrativeProductFormData } from "../../types/catalog-admin.ts";
 import { requireAdministrator, requireFreshAdministrator } from "../auth/authorization.ts";
-import type { AdministrationAccess, AdministratorPrincipal } from "../../types/administration.ts";
+import type { AdministrationAccess } from "../../types/administration.ts";
+import { isDevelopmentStorageReference } from "../../schemas/product-photos.ts";
 
 /** Solo después de autorización. Nunca usar esta proyección privada en rutas públicas. */
 export function administrativeProductForm(
@@ -40,29 +43,16 @@ export function administrativeProductForm(
   };
 }
 
-async function lockAuthorization(client: PoolClient, actor: AdministratorPrincipal) {
-  const result = await client.query<{ allowed: boolean }>(
-    `SELECT true AS allowed
-    FROM zuma.admin_identity i JOIN zuma.admin_auth_session s ON s.user_id=i.user_id
-    WHERE i.singleton=true AND i.enabled AND i.user_id=$1 AND s.id=$2
-    AND s.created_at<=now() AND s.expires_at>now() AND s.created_at>now()-interval '8 hours'
-    FOR SHARE OF s`,
-    [actor.administratorId, actor.sessionId],
-  );
-  if (result.rows[0]?.allowed !== true) {
-    throw new RepositoryError("constraint_violation");
-  }
-}
-
 export async function saveAdministrativeProduct(
   pool: CatalogPool,
   access: AdministrationAccess,
   value: unknown,
+  photosEnabled = false,
 ) {
   const actor = await requireFreshAdministrator(access);
   const input = adminProductSaveSchema.parse(value);
   return withTransaction(pool, async (client) => {
-    await lockAuthorization(client, actor);
+    await lockAdministrativeAuthorization(client, actor);
     const repository = new CatalogRepository(pool, client);
     if (input.id) {
       // Serializa el agregado antes de leer sus variantes; no hay transacciones anidadas.
@@ -70,6 +60,21 @@ export async function saveAdministrativeProduct(
       const existing = await repository.getAdminProduct(input.id);
       if (!existing) {
         throw new RepositoryError("not_found");
+      }
+      if (photosEnabled) {
+        const photos = await client.query(
+          "SELECT id FROM zuma.product_photos WHERE product_id=$1 AND state='attached'",
+          [input.id],
+        );
+        // El formulario no puede reemplazar ni borrar la principal administrada.
+        if (photos.rows.length) {
+          input.product.primaryImage = existing.primaryImage;
+        } else if (
+          input.product.primaryImage &&
+          isDevelopmentStorageReference(input.product.primaryImage.url)
+        ) {
+          throw new RepositoryError("invalid_reference");
+        }
       }
       const existingIds = new Set(existing.variants.map((variant) => variant.id));
       const submittedIds = new Set(
@@ -81,6 +86,14 @@ export async function saveAdministrativeProduct(
       ) {
         throw new RepositoryError("invalid_reference");
       }
+    }
+    if (
+      !input.id &&
+      photosEnabled &&
+      input.product.primaryImage &&
+      isDevelopmentStorageReference(input.product.primaryImage.url)
+    ) {
+      throw new RepositoryError("invalid_reference");
     }
     const staged = { ...input.product, status: "draft" as const };
     const product = input.id
@@ -138,7 +151,7 @@ export async function saveAdministrativeTaxonomy(
   const actor = await requireAdministrator(access);
   const input = taxonomySave.parse(value);
   return withTransaction(pool, async (client) => {
-    await lockAuthorization(client, actor);
+    await lockAdministrativeAuthorization(client, actor);
     const repository = new CatalogRepository(pool, client)[input.kind];
     const saved = input.id
       ? await repository.update(input.id, input.value)

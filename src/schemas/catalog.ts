@@ -148,6 +148,7 @@ export const publicProductSchema = z.strictObject({
   brand: z.strictObject({ id, name: name(120), slug }).nullable(),
   category: z.strictObject({ id, name: name(120), slug }),
   primaryImage: imageReferenceSchema,
+  images: z.array(imageReferenceSchema).max(8).optional(),
   variants: z
     .array(
       z.strictObject({

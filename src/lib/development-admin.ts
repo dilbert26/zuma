@@ -8,7 +8,10 @@ import {
   DevelopmentConfigurationError,
 } from "../config/development-database.ts";
 import { buildDevelopmentAuthOptions } from "./auth.ts";
-import { DEVELOPMENT_SCHEMA_MARKER } from "../config/development-schema.ts";
+import {
+  DEVELOPMENT_SCHEMA_MARKER,
+  DEVELOPMENT_PHOTO_SCHEMA_MARKER,
+} from "../config/development-schema.ts";
 import { CatalogRepository } from "../repositories/catalog.ts";
 import { readAdministratorBinding } from "../repositories/administration.ts";
 import { withClient } from "../repositories/database.ts";
@@ -41,7 +44,7 @@ type Runtime = ReturnType<typeof buildRuntime>;
 const state = globalThis as typeof globalThis & { zumaDevelopmentRuntime?: Promise<Runtime> };
 
 /** Se ejecuta antes de cada operación, nunca durante la compilación ni en Vercel. */
-export async function getDevelopmentAdmin(): Promise<Runtime> {
+export async function getDevelopmentAdmin(): Promise<Runtime & { photosEnabled: boolean }> {
   if (!developmentAdminEnabled()) {
     throw new DevelopmentConfigurationError();
   }
@@ -65,6 +68,7 @@ export async function getDevelopmentAdmin(): Promise<Runtime> {
     });
   }
   const runtime = await state.zumaDevelopmentRuntime;
+  let photosEnabled = false;
   await withClient(runtime.pool, async (client) => {
     const result = await client.query(`SELECT current_database() AS database,current_user AS role,
       current_schema() AS schema,r.rolsuper AS superuser,r.rolcreatedb AS "createDatabase",
@@ -78,7 +82,7 @@ export async function getDevelopmentAdmin(): Promise<Runtime> {
       !(stream instanceof TLSSocket) ||
       stream.getProtocol() !== "TLSv1.3" ||
       !row ||
-      row.marker !== DEVELOPMENT_SCHEMA_MARKER ||
+      ![DEVELOPMENT_SCHEMA_MARKER, DEVELOPMENT_PHOTO_SCHEMA_MARKER].includes(row.marker) ||
       row.owner !== "postgres" ||
       row.ssl !== true ||
       row.version !== "TLSv1.3"
@@ -97,8 +101,13 @@ export async function getDevelopmentAdmin(): Promise<Runtime> {
       },
       stream,
     );
+    photosEnabled = row.marker === DEVELOPMENT_PHOTO_SCHEMA_MARKER;
   });
-  return runtime;
+  return {
+    ...runtime,
+    photosEnabled,
+    catalog: new CatalogRepository(runtime.pool, undefined, photosEnabled),
+  };
 }
 
 export function administrationAccess(runtime: Runtime, headers: Headers): AdministrationAccess {

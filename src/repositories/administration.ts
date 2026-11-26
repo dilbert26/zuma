@@ -7,8 +7,27 @@ import {
   adminAuditSchema,
 } from "../schemas/auth.ts";
 import type { AdministratorBinding, AdminAuditChange } from "../types/administration.ts";
+import type { AdministratorPrincipal } from "../types/administration.ts";
+import { RepositoryError } from "./database.ts";
 
 type AdministrationClient = Pick<PoolClient, "query">;
+
+export async function lockAdministrativeAuthorization(
+  client: PoolClient,
+  actor: AdministratorPrincipal,
+) {
+  const result = await client.query<{ allowed: boolean }>(
+    `SELECT true AS allowed
+    FROM zuma.admin_identity i JOIN zuma.admin_auth_session s ON s.user_id=i.user_id
+    WHERE i.singleton=true AND i.enabled AND i.user_id=$1 AND s.id=$2
+    AND s.created_at<=now() AND s.expires_at>now() AND s.created_at>now()-interval '8 hours'
+    FOR SHARE OF s`,
+    [actor.administratorId, actor.sessionId],
+  );
+  if (result.rows[0]?.allowed !== true) {
+    throw new RepositoryError("constraint_violation");
+  }
+}
 
 export async function readAdministratorBinding(
   client: AdministrationClient,

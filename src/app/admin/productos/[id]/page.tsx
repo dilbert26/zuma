@@ -51,6 +51,7 @@ export default async function EditProductPage({
           product={form}
           brands={brands}
           categories={categories}
+          photosEnabled={runtime.photosEnabled}
         />
       </div>
     </>

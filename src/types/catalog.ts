@@ -23,5 +23,6 @@ export interface PublicProduct {
   brand: PublicTaxonomy | null;
   category: PublicTaxonomy;
   primaryImage: { url: string; alt: string };
+  images?: { url: string; alt: string }[];
   variants: PublicVariant[];
 }

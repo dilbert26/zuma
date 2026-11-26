@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import type { Brand, Category, AdministrativeProductFormData } from "../../types/catalog-admin";
 import { adminProductSaveSchema, type AdminProductSave } from "../../schemas/admin-catalog";
 import { parseBolivianos, formatBolivianos, parseCents } from "../../services/pricing/money";
+import { ProductPhotosEditor } from "./product-photos";
+import type { ImageReference } from "../../schemas/product-photos";
 
 const emptyVariant = () => ({
   id: undefined,
@@ -18,10 +20,12 @@ export function ProductForm({
   product,
   brands,
   categories,
+  photosEnabled = false,
 }: {
   product?: AdministrativeProductFormData;
   brands: Brand[];
   categories: Category[];
+  photosEnabled?: boolean;
 }) {
   const router = useRouter();
   const [variants, setVariants] = useState<AdminProductSave["variants"]>(() =>
@@ -29,6 +33,8 @@ export function ProductForm({
   );
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
+  const [image, setImage] = useState<ImageReference | null>(product?.primaryImage ?? null);
+  const [managedImage, setManagedImage] = useState(false);
   return (
     <form
       className="admin-form"
@@ -165,28 +171,47 @@ export function ProductForm({
         </div>
       </section>
       <section className="admin-card">
-        <h2>Fotografía compartida</h2>
-        <p className="admin-muted">
-          Referencia a una fotografía pública ya alojada. No se suben archivos desde este
-          formulario. Usa únicamente imágenes propias o autorizadas, sin personas ni información
-          privada. No admite parámetros ni credenciales.
-        </p>
-        <div className="admin-fields">
-          <label>
-            URL HTTPS estable
-            <input
-              name="imageUrl"
-              type="url"
-              maxLength={2048}
-              defaultValue={product?.primaryImage?.url}
-              placeholder="https://imagenes.example.com/producto.jpg"
-            />
-          </label>
-          <label>
-            Descripción de la fotografía
-            <input name="imageAlt" maxLength={200} defaultValue={product?.primaryImage?.alt} />
-          </label>
-        </div>
+        <h2>Fotografías del producto</h2>
+        <ProductPhotosEditor
+          productId={product?.id}
+          enabled={photosEnabled}
+          onChange={(primary, managed) => {
+            setImage(primary);
+            setManagedImage(managed);
+          }}
+        />
+        <details>
+          <summary>Referencia HTTPS externa compatible</summary>
+          <p className="admin-muted">
+            Conserva las fotografías HTTPS existentes mientras se migra a Storage. Usa imágenes
+            propias o autorizadas, sin datos privados. La referencia no se modifica aquí cuando hay
+            fotografías administradas en la galería.
+          </p>
+          <div className="admin-fields">
+            <label>
+              URL HTTPS estable
+              <input
+                name="imageUrl"
+                type="url"
+                maxLength={2048}
+                value={image?.url ?? ""}
+                readOnly={managedImage}
+                onChange={(event) => setImage({ url: event.target.value, alt: image?.alt ?? "" })}
+                placeholder="https://imagenes.example.com/producto.jpg"
+              />
+            </label>
+            <label>
+              Descripción de la fotografía
+              <input
+                name="imageAlt"
+                maxLength={200}
+                value={image?.alt ?? ""}
+                readOnly={managedImage}
+                onChange={(event) => setImage({ url: image?.url ?? "", alt: event.target.value })}
+              />
+            </label>
+          </div>
+        </details>
       </section>
       <section className="admin-card">
         <h2>Presentaciones y precios</h2>

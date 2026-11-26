@@ -20,6 +20,21 @@ export function DevelopmentProduct({ product }: { product: PublicProduct }) {
           background: "#f8f3eb",
         }}
       />
+      {product.images && product.images.length > 1 && (
+        <div className="admin-photo-grid" aria-label="Más fotografías del producto">
+          {product.images.slice(1).map((image) => (
+            <Image
+              key={image.url}
+              src={image.url}
+              alt={image.alt}
+              width={240}
+              height={240}
+              unoptimized
+              referrerPolicy="no-referrer"
+            />
+          ))}
+        </div>
+      )}
       <span className="admin-eyebrow">{product.brand?.name ?? product.category.name}</span>
       <h2>
         <Link href={`/desarrollo/producto/${product.slug}`}>{product.name}</Link>
