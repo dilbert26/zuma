@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash, randomUUID } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { readFile, mkdtemp, writeFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import sharp from "sharp";
 import { NextRequest } from "next/server.js";
 import {
@@ -466,29 +468,28 @@ test("autorización: datos ajenos no permiten descargar o borrar objetos", async
   assert.equal(f.objects.size, 1);
 });
 
-function credentials(claims = {}) {
-  const jwt = [
-    { alg: "HS256", typ: "JWT" },
-    { ref: "emdbwbiybqbotwdtlula", role: "service_role", exp: 4102444800, ...claims },
-  ]
-    .map((value) => Buffer.from(JSON.stringify(value)).toString("base64url"))
-    .concat(Buffer.from("synthetic-not-a-signed-credential").toString("base64url"))
-    .join(".");
+// Formato sintético, sin emisión ni autenticidad de Supabase. Nunca una clave real.
+function credentials() {
   return {
     ZUMA_DEV_STORAGE_PROJECT_REF: "emdbwbiybqbotwdtlula",
     ZUMA_DEV_STORAGE_ENABLED: "true",
-    ZUMA_DEV_STORAGE_SERVICE_KEY: jwt,
+    ZUMA_DEV_STORAGE_SECRET_KEY: [
+      "sb",
+      "secret",
+      "synthetic_not_issued_by_supabase".repeat(2),
+    ].join("_"),
   };
 }
-test("configuración: destino exclusivo, activación explícita y claims de desarrollo", () => {
+test("configuración: destino exclusivo y activación explícita, sin parámetros adicionales", () => {
   assert.ok(productStorageConfiguration(credentials()).key.length > 0);
   for (const value of [
     {},
     { ...credentials(), ZUMA_DEV_STORAGE_PROJECT_REF: "other" },
     { ...credentials(), ZUMA_DEV_STORAGE_ENABLED: "false" },
-    credentials({ ref: "other" }),
-    credentials({ role: "anon" }),
-    credentials({ exp: 1 }),
+    { ...credentials(), endpoint: "https://other.supabase.co/storage/v1" },
+    { ...credentials(), bucket: "other" },
+    { ...credentials(), NEXT_PUBLIC_SUPABASE_SECRET_KEY: "not-allowed" },
+    { ...credentials(), ZUMA_DEV_STORAGE_SERVICE_KEY: "legacy-variable-not-allowed" },
   ]) {
     assert.throws(() => productStorageConfiguration(value), PhotoError);
   }
@@ -496,6 +497,191 @@ test("configuración: destino exclusivo, activación explícita y claims de desa
 test("configuración: ausente nunca utiliza una clave global ni otro archivo", async () => {
   await assert.rejects(loadProductStorage("./not-a-storage-config-directory"), PhotoError);
 });
+
+test("configuración: lector privado acepta clave moderna sintética y rechaza nombre heredado", async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), "zuma-storage-config-test-"));
+  try {
+    const input = credentials(),
+      file = path.join(directory, ".env.zuma-storage.local");
+    const serialize = (values) =>
+      Object.entries(values)
+        .map(([name, value]) => `${name}=${value}`)
+        .join("\n");
+    await writeFile(file, serialize(input), { mode: 0o600, flag: "wx" });
+    let calls = 0;
+    const transport = globalThis.fetch;
+    globalThis.fetch = async () => {
+      calls++;
+      throw new Error("Red no autorizada al leer configuración");
+    };
+    try {
+      const storage = await loadProductStorage(directory);
+      assert.equal(typeof storage.upload, "function");
+      assert.equal(calls, 0);
+    } finally {
+      globalThis.fetch = transport;
+    }
+    const legacy = { ...input, ZUMA_DEV_STORAGE_SERVICE_KEY: input.ZUMA_DEV_STORAGE_SECRET_KEY };
+    delete legacy.ZUMA_DEV_STORAGE_SECRET_KEY;
+    await writeFile(file, serialize(legacy));
+    await assert.rejects(loadProductStorage(directory), PhotoError);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+for (const [name, value] of [
+  ["ausente", undefined],
+  ["vacía", ""],
+  ["prefijo sin clave", "sb_secret_"],
+  ["demasiado corta", "sb_secret_synthetic"],
+  ["excesiva", "sb_secret_" + "synthetic".repeat(40)],
+  ["publicable", credentials().ZUMA_DEV_STORAGE_SECRET_KEY.replace("secret", "publishable")],
+  ["espacios", credentials().ZUMA_DEV_STORAGE_SECRET_KEY + " "],
+  ["inyección de cabecera", credentials().ZUMA_DEV_STORAGE_SECRET_KEY + "\r\nX-Injected: yes"],
+  ["enmascarada", "sb_secret_" + "*".repeat(40)],
+  ["JWT heredado", ["synthetic", "not-a-real-jwt", "not-signed"].join(".")],
+]) {
+  test(`configuración: clave ${name} bloqueada sin exponer el valor`, () => {
+    assert.throws(
+      () => productStorageConfiguration({ ...credentials(), ZUMA_DEV_STORAGE_SECRET_KEY: value }),
+      (error) =>
+        error instanceof PhotoError &&
+        error.code === "unavailable" &&
+        !String(error).includes("sb_secret_"),
+    );
+  });
+}
+
+test("Storage: rechaza rutas, proyectos y buckets inyectados antes del transporte", async () => {
+  let calls = 0;
+  const storage = productStorage(productStorageConfiguration(credentials()), async () => {
+    calls++;
+    throw new Error("Transporte no permitido en ruta inválida");
+  });
+  for (const key of [
+    "../other-bucket/object.webp",
+    `https://other.supabase.co/storage/v1/object/${PHOTO_BUCKET}/image.webp`,
+    `other-bucket/products/${parent}/${other}.webp`,
+    `products/${parent}/../../other.webp`,
+    `products/${parent}/${other}.webp?apikey=injected`,
+  ]) {
+    await assert.rejects(storage.upload(key, Buffer.from("synthetic")));
+    await assert.rejects(storage.verify(key, digest(Buffer.from("synthetic")), 9));
+    await assert.rejects(storage.remove(key));
+  }
+  assert.equal(calls, 0);
+});
+
+for (const status of [401, 403]) {
+  test(`Storage: clave rechazada por destino (${status}) bloquea sin exponer diagnóstico`, async () => {
+    const config = productStorageConfiguration(credentials());
+    let calls = 0;
+    const storage = productStorage(config, async (url) => {
+      calls++;
+      assert.equal(new URL(url).hostname, "emdbwbiybqbotwdtlula.supabase.co");
+      return Response.json({ message: config.key }, { status });
+    });
+    const key = `products/${parent}/${other}.webp`;
+    for (const run of [
+      () => storage.upload(key, Buffer.from("synthetic")),
+      () => storage.verify(key, digest(Buffer.from("synthetic")), 9),
+      () => storage.remove(key),
+    ]) {
+      await assert.rejects(
+        run,
+        (error) => error instanceof PhotoError && !String(error).includes(config.key),
+      );
+    }
+    assert.equal(calls, 3);
+  });
+}
+
+for (const [method, query] of [
+  ["GET", ""],
+  ["POST", ""],
+  ["POST", `?action=recover&id=${other}`],
+  ["PATCH", ""],
+  ["DELETE", ""],
+]) {
+  for (const state of ["sin sesión", "expirada", "administrador deshabilitado"]) {
+    test(`HTTP: ${method}${query ? " recuperación" : ""} ${state} no carga configuración ni llama a Storage`, async () => {
+      const authorization = access(state !== "sin sesión");
+      if (state === "expirada") {
+        const read = authorization.readSession;
+        authorization.readSession = async () => {
+          const result = await read();
+          result.session.expiresAt = new Date(0);
+          return result;
+        };
+      }
+      if (state === "administrador deshabilitado") {
+        authorization.readBinding = async () => ({ userId: "synthetic-admin", enabled: false });
+      }
+      const incoming = new NextRequest(`${origin}/api/admin/products/${parent}/photos${query}`, {
+        method,
+        headers: { origin, host: "127.0.0.1:3001", "content-type": "application/json" },
+        ...(method === "GET" ? {} : { body: "{}" }),
+      });
+      // La subida exige un MIME de imagen; esta prueba alcanza la autorización.
+      if (method === "POST" && !query) {
+        incoming.headers.set("content-type", "image/png");
+      }
+      let called = 0;
+      const response = await handleProductPhotos(incoming, parent, {
+        origin,
+        access: authorization,
+        service: async () => {
+          called++;
+          throw new Error("Dependencia prohibida sin autorización");
+        },
+      });
+      assert.equal(response.status, state === "administrador deshabilitado" ? 403 : 401);
+      assert.equal(called, 0);
+      assert.equal(incoming.bodyUsed, false);
+      assert.equal((await response.text()).includes("sb_secret_"), false);
+    });
+  }
+}
+
+for (const method of ["POST", "PATCH", "DELETE"]) {
+  test(`HTTP: ${method} exige Origin exacto antes de cargar la clave`, async () => {
+    for (const browserOrigin of [
+      null,
+      "http://localhost:3001",
+      "http://127.0.0.1:3002",
+      "https://127.0.0.1:3001",
+      "https://external.example.invalid",
+    ]) {
+      const headers = new Headers({
+        host: "127.0.0.1:3001",
+        "content-type": method === "POST" ? "image/png" : "application/json",
+      });
+      if (browserOrigin !== null) {
+        headers.set("origin", browserOrigin);
+      }
+      let called = 0;
+      const response = await handleProductPhotos(
+        new NextRequest(`${origin}/api/admin/products/${parent}/photos`, {
+          method,
+          headers,
+          body: "{}",
+        }),
+        parent,
+        {
+          origin,
+          access: access(),
+          service: async () => {
+            called++;
+            throw new Error();
+          },
+        },
+      );
+      assert.equal(response.status, 403);
+      assert.equal(called, 0);
+    }
+  });
+}
 test("Storage: endpoint fijo, sin sobrescritura, verificación SHA-256 y ausencia tras borrar", async () => {
   const key = `products/${parent}/${randomUUID()}.webp`,
     data = Buffer.from("contenido sintético para transporte simulado"),
@@ -504,10 +690,23 @@ test("Storage: endpoint fijo, sin sobrescritura, verificación SHA-256 y ausenci
   let removed = false;
   const storage = productStorage(config, async (url, options) => {
     calls.push({ url, method: options.method });
-    assert.ok(url.startsWith(PHOTO_BASE + "/object/"));
+    const endpoint = new URL(url);
+    assert.equal(endpoint.origin, "https://emdbwbiybqbotwdtlula.supabase.co");
+    assert.equal(endpoint.search, "");
+    assert.ok(
+      [
+        `${PHOTO_BASE}/object/${PHOTO_BUCKET}/${key}`,
+        `${PHOTO_BASE}/object/authenticated/${PHOTO_BUCKET}/${key}`,
+        `${PHOTO_BASE}/object/${PHOTO_BUCKET}`,
+      ].includes(url),
+    );
     assert.equal(options.redirect, "error");
     assert.equal(options.headers["x-upsert"], "false");
-    assert.ok(options.headers.Authorization.endsWith(config.key));
+    assert.equal(options.cache, "no-store");
+    const headers = new Headers(options.headers);
+    assert.ok(headers.get("apikey") === config.key);
+    assert.equal(headers.has("authorization"), false);
+    assert.equal(String(options.body).includes(config.key), false);
     if (options.method === "POST") {
       return Response.json({ Key: `${PHOTO_BUCKET}/${key}` });
     }
@@ -628,6 +827,31 @@ test("HTTP: subida real con imagen sintética y persistencia simulada", async ()
   assert.equal((await result.json()).photos.length, 1);
   assert.equal(result.headers.get("cache-control"), "no-store, private");
   assert.equal(result.headers.getSetCookie().length, 0);
+});
+
+test("HTTP: error de transporte con clave sintética no expone cabeceras ni secretos", async () => {
+  const f = fixture(),
+    config = productStorageConfiguration(credentials());
+  const service = new ProductPhotos(
+    f.repository,
+    productStorage(config, async () => {
+      throw new Error(config.key);
+    }),
+  );
+  const request = new NextRequest(`${origin}/api/admin/products/${parent}/photos?alt=Prueba`, {
+    method: "POST",
+    headers: { origin, host: "127.0.0.1:3001", "content-type": "image/png" },
+    body: new Uint8Array(await image("png")),
+  });
+  const response = await handleProductPhotos(request, parent, {
+    origin,
+    access: access(),
+    service: async () => service,
+  });
+  assert.equal(response.status, 503);
+  assert.equal((await response.text()).includes(config.key), false);
+  assert.equal(JSON.stringify([...response.headers]).includes(config.key), false);
+  assert.equal(f.state().rows[0].state, "pending");
 });
 test("contrato: migración 0003 revisada, sin modificación de migraciones aplicadas", async () => {
   const migration = await readFile(
@@ -795,7 +1019,10 @@ test("cliente: no importa configuración privada y no comunica éxito al llegar 
     "utf8",
   );
   assert.ok(
-    !ui.includes("SERVICE_KEY") && !ui.includes("product-storage") && !ui.includes("process.env"),
+    !ui.includes("SERVICE_KEY") &&
+      !ui.includes("SECRET_KEY") &&
+      !ui.includes("product-storage") &&
+      !ui.includes("process.env"),
   );
   assert.ok(ui.includes("aún no confirmado") && ui.includes("revokeObjectURL"));
 });

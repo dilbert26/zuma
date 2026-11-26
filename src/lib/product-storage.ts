@@ -50,7 +50,7 @@ export function productStorage(
         cache: "no-store",
         headers: {
           apikey: configuration.key,
-          Authorization: `Bearer ${configuration.key}`,
+          // Las claves modernas no son JWT: no enviarlas como Bearer.
           "Content-Type": method === "DELETE" ? "application/json" : "image/webp",
           "x-upsert": "false",
           "cache-control": method === "POST" ? "max-age=3600" : "no-cache",

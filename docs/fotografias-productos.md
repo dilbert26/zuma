@@ -106,8 +106,8 @@ manuales a objetos no vinculados de nuestro bucket.
 3. No crear políticas de escritura para anon ni authenticated. El bucket público
    permite leer por URL, no escribir sin autorización. Better Auth no es Supabase Auth;
    auth.uid() no representa al administrador de Zuma. El servidor será el único canal
-   de escritura. Aprobar expresamente el uso de una clave service_role exclusiva de
-   este proyecto: **omite RLS y tiene privilegios más amplios que un bucket**. Esta
+   de escritura. Aprobar expresamente el uso de una clave moderna sb_secret_ exclusiva de
+   este proyecto: resuelve al rol service_role, **omite RLS y tiene privilegios más amplios que un bucket**. Esta
    limitación exige confianza en el backend y protección/rotación de la clave; no se
    presenta como una credencial limitada por RLS al administrador.
    Antes de activar, revisar RLS y las políticas ya existentes en storage.objects:
@@ -117,16 +117,31 @@ manuales a objetos no vinculados de nuestro bucket.
    equivale a denegación efectiva.
 4. El propietario configura localmente .env.zuma-storage.local, ignorado por Git,
    mediante editor privado. Exactamente tres variables, sin valores de ejemplo reales:
-   ZUMA_DEV_STORAGE_PROJECT_REF, ZUMA_DEV_STORAGE_ENABLED y ZUMA_DEV_STORAGE_SERVICE_KEY.
+   ZUMA_DEV_STORAGE_PROJECT_REF, ZUMA_DEV_STORAGE_ENABLED y ZUMA_DEV_STORAGE_SECRET_KEY.
    Las dos primeras contienen la referencia autorizada y true. La tercera será la
-   clave JWT service_role del proyecto de desarrollo. No usar la del proyecto original,
+   clave moderna sb_secret_ del proyecto de desarrollo. No usar la del proyecto original,
    NEXT_PUBLIC, argumentos de terminal ni un archivo versionado. No reutilizar una
    conexión administrativa PostgreSQL. Restringir ACL al propietario, SYSTEM y
    administradores en Windows, o modo 600 en Linux, antes de escribir la clave y
    comprobar los permisos antes de activar. El lector rechaza enlaces y cambios de
    archivo; no valida automáticamente la DACL. Esa revisión es un requisito pendiente.
-   Los claims locales ref/role/exp son un filtro, no validación criptográfica del JWT:
-   el endpoint fijo de Supabase verificará su autenticidad.
+   Solo se admite la clave moderna; la variable SERVICE_KEY anterior y los JWT
+   heredados se rechazan, sin fallback. El filtro local exige prefijo sb_secret_,
+   caracteres alfanuméricos/guion/guion bajo, al menos 32 caracteres tras el prefijo
+   y un máximo total de 256. Estos límites defensivos no certifican un formato
+   oficial inmutable ni autentican la clave. No se recorta ni transforma el valor.
+   Es opaca: no contiene claims verificables de proyecto, rol o caducidad.
+   El propietario deberá comprobar su procedencia en API Keys del proyecto exacto;
+   tras autorizar acceso remoto, verificar primero el acceso de solo lectura al
+   bucket esperado en el endpoint fijo. Una clave de otro proyecto debe rechazarse
+   por Supabase; no se intenta descubrir su proyecto ni usar otro destino.
+   Todas las solicitudes usan únicamente el encabezado apikey, nunca Authorization
+   Bearer, parámetros de URL ni cookies del navegador. El endpoint y bucket están
+   fijados en código, no son configurables y las redirecciones se rechazan.
+   La configuración se carga después de validar la sesión administrativa de Better
+   Auth; las escrituras exigen autenticación reciente y Origin/Host autorizados.
+   Una credencial dedicada facilita su revocación, pero no limita sus privilegios
+   a este bucket. La protección del archivo, del proceso y del backend es esencial.
 5. Revisar y autorizar la actualización de la copia local de ejecución, incluyendo
    archivos nuevos y dependencia sharp, sin tocar la demostración de Vercel. La
    configuración de Storage se lee por petición autorizada, sin cambio de .env admin.
@@ -165,6 +180,8 @@ Fuentes oficiales consultadas:
 - [Límites de Storage](https://supabase.com/docs/guides/storage/uploads/file-limits).
 - [Subida estándar y no sobrescritura](https://supabase.com/docs/guides/storage/uploads/standard-uploads).
 - [Acceso y privilegios de service keys](https://supabase.com/docs/guides/storage/security/access-control).
+- [Claves modernas y encabezado apikey](https://supabase.com/docs/guides/getting-started/api-keys).
+- [Migración de claves heredadas](https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys).
 - [Errores de Storage](https://supabase.com/docs/guides/storage/debugging/error-codes).
 - [Constructor y límites de sharp](https://sharp.pixelplumbing.com/api-constructor/).
 - [Límite de Vercel](https://vercel.com/docs/errors/function_payload_too_large).
