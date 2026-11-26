@@ -19,8 +19,21 @@ export function safeJson(value: unknown, status = 200): Response {
 }
 
 export function assertSameOrigin(request: Request, origin: string): void {
+  const expected = new URL(origin);
+  const incoming = new URL(request.url);
+  // NextRequest 16.4.6 normaliza la URL interna, no Origin ni Host. Solo se
+  // admite esa representación para el host numérico configurado explícitamente.
+  const normalizedLoopback =
+    expected.hostname === "127.0.0.1" &&
+    incoming.hostname === "localhost" &&
+    incoming.protocol === expected.protocol &&
+    incoming.port === expected.port;
   if (
-    new URL(request.url).origin !== origin ||
+    expected.origin !== origin ||
+    incoming.username ||
+    incoming.password ||
+    (incoming.origin !== origin && !normalizedLoopback) ||
+    request.headers.get("host") !== expected.host ||
     request.headers.get("origin") !== origin ||
     request.headers.get("sec-fetch-site") === "cross-site" ||
     request.headers.get("content-type")?.split(";")[0].trim() !== "application/json"

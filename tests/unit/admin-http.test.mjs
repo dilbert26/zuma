@@ -4,6 +4,7 @@ import { randomBytes } from "node:crypto";
 import { betterAuth } from "better-auth";
 import { memoryAdapter } from "better-auth/adapters/memory";
 import pg from "pg";
+import { NextRequest } from "next/server.js";
 import { buildDevelopmentAuthOptions } from "../../src/lib/auth.ts";
 import { developmentPoolConfig } from "../../src/config/development-database.ts";
 import {
@@ -16,11 +17,11 @@ const origin = "http://localhost:3000";
 function request(operation, body = {}, headers = {}) {
   return new Request(`${origin}/api/auth/${operation}`, {
     method: "POST",
-    headers: { "content-type": "application/json", origin, ...headers },
+    headers: { "content-type": "application/json", origin, host: new URL(origin).host, ...headers },
     body: JSON.stringify(body),
   });
 }
-async function fixture() {
+async function fixture(authOrigin = origin) {
   const connection = new URL("postgresql://db.emdbwbiybqbotwdtlula.supabase.co:5432/postgres");
   connection.username = "zuma_app";
   connection.password = "placeholder";
@@ -33,7 +34,7 @@ async function fixture() {
   const pool = new pg.Pool(developmentPoolConfig(config));
   pool.connect = () => assert.fail("PostgreSQL prohibido en estas pruebas");
   const options = buildDevelopmentAuthOptions(
-    { origin, signingKey: "abcdefghijklmnopqrstuvwxyz0123456789".repeat(2) },
+    { origin: authOrigin, signingKey: "abcdefghijklmnopqrstuvwxyz0123456789".repeat(2) },
     config,
     pool,
   );
@@ -62,7 +63,7 @@ async function fixture() {
   });
   let enabled = true;
   const dependencies = {
-    origin,
+    origin: authOrigin,
     handler: (input) => auth.handler(input),
     access: (headers) => ({
       readSession: () => auth.api.getSession({ headers, query: { disableCookieCache: true } }),
@@ -99,6 +100,146 @@ async function login(f) {
     f.dependencies,
   );
 }
+const loopbackOrigin = "http://127.0.0.1:3001";
+function nextRequest(target = loopbackOrigin, changes = {}, body = {}) {
+  const headers = new Headers({
+    "content-type": "application/json",
+    origin: target,
+    host: new URL(target).host,
+  });
+  for (const [key, value] of Object.entries(changes)) {
+    if (value === null) {
+      headers.delete(key);
+    } else {
+      headers.set(key, value);
+    }
+  }
+  return new NextRequest(`${target}/api/auth/sign-in/email`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+  });
+}
+
+test("NextRequest: normalización interna conserva Origin y Host numéricos exactos", () => {
+  const incoming = nextRequest();
+  assert.equal(new URL(incoming.url).origin, "http://localhost:3001");
+  assert.equal(incoming.headers.get("origin"), loopbackOrigin);
+  assert.equal(incoming.headers.get("host"), "127.0.0.1:3001");
+  assert.doesNotThrow(() => assertSameOrigin(incoming, loopbackOrigin));
+  assert.doesNotThrow(() => assertSameOrigin(nextRequest(origin), origin));
+  const httpsOrigin = "https://admin.example.invalid";
+  assert.doesNotThrow(() => assertSameOrigin(nextRequest(httpsOrigin), httpsOrigin));
+});
+
+const rejectedOrigins = [
+  ["origen externo", loopbackOrigin, { origin: "https://attacker.example.invalid" }],
+  ["alias del navegador", loopbackOrigin, { origin: "http://localhost:3001" }],
+  ["puerto del navegador", loopbackOrigin, { origin: "http://127.0.0.1:3002" }],
+  ["esquema del navegador", loopbackOrigin, { origin: "https://127.0.0.1:3001" }],
+  ["origen opaco", loopbackOrigin, { origin: "null" }],
+  ["origen ausente", loopbackOrigin, { origin: null }],
+  ["orígenes múltiples", loopbackOrigin, { origin: `${loopbackOrigin}, ${origin}` }],
+  ["host externo", loopbackOrigin, { host: "attacker.example.invalid" }],
+  ["alias en Host", loopbackOrigin, { host: "localhost:3001" }],
+  ["puerto en Host", loopbackOrigin, { host: "127.0.0.1:3002" }],
+  ["Host ausente", loopbackOrigin, { host: null }],
+  ["Host múltiple", loopbackOrigin, { host: "127.0.0.1:3001, localhost:3001" }],
+  ["navegación cross-site", loopbackOrigin, { "sec-fetch-site": "cross-site" }],
+  ["tipo de cuerpo", loopbackOrigin, { "content-type": "text/plain" }],
+  [
+    "URL con puerto ajeno",
+    "http://127.0.0.1:3002",
+    { origin: loopbackOrigin, host: "127.0.0.1:3001" },
+  ],
+  ["URL con esquema ajeno", "https://127.0.0.1:3001", { origin: loopbackOrigin }],
+  [
+    "URL externa con Host falsificado",
+    "http://attacker.example.invalid:3001",
+    { origin: loopbackOrigin, host: "127.0.0.1:3001" },
+  ],
+  ["otro loopback", "http://127.0.0.2:3001", { origin: loopbackOrigin }],
+  ["IPv6 no autorizado", "http://[::1]:3001", { origin: loopbackOrigin }],
+  [
+    "forwarded no sustituye Origin",
+    loopbackOrigin,
+    {
+      origin: "https://attacker.example.invalid",
+      "x-forwarded-host": "127.0.0.1:3001",
+      "x-forwarded-proto": "http",
+    },
+  ],
+  [
+    "forwarded no sustituye Host",
+    loopbackOrigin,
+    {
+      host: "attacker.example.invalid",
+      "x-forwarded-host": "127.0.0.1:3001",
+      forwarded: 'host="127.0.0.1:3001";proto=http',
+    },
+  ],
+];
+for (const [description, target, headers] of rejectedOrigins) {
+  test(`NextRequest: rechaza ${description} antes del motor o la persistencia`, async () => {
+    let calls = 0;
+    const forbidden = async () => {
+      calls++;
+      throw new Error("Dependencia prohibida en solicitud rechazada");
+    };
+    for (const operation of ["sign-in/email", "sign-out", "revoke-all"]) {
+      const incoming = nextRequest(target, headers);
+      assert.throws(() => assertSameOrigin(incoming, loopbackOrigin), { status: 403 });
+      const response = await handleAdministrativeAuth(incoming, operation, {
+        origin: loopbackOrigin,
+        handler: forbidden,
+        access: () => ({ readSession: forbidden, readBinding: forbidden }),
+        revoke: forbidden,
+        sessionExists: forbidden,
+      });
+      assert.equal(response.status, 403);
+      assert.equal(response.headers.getSetCookie().length, 0);
+    }
+    assert.equal(calls, 0);
+  });
+}
+
+test("NextRequest: Better Auth real recibe solo el origen autorizado y opera en memoria", async () => {
+  const f = await fixture(loopbackOrigin);
+  let calls = 0;
+  const original = f.dependencies.handler;
+  f.dependencies.handler = (incoming) => {
+    calls++;
+    assert.equal(new URL(incoming.url).origin, loopbackOrigin);
+    assert.equal(incoming.headers.get("origin"), loopbackOrigin);
+    return original(incoming);
+  };
+  try {
+    const response = await handleAdministrativeAuth(
+      nextRequest(loopbackOrigin, {}, { email: f.email, password: f.password }),
+      "sign-in/email",
+      f.dependencies,
+    );
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { success: true });
+    assert.equal(calls, 1);
+    assert.equal(f.db.admin_auth_session.length, 1);
+    const invalid = await handleAdministrativeAuth(
+      nextRequest(
+        loopbackOrigin,
+        { origin: "http://localhost:3001" },
+        { email: f.email, password: f.password },
+      ),
+      "sign-in/email",
+      f.dependencies,
+    );
+    assert.equal(invalid.status, 403);
+    assert.equal(calls, 1);
+    assert.equal(f.db.admin_auth_session.length, 1);
+  } finally {
+    await f.pool.end();
+  }
+});
+
 const cookie = (response) =>
   response.headers
     .getSetCookie()

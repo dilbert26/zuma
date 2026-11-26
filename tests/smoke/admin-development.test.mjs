@@ -46,6 +46,22 @@ before(async () => {
     path.join(control, "page.tsx"),
     'import { connection } from "next/server"; export default async function Page() { await connection(); return <p>Control sintético</p>; }',
   );
+  // Adaptador de ensayo: usa el manejador real sin inicializar el runtime remoto.
+  // Toda dependencia posterior a la validación debe permanecer sin invocarse.
+  const originControl = path.join(workbench, "src", "app", "origin-control");
+  await mkdir(originControl);
+  await writeFile(
+    path.join(originControl, "route.ts"),
+    `import { handleAdministrativeAuth } from "../../services/auth/http";
+const forbidden = async () => { throw new Error("Dependencia prohibida en formulario vacío"); };
+export async function POST(request: Request) {
+  return handleAdministrativeAuth(request, "sign-in/email", {
+    origin: process.env.ZUMA_TEST_HTTP_ORIGIN!, handler: forbidden,
+    access: () => ({ readSession: forbidden, readBinding: forbidden }),
+    revoke: forbidden, sessionExists: forbidden,
+  });
+}`,
+  );
   if (process.platform === "win32") {
     const copied = await execute(
       path.join(process.env.SystemRoot, "System32", "Robocopy.exe"),
@@ -147,6 +163,7 @@ syncBuiltinESMExports();
         ...environment(directory),
         NODE_ENV: "development",
         ZUMA_ADMIN_ENABLED: "true",
+        ZUMA_TEST_HTTP_ORIGIN: base,
         NEXT_TELEMETRY_DISABLED: "1",
         __NEXT_TEST_MODE: "1",
         NEXT_TEST_LOG_VALIDATION: "1",
@@ -269,6 +286,43 @@ test("Next HTTP: demostración pública conserva sus muestras independientes", a
   const html = await response.text();
   assert.equal(response.status, 200);
   assert.ok(html.includes("Rosa de seda") && html.includes("Colección de demostración"));
+});
+
+test("Next HTTP: Origin numérico legítimo llega a validación del formulario, sin motor ni sesiones", async () => {
+  const response = await http(base + "/origin-control", {
+    method: "POST",
+    headers: { "content-type": "application/json", origin: base },
+    body: "{}",
+  });
+  assert.equal(response.status, 400);
+  assert.deepEqual(await response.json(), { error: "Revisa el correo y la contraseña" });
+  assert.equal(response.headers.getSetCookie().length, 0);
+});
+
+test("Next HTTP: alias, puertos, esquemas y encabezados falsificados no autorizan acceso", async () => {
+  const current = new URL(base);
+  for (const headers of [
+    { origin: "https://attacker.example.invalid" },
+    { origin: `http://localhost:${current.port}` },
+    { origin: "http://127.0.0.1:1" },
+    { origin: base.replace("http:", "https:") },
+    { origin: "null" },
+    { origin: `${base}, http://localhost:${current.port}` },
+    { origin: base, "sec-fetch-site": "cross-site" },
+    {
+      origin: "https://attacker.example.invalid",
+      "x-forwarded-host": current.host,
+      "x-forwarded-proto": "http",
+    },
+  ]) {
+    const response = await http(base + "/origin-control", {
+      method: "POST",
+      headers: { "content-type": "application/json", ...headers },
+      body: "{}",
+    });
+    assert.equal(response.status, 403);
+    assert.equal(response.headers.getSetCookie().length, 0);
+  }
 });
 
 async function validationEvents() {
