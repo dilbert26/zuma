@@ -12,8 +12,10 @@ export function productStorageConfiguration(input: unknown) {
         ZUMA_DEV_STORAGE_ENABLED: z.literal("true"),
         ZUMA_DEV_STORAGE_SECRET_KEY: z
           .string()
-          .max(256)
-          .regex(/^sb_secret_[A-Za-z0-9_-]{32,}$/),
+          // Formato oficial: 22 caracteres Base64URL, separador y 8 de checksum.
+          // La longitud exacta impide aceptar un salto final mediante el ancla $.
+          .length(41)
+          .regex(/^sb_secret_[A-Za-z0-9_-]{22}_[A-Za-z0-9_-]{8}$/),
       })
       .parse(input);
     // Sin fallback a JWT ni variables globales. Solo Supabase autentica la clave

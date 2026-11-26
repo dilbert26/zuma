@@ -28,6 +28,26 @@ import {
   DEVELOPMENT_SCHEMA_MARKER,
 } from "../../src/config/development-schema.ts";
 
+test("Storage: formato oficial de 31 caracteres tras el prefijo, antes rechazado", () => {
+  const input = credentials(),
+    key = input.ZUMA_DEV_STORAGE_SECRET_KEY;
+  assert.equal(key.length, 41);
+  assert.equal(key.slice("sb_secret_".length).length, 31);
+  // Regresion del limite incorrecto; nunca imprimir el fixture.
+  assert.equal(/^sb_secret_[A-Za-z0-9_-]{32,}$/.test(key), false);
+  assert.ok(productStorageConfiguration(input).key === key);
+});
+
+test("Storage: acepta todo el alfabeto Base64URL sin transformar el valor", () => {
+  for (const segment of ["a".repeat(22), "A".repeat(22), "0".repeat(22), "_-".repeat(11)]) {
+    const key = ["sb", "secret", segment, "_-0aZ9xy"].join("_");
+    assert.ok(
+      productStorageConfiguration({ ...credentials(), ZUMA_DEV_STORAGE_SECRET_KEY: key }).key ===
+        key,
+    );
+  }
+});
+
 const parent = "10000000-0000-4000-8000-000000000001";
 const other = "20000000-0000-4000-8000-000000000001";
 const origin = "http://127.0.0.1:3001";
@@ -473,11 +493,9 @@ function credentials() {
   return {
     ZUMA_DEV_STORAGE_PROJECT_REF: "emdbwbiybqbotwdtlula",
     ZUMA_DEV_STORAGE_ENABLED: "true",
-    ZUMA_DEV_STORAGE_SECRET_KEY: [
-      "sb",
-      "secret",
-      "synthetic_not_issued_by_supabase".repeat(2),
-    ].join("_"),
+    ZUMA_DEV_STORAGE_SECRET_KEY: ["sb", "secret", "synthetic".padEnd(22, "x"), "notvalid"].join(
+      "_",
+    ),
   };
 }
 test("configuración: destino exclusivo y activación explícita, sin parámetros adicionales", () => {
@@ -541,6 +559,19 @@ for (const [name, value] of [
   ["inyección de cabecera", credentials().ZUMA_DEV_STORAGE_SECRET_KEY + "\r\nX-Injected: yes"],
   ["enmascarada", "sb_secret_" + "*".repeat(40)],
   ["JWT heredado", ["synthetic", "not-a-real-jwt", "not-signed"].join(".")],
+  ["separador ausente", ["sb", "secret", "x".repeat(30)].join("_")],
+  ["segmento aleatorio corto", ["sb", "secret", "x".repeat(21), "notvalid"].join("_")],
+  ["segmento aleatorio largo", ["sb", "secret", "x".repeat(23), "notvalid"].join("_")],
+  ["checksum corto", ["sb", "secret", "x".repeat(22), "invalid"].join("_")],
+  ["checksum largo", ["sb", "secret", "x".repeat(22), "notvalidx"].join("_")],
+  ["espacio inicial", " " + credentials().ZUMA_DEV_STORAGE_SECRET_KEY],
+  ["BOM", "\ufeff" + credentials().ZUMA_DEV_STORAGE_SECRET_KEY],
+  ["Unicode", credentials().ZUMA_DEV_STORAGE_SECRET_KEY.replace("notvalid", "inv\u00e1lida")],
+  ["LF final", credentials().ZUMA_DEV_STORAGE_SECRET_KEY + "\n"],
+  ["CR final", credentials().ZUMA_DEV_STORAGE_SECRET_KEY + "\r"],
+  ["CRLF final", credentials().ZUMA_DEV_STORAGE_SECRET_KEY + "\r\n"],
+  ["control", credentials().ZUMA_DEV_STORAGE_SECRET_KEY.replace("notvalid", "invalid\u0000")],
+  ["base64 no URL", credentials().ZUMA_DEV_STORAGE_SECRET_KEY.replace("notvalid", "invalid+")],
 ]) {
   test(`configuración: clave ${name} bloqueada sin exponer el valor`, () => {
     assert.throws(

@@ -127,9 +127,15 @@ manuales a objetos no vinculados de nuestro bucket.
    archivo; no valida automáticamente la DACL. Esa revisión es un requisito pendiente.
    Solo se admite la clave moderna; la variable SERVICE_KEY anterior y los JWT
    heredados se rechazan, sin fallback. El filtro local exige prefijo sb_secret_,
-   caracteres alfanuméricos/guion/guion bajo, al menos 32 caracteres tras el prefijo
-   y un máximo total de 256. Estos límites defensivos no certifican un formato
-   oficial inmutable ni autentican la clave. No se recorta ni transforma el valor.
+   22 caracteres Base64URL, un separador y 8 caracteres Base64URL de checksum:
+   41 caracteres en total. Este es el [formato oficial documentado por Supabase](https://supabase.com/docs/guides/self-hosting/self-hosted-auth-keys#new-api-keys-format),
+   compartido por su plataforma. El antiguo mínimo de 32 caracteres tras el
+   prefijo era incorrecto: el formato oficial tiene 31 y quedaba rechazado antes
+   de efectuar la petición. Las pruebas incluyen esa regresión y rechazan
+   longitudes, separadores, espacios, Unicode y controles no admitidos.
+   La estructura no autentica la clave ni verifica su checksum: esa garantía
+   corresponde al servicio. Si cambia el formato oficial, requiere revisión.
+   No se recorta ni transforma el valor.
    Es opaca: no contiene claims verificables de proyecto, rol o caducidad.
    El propietario deberá comprobar su procedencia en API Keys del proyecto exacto;
    tras autorizar acceso remoto, verificar primero el acceso de solo lectura al
