@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { parseEnv } from "node:util";
+import { z } from "zod";
 import { readDevelopmentFile } from "./development-files.ts";
 import { productStorageConfiguration } from "../config/product-storage.ts";
 import {
@@ -10,6 +11,13 @@ import {
   MAX_PHOTO_BYTES,
 } from "../schemas/product-photos.ts";
 import { PhotoError, photoBody } from "../services/administration/photo-content.ts";
+
+const missingObjectSchema = z.object({
+  code: z.literal("NoSuchKey"),
+  statusCode: z.union([z.literal(404), z.literal("404")]).optional(),
+  httpStatusCode: z.union([z.literal(404), z.literal("404")]).optional(),
+  error: z.enum(["not_found", "NoSuchKey"]).optional(),
+});
 
 export interface ProductStorage {
   upload(key: string, data: Buffer): Promise<void>;
@@ -101,13 +109,19 @@ export function productStorage(
       }
       await response.body?.cancel();
       const check = await request(key, "GET");
-      if (check.status !== 404) {
+      if (
+        ![400, 404].includes(check.status) ||
+        check.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json"
+      ) {
         await check.body?.cancel();
         throw new PhotoError("storage_failed");
       }
       const bytes = await responseBytes(check, 8192);
       try {
-        if (JSON.parse(bytes.toString("utf8")).code !== "NoSuchKey") {
+        const report = missingObjectSchema.parse(JSON.parse(bytes.toString("utf8")));
+        // Storage REST puede envolver el 404 semántico en HTTP 400. Ese caso
+        // exige ambos campos; un 400 genérico o un error contradictorio bloquea.
+        if (check.status === 400 && report.statusCode === undefined) {
           throw new Error();
         }
       } catch {

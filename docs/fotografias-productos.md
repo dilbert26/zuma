@@ -49,9 +49,20 @@ vincula de forma idempotente; «Limpiar pendiente» permite retirarlo expresamen
 No hay reintentos automáticos ni una limpieza remota programada sin autorización.
 
 Eliminar primero desvincula en PostgreSQL y cambia a deleting; después borra en
-Storage y verifica un 404 **NoSuchKey**, no un 404 arbitrario de bucket o permisos.
+Storage y relee el objeto mediante el endpoint autenticado fijo. Solo acepta una
+respuesta JSON acotada con **NoSuchKey**: HTTP 404 (statusCode ausente o 404), o
+HTTP 400 con statusCode exactamente 404, numérico o cadena. El segundo caso es
+el envoltorio REST observado y previsto por el [manejador oficial de Storage](https://github.com/supabase/storage/blob/master/src/http/error-handler.ts).
+Un estado contradictorio, error de permisos, NoSuchBucket, otro código, cuerpo
+inválido o fallo de red mantiene el bloqueo. Un DELETE fallido tampoco confirma
+ausencia: la aceptación corresponde exclusivamente al GET posterior al DELETE
+exitoso, nunca a cualquier HTTP 400 ni a un mensaje de texto.
 Solo entonces elimina la fila de seguimiento. Un fallo deja deleting visible y
-recuperable. Eliminar la última imagen de un producto publicado se bloquea: primero
+recuperable. «Limpiar pendiente» vuelve a autorizar y ejecutar el protocolo; puede
+finalizar una fila deleting cuyo objeto ya no exista, sin duplicar la auditoría
+de desvinculación ni recuperar su contenido. «Verificar y recuperar» sigue
+reservado a subidas pendientes. No hay reintentos automáticos.
+Eliminar la última imagen de un producto publicado se bloquea: primero
 despublicarlo. Para reemplazar, subir y elegir la nueva principal antes de retirar
 la anterior. Las permutas usan unicidad diferida dentro de una única transacción.
 Las verificaciones autenticadas piden contenido sin caché. Las copias públicas que

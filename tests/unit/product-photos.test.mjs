@@ -1058,6 +1058,208 @@ test("cliente: no importa configuración privada y no comunica éxito al llegar 
   assert.ok(ui.includes("aún no confirmado") && ui.includes("revokeObjectURL"));
 });
 
+// Solo el GET autenticado posterior a un DELETE exitoso acredita ausencia.
+for (const [name, status, body] of [
+  ["moderno", 404, { code: "NoSuchKey" }],
+  ["moderno numerico", 404, { code: "NoSuchKey", statusCode: 404 }],
+  ["moderno textual", 404, { code: "NoSuchKey", statusCode: "404" }],
+  ["REST observado", 400, { code: "NoSuchKey", statusCode: "404", error: "not_found" }],
+  ["REST numerico", 400, { code: "NoSuchKey", statusCode: 404, error: "not_found" }],
+  ["REST error identificado", 400, { code: "NoSuchKey", statusCode: 404, error: "NoSuchKey" }],
+]) {
+  test("Storage ausencia reconocida: " + name, async () => {
+    const calls = [];
+    const storage = productStorage(
+      productStorageConfiguration(credentials()),
+      async (_url, options) => {
+        calls.push(options.method);
+        return options.method === "DELETE" ? Response.json([]) : Response.json(body, { status });
+      },
+    );
+    await storage.remove("products/" + parent + "/" + other + ".webp");
+    assert.deepEqual(calls, ["DELETE", "GET"]);
+  });
+}
+for (const status of [400, 404]) {
+  for (const code of [
+    "NoSuchBucket",
+    "NoSuchUpload",
+    "TenantNotFound",
+    "InvalidJWT",
+    "AccessDenied",
+    "InternalError",
+    "InvalidRequest",
+    "InvalidKey",
+    "not_found",
+  ]) {
+    test("Storage ausencia rechazada: HTTP " + status + " / " + code, async () => {
+      const storage = productStorage(
+        productStorageConfiguration(credentials()),
+        async (_url, options) =>
+          options.method === "DELETE"
+            ? Response.json([])
+            : Response.json({ code, statusCode: "404" }, { status }),
+      );
+      await assert.rejects(
+        storage.remove("products/" + parent + "/" + other + ".webp"),
+        PhotoError,
+      );
+    });
+  }
+}
+for (const [name, status, body] of [
+  ["400 sin estado semantico", 400, { code: "NoSuchKey" }],
+  ["400 generico", 400, { statusCode: "404", error: "not_found" }],
+  ["401 contradictorio", 401, { code: "NoSuchKey", statusCode: "404" }],
+  ["403 contradictorio", 403, { code: "NoSuchKey", statusCode: "404" }],
+  ["429 contradictorio", 429, { code: "NoSuchKey", statusCode: "404" }],
+  ["500 contradictorio", 500, { code: "NoSuchKey", statusCode: "404" }],
+  ["503 contradictorio", 503, { code: "NoSuchKey", statusCode: "404" }],
+  ["200 no acredita ausencia", 200, { code: "NoSuchKey", statusCode: "404" }],
+  ["estado distinto", 404, { code: "NoSuchKey", statusCode: 403 }],
+  ["estado ambiguo", 400, { code: "NoSuchKey", statusCode: "404 " }],
+  ["alias contradictorio", 404, { code: "NoSuchKey", httpStatusCode: 401 }],
+  ["alias no sustituye estado", 400, { code: "NoSuchKey", httpStatusCode: 404 }],
+  ["permiso contradictorio", 404, { code: "NoSuchKey", error: "AccessDenied" }],
+  [
+    "autenticacion contradictoria",
+    400,
+    { code: "NoSuchKey", statusCode: "404", error: "InvalidJWT" },
+  ],
+  ["cuerpo nulo", 404, null],
+  ["lista", 404, [{ code: "NoSuchKey" }]],
+  ["texto", 404, "NoSuchKey"],
+]) {
+  test("Storage ausencia ambigua bloqueada: " + name, async () => {
+    const storage = productStorage(
+      productStorageConfiguration(credentials()),
+      async (_url, options) =>
+        options.method === "DELETE" ? Response.json([]) : Response.json(body, { status }),
+    );
+    await assert.rejects(storage.remove("products/" + parent + "/" + other + ".webp"), PhotoError);
+  });
+}
+for (const mode of ["html", "sin-content-type", "JSON roto", "excesivo", "red", "lectura"]) {
+  test("Storage verificacion bloqueada sin exponer diagnostico: " + mode, async () => {
+    const config = productStorageConfiguration(credentials());
+    const storage = productStorage(config, async (_url, options) => {
+      if (options.method === "DELETE") {
+        return Response.json([]);
+      }
+      if (mode === "red") {
+        throw new Error(config.key);
+      }
+      if (mode === "lectura") {
+        return new Response(
+          new ReadableStream({
+            start(controller) {
+              controller.error(new Error(config.key));
+            },
+          }),
+          { status: 404, headers: { "content-type": "application/json" } },
+        );
+      }
+      return new Response(
+        mode === "JSON roto"
+          ? "{"
+          : mode === "excesivo"
+            ? "x".repeat(8193)
+            : JSON.stringify({ code: "NoSuchKey" }),
+        {
+          status: 404,
+          headers:
+            mode === "sin-content-type"
+              ? {}
+              : { "content-type": mode === "html" ? "text/html" : "application/json" },
+        },
+      );
+    });
+    await assert.rejects(
+      storage.remove("products/" + parent + "/" + other + ".webp"),
+      (e) =>
+        e instanceof PhotoError &&
+        !String(e).includes(config.key) &&
+        !JSON.stringify(e).includes(config.key),
+    );
+  });
+}
+for (const status of [400, 401, 403, 404, 500]) {
+  test("Storage DELETE fallido no se interpreta como ausencia: " + status, async () => {
+    let calls = 0;
+    const storage = productStorage(productStorageConfiguration(credentials()), async () => {
+      calls++;
+      return Response.json({ code: "NoSuchKey", statusCode: "404" }, { status });
+    });
+    await assert.rejects(storage.remove("products/" + parent + "/" + other + ".webp"), PhotoError);
+    assert.equal(calls, 1);
+  });
+}
+for (const accepted of [true, false]) {
+  test(
+    "integracion simulada: deleting con objeto ausente " +
+      (accepted ? "finaliza" : "ambiguo conserva tarea"),
+    async () => {
+      const f = fixture();
+      await f.upload();
+      const row = f.state().rows[0];
+      await f.repository.markDeleting(parent, row.id, actor);
+      f.objects.delete(row.objectKey); // Proveedor ya borro; falta confirmar.
+      const previousAuditCount = f.state().audits,
+        calls = [];
+      const config = productStorageConfiguration(credentials());
+      const storage = productStorage(config, async (_url, options) => {
+        calls.push(options.method);
+        return options.method === "DELETE"
+          ? Response.json([])
+          : Response.json(
+              accepted
+                ? { code: "NoSuchKey", statusCode: "404", error: "not_found" }
+                : { code: "NoSuchBucket", statusCode: "404" },
+              { status: 400 },
+            );
+      });
+      const service = new ProductPhotos(f.repository, storage);
+      const request = new NextRequest(
+        origin + "/api/admin/products/" + parent + "/photos?id=" + row.id,
+        {
+          method: "DELETE",
+          headers: { origin, host: new URL(origin).host, "content-type": "application/json" },
+          body: "{}",
+        },
+      );
+      const response = await handleProductPhotos(request, parent, {
+        origin,
+        access: access(),
+        service: async () => service,
+      });
+      assert.equal(response.status, accepted ? 200 : 503);
+      assert.equal(f.state().rows.length, accepted ? 0 : 1);
+      if (!accepted) {
+        assert.equal(f.state().rows[0].state, "deleting");
+      }
+      assert.equal(f.state().audits, previousAuditCount);
+      assert.equal(f.state().product.imageUrl, null);
+      assert.deepEqual(calls, ["DELETE", "GET"]);
+      assert.equal((await response.text()).includes(config.key), false);
+    },
+  );
+}
+test("integracion simulada: recuperar deleting conserva autorizacion transaccional", async () => {
+  const f = fixture();
+  await f.upload();
+  const row = f.state().rows[0];
+  await f.repository.markDeleting(parent, row.id, actor);
+  f.flags.authorized = false;
+  let calls = 0;
+  const storage = productStorage(productStorageConfiguration(credentials()), async () => {
+    calls++;
+    return Response.json({ code: "NoSuchKey", statusCode: "404" }, { status: 400 });
+  });
+  await assert.rejects(new ProductPhotos(f.repository, storage).remove(access(), parent, row.id));
+  assert.equal(calls, 0);
+  assert.equal(f.state().rows[0].state, "deleting");
+});
+
 function xhrFixture() {
   return {
     upload: {},
