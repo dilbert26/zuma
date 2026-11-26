@@ -84,8 +84,13 @@ EXIF no elimina datos privados que estén dibujados dentro de la propia imagen.
 ## Compatibilidad y contrato SQL
 
 Las referencias HTTPS anteriores siguen funcionando sin descargarse desde el
-servidor, ni copiarse automáticamente. El editor conserva una sección externa
-compatible. Una primera subida sustituye esa referencia como principal y no borra
+servidor, ni copiarse automáticamente. Crear y editar productos utiliza únicamente
+la galería; no hay campos para introducir URL o editar referencias externas.
+Las referencias anteriores se muestran como vista previa de solo lectura dentro
+de la galería. Guardar los datos del producto conserva la principal leída por el
+servidor bajo bloqueo, incluso si el navegador envía una referencia desactualizada.
+Un producto nuevo se guarda primero como borrador sin fotografía. Una primera
+subida sustituye la referencia anterior como principal y no borra
 su archivo externo. Para migrar, obtener una copia propia/autorizada y subirla desde
 la computadora; revisar la nueva publicación antes de retirar el alojamiento viejo.
 

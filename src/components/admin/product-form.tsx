@@ -34,7 +34,6 @@ export function ProductForm({
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
   const [image, setImage] = useState<ImageReference | null>(product?.primaryImage ?? null);
-  const [managedImage, setManagedImage] = useState(false);
   return (
     <form
       className="admin-form"
@@ -57,9 +56,7 @@ export function ProductForm({
               brandId: text("brandId") || null,
               status: text("status"),
               isFeatured: form.has("isFeatured"),
-              primaryImage: text("imageUrl")
-                ? { url: text("imageUrl"), alt: text("imageAlt") }
-                : null,
+              primaryImage: image,
             },
             variants: variants.map((variant, index) => ({
               ...(variant.id ? { id: variant.id } : {}),
@@ -73,7 +70,7 @@ export function ProductForm({
           });
         } catch {
           setMessage(
-            "Revisa nombres, enlaces, imagen y códigos únicos. Los importes usan punto decimal, hasta dos decimales y sin separadores de miles. Para publicar se requiere una variante activa y una fotografía HTTPS",
+            "Revisa nombres, enlaces y códigos únicos. Los importes usan punto decimal, hasta dos decimales y sin separadores de miles. Para publicar se requiere una variante activa y una fotografía en la galería",
           );
           return;
         }
@@ -175,43 +172,9 @@ export function ProductForm({
         <ProductPhotosEditor
           productId={product?.id}
           enabled={photosEnabled}
-          onChange={(primary, managed) => {
-            setImage(primary);
-            setManagedImage(managed);
-          }}
+          initialImage={product?.primaryImage ?? null}
+          onChange={(primary) => setImage(primary)}
         />
-        <details>
-          <summary>Referencia HTTPS externa compatible</summary>
-          <p className="admin-muted">
-            Conserva las fotografías HTTPS existentes mientras se migra a Storage. Usa imágenes
-            propias o autorizadas, sin datos privados. La referencia no se modifica aquí cuando hay
-            fotografías administradas en la galería.
-          </p>
-          <div className="admin-fields">
-            <label>
-              URL HTTPS estable
-              <input
-                name="imageUrl"
-                type="url"
-                maxLength={2048}
-                value={image?.url ?? ""}
-                readOnly={managedImage}
-                onChange={(event) => setImage({ url: event.target.value, alt: image?.alt ?? "" })}
-                placeholder="https://imagenes.example.com/producto.jpg"
-              />
-            </label>
-            <label>
-              Descripción de la fotografía
-              <input
-                name="imageAlt"
-                maxLength={200}
-                value={image?.alt ?? ""}
-                readOnly={managedImage}
-                onChange={(event) => setImage({ url: image?.url ?? "", alt: event.target.value })}
-              />
-            </label>
-          </div>
-        </details>
       </section>
       <section className="admin-card">
         <h2>Presentaciones y precios</h2>

@@ -15,7 +15,7 @@ import { readAdminEnvironment } from "../../scripts/admin/development.mjs";
 import { developmentAdminEnabled } from "../../src/lib/development-admin.ts";
 import { readDevelopmentFile } from "../../src/lib/development-files.ts";
 import { configureDevelopment } from "../../scripts/admin/configure-development.mjs";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 
 const id = "10000000-0000-4000-8000-000000000001";
 const categoryId = "20000000-0000-4000-8000-000000000001";
@@ -83,6 +83,7 @@ function fixture({ auditFails = false, authorized = true } = {}) {
           description: "",
           isFeatured: false,
           status: "draft",
+          primaryImage: values[8] ? { url: values[8], alt: values[9] } : null,
         };
         return { rows: [product] };
       }
@@ -100,7 +101,11 @@ function fixture({ auditFails = false, authorized = true } = {}) {
         return { rows: [{ valid: true }] };
       }
       if (text.startsWith("UPDATE zuma.products")) {
-        product = { ...product, status: values[6] };
+        product = {
+          ...product,
+          status: values[6],
+          primaryImage: values[8] ? { url: values[8], alt: values[9] } : null,
+        };
         return { rows: [product] };
       }
       if (text.startsWith("INSERT INTO zuma.admin_audit_events")) {
@@ -131,10 +136,13 @@ function fixture({ auditFails = false, authorized = true } = {}) {
   };
 }
 
-function editingFixture() {
+function editingFixture({
+  primaryImage = input().product.primaryImage,
+  status = "published",
+} = {}) {
   const f = fixture();
   const query = f.client.query.bind(f.client);
-  const record = { ...adminProductSaveSchema.parse(input()).product, id };
+  const record = { ...adminProductSaveSchema.parse(input()).product, id, primaryImage, status };
   const existing = {
     ...record,
     brand: null,
@@ -161,7 +169,15 @@ function editingFixture() {
     }
     if (text.startsWith("UPDATE zuma.products")) {
       f.calls.push({ text, values });
-      return { rows: [{ ...record, status: values[6] }] };
+      return {
+        rows: [
+          {
+            ...record,
+            status: values[6],
+            primaryImage: values[8] ? { url: values[8], alt: values[9] } : null,
+          },
+        ],
+      };
     }
     if (text.startsWith("UPDATE zuma.product_variants")) {
       f.calls.push({ text, values });
@@ -170,6 +186,207 @@ function editingFixture() {
     return query(text, values);
   };
   return f;
+}
+
+test("galería única: producto nuevo como borrador sin fotografía", async () => {
+  const f = fixture(),
+    value = input();
+  value.product.status = "draft";
+  value.product.primaryImage = null;
+  await saveAdministrativeProduct(f.pool, access(), value, true);
+  const writes = f.calls.filter((c) => /^(INSERT INTO|UPDATE) zuma\.products/.test(c.text));
+  assert.ok(writes.length > 0 && writes.every((c) => c.values[8] === null && c.values[9] === null));
+  assert.equal(f.calls.at(-1).text, "COMMIT");
+  assert.ok(!f.calls.some((c) => /^(INSERT|UPDATE|DELETE).*product_photos/.test(c.text)));
+});
+
+test("galería única: producto nuevo no se publica sin fotografía", async () => {
+  const f = fixture(),
+    value = input();
+  value.product.primaryImage = null;
+  await assert.rejects(saveAdministrativeProduct(f.pool, access(), value, true));
+  assert.equal(f.connects, 0);
+});
+
+const galleryReference = {
+  url:
+    "https://emdbwbiybqbotwdtlula.supabase.co/storage/v1/object/public/zuma-product-images/products/" +
+    id +
+    "/40000000-0000-4000-8000-000000000001.webp",
+  alt: "Principal sintética de galería",
+};
+for (const [name, current] of [
+  ["HTTPS anterior", input().product.primaryImage],
+  ["Storage", galleryReference],
+  ["sin fotografía", null],
+]) {
+  for (const photosEnabled of [false, true]) {
+    test("galería única: guardar conserva " + name + " con galería " + photosEnabled, async () => {
+      const f = editingFixture({ primaryImage: current, status: "draft" }),
+        value = input();
+      value.id = id;
+      value.variants[0].id = variantId;
+      value.product.status = "draft";
+      value.product.primaryImage = current ? null : galleryReference;
+      await saveAdministrativeProduct(f.pool, access(), value, photosEnabled);
+      const writes = f.calls.filter((c) => c.text.startsWith("UPDATE zuma.products"));
+      assert.ok(writes.length > 0);
+      for (const c of writes) {
+        assert.equal(c.values[8], current?.url ?? null);
+        assert.equal(c.values[9], current?.alt ?? null);
+      }
+      assert.equal(f.calls.at(-1).text, "COMMIT");
+      assert.ok(!f.calls.some((c) => c.text.startsWith("DELETE")));
+    });
+  }
+}
+
+test("galería única: una referencia obsoleta no reemplaza la principal actual al publicar", async () => {
+  const f = editingFixture({ primaryImage: galleryReference }),
+    value = input();
+  value.id = id;
+  value.variants[0].id = variantId;
+  await saveAdministrativeProduct(f.pool, access(), value, true);
+  const c = f.calls.filter((c) => c.text.startsWith("UPDATE zuma.products")).at(-1);
+  assert.equal(c.values[6], "published");
+  assert.equal(c.values[8], galleryReference.url);
+  assert.equal(c.values[9], galleryReference.alt);
+});
+
+test("galería única: fotografía eliminada no se restaura desde un formulario obsoleto", async () => {
+  const f = editingFixture({ primaryImage: null, status: "draft" }),
+    value = input();
+  value.id = id;
+  value.variants[0].id = variantId;
+  value.product.primaryImage = galleryReference; // El navegador aún conserva una copia anterior.
+  await assert.rejects(
+    saveAdministrativeProduct(f.pool, access(), value, true),
+    (error) => error.code === "publication_invalid",
+  );
+  assert.equal(f.calls.at(-1).text, "ROLLBACK");
+  assert.ok(!f.calls.some((c) => c.text === "COMMIT"));
+  assert.ok(
+    f.calls
+      .filter((c) => c.text.startsWith("UPDATE zuma.products"))
+      .every((c) => c.values[8] === null),
+  );
+});
+
+for (const image of [input().product.primaryImage, galleryReference]) {
+  test(
+    "catálogo público conserva la referencia HTTPS " +
+      (image === galleryReference ? "Storage" : "anterior"),
+    async () => {
+      const f = fixture(),
+        query = f.client.query.bind(f.client);
+      f.client.query = async (sql, values) => {
+        if (sql.startsWith("SELECT jsonb_build_object")) {
+          f.calls.push({ text: sql, values });
+          return {
+            rows: [
+              {
+                product: {
+                  id,
+                  name: "Producto sintético",
+                  slug: "producto-sintetico",
+                  description: "",
+                  currency: "BOB",
+                  isFeatured: false,
+                  brand: null,
+                  category: { id: categoryId, name: "Sintética", slug: "sintetica" },
+                  primaryImage: image,
+                  variants: [
+                    {
+                      id: variantId,
+                      sku: "SYN-1",
+                      label: "50 ml",
+                      regularPriceCents: "12990",
+                      availabilityMode: "on_request",
+                    },
+                  ],
+                },
+              },
+            ],
+          };
+        }
+        if (sql.startsWith("SELECT f.object_key AS key")) {
+          return {
+            rows:
+              image === galleryReference
+                ? [
+                    {
+                      key: "products/" + id + "/40000000-0000-4000-8000-000000000001.webp",
+                      alt: image.alt,
+                    },
+                  ]
+                : [],
+          };
+        }
+        return query(sql, values);
+      };
+      const p = await new CatalogRepository(f.pool, undefined, true).getPublicProductBySlug(
+        "producto-sintetico",
+      );
+      assert.deepEqual(p.primaryImage, image);
+      assert.equal(p.images.length, image === galleryReference ? 1 : 0);
+      assert.ok(!JSON.stringify(p).includes("acquisitionCost"));
+    },
+  );
+}
+
+for (const mode of ["nuevo", "HTTPS anterior", "Storage"]) {
+  test("formulario renderizado: galería sin edición manual de URL / " + mode, () => {
+    // React/ReactDOM y TypeScript ya instalados; sin navegador, red ni dependencias nuevas.
+    // El subproceso no usa react-server: renderiza los componentes cliente reales.
+    const code = String.raw`
+const fs=require("node:fs"),path=require("node:path"),ts=require("typescript"),Module=require("node:module");
+globalThis.fetch=async()=>{throw new Error("Red bloqueada en render sintético");};
+const load=Module._load;
+Module._load=function(name,...args){
+ if(name==="next/navigation")return {useRouter:()=>({push(){},refresh(){}})};
+ return load.call(this,name,...args);
+};
+for(const extension of [".ts",".tsx"]){
+ require.extensions[extension]=(m,file)=>{
+  if(!file.startsWith(path.join(process.cwd(),"src")+path.sep))throw new Error("Módulo fuera de alcance");
+  const result=ts.transpileModule(fs.readFileSync(file,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}});
+  m._compile(result.outputText,file);
+ };
+}
+const React=require("react"),{renderToStaticMarkup}=require("react-dom/server"),{ProductForm}=require("./src/components/admin/product-form.tsx");
+const mode=process.argv[1],id="10000000-0000-4000-8000-000000000001",categoryId="20000000-0000-4000-8000-000000000001";
+const url=mode==="Storage"?"https://emdbwbiybqbotwdtlula.supabase.co/storage/v1/object/public/zuma-product-images/products/"+id+"/40000000-0000-4000-8000-000000000001.webp":"https://images.example.invalid/existing.webp";
+const product=mode==="nuevo"?undefined:{
+ id,name:"Prueba sintética",slug:"prueba-sintetica",description:"",brandId:null,categoryId,status:"draft",isFeatured:false,
+ primaryImage:{url,alt:"Fotografía sintética existente"},
+ variants:[{id:"30000000-0000-4000-8000-000000000001",sku:"SYN-1",label:"50 ml",acquisitionCostCents:"0",regularPriceCents:"100",availabilityMode:"on_request",isActive:true}]
+};
+const html=renderToStaticMarkup(React.createElement(ProductForm,{product,brands:[],categories:[{id:categoryId,name:"Sintética",slug:"sintetica",isActive:true}],photosEnabled:true}));
+console.log(JSON.stringify({
+ noManualImageInputs:!/\bname="(?:imageUrl|imageAlt)"/.test(html)&&!html.includes('type="url"'),
+ galleryPresent:html.includes("Fotografías desde tu computadora"),
+ saveFirstNotice:html.includes("Guarda primero el producto como borrador"),
+ existingImagePreview:html.includes(url),
+ filePicker:html.includes('type="file"')
+}));
+`;
+    const result = spawnSync(process.execPath, ["-e", code, mode], {
+      cwd: new URL("../../", import.meta.url),
+      env: process.env,
+      encoding: "utf8",
+      timeout: 15000,
+      maxBuffer: 65536,
+      windowsHide: true,
+      shell: false,
+    });
+    assert.equal(result.status, 0, "No se pudo renderizar el formulario sintético");
+    const report = JSON.parse(result.stdout);
+    assert.equal(report.noManualImageInputs, true);
+    assert.equal(report.galleryPresent, true);
+    assert.equal(report.saveFirstNotice, mode === "nuevo");
+    assert.equal(report.existingImagePreview, mode !== "nuevo");
+    assert.equal(report.filePicker, mode !== "nuevo");
+  });
 }
 
 test("galería: formulario desactualizado no reemplaza la principal del servidor", async () => {

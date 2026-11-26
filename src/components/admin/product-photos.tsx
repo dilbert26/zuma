@@ -13,10 +13,12 @@ import {
 export function ProductPhotosEditor({
   productId,
   enabled,
+  initialImage = null,
   onChange,
 }: {
   productId?: string;
   enabled: boolean;
+  initialImage?: ImageReference | null;
   onChange(image: ImageReference | null, managed: boolean): void;
 }) {
   const [gallery, setGallery] = useState<PhotoGallery | null>(null);
@@ -156,6 +158,11 @@ export function ProductPhotosEditor({
     }
   };
   const attached = gallery?.photos.filter((item) => item.state === "attached") ?? [];
+  const currentPrimary = gallery ? gallery.primaryImage : initialImage;
+  const existingImage =
+    currentPrimary && !attached.some((item) => item.url === currentPrimary.url)
+      ? currentPrimary
+      : null;
   const reorder = (index: number, target: number) => {
     const ids = attached.map((item) => item.id);
     const [id] = ids.splice(index, 1);
@@ -169,6 +176,22 @@ export function ProductPhotosEditor({
         Hasta ocho imágenes JPG, PNG o WebP de 5 MB. La primera es la principal. Se optimizan y
         retiran metadatos. Las operaciones se guardan inmediatamente, por separado del formulario.
       </p>
+      {existingImage && (
+        <figure className="admin-photo">
+          <Image
+            src={existingImage.url}
+            alt={existingImage.alt}
+            width={180}
+            height={180}
+            unoptimized
+            referrerPolicy="no-referrer"
+          />
+          <figcaption>
+            Fotografía principal existente. Se conserva al guardar los datos del producto. Para
+            reemplazarla, sube una nueva desde esta galería. Su archivo de origen no se borra.
+          </figcaption>
+        </figure>
+      )}
       {!productId ? (
         <p className="admin-notice">
           Guarda primero el producto como borrador para añadir fotografías.

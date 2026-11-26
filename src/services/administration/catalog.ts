@@ -61,21 +61,10 @@ export async function saveAdministrativeProduct(
       if (!existing) {
         throw new RepositoryError("not_found");
       }
-      if (photosEnabled) {
-        const photos = await client.query(
-          "SELECT id FROM zuma.product_photos WHERE product_id=$1 AND state='attached'",
-          [input.id],
-        );
-        // El formulario no puede reemplazar ni borrar la principal administrada.
-        if (photos.rows.length) {
-          input.product.primaryImage = existing.primaryImage;
-        } else if (
-          input.product.primaryImage &&
-          isDevelopmentStorageReference(input.product.primaryImage.url)
-        ) {
-          throw new RepositoryError("invalid_reference");
-        }
-      }
+      // La galería guarda las fotografías por separado. Conservar siempre la
+      // principal actual, también HTTPS anterior o null tras una eliminación.
+      // No restaurar ni sobrescribir imágenes con una copia antigua del navegador.
+      input.product.primaryImage = existing.primaryImage;
       const existingIds = new Set(existing.variants.map((variant) => variant.id));
       const submittedIds = new Set(
         input.variants.flatMap((variant) => (variant.id ? [variant.id] : [])),
