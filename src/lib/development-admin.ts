@@ -12,6 +12,7 @@ import {
   DEVELOPMENT_SCHEMA_MARKER,
   DEVELOPMENT_PHOTO_SCHEMA_MARKER,
   DEVELOPMENT_CREATION_SCHEMA_MARKER,
+  DEVELOPMENT_COMMERCE_SCHEMA_MARKER,
 } from "../config/development-schema.ts";
 import { CatalogRepository } from "../repositories/catalog.ts";
 import { readAdministratorBinding } from "../repositories/administration.ts";
@@ -46,7 +47,7 @@ const state = globalThis as typeof globalThis & { zumaDevelopmentRuntime?: Promi
 
 /** Se ejecuta antes de cada operación, nunca durante la compilación ni en Vercel. */
 export async function getDevelopmentAdmin(): Promise<
-  Runtime & { photosEnabled: boolean; creationEnabled: boolean }
+  Runtime & { photosEnabled: boolean; creationEnabled: boolean; commerceEnabled: boolean }
 > {
   if (!developmentAdminEnabled()) {
     throw new DevelopmentConfigurationError();
@@ -73,6 +74,7 @@ export async function getDevelopmentAdmin(): Promise<
   const runtime = await state.zumaDevelopmentRuntime;
   let photosEnabled = false;
   let creationEnabled = false;
+  let commerceEnabled = false;
   await withClient(runtime.pool, async (client) => {
     const result = await client.query(`SELECT current_database() AS database,current_user AS role,
       current_schema() AS schema,r.rolsuper AS superuser,r.rolcreatedb AS "createDatabase",
@@ -90,6 +92,7 @@ export async function getDevelopmentAdmin(): Promise<
         DEVELOPMENT_SCHEMA_MARKER,
         DEVELOPMENT_PHOTO_SCHEMA_MARKER,
         DEVELOPMENT_CREATION_SCHEMA_MARKER,
+        DEVELOPMENT_COMMERCE_SCHEMA_MARKER,
       ].includes(row.marker) ||
       row.owner !== "postgres" ||
       row.ssl !== true ||
@@ -109,13 +112,15 @@ export async function getDevelopmentAdmin(): Promise<
       },
       stream,
     );
-    creationEnabled = row.marker === DEVELOPMENT_CREATION_SCHEMA_MARKER;
+    commerceEnabled = row.marker === DEVELOPMENT_COMMERCE_SCHEMA_MARKER;
+    creationEnabled = row.marker === DEVELOPMENT_CREATION_SCHEMA_MARKER || commerceEnabled;
     photosEnabled = row.marker === DEVELOPMENT_PHOTO_SCHEMA_MARKER || creationEnabled;
   });
   return {
     ...runtime,
     photosEnabled,
     creationEnabled,
+    commerceEnabled,
     catalog: new CatalogRepository(runtime.pool, undefined, photosEnabled),
   };
 }

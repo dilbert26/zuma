@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
 
   outputFileTracingIncludes: {
-    "/*": ["./certs/prod-ca-2021.crt"],
+    "/*": ["./certs/prod-ca-2021.crt", "./node_modules/better-auth/package.json"],
   },
 
   turbopack: {

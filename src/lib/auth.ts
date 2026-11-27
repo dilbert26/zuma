@@ -48,13 +48,25 @@ export function buildDevelopmentAuthOptions(
   ) {
     throw new DevelopmentConfigurationError();
   }
-  const origin = new URL(parsed.data.origin).origin;
+  return buildAdministrativeAuthOptions(parsed.data, database, true);
+}
+
+/** Invocado únicamente después de validar destino, pool y configuración de su entorno. */
+export function buildAdministrativeAuthOptions(
+  authentication: { origin: string; signingKey: string },
+  database: Pool,
+  development: boolean,
+): BetterAuthOptions {
+  const origin = new URL(authentication.origin).origin;
   const secure = origin.startsWith("https:");
+  if (!development && (!secure || authentication.origin !== origin)) {
+    throw new DevelopmentConfigurationError();
+  }
   return {
-    appName: "Zuma Administración · Desarrollo",
+    appName: development ? "Zuma Administración · Desarrollo" : "Zuma Administración",
     baseURL: origin,
     basePath: "/api/auth",
-    secret: parsed.data.signingKey,
+    secret: authentication.signingKey,
     database,
     trustedOrigins: [origin],
     emailAndPassword: {
@@ -125,7 +137,7 @@ export function buildDevelopmentAuthOptions(
       customRules: { "/sign-in/email": { window: 60, max: 5 } },
     },
     advanced: {
-      cookiePrefix: "zuma-admin-development",
+      cookiePrefix: development ? "zuma-admin-development" : "zuma-admin",
       useSecureCookies: secure,
       defaultCookieAttributes: { httpOnly: true, secure, sameSite: "lax", path: "/" },
       disableCSRFCheck: false,

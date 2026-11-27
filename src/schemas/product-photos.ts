@@ -32,11 +32,25 @@ export const photoOrderSchema = z.strictObject({
     .refine((ids) => new Set(ids).size === ids.length),
 });
 export function photoUrl(key: string) {
-  return `${PHOTO_BASE}/object/public/${PHOTO_BUCKET}/${photoKeySchema.parse(key)}`;
+  const production = process.env.ZUMA_ENVIRONMENT === "production";
+  const reference = production
+    ? z
+        .string()
+        .regex(/^[a-z]{20}$/)
+        .parse(process.env.ZUMA_PRODUCTION_PROJECT_REF)
+    : "emdbwbiybqbotwdtlula";
+  return `https://${reference}.supabase.co/storage/v1/object/public/${PHOTO_BUCKET}/${photoKeySchema.parse(key)}`;
 }
 
 export function isDevelopmentStorageReference(url: string) {
-  return new URL(url).hostname === new URL(PHOTO_BASE).hostname;
+  return (
+    new URL(url).hostname ===
+    new URL(
+      photoUrl(
+        "products/00000000-0000-4000-8000-000000000000/00000000-0000-4000-8000-000000000000.webp",
+      ),
+    ).hostname
+  );
 }
 export type PhotoView = Pick<PhotoRecord, "id" | "alt" | "position" | "state"> & { url: string };
 export type ImageReference = z.infer<typeof imageReferenceSchema>;

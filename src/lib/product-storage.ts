@@ -3,7 +3,10 @@ import { createHash } from "node:crypto";
 import { parseEnv } from "node:util";
 import { z } from "zod";
 import { readDevelopmentFile } from "./development-files.ts";
-import { productStorageConfiguration } from "../config/product-storage.ts";
+import {
+  productStorageConfiguration,
+  productionStorageConfiguration,
+} from "../config/product-storage.ts";
 import {
   PHOTO_BASE,
   PHOTO_BUCKET,
@@ -28,9 +31,17 @@ export interface ProductStorage {
 
 /** Únicamente la API de Storage, nunca PostgREST, Supabase Auth ni URLs de cliente. */
 export function productStorage(
-  configuration: ReturnType<typeof productStorageConfiguration>,
+  configuration: ReturnType<typeof productStorageConfiguration> & { base?: string },
   transport: typeof fetch = fetch,
 ): ProductStorage {
+  const base = configuration.base ?? PHOTO_BASE;
+  if (
+    configuration.base !== undefined &&
+    (process.env.ZUMA_ENVIRONMENT !== "production" ||
+      base !== productionStorageConfiguration().base)
+  ) {
+    throw new PhotoError("unavailable");
+  }
   const responseBytes = async (response: Response, maximum: number) => {
     try {
       return await photoBody(
@@ -52,7 +63,7 @@ export function productStorage(
         ? `/object/${PHOTO_BUCKET}`
         : `/object/${method === "GET" ? "authenticated/" : ""}${PHOTO_BUCKET}/${object}`;
     try {
-      return await transport(PHOTO_BASE + suffix, {
+      return await transport(base + suffix, {
         method,
         redirect: "error",
         signal: AbortSignal.timeout(20000),
@@ -143,6 +154,9 @@ export function productStorage(
 
 export async function loadProductStorage(directory: string): Promise<ProductStorage> {
   try {
+    if (process.env.ZUMA_ENVIRONMENT === "production") {
+      return productStorage(productionStorageConfiguration());
+    }
     const values = parseEnv(await readDevelopmentFile(directory, ".env.zuma-storage.local", 16384));
     return productStorage(productStorageConfiguration(values));
   } catch {

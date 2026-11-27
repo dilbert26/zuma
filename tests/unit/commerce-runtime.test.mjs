@@ -1,0 +1,159 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { randomBytes, randomUUID } from "node:crypto";
+import {
+  loadProductionRuntimeConfiguration,
+  productionAdministrationEnabled,
+} from "../../src/config/production-runtime.ts";
+import { buildAdministrativeAuthOptions } from "../../src/lib/auth.ts";
+import { administrationEnabled } from "../../src/lib/administration-runtime.ts";
+import { financialCommand } from "../../src/lib/admin-command.ts";
+import pg from "pg";
+
+function fixture() {
+  const reference = "abcdefghijklmnopqrst";
+  const url = new URL(`postgresql://db.${reference}.supabase.co:5432/postgres`);
+  url.username = "zuma_app";
+  url.password = randomBytes(24).toString("hex");
+  return {
+    NODE_ENV: "production",
+    ZUMA_ENVIRONMENT: "production",
+    ZUMA_ADMIN_ENABLED: "true",
+    ZUMA_PRODUCTION_PROJECT_REF: reference,
+    ZUMA_PRODUCTION_ORIGIN: "https://shop.example.test",
+    ZUMA_PRODUCTION_RUNTIME_URL: url.href,
+    ZUMA_PRODUCTION_AUTH_SECRET:
+      randomBytes(48).toString("base64url") + "synthetic-fixture-0123456789abcdef",
+    ZUMA_PRODUCTION_DATABASE_CA: [
+      "-----BEGIN CERTIFICATE-----",
+      "SYNTHETIC",
+      "-----END CERTIFICATE-----",
+    ].join("\n"),
+  };
+}
+test("Producción: configuración explícita separada, runtime limitado y TLS obligatorio", () => {
+  const input = fixture(),
+    value = loadProductionRuntimeConfiguration(input);
+  assert.equal(value.poolConfig.user, "zuma_app");
+  assert.equal(value.poolConfig.ssl.rejectUnauthorized, true);
+  assert.equal(JSON.parse(value.marker).purpose, "zuma-production");
+  assert.equal(JSON.parse(value.marker).contractVersion, 5);
+  assert.equal(value.poolConfig.connectionString, undefined);
+});
+test("Producción: ausencia de configuración no recurre a desarrollo o DATABASE_URL", () => {
+  assert.equal(
+    productionAdministrationEnabled({ NODE_ENV: "production", ZUMA_ADMIN_ENABLED: "true" }),
+    false,
+  );
+  assert.equal(
+    administrationEnabled({ NODE_ENV: "production", ZUMA_ADMIN_ENABLED: "true" }),
+    false,
+  );
+  const input = fixture();
+  delete input.ZUMA_PRODUCTION_RUNTIME_URL;
+  input.ZUMA_DEV_RUNTIME_URL = "synthetic";
+  input.DATABASE_URL = "synthetic";
+  assert.throws(() => loadProductionRuntimeConfiguration(input));
+});
+test("Producción: rechaza destino de desarrollo, rol administrativo, HTTP y parámetros TLS externos", () => {
+  for (const change of [
+    { ZUMA_PRODUCTION_PROJECT_REF: "emdbwbiybqbotwdtlula" },
+    { ZUMA_PRODUCTION_ORIGIN: "http://shop.example.test" },
+    { ZUMA_PRODUCTION_ORIGIN: "https://127.0.0.1" },
+    { ZUMA_PRODUCTION_ORIGIN: "https://[::1]" },
+    { ZUMA_PRODUCTION_ORIGIN: "https://shop.example.test/path" },
+    { ZUMA_PRODUCTION_DATABASE_CA: "invalid" },
+    { ZUMA_PRODUCTION_AUTH_SECRET: "invalid" },
+  ]) {
+    assert.throws(() => loadProductionRuntimeConfiguration({ ...fixture(), ...change }));
+  }
+  for (const mutate of [
+    (u) => (u.username = "postgres"),
+    (u) => (u.search = "?sslmode=disable"),
+    (u) => (u.hostname = "other.example.test"),
+    (u) => (u.port = "6543"),
+  ]) {
+    const input = fixture(),
+      url = new URL(input.ZUMA_PRODUCTION_RUNTIME_URL);
+    mutate(url);
+    input.ZUMA_PRODUCTION_RUNTIME_URL = url.href;
+    assert.throws(() => loadProductionRuntimeConfiguration(input));
+  }
+});
+test("Producción: Better Auth conserva registro bloqueado y cookies Secure revocables", async () => {
+  const configuration = loadProductionRuntimeConfiguration(fixture()),
+    pool = new pg.Pool(configuration.poolConfig);
+  try {
+    const options = buildAdministrativeAuthOptions(configuration.authentication, pool, false);
+    assert.equal(options.emailAndPassword.disableSignUp, true);
+    assert.equal(options.advanced.useSecureCookies, true);
+    assert.equal(options.advanced.disableCSRFCheck, false);
+    assert.equal(options.advanced.defaultCookieAttributes.httpOnly, true);
+    assert.equal(options.session.cookieCache.enabled, false);
+    assert.equal(options.session.expiresIn, 28800);
+    assert.deepEqual(options.trustedOrigins, [configuration.authentication.origin]);
+  } finally {
+    await pool.end();
+  }
+});
+test("Administración: reintento tras perder respuesta conserva identificador; datos diferentes recuperan la operación anterior", async () => {
+  const originalFetch = globalThis.fetch,
+    originalStorage = globalThis.sessionStorage,
+    stored = new Map(),
+    calls = [];
+  globalThis.sessionStorage = {
+    getItem: (k) => stored.get(k) ?? null,
+    setItem: (k, v) => stored.set(k, v),
+    removeItem: (k) => stored.delete(k),
+  };
+  const variantId = randomUUID(),
+    input = { variantId, kind: "entry", quantity: 1, minimum: 0, reason: "Movimiento sintético" };
+  let first = true;
+  globalThis.fetch = async (url, options) => {
+    const value = JSON.parse(options.body);
+    calls.push({ url, value });
+    if (first) {
+      first = false;
+      throw new Error("synthetic_network");
+    }
+    return Response.json(url.endsWith("operation-status") ? { applied: true } : { success: true });
+  };
+  try {
+    await assert.rejects(financialCommand("inventory", variantId, input));
+    const operationId = calls[0].value.operationId;
+    assert.deepEqual(await financialCommand("inventory", variantId, { ...input, quantity: 2 }), {
+      recovered: true,
+    });
+    assert.equal(calls[1].value.operationId, operationId);
+    assert.equal(calls.length, 2);
+    assert.equal(stored.size, 0);
+    assert.equal(JSON.stringify([...stored]).includes("Movimiento"), false);
+  } finally {
+    globalThis.fetch = originalFetch;
+    if (originalStorage === undefined) {
+      delete globalThis.sessionStorage;
+    } else {
+      globalThis.sessionStorage = originalStorage;
+    }
+  }
+});
+test("Administración: entradas inválidas no se guardan ni se envían", async () => {
+  const prior = globalThis.sessionStorage;
+  let writes = 0;
+  globalThis.sessionStorage = {
+    getItem: () => null,
+    setItem: () => {
+      writes++;
+    },
+  };
+  try {
+    await assert.rejects(financialCommand("inventory", randomUUID(), {}));
+    assert.equal(writes, 0);
+  } finally {
+    if (prior === undefined) {
+      delete globalThis.sessionStorage;
+    } else {
+      globalThis.sessionStorage = prior;
+    }
+  }
+});

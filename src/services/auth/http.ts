@@ -54,9 +54,13 @@ export async function readAdminJson(request: Request, limit = 65536): Promise<un
   }
   const chunks: Uint8Array[] = [];
   let size = 0;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new AdminHttpError(408)), 15000);
+  });
   try {
     while (true) {
-      const part = await reader.read();
+      const part = await Promise.race([reader.read(), deadline]);
       if (part.done) {
         break;
       }
@@ -74,6 +78,7 @@ export async function readAdminJson(request: Request, limit = 65536): Promise<un
     }
     throw new AdminHttpError();
   } finally {
+    clearTimeout(timer);
     reader.releaseLock();
   }
 }
