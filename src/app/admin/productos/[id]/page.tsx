@@ -5,6 +5,7 @@ import { AdminNavigation } from "../../../../components/admin/navigation";
 import { ProductForm } from "../../../../components/admin/product-form";
 import { catalogIdSchema } from "../../../../schemas/catalog";
 import { administrativeProductForm } from "../../../../services/administration/catalog";
+import { ProductCreationRepository } from "../../../../repositories/product-creation";
 export default async function EditProductPage({
   params,
   searchParams,
@@ -12,7 +13,7 @@ export default async function EditProductPage({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ guardado?: string }>;
 }) {
-  const { runtime } = await adminPageContext();
+  const { runtime, principal } = await adminPageContext();
   const id = catalogIdSchema.safeParse((await params).id);
   if (!id.success) {
     notFound();
@@ -24,6 +25,29 @@ export default async function EditProductPage({
   ]);
   if (!product) {
     notFound();
+  }
+  if (runtime.creationEnabled) {
+    const operation = await new ProductCreationRepository(runtime.pool).pendingForProduct(
+      product.id,
+      principal.administratorId,
+    );
+    if (operation) {
+      return (
+        <>
+          <AdminNavigation />
+          <div className="admin-content">
+            <h1>Creación pendiente</h1>
+            <p>
+              El producto sigue como borrador. Sus datos y fotografías están vinculados a una
+              operación recuperable.
+            </p>
+            <Link href={`/admin/productos/nuevo?operation=${operation}`}>
+              Continuar la misma creación
+            </Link>
+          </div>
+        </>
+      );
+    }
   }
   const form = administrativeProductForm(product);
   return (

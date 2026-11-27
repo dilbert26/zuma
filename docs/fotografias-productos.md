@@ -1,5 +1,12 @@
 # Fotografías de productos · módulo local de desarrollo
 
+Para la preparación local del guardado único con fotografías antes del primer
+guardado y su **contrato 4 todavía no aplicado**, consultar
+[Creación de productos con fotografías](creacion-productos-con-fotografias.md).
+Este documento conserva la planificación original de activación de 0003; sus
+afirmaciones de recursos pendientes corresponden a aquella entrega, no a una
+nueva inspección remota. El flujo de edición existente continúa sin cambios.
+
 ## Estado y alcance
 
 Implementación local para **zuma-development**, referencia **emdbwbiybqbotwdtlula**.
@@ -14,7 +21,8 @@ parametrizado; no se incorporan Supabase SDK, Supabase Auth ni PostgREST.
 
 ## Arquitectura y flujo
 
-- Primero guardar el producto como borrador. La galería se gestiona en su edición.
+- En contrato 3, primero guardar el producto como borrador. La galería se gestiona
+  en su edición. El contrato 4 prepara la alternativa de guardado único documentada arriba.
 - Hasta ocho registros por producto, incluidas operaciones pendientes. Fotografías
   compartidas por las variantes. La posición cero es la principal.
 - JPG, PNG y WebP de hasta **5.000.000 bytes** cada uno. El servidor limita la lectura
@@ -55,8 +63,10 @@ HTTP 400 con statusCode exactamente 404, numérico o cadena. El segundo caso es
 el envoltorio REST observado y previsto por el [manejador oficial de Storage](https://github.com/supabase/storage/blob/master/src/http/error-handler.ts).
 Un estado contradictorio, error de permisos, NoSuchBucket, otro código, cuerpo
 inválido o fallo de red mantiene el bloqueo. Un DELETE fallido tampoco confirma
-ausencia: la aceptación corresponde exclusivamente al GET posterior al DELETE
-exitoso, nunca a cualquier HTTP 400 ni a un mensaje de texto.
+ausencia de una eliminación: la aceptación corresponde exclusivamente al GET
+posterior al DELETE exitoso, nunca a cualquier HTTP 400 ni a un mensaje de texto.
+El guardado único preparado para contrato 4 reutiliza el mismo reconocimiento
+estricto en su lectura previa a la subida: confirma ausencia, no una eliminación.
 Solo entonces elimina la fila de seguimiento. Un fallo deja deleting visible y
 recuperable. «Limpiar pendiente» vuelve a autorizar y ejecutar el protocolo; puede
 finalizar una fila deleting cuyo objeto ya no exista, sin duplicar la auditoría

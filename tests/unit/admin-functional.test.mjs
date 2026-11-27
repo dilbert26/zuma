@@ -334,7 +334,7 @@ for (const image of [input().product.primaryImage, galleryReference]) {
   );
 }
 
-for (const mode of ["nuevo", "HTTPS anterior", "Storage"]) {
+for (const mode of ["nuevo", "HTTPS anterior", "Storage", "contrato 4"]) {
   test("formulario renderizado: galería sin edición manual de URL / " + mode, () => {
     // React/ReactDOM y TypeScript ya instalados; sin navegador, red ni dependencias nuevas.
     // El subproceso no usa react-server: renderiza los componentes cliente reales.
@@ -356,15 +356,15 @@ for(const extension of [".ts",".tsx"]){
 const React=require("react"),{renderToStaticMarkup}=require("react-dom/server"),{ProductForm}=require("./src/components/admin/product-form.tsx");
 const mode=process.argv[1],id="10000000-0000-4000-8000-000000000001",categoryId="20000000-0000-4000-8000-000000000001";
 const url=mode==="Storage"?"https://emdbwbiybqbotwdtlula.supabase.co/storage/v1/object/public/zuma-product-images/products/"+id+"/40000000-0000-4000-8000-000000000001.webp":"https://images.example.invalid/existing.webp";
-const product=mode==="nuevo"?undefined:{
+const product=["nuevo","contrato 4"].includes(mode)?undefined:{
  id,name:"Prueba sintética",slug:"prueba-sintetica",description:"",brandId:null,categoryId,status:"draft",isFeatured:false,
  primaryImage:{url,alt:"Fotografía sintética existente"},
  variants:[{id:"30000000-0000-4000-8000-000000000001",sku:"SYN-1",label:"50 ml",acquisitionCostCents:"0",regularPriceCents:"100",availabilityMode:"on_request",isActive:true}]
 };
-const html=renderToStaticMarkup(React.createElement(ProductForm,{product,brands:[],categories:[{id:categoryId,name:"Sintética",slug:"sintetica",isActive:true}],photosEnabled:true}));
+const html=renderToStaticMarkup(React.createElement(ProductForm,{product,brands:[],categories:[{id:categoryId,name:"Sintética",slug:"sintetica",isActive:true}],photosEnabled:true,creationEnabled:mode==="contrato 4"}));
 console.log(JSON.stringify({
  noManualImageInputs:!/\bname="(?:imageUrl|imageAlt)"/.test(html)&&!html.includes('type="url"'),
- galleryPresent:html.includes("Fotografías desde tu computadora"),
+ galleryPresent:html.includes("Fotografías desde tu computadora")||html.includes("Fotografías antes de guardar"),
  saveFirstNotice:html.includes("Guarda primero el producto como borrador"),
  existingImagePreview:html.includes(url),
  filePicker:html.includes('type="file"')
@@ -384,7 +384,7 @@ console.log(JSON.stringify({
     assert.equal(report.noManualImageInputs, true);
     assert.equal(report.galleryPresent, true);
     assert.equal(report.saveFirstNotice, mode === "nuevo");
-    assert.equal(report.existingImagePreview, mode !== "nuevo");
+    assert.equal(report.existingImagePreview, !["nuevo", "contrato 4"].includes(mode));
     assert.equal(report.filePicker, mode !== "nuevo");
   });
 }

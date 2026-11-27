@@ -11,6 +11,7 @@ import { buildDevelopmentAuthOptions } from "./auth.ts";
 import {
   DEVELOPMENT_SCHEMA_MARKER,
   DEVELOPMENT_PHOTO_SCHEMA_MARKER,
+  DEVELOPMENT_CREATION_SCHEMA_MARKER,
 } from "../config/development-schema.ts";
 import { CatalogRepository } from "../repositories/catalog.ts";
 import { readAdministratorBinding } from "../repositories/administration.ts";
@@ -44,7 +45,9 @@ type Runtime = ReturnType<typeof buildRuntime>;
 const state = globalThis as typeof globalThis & { zumaDevelopmentRuntime?: Promise<Runtime> };
 
 /** Se ejecuta antes de cada operación, nunca durante la compilación ni en Vercel. */
-export async function getDevelopmentAdmin(): Promise<Runtime & { photosEnabled: boolean }> {
+export async function getDevelopmentAdmin(): Promise<
+  Runtime & { photosEnabled: boolean; creationEnabled: boolean }
+> {
   if (!developmentAdminEnabled()) {
     throw new DevelopmentConfigurationError();
   }
@@ -69,6 +72,7 @@ export async function getDevelopmentAdmin(): Promise<Runtime & { photosEnabled: 
   }
   const runtime = await state.zumaDevelopmentRuntime;
   let photosEnabled = false;
+  let creationEnabled = false;
   await withClient(runtime.pool, async (client) => {
     const result = await client.query(`SELECT current_database() AS database,current_user AS role,
       current_schema() AS schema,r.rolsuper AS superuser,r.rolcreatedb AS "createDatabase",
@@ -82,7 +86,11 @@ export async function getDevelopmentAdmin(): Promise<Runtime & { photosEnabled: 
       !(stream instanceof TLSSocket) ||
       stream.getProtocol() !== "TLSv1.3" ||
       !row ||
-      ![DEVELOPMENT_SCHEMA_MARKER, DEVELOPMENT_PHOTO_SCHEMA_MARKER].includes(row.marker) ||
+      ![
+        DEVELOPMENT_SCHEMA_MARKER,
+        DEVELOPMENT_PHOTO_SCHEMA_MARKER,
+        DEVELOPMENT_CREATION_SCHEMA_MARKER,
+      ].includes(row.marker) ||
       row.owner !== "postgres" ||
       row.ssl !== true ||
       row.version !== "TLSv1.3"
@@ -101,11 +109,13 @@ export async function getDevelopmentAdmin(): Promise<Runtime & { photosEnabled: 
       },
       stream,
     );
-    photosEnabled = row.marker === DEVELOPMENT_PHOTO_SCHEMA_MARKER;
+    creationEnabled = row.marker === DEVELOPMENT_CREATION_SCHEMA_MARKER;
+    photosEnabled = row.marker === DEVELOPMENT_PHOTO_SCHEMA_MARKER || creationEnabled;
   });
   return {
     ...runtime,
     photosEnabled,
+    creationEnabled,
     catalog: new CatalogRepository(runtime.pool, undefined, photosEnabled),
   };
 }

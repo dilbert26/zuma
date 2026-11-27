@@ -16,6 +16,7 @@ import type { AdministrativeProductFormData } from "../../types/catalog-admin.ts
 import { requireAdministrator, requireFreshAdministrator } from "../auth/authorization.ts";
 import type { AdministrationAccess } from "../../types/administration.ts";
 import { isDevelopmentStorageReference } from "../../schemas/product-photos.ts";
+import { assertNoPendingCreation } from "../../repositories/administration.ts";
 
 /** Solo después de autorización. Nunca usar esta proyección privada en rutas públicas. */
 export function administrativeProductForm(
@@ -48,15 +49,22 @@ export async function saveAdministrativeProduct(
   access: AdministrationAccess,
   value: unknown,
   photosEnabled = false,
+  creationEnabled = false,
 ) {
   const actor = await requireFreshAdministrator(access);
   const input = adminProductSaveSchema.parse(value);
+  if (creationEnabled && !input.id) {
+    throw new RepositoryError("creation_pending");
+  }
   return withTransaction(pool, async (client) => {
     await lockAdministrativeAuthorization(client, actor);
     const repository = new CatalogRepository(pool, client);
     if (input.id) {
       // Serializa el agregado antes de leer sus variantes; no hay transacciones anidadas.
       await client.query("SELECT id FROM zuma.products WHERE id=$1 FOR UPDATE", [input.id]);
+      if (creationEnabled) {
+        await assertNoPendingCreation(client, input.id);
+      }
       const existing = await repository.getAdminProduct(input.id);
       if (!existing) {
         throw new RepositoryError("not_found");

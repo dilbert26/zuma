@@ -10,7 +10,15 @@ export type RepositoryErrorCode =
   | "publication_invalid"
   | "variant_limit"
   | "storage_error"
-  | "transaction_failed";
+  | "transaction_failed"
+  | "creation_pending"
+  | "creation_busy"
+  | "creation_conflict"
+  | "creation_incomplete"
+  | "creation_forbidden"
+  | "creation_not_found"
+  | "creation_unavailable";
+// Códigos controlados del nuevo flujo; conservan ROLLBACK y COMMIT incierto.
 
 /** No adjunta SQL, parámetros, detalles del controlador ni el error original. */
 export class RepositoryError extends Error {

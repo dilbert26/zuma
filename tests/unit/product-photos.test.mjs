@@ -1279,6 +1279,36 @@ function xhrFixture() {
     },
   };
 }
+
+test("Storage: consulta previa reconoce únicamente ausencia inequívoca y nunca escribe", async () => {
+  const key = `products/${parent}/${other}.webp`;
+  for (const [status, report, missing] of [
+    [400, { code: "NoSuchKey", statusCode: 404 }, true],
+    [404, { code: "NoSuchKey", statusCode: "404" }, true],
+    [400, { code: "NoSuchKey" }, false],
+    [400, { code: "NoSuchBucket", statusCode: 404 }, false],
+    [400, { code: "AccessDenied", statusCode: 404 }, false],
+    [401, { code: "NoSuchKey", statusCode: 404 }, false],
+    [403, { code: "NoSuchKey", statusCode: 404 }, false],
+    [500, { code: "NoSuchKey", statusCode: 404 }, false],
+    [400, { code: "NoSuchKey", statusCode: 404, httpStatusCode: 403 }, false],
+  ]) {
+    const calls = [];
+    const storage = productStorage(
+      productStorageConfiguration(credentials()),
+      async (_url, options) => {
+        calls.push(options.method);
+        return Response.json(report, { status });
+      },
+    );
+    if (missing) {
+      assert.equal(await storage.verifyIfPresent(key, "a".repeat(64), 1), false);
+    } else {
+      await assert.rejects(storage.verifyIfPresent(key, "a".repeat(64), 1), PhotoError);
+    }
+    assert.deepEqual(calls, ["GET"]);
+  }
+});
 function galleryResponse() {
   const id = randomUUID(),
     url = `${PHOTO_BASE}/object/public/${PHOTO_BUCKET}/products/${parent}/${id}.webp`;

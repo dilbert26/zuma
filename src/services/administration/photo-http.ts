@@ -116,9 +116,11 @@ export async function handleProductPhotos(
       return safeJson(
         {
           error:
-            error.code === "publication_invalid"
-              ? "Despublica el producto antes de eliminar su última fotografía"
-              : "No se confirmó el cambio. Recarga la galería; admite hasta ocho fotografías, incluidas las operaciones pendientes",
+            error.code === "creation_pending"
+              ? "Completa primero la creación pendiente del producto"
+              : error.code === "publication_invalid"
+                ? "Despublica el producto antes de eliminar su última fotografía"
+                : "No se confirmó el cambio. Recarga la galería; admite hasta ocho fotografías, incluidas las operaciones pendientes",
         },
         error.code === "not_found" ? 404 : 409,
       );

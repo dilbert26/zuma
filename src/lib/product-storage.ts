@@ -22,6 +22,7 @@ const missingObjectSchema = z.object({
 export interface ProductStorage {
   upload(key: string, data: Buffer): Promise<void>;
   verify(key: string, sha256: string, bytes: number): Promise<void>;
+  verifyIfPresent(key: string, sha256: string, bytes: number): Promise<boolean>;
   remove(key: string): Promise<void>;
 }
 
@@ -74,6 +75,37 @@ export function productStorage(
       throw new PhotoError("storage_failed");
     }
   };
+  const confirmAbsent = async (response: Response) => {
+    if (
+      ![400, 404].includes(response.status) ||
+      response.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !==
+        "application/json"
+    ) {
+      await response.body?.cancel();
+      throw new PhotoError("storage_failed");
+    }
+    const bytes = await responseBytes(response, 8192);
+    try {
+      const report = missingObjectSchema.parse(JSON.parse(bytes.toString("utf8")));
+      if (response.status === 400 && report.statusCode === undefined) {
+        throw new Error();
+      }
+    } catch {
+      throw new PhotoError("storage_failed");
+    }
+  };
+  const verifyIfPresent = async (key: string, sha256: string, bytes: number) => {
+    const response = await request(key, "GET");
+    if (!response.ok) {
+      await confirmAbsent(response);
+      return false;
+    }
+    const data = await responseBytes(response, MAX_PHOTO_BYTES);
+    if (data.length !== bytes || createHash("sha256").update(data).digest("hex") !== sha256) {
+      throw new PhotoError("storage_failed");
+    }
+    return true;
+  };
   return {
     async upload(key, data) {
       const response = await request(key, "POST", data);
@@ -91,16 +123,11 @@ export function productStorage(
       }
     },
     async verify(key, sha256, bytes) {
-      const response = await request(key, "GET");
-      if (!response.ok) {
-        await response.body?.cancel();
-        throw new PhotoError("storage_failed");
-      }
-      const data = await responseBytes(response, MAX_PHOTO_BYTES);
-      if (data.length !== bytes || createHash("sha256").update(data).digest("hex") !== sha256) {
+      if (!(await verifyIfPresent(key, sha256, bytes))) {
         throw new PhotoError("storage_failed");
       }
     },
+    verifyIfPresent,
     async remove(key) {
       const response = await request(key, "DELETE");
       if (!response.ok) {
@@ -109,24 +136,7 @@ export function productStorage(
       }
       await response.body?.cancel();
       const check = await request(key, "GET");
-      if (
-        ![400, 404].includes(check.status) ||
-        check.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json"
-      ) {
-        await check.body?.cancel();
-        throw new PhotoError("storage_failed");
-      }
-      const bytes = await responseBytes(check, 8192);
-      try {
-        const report = missingObjectSchema.parse(JSON.parse(bytes.toString("utf8")));
-        // Storage REST puede envolver el 404 semántico en HTTP 400. Ese caso
-        // exige ambos campos; un 400 genérico o un error contradictorio bloquea.
-        if (check.status === 400 && report.statusCode === undefined) {
-          throw new Error();
-        }
-      } catch {
-        throw new PhotoError("storage_failed");
-      }
+      await confirmAbsent(check);
     },
   };
 }

@@ -11,6 +11,7 @@ import {
   type PhotoGallery,
 } from "../schemas/product-photos.ts";
 import { catalogIdSchema, imageReferenceSchema } from "../schemas/catalog.ts";
+import { assertNoPendingCreation } from "./administration.ts";
 import type { AdministratorPrincipal } from "../types/administration.ts";
 
 const columns = `id,product_id AS "productId",object_key AS "objectKey",sha256,bytes,width,height,state,position,alt`;
@@ -23,8 +24,10 @@ const productRow = z.object({
 
 export class ProductPhotoRepository {
   private readonly pool: CatalogPool;
-  constructor(pool: CatalogPool) {
+  private readonly creationEnabled: boolean;
+  constructor(pool: CatalogPool, creationEnabled = false) {
     this.pool = pool;
+    this.creationEnabled = creationEnabled;
   }
   private async rows(client: PoolClient, productId: string) {
     const result = await client.query(
@@ -55,6 +58,9 @@ export class ProductPhotoRepository {
     return withTransaction(this.pool, async (client) => {
       await lockAdministrativeAuthorization(client, actor);
       const product = await this.product(client, id, true);
+      if (this.creationEnabled) {
+        await assertNoPendingCreation(client, id);
+      }
       return work(client, product, await this.rows(client, id));
     });
   }

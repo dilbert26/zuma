@@ -21,3 +21,14 @@ export const DEVELOPMENT_PHOTO_SCHEMA_MARKER = JSON.stringify({
     "0003_product_photos.sql": "2393ccdce8056c221ef1b194ae30f9812d18d67369204c786fe4d1232d2facdc",
   },
 });
+
+// Preparado localmente. No habilitar mediante cambios de marcador sin aplicar y verificar 0004.
+export const DEVELOPMENT_CREATION_SCHEMA_MARKER = JSON.stringify({
+  ...JSON.parse(DEVELOPMENT_PHOTO_SCHEMA_MARKER),
+  contractVersion: 4,
+  migrations: {
+    ...JSON.parse(DEVELOPMENT_PHOTO_SCHEMA_MARKER).migrations,
+    "0004_product_creation_operations.sql":
+      "a4f9b710584f3c885eb0638ccc8528843eb7e963b791ac93345a9bb03fda05a9",
+  },
+});

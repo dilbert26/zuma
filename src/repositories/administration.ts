@@ -12,6 +12,16 @@ import { RepositoryError } from "./database.ts";
 
 type AdministrationClient = Pick<PoolClient, "query">;
 
+export async function assertNoPendingCreation(client: AdministrationClient, id: string) {
+  const result = await client.query(
+    "SELECT id FROM zuma.product_creation_operations WHERE product_id=$1 AND state='pending'",
+    [id],
+  );
+  if (result.rows.length) {
+    throw new RepositoryError("creation_pending");
+  }
+}
+
 export async function lockAdministrativeAuthorization(
   client: PoolClient,
   actor: AdministratorPrincipal,

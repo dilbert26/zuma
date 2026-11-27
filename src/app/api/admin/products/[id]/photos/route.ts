@@ -24,7 +24,7 @@ async function handle(request: Request, context: { params: Promise<{ id: string 
           throw new PhotoError("unavailable");
         }
         return new ProductPhotos(
-          new ProductPhotoRepository(runtime.pool),
+          new ProductPhotoRepository(runtime.pool, runtime.creationEnabled),
           await loadProductStorage(process.cwd()),
         );
       },

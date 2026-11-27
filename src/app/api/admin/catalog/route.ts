@@ -29,7 +29,13 @@ export async function POST(request: Request) {
     const result =
       new URL(request.url).searchParams.get("kind") === "taxonomy"
         ? await saveAdministrativeTaxonomy(runtime.pool, access, value)
-        : await saveAdministrativeProduct(runtime.pool, access, value, runtime.photosEnabled);
+        : await saveAdministrativeProduct(
+            runtime.pool,
+            access,
+            value,
+            runtime.photosEnabled,
+            runtime.creationEnabled,
+          );
     return safeJson({ success: true, ...result });
   } catch (error) {
     if (error instanceof ZodError) {
@@ -54,11 +60,13 @@ export async function POST(request: Request) {
       return safeJson(
         {
           error:
-            error.code === "conflict"
-              ? "El código o enlace ya existe"
-              : error.code === "publication_invalid"
-                ? "No se puede publicar: revisa fotografía, variantes, marca y categoría activas"
-                : "No se pudo guardar. Revisa las referencias y vuelve a cargar antes de reintentar",
+            error.code === "creation_pending"
+              ? "Continúa la creación pendiente desde el formulario nuevo"
+              : error.code === "conflict"
+                ? "El código o enlace ya existe"
+                : error.code === "publication_invalid"
+                  ? "No se puede publicar: revisa fotografía, variantes, marca y categoría activas"
+                  : "No se pudo guardar. Revisa las referencias y vuelve a cargar antes de reintentar",
         },
         409,
       );

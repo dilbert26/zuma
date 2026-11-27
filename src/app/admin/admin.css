@@ -311,3 +311,9 @@ body:has([data-admin]) > .site-footer {
   opacity: 0.5;
   cursor: default;
 }
+.admin-form-lock {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0;
+}
