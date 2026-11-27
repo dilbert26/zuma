@@ -2,13 +2,14 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { requireAdministrator, requireFreshAdministrator } from "../auth/authorization.ts";
 import { CreationError } from "./creation-error.ts";
-import { normalizePhoto } from "./photo-content.ts";
+import { normalizePhoto, PhotoError } from "./photo-content.ts";
 import { creationRequestSchema } from "../../schemas/product-creation.ts";
 import { catalogIdSchema } from "../../schemas/catalog.ts";
 import { creationStatus, type CreationStore } from "../../repositories/product-creation.ts";
 import type { ProductStorage } from "../../lib/product-storage.ts";
 import type { AdministrationAccess } from "../../types/administration.ts";
 import type { PhotoRecord } from "../../schemas/product-photos.ts";
+import { productPhotoUploadLimit } from "../../config/photo-limits.ts";
 
 export class ProductCreation {
   private readonly repository: CreationStore;
@@ -20,6 +21,9 @@ export class ProductCreation {
   async start(access: AdministrationAccess, value: unknown) {
     const actor = await requireFreshAdministrator(access),
       request = creationRequestSchema.parse(value);
+    if (request.photos.some((photo) => photo.bytes > productPhotoUploadLimit())) {
+      throw new PhotoError("too_large");
+    }
     // No abrir una operación con archivos si Storage aún no está configurado.
     if (request.photos.length) {
       await this.storage();

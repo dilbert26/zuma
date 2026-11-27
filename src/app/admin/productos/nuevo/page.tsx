@@ -9,6 +9,7 @@ import {
 } from "../../../../repositories/product-creation";
 import { catalogIdSchema } from "../../../../schemas/catalog";
 import type { CreationRequest } from "../../../../schemas/product-creation";
+import { productPhotoUploadLimit } from "../../../../config/photo-limits";
 export default async function NewProductPage({
   searchParams,
 }: {
@@ -56,6 +57,7 @@ export default async function NewProductPage({
           </aside>
         ) : (
           <ProductForm
+            maximumPhotoBytes={productPhotoUploadLimit()}
             brands={brands}
             categories={categories}
             creationEnabled={runtime.creationEnabled}

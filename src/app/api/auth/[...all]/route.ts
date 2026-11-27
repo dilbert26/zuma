@@ -1,13 +1,13 @@
 import {
-  getDevelopmentAdmin,
-  developmentAdminEnabled,
+  getAdministrationRuntime,
+  administrationEnabled,
   administrationAccess,
-} from "../../../../lib/development-admin";
+} from "../../../../lib/administration-runtime";
 import { handleAdministrativeAuth, safeJson } from "../../../../services/auth/http";
 import { withClient } from "../../../../repositories/database";
 
 export async function POST(request: Request, context: { params: Promise<{ all: string[] }> }) {
-  if (!developmentAdminEnabled()) {
+  if (!administrationEnabled()) {
     return safeJson({ error: "No disponible" }, 404);
   }
   const operation = (await context.params).all.join("/");
@@ -15,7 +15,7 @@ export async function POST(request: Request, context: { params: Promise<{ all: s
     return safeJson({ error: "No disponible" }, 404);
   }
   try {
-    const runtime = await getDevelopmentAdmin();
+    const runtime = await getAdministrationRuntime();
     return await handleAdministrativeAuth(request, operation, {
       origin: runtime.origin,
       handler: (input) => runtime.auth.handler(input),

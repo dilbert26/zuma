@@ -9,12 +9,14 @@ export function PendingProductPhotos({
   locked,
   busy,
   onPreparingChange,
+  maximumBytes = 5_000_000,
 }: {
   photos: PendingCreationPhoto[];
   onChange(value: PendingCreationPhoto[]): void;
   locked: boolean;
   busy: boolean;
   onPreparingChange(value: boolean): void;
+  maximumBytes?: number;
 }) {
   const [message, setMessage] = useState("");
   const [preparing, setPreparing] = useState(false),
@@ -47,8 +49,8 @@ export function PendingProductPhotos({
     <div className="admin-photos">
       <h3>Fotografías antes de guardar</h3>
       <p>
-        Hasta ocho JPG, PNG o WebP de 5 MB. La primera será la principal. Seleccionar archivos no
-        los sube al servidor.
+        Hasta ocho JPG, PNG o WebP de {maximumBytes / 1_000_000} MB. La primera será la principal.
+        Seleccionar archivos no los sube al servidor.
       </p>
       {locked && (
         <p className="admin-notice">
@@ -78,7 +80,7 @@ export function PendingProductPhotos({
                 }
                 for (const file of files) {
                   if (locked) {
-                    const candidate = await prepareCreationPhoto(file);
+                    const candidate = await prepareCreationPhoto(file, undefined, maximumBytes);
                     created.push(candidate);
                     const index = next.findIndex(
                       (p) =>
@@ -95,7 +97,7 @@ export function PendingProductPhotos({
                     release(next[index]);
                     next[index] = { ...next[index], file, preview: candidate.preview };
                   } else {
-                    const candidate = await prepareCreationPhoto(file);
+                    const candidate = await prepareCreationPhoto(file, undefined, maximumBytes);
                     created.push(candidate);
                     next.push(candidate);
                   }

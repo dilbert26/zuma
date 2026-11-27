@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import "./admin.css";
 export const metadata: Metadata = {
-  title: "Administración de desarrollo",
+  title: "Administración",
   robots: { index: false, follow: false },
 };
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

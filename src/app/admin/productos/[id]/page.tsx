@@ -6,6 +6,7 @@ import { ProductForm } from "../../../../components/admin/product-form";
 import { catalogIdSchema } from "../../../../schemas/catalog";
 import { administrativeProductForm } from "../../../../services/administration/catalog";
 import { ProductCreationRepository } from "../../../../repositories/product-creation";
+import { productPhotoUploadLimit } from "../../../../config/photo-limits";
 export default async function EditProductPage({
   params,
   searchParams,
@@ -62,7 +63,14 @@ export default async function EditProductPage({
           <p className="admin-notice" role="status">
             Producto y variantes guardados.{" "}
             {product.status === "published" ? (
-              <Link href={`/desarrollo/producto/${product.slug}`} target="_blank">
+              <Link
+                href={
+                  process.env.ZUMA_SHOP_ENABLED === "true"
+                    ? `/producto/${product.slug}`
+                    : `/desarrollo/producto/${product.slug}`
+                }
+                target="_blank"
+              >
                 Ver publicación ↗
               </Link>
             ) : (
@@ -71,6 +79,7 @@ export default async function EditProductPage({
           </p>
         )}
         <ProductForm
+          maximumPhotoBytes={productPhotoUploadLimit()}
           key={JSON.stringify(form)}
           product={form}
           brands={brands}

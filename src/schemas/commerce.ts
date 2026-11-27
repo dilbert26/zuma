@@ -199,6 +199,7 @@ export const receiptResponseSchema = z.strictObject({
   delivery: deliveryMethodSchema,
   lines: z.array(
     quotedLineSchema.pick({
+      variantId: true,
       productName: true,
       label: true,
       quantity: true,

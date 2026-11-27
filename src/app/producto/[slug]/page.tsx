@@ -5,16 +5,49 @@ import { notFound } from "next/navigation";
 import { demoProducts, findDemoProduct } from "../../../config/demo-catalog.ts";
 import { VariantPreview } from "../../../components/storefront/variant-preview";
 import { ProductCard } from "../../../components/storefront/product-card";
+import { Suspense } from "react";
+import { shopEnabled } from "../../../config/shop";
+import { ShopDetail } from "../../../components/shop/pages";
+import { shopRuntime } from "../../../lib/shop";
+import { connection } from "next/server";
 export function generateStaticParams() {
+  if (shopEnabled()) {
+    return [{ slug: "catalogo-pendiente" }];
+  }
   return demoProducts.map((product) => ({ slug: product.slug }));
+}
+async function CommercialProduct({ params }: Pick<PageProps<"/producto/[slug]">, "params">) {
+  return <ShopDetail slug={(await params).slug} />;
 }
 export async function generateMetadata({
   params,
 }: PageProps<"/producto/[slug]">): Promise<Metadata> {
+  if (shopEnabled()) {
+    await connection();
+    const { commerce } = await shopRuntime();
+    const product = await commerce.product((await params).slug);
+    return {
+      title: product?.name ?? "Producto no disponible",
+      description: product?.description.slice(0, 155),
+    };
+  }
   const product = findDemoProduct((await params).slug);
   return { title: product ? `${product.name} · Muestra` : "Producto no encontrado" };
 }
 export default async function ProductPage({ params }: PageProps<"/producto/[slug]">) {
+  if (shopEnabled()) {
+    return (
+      <Suspense
+        fallback={
+          <main id="contenido" className="container shop-section">
+            Preparando el producto…
+          </main>
+        }
+      >
+        <CommercialProduct params={params} />
+      </Suspense>
+    );
+  }
   const product = findDemoProduct((await params).slug);
   if (!product) {
     notFound();

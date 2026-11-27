@@ -15,11 +15,13 @@ export function ProductPhotosEditor({
   enabled,
   initialImage = null,
   onChange,
+  maximumBytes = MAX_PHOTO_BYTES,
 }: {
   productId?: string;
   enabled: boolean;
   initialImage?: ImageReference | null;
   onChange(image: ImageReference | null, managed: boolean): void;
+  maximumBytes?: number;
 }) {
   const [gallery, setGallery] = useState<PhotoGallery | null>(null);
   const [error, setError] = useState("");
@@ -124,11 +126,10 @@ export function ProductPhotosEditor({
     const selected = Array.from(files);
     if (
       selected.some(
-        (file) =>
-          file.size > MAX_PHOTO_BYTES || !PHOTO_MIME_TYPES.some((type) => type === file.type),
+        (file) => file.size > maximumBytes || !PHOTO_MIME_TYPES.some((type) => type === file.type),
       )
     ) {
-      setError("Usa JPG, PNG o WebP de hasta 5 MB por imagen");
+      setError(`Usa JPG, PNG o WebP de hasta ${maximumBytes / 1_000_000} MB por imagen`);
       return;
     }
     setBusy(true);
@@ -173,8 +174,9 @@ export function ProductPhotosEditor({
     <div className="admin-photos">
       <h3>Fotografías desde tu computadora</h3>
       <p className="admin-muted">
-        Hasta ocho imágenes JPG, PNG o WebP de 5 MB. La primera es la principal. Se optimizan y
-        retiran metadatos. Las operaciones se guardan inmediatamente, por separado del formulario.
+        Hasta ocho imágenes JPG, PNG o WebP de {maximumBytes / 1_000_000} MB. La primera es la
+        principal. Se optimizan y retiran metadatos. Las operaciones se guardan inmediatamente, por
+        separado del formulario.
       </p>
       {existingImage && (
         <figure className="admin-photo">

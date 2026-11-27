@@ -1,10 +1,10 @@
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
-import { developmentAdminEnabled } from "../../../lib/development-admin";
+import { administrationEnabled } from "../../../lib/administration-runtime";
 import { LoginForm } from "../../../components/admin/auth-form";
 export default async function LoginPage() {
   await connection();
-  if (!developmentAdminEnabled()) {
+  if (!administrationEnabled()) {
     notFound();
   }
   return (
@@ -15,11 +15,11 @@ export default async function LoginPage() {
         <br />
         <em>en tus manos.</em>
       </h1>
-      <p>Accede al catálogo de desarrollo con tu cuenta administrativa.</p>
+      <p>Accede a tu tienda con la cuenta administrativa autorizada.</p>
       <LoginForm />
       <aside className="admin-notice">
-        Entorno independiente zuma-development. No administra la demostración publicada en Vercel ni
-        acepta pedidos.
+        Acceso privado. Las solicitudes y pagos se gestionan exclusivamente desde una sesión
+        autorizada.
       </aside>
     </section>
   );

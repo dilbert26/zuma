@@ -30,32 +30,55 @@ export const commerceIntegrationSkip =
     ? "Requiere ejecución remota expresamente autorizada en desarrollo"
     : false;
 
+async function privateConnectionOptions() {
+  try {
+    const values = parseEnv(await readDevelopmentFile(root, ".env.zuma-development.local", 16384)),
+      runtime = parseEnv(await readDevelopmentFile(root, ".env.zuma-admin.local", 16384)),
+      ca = await readDevelopmentFile(root, ".secrets/zuma-development-ca.crt", 65536);
+    return {
+      config: provisioningConnectionConfig({
+        projectRef: "emdbwbiybqbotwdtlula",
+        connectionUrl: values.ZUMA_DEV_ADMIN_URL,
+        ca,
+      }),
+      runtimeConfig: developmentPoolConfig({
+        environment: "development",
+        projectRef: "emdbwbiybqbotwdtlula",
+        connectionUrl: runtime.ZUMA_DEV_RUNTIME_URL,
+        ca,
+      }),
+    };
+  } catch {
+    throw new Error("fixture_configuration_invalid");
+  }
+}
+
 /** Namespace efímero: no crea cuentas/sesiones ni productos en el esquema real zuma. */
 export async function commerceFixture() {
-  if (commerceIntegrationSkip) {
+  if (
+    commerceIntegrationSkip ||
+    process.env.VERCEL ||
+    process.env.NODE_ENV === "production" ||
+    (process.env.ZUMA_ENVIRONMENT !== undefined &&
+      process.env.ZUMA_ENVIRONMENT !== "development") ||
+    (process.env.NODE_TLS_REJECT_UNAUTHORIZED !== undefined &&
+      process.env.NODE_TLS_REJECT_UNAUTHORIZED !== "1")
+  ) {
     throw new Error("development_not_authorized");
   }
   const namespace = "zuma_acceptance_" + randomUUID().replaceAll("-", "");
   assert(/^zuma_acceptance_[a-f0-9]{32}$/.test(namespace));
+  const { config, runtimeConfig } = await privateConnectionOptions();
   const ledgerDirectory = await mkdtemp(path.join(tmpdir(), "zuma-commerce-acceptance-"));
   const ledgerFile = path.join(ledgerDirectory, "resources.json");
-  const ledger = { projectRef: "emdbwbiybqbotwdtlula", namespace, objectKeys: [] };
+  const ledger = {
+    projectRef: "emdbwbiybqbotwdtlula",
+    namespace,
+    objectKeys: [],
+    objectIntegrity: {},
+  };
   const saveLedger = () => writeFile(ledgerFile, JSON.stringify(ledger), { mode: 0o600 });
   await saveLedger();
-  const values = parseEnv(await readDevelopmentFile(root, ".env.zuma-development.local", 16384));
-  const runtime = parseEnv(await readDevelopmentFile(root, ".env.zuma-admin.local", 16384));
-  const ca = await readDevelopmentFile(root, ".secrets/zuma-development-ca.crt", 65536);
-  const config = provisioningConnectionConfig({
-    projectRef: "emdbwbiybqbotwdtlula",
-    connectionUrl: values.ZUMA_DEV_ADMIN_URL,
-    ca,
-  });
-  const runtimeConfig = developmentPoolConfig({
-    environment: "development",
-    projectRef: "emdbwbiybqbotwdtlula",
-    connectionUrl: runtime.ZUMA_DEV_RUNTIME_URL,
-    ca,
-  });
   const admin = new pg.Client({
     ...config,
     application_name: "zuma_commerce_acceptance",
@@ -98,14 +121,17 @@ export async function commerceFixture() {
       )
     ).rows[0].value;
   async function close(retain = false) {
-    if (pool) {
-      await pool.end();
+    try {
+      if (pool) {
+        await pool.end();
+      }
+      if (created && !retain) {
+        await admin.query(`DROP SCHEMA ${namespace} CASCADE`);
+        created = false;
+      }
+    } finally {
+      await admin.end();
     }
-    if (created && !retain) {
-      await admin.query(`DROP SCHEMA ${namespace} CASCADE`);
-      created = false;
-    }
-    await admin.end();
   }
   try {
     await admin.connect();
@@ -265,17 +291,19 @@ export async function commerceFixture() {
       dependencies,
       request,
       adminId: id,
-      async registerObject(key) {
+      async registerObject(key, metadata) {
         assert(/^products\/[a-f0-9-]{36}\/[a-f0-9-]{36}\.webp$/.test(key));
         ledger.objectKeys.push(key);
+        ledger.objectIntegrity[key] = metadata;
         await saveLedger();
       },
       async objectRemoved(key) {
         ledger.objectKeys = ledger.objectKeys.filter((k) => k !== key);
+        delete ledger.objectIntegrity[key];
         await saveLedger();
       },
       async verifyOriginal() {
-        assert.equal(await fingerprint(), before, "original_catalog_or_identity_changed");
+        assert((await fingerprint()) === before, "original_catalog_or_identity_changed");
       },
       async close(retain = false) {
         await close(retain);
@@ -307,6 +335,10 @@ export async function commerceFixture() {
       await unlink(ledgerFile).catch(() => {});
       await rmdir(ledgerDirectory).catch(() => {});
     }
-    throw error;
+    const controlled = new Error("synthetic_fixture_setup_failed");
+    if (typeof error.code === "string" && /^[A-Z0-9]{5}$/.test(error.code)) {
+      controlled.code = error.code;
+    }
+    throw controlled;
   }
 }

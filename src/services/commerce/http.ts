@@ -15,7 +15,15 @@ export function commerceResponse(error: unknown) {
     return safeJson({ error: "Solicitud no permitida" }, error.status);
   }
   if (error instanceof AdministrationAccessError) {
-    return safeJson({ error: "Inicia sesión nuevamente como administrador" }, 401);
+    return safeJson(
+      {
+        error:
+          error.code === "authentication_unavailable"
+            ? "El servicio de acceso no está disponible temporalmente"
+            : "Inicia sesión nuevamente como administrador",
+      },
+      error.code === "authentication_unavailable" ? 503 : 401,
+    );
   }
   if (error instanceof CommerceError) {
     const messages = {

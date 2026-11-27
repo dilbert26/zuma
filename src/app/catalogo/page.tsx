@@ -1,8 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CatalogPreview } from "../../components/storefront/catalog-preview";
+import { Suspense } from "react";
+import { shopEnabled } from "../../config/shop";
+import { ShopCatalog } from "../../components/shop/pages";
 export const metadata: Metadata = { title: "Nuestra colección" };
-export default function CatalogPage() {
+export default function CatalogPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  if (shopEnabled()) {
+    return (
+      <Suspense
+        fallback={
+          <main id="contenido" className="container shop-section">
+            Cargando productos…
+          </main>
+        }
+      >
+        <ShopCatalog searchParams={searchParams} />
+      </Suspense>
+    );
+  }
   return (
     <main id="contenido" className="container catalog-page">
       <nav className="breadcrumbs" aria-label="Ruta de navegación">

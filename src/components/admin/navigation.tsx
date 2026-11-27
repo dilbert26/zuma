@@ -4,12 +4,23 @@ export function AdminNavigation() {
   return (
     <header className="admin-nav">
       <Link href="/admin" className="admin-logo">
-        zuma <small>ADMIN · DESARROLLO</small>
+        zuma{" "}
+        <small>
+          ADMIN · {process.env.ZUMA_ENVIRONMENT === "production" ? "PRODUCCIÓN" : "DESARROLLO"}
+        </small>
       </Link>
       <nav aria-label="Administración">
         <Link href="/admin">Productos</Link>
         <Link href="/admin/clasificaciones">Marcas y categorías</Link>
-        <Link href="/desarrollo/catalogo" target="_blank">
+        <Link href="/admin/inventario">Inventario</Link>
+        <Link href="/admin/pedidos">Solicitudes</Link>
+        <Link href="/admin/clientes">Contactos</Link>
+        <Link href="/admin/configuracion">Configuración</Link>
+        <Link href="/admin/politicas">Políticas</Link>
+        <Link
+          href={process.env.ZUMA_SHOP_ENABLED === "true" ? "/catalogo" : "/desarrollo/catalogo"}
+          target="_blank"
+        >
           Ver catálogo ↗
         </Link>
         <LogoutButton />

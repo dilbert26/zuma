@@ -2,11 +2,30 @@ import { spawn } from "node:child_process";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { parseEnv } from "node:util";
+import { parseEnv, parseArgs } from "node:util";
 import { readDevelopmentFile } from "../../src/lib/development-files.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const require = createRequire(import.meta.url);
+
+export function localDevelopmentOrigin(value) {
+  const origin = new URL(value);
+  if (
+    origin.protocol !== "http:" ||
+    !["127.0.0.1", "localhost"].includes(origin.hostname) ||
+    origin.pathname !== "/" ||
+    origin.search ||
+    origin.hash ||
+    origin.username ||
+    origin.password ||
+    !origin.port ||
+    Number(origin.port) < 1024 ||
+    value.replace(/\/$/, "") !== origin.origin
+  ) {
+    throw new Error("local_origin_invalid");
+  }
+  return { hostname: origin.hostname, port: origin.port };
+}
 
 /** No admite DATABASE_URL ni configuraciones administrativas. No conecta a PostgreSQL. */
 export async function readAdminEnvironment(directory) {
@@ -24,25 +43,11 @@ export async function readAdminEnvironment(directory) {
   ) {
     throw new Error();
   }
-  const origin = new URL(values.ZUMA_DEV_AUTH_ORIGIN);
-  if (
-    origin.protocol !== "http:" ||
-    !["127.0.0.1", "localhost"].includes(origin.hostname) ||
-    origin.pathname !== "/" ||
-    origin.search ||
-    origin.hash ||
-    origin.username ||
-    origin.password ||
-    !origin.port ||
-    !/^\d+$/.test(origin.port) ||
-    Number(origin.port) < 1024
-  ) {
-    throw new Error();
-  }
+  const origin = localDevelopmentOrigin(values.ZUMA_DEV_AUTH_ORIGIN);
   if (values.ZUMA_DEV_PROJECT_REF !== "emdbwbiybqbotwdtlula") {
     throw new Error();
   }
-  return { values, hostname: origin.hostname, port: origin.port || "80" };
+  return { values, hostname: origin.hostname, port: origin.port };
 }
 
 async function main() {
@@ -50,14 +55,30 @@ async function main() {
     const metadata = JSON.parse(
       await readDevelopmentFile(root, "node_modules/better-auth/package.json", 65536),
     );
-    if (process.env.VERCEL || metadata.version !== "1.7.28") {
+    if (
+      process.env.VERCEL ||
+      metadata.version !== "1.7.28" ||
+      (process.env.NODE_TLS_REJECT_UNAUTHORIZED !== undefined &&
+        process.env.NODE_TLS_REJECT_UNAUTHORIZED !== "1")
+    ) {
       throw new Error();
     }
     const configuration = await readAdminEnvironment(root);
+    const { values: options } = parseArgs({
+      options: { shop: { type: "boolean", default: false }, origin: { type: "string" } },
+      strict: true,
+      allowPositionals: false,
+    });
+    if (options.origin) {
+      const address = localDevelopmentOrigin(options.origin);
+      configuration.values.ZUMA_DEV_AUTH_ORIGIN = options.origin.replace(/\/$/, "");
+      configuration.hostname = address.hostname;
+      configuration.port = address.port;
+    }
     const environment = { ...process.env };
     for (const key of Object.keys(environment)) {
       if (
-        /^(?:DATABASE_URL|PG|ZUMA_DEV_|ZUMA_ADMIN_|BETTER_AUTH_|NEXT_PUBLIC_.*(?:SECRET|DATABASE)|NODE_OPTIONS)/.test(
+        /^(?:DATABASE_URL|PG|ZUMA_DEV_|ZUMA_ADMIN_|ZUMA_PRODUCTION_|ZUMA_ENVIRONMENT|ZUMA_SEARCH_INDEXING|ZUMA_SHOP_|BETTER_AUTH_|NEXT_PUBLIC_.*(?:SECRET|DATABASE)|NODE_OPTIONS)/i.test(
           key,
         )
       ) {
@@ -66,6 +87,8 @@ async function main() {
     }
     Object.assign(environment, configuration.values, {
       ZUMA_ADMIN_ENABLED: "true",
+      ZUMA_ENVIRONMENT: "development",
+      ZUMA_SHOP_ENABLED: options.shop ? "true" : "false",
       NODE_ENV: "development",
       NEXT_TELEMETRY_DISABLED: "1",
       NODE_OPTIONS: `--import=${pathToFileURL(path.join(root, "scripts/admin/development-bootstrap.mjs")).href}`,

@@ -51,8 +51,9 @@ export default async function AdminPage({
           </div>
         </div>
         <div className="admin-notice">
-          Datos de desarrollo · Sin pedidos ni pagos habilitados. Las cantidades de inventario
-          requieren una migración posterior autorizada.
+          {runtime.commerceEnabled
+            ? "Revisa solicitudes, inventario y configuración antes de habilitar compras. Los pagos manuales requieren confirmación."
+            : "Desarrollo · El módulo comercial está pendiente de la migración revisada. El catálogo continúa disponible."}
         </div>
         <form className="admin-search">
           <label htmlFor="q">Buscar por nombre, marca o código</label>

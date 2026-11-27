@@ -1,5 +1,22 @@
 import { z } from "zod";
-import { cartLineSchema, type CartLine } from "../schemas/commerce.ts";
+import { cartLineSchema, cartSchema, type CartLine } from "../schemas/commerce.ts";
+
+/** Recuperar un pedido nunca debe vaciar una selección diferente. */
+export function cartMatchesReceipt(
+  cart: readonly CartLine[],
+  lines: readonly { variantId: string; quantity: number }[],
+) {
+  try {
+    const ordered = (value: CartLine[]) =>
+      JSON.stringify(value.sort((a, b) => a.variantId.localeCompare(b.variantId)));
+    return (
+      ordered(cartSchema.parse(cart)) ===
+      ordered(cartSchema.parse(lines.map(({ variantId, quantity }) => ({ variantId, quantity }))))
+    );
+  } catch {
+    return false;
+  }
+}
 
 export const CART_DAYS = 30,
   CART_KEY = "zuma.cart.v1",
@@ -22,7 +39,7 @@ export function writeCart(lines: CartLine[], now = Date.now()) {
   return JSON.stringify(storedSchema.parse({ updatedAt: now, lines }));
 }
 export function changeCart(lines: CartLine[], variantId: string, quantity: number) {
-  const line = cartLineSchema.parse({ variantId, quantity: Math.max(1, quantity) });
+  const line = cartLineSchema.parse({ variantId, quantity: quantity === 0 ? 1 : quantity });
   if (quantity === 0) {
     return lines.filter((l) => l.variantId !== variantId);
   }

@@ -61,6 +61,7 @@ test("Producción: rechaza destino de desarrollo, rol administrativo, HTTP y par
     { ZUMA_PRODUCTION_ORIGIN: "http://shop.example.test" },
     { ZUMA_PRODUCTION_ORIGIN: "https://127.0.0.1" },
     { ZUMA_PRODUCTION_ORIGIN: "https://[::1]" },
+    { NODE_TLS_REJECT_UNAUTHORIZED: "0" },
     { ZUMA_PRODUCTION_ORIGIN: "https://shop.example.test/path" },
     { ZUMA_PRODUCTION_DATABASE_CA: "invalid" },
     { ZUMA_PRODUCTION_AUTH_SECRET: "invalid" },

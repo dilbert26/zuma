@@ -34,6 +34,12 @@ export function productStorage(
   configuration: ReturnType<typeof productStorageConfiguration> & { base?: string },
   transport: typeof fetch = fetch,
 ): ProductStorage {
+  if (
+    process.env.NODE_TLS_REJECT_UNAUTHORIZED !== undefined &&
+    process.env.NODE_TLS_REJECT_UNAUTHORIZED !== "1"
+  ) {
+    throw new PhotoError("unavailable");
+  }
   const base = configuration.base ?? PHOTO_BASE;
   if (
     configuration.base !== undefined &&

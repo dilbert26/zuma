@@ -1,8 +1,8 @@
 import {
-  getDevelopmentAdmin,
-  developmentAdminEnabled,
+  getAdministrationRuntime,
+  administrationEnabled,
   administrationAccess,
-} from "../../../../../../lib/development-admin";
+} from "../../../../../../lib/administration-runtime";
 import { safeJson } from "../../../../../../services/auth/http";
 import { handleProductPhotos } from "../../../../../../services/administration/photo-http";
 import { ProductPhotos } from "../../../../../../services/administration/product-photos";
@@ -11,11 +11,11 @@ import { ProductPhotoRepository } from "../../../../../../repositories/product-p
 import { loadProductStorage } from "../../../../../../lib/product-storage";
 
 async function handle(request: Request, context: { params: Promise<{ id: string }> }) {
-  if (!developmentAdminEnabled()) {
+  if (!administrationEnabled()) {
     return safeJson({ error: "No disponible" }, 404);
   }
   try {
-    const runtime = await getDevelopmentAdmin();
+    const runtime = await getAdministrationRuntime();
     return handleProductPhotos(request, (await context.params).id, {
       origin: runtime.origin,
       access: administrationAccess(runtime, request.headers),

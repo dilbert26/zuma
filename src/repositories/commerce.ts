@@ -126,8 +126,10 @@ export class CommerceRepository {
   async configuration() {
     return withClient(this.pool, (c) => this.configurationOn(c));
   }
-  private async configurationOn(c: PoolClient) {
-    const r = await c.query(`SELECT ${configColumns} FROM zuma.shop_configuration WHERE singleton`);
+  private async configurationOn(c: PoolClient, locking = false) {
+    const r = await c.query(
+      `SELECT ${configColumns} FROM zuma.shop_configuration WHERE singleton${locking ? " FOR SHARE" : ""}`,
+    );
     return shopConfigurationSchema.parse(r.rows[0] ?? defaultConfig);
   }
   async methods(activeOnly = true) {
@@ -149,12 +151,28 @@ export class CommerceRepository {
   async policies() {
     return withClient(this.pool, (c) => this.policiesOn(c));
   }
-  private async policiesOn(c: PoolClient) {
+  private async policiesOn(c: PoolClient, locking = false) {
+    if (locking) {
+      await c.query("SELECT id FROM zuma.policy_documents ORDER BY id FOR SHARE");
+    }
     return (
       await c.query(
         `SELECT d.id,d.slug,d.title,d.draft,COALESCE(v.version,0) AS version,v.id AS "versionId",v.title AS "publishedTitle",v.content,v.published_at AS "publishedAt" FROM zuma.policy_documents d LEFT JOIN LATERAL(SELECT id,version,title,content,published_at FROM zuma.policy_versions WHERE document_id=d.id ORDER BY version DESC LIMIT 1)v ON true ORDER BY d.slug`,
       )
     ).rows;
+  }
+  async policyHistory(documentId: string, page = 1) {
+    z.number().int().min(1).max(10000).parse(page);
+    return withClient(
+      this.pool,
+      async (c) =>
+        (
+          await c.query<{ version: number; title: string; content: string; publishedAt: Date }>(
+            'SELECT version,title,content,published_at AS "publishedAt" FROM zuma.policy_versions WHERE document_id=$1 ORDER BY version DESC LIMIT 10 OFFSET $2',
+            [z.uuid().parse(documentId), (page - 1) * 10],
+          )
+        ).rows,
+    );
   }
   async catalog(value: unknown = {}) {
     const input = z
@@ -286,14 +304,14 @@ export class CommerceRepository {
     locking: boolean,
     enabledRequired = true,
   ): Promise<ShopQuote> {
-    const config = await this.configurationOn(c);
+    const config = await this.configurationOn(c, locking);
     if (enabledRequired && !config.checkoutEnabled) {
       throw new CommerceError("unavailable");
     }
     const delivery = deliveryMethodSchema.parse(
       (
         await c.query(
-          `SELECT ${deliveryColumns} FROM zuma.delivery_methods WHERE id=$1 AND is_active`,
+          `SELECT ${deliveryColumns} FROM zuma.delivery_methods WHERE id=$1 AND is_active${locking ? " FOR SHARE" : ""}`,
           [input.deliveryId],
         )
       ).rows[0],
@@ -301,12 +319,12 @@ export class CommerceRepository {
     const payment = paymentMethodSchema.parse(
       (
         await c.query(
-          `SELECT ${paymentColumns} FROM zuma.payment_methods WHERE id=$1 AND is_active`,
+          `SELECT ${paymentColumns} FROM zuma.payment_methods WHERE id=$1 AND is_active${locking ? " FOR SHARE" : ""}`,
           [input.paymentId],
         )
       ).rows[0],
     );
-    const policies = (await this.policiesOn(c))
+    const policies = (await this.policiesOn(c, locking))
       .filter((p) => p.versionId)
       .map((p) => ({
         id: p.versionId as string,
@@ -435,10 +453,10 @@ export class CommerceRepository {
         "INSERT INTO zuma.order_events(id,order_id,operation_id,kind) VALUES($1,$2,$3,'created')",
         [randomUUID(), id, input.operationId],
       );
-      await c.query("INSERT INTO zuma.notification_outbox(id,order_id) VALUES($1,$2)", [
-        randomUUID(),
-        id,
-      ]);
+      await c.query(
+        "INSERT INTO zuma.notification_outbox(id,order_id,state,last_error) VALUES($1,$2,'failed','provider_missing')",
+        [randomUUID(), id],
+      );
       return this.receiptOn(c, id, input.receiptKey);
     });
   }
@@ -472,7 +490,7 @@ export class CommerceRepository {
     }
     const lines = (
       await c.query(
-        `SELECT product_name AS "productName",variant_label AS label,quantity,unit_cents::text AS "unitCents",total_cents::text AS "totalCents" FROM zuma.shop_order_lines WHERE order_id=$1 ORDER BY id`,
+        `SELECT variant_id AS "variantId",product_name AS "productName",variant_label AS label,quantity,unit_cents::text AS "unitCents",total_cents::text AS "totalCents" FROM zuma.shop_order_lines WHERE order_id=$1 ORDER BY id`,
         [id],
       )
     ).rows;
@@ -506,13 +524,16 @@ export class CommerceRepository {
       }
     });
   }
-  async inventory() {
+  async inventory(search = "", page = 1) {
+    z.string().max(100).parse(search);
+    z.number().int().min(1).max(10000).parse(page);
     return withClient(
       this.pool,
       async (c) =>
         (
           await c.query<InventoryRow>(
-            `SELECT v.id,v.sku,v.label,p.name AS product,v.availability_mode AS mode,coalesce(i.physical,0) AS physical,coalesce(i.reserved,0) AS reserved,coalesce(i.minimum,0) AS minimum,coalesce(i.physical-i.reserved,0) AS available FROM zuma.product_variants v JOIN zuma.products p ON p.id=v.product_id LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id ORDER BY p.name,v.sku LIMIT 500`,
+            `SELECT v.id,v.sku,v.label,p.name AS product,v.availability_mode AS mode,coalesce(i.physical,0) AS physical,coalesce(i.reserved,0) AS reserved,coalesce(i.minimum,0) AS minimum,coalesce(i.physical-i.reserved,0) AS available FROM zuma.product_variants v JOIN zuma.products p ON p.id=v.product_id LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE $1='' OR strpos(lower(p.name),lower($1))>0 OR strpos(lower(v.sku),lower($1))>0 OR strpos(lower(v.label),lower($1))>0 ORDER BY p.name,v.sku LIMIT 100 OFFSET $2`,
+            [search, (page - 1) * 100],
           )
         ).rows,
     );
@@ -643,6 +664,27 @@ export class CommerceRepository {
         ).rows,
     );
   }
+  async customerContacts(page = 1) {
+    z.number().int().min(1).max(10000).parse(page);
+    return withClient(
+      this.pool,
+      async (c) =>
+        (
+          await c.query<{
+            id: string;
+            name: string;
+            phone: string;
+            email: string;
+            city: string;
+            count: number;
+            createdAt: Date;
+          }>(
+            `SELECT id,customer_name AS name,phone,email,city,count,created_at AS "createdAt" FROM (SELECT id,customer_name,phone,email,city,created_at,count(*) OVER(PARTITION BY phone)::int AS count,row_number() OVER(PARTITION BY phone ORDER BY created_at DESC,id) AS position FROM zuma.shop_orders) latest WHERE position=1 ORDER BY created_at DESC,id LIMIT 100 OFFSET $1`,
+            [(page - 1) * 100],
+          )
+        ).rows,
+    );
+  }
   async operationStatus(access: AdministrationAccess, value: unknown) {
     const v = z
       .strictObject({
@@ -668,6 +710,22 @@ export class CommerceRepository {
   }
   async order(id: string) {
     return withClient(this.pool, (c) => this.orderOn(c, z.uuid().parse(id)));
+  }
+  async notificationStatus(orderId: string) {
+    return withClient(
+      this.pool,
+      async (c) =>
+        (
+          await c.query<{
+            state: "pending" | "sent" | "failed";
+            attempts: number;
+            lastError: string | null;
+          }>(
+            'SELECT state,attempts,last_error AS "lastError" FROM zuma.notification_outbox WHERE order_id=$1',
+            [z.uuid().parse(orderId)],
+          )
+        ).rows[0] ?? null,
+    );
   }
   private async orderOn(c: PoolClient, id: string): Promise<AdministrativeOrder> {
     const row = (
@@ -930,16 +988,25 @@ export class CommerceRepository {
           [v.id, v.slug, v.title, v.content],
         );
         if (v.publish) {
-          const version = (
+          const latest = (
             await c.query(
-              "SELECT coalesce(max(version),0)+1 AS next FROM zuma.policy_versions WHERE document_id=$1",
+              "SELECT version,title,content FROM zuma.policy_versions WHERE document_id=$1 ORDER BY version DESC LIMIT 1",
               [v.id],
             )
-          ).rows[0].next;
-          await c.query(
-            "INSERT INTO zuma.policy_versions(id,document_id,version,title,content,administrator_id) VALUES($1,$2,$3,$4,$5,$6)",
-            [randomUUID(), v.id, version, v.title, v.content, actor.administratorId],
-          );
+          ).rows[0];
+          if (!latest || latest.title !== v.title || latest.content !== v.content) {
+            await c.query(
+              "INSERT INTO zuma.policy_versions(id,document_id,version,title,content,administrator_id) VALUES($1,$2,$3,$4,$5,$6)",
+              [
+                randomUUID(),
+                v.id,
+                (latest?.version ?? 0) + 1,
+                v.title,
+                v.content,
+                actor.administratorId,
+              ],
+            );
+          }
         }
         await c.query(
           "INSERT INTO zuma.order_events(id,operation_id,kind,note,administrator_id,request_sha256) VALUES($1,$2,'policy',$3,$4,$5)",

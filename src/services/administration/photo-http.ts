@@ -7,6 +7,7 @@ import {
   requireFreshAdministrator,
 } from "../auth/authorization.ts";
 import { PhotoError, photoBody } from "./photo-content.ts";
+import { productPhotoUploadLimit } from "../../config/photo-limits.ts";
 import { PHOTO_MIME_TYPES } from "../../schemas/product-photos.ts";
 import { RepositoryError } from "../../repositories/database.ts";
 import type { AdministrationAccess } from "../../types/administration.ts";
@@ -46,7 +47,7 @@ export async function handleProductPhotos(
     if (request.method === "POST" && operation === "upload") {
       const alt = imageReferenceSchema.shape.alt.parse(url.searchParams.get("alt"));
       const service = await dependencies.service();
-      const bytes = await photoBody(request);
+      const bytes = await photoBody(request, productPhotoUploadLimit());
       return safeJson(
         await service.upload(
           dependencies.access,

@@ -7,6 +7,7 @@ import {
 } from "../auth/authorization.ts";
 import { assertSameOrigin, safeJson, AdminHttpError } from "../auth/http.ts";
 import { photoBody, PhotoError } from "./photo-content.ts";
+import { productPhotoUploadLimit } from "../../config/photo-limits.ts";
 import { CreationError } from "./creation-error.ts";
 import { catalogIdSchema } from "../../schemas/catalog.ts";
 import { PHOTO_MIME_TYPES } from "../../schemas/product-photos.ts";
@@ -63,7 +64,7 @@ export async function handleProductCreation(
     const id = catalogIdSchema.parse(url.searchParams.get("id"));
     if (action === "upload") {
       const photoId = catalogIdSchema.parse(url.searchParams.get("photo"));
-      const bytes = await photoBody(request);
+      const bytes = await photoBody(request, productPhotoUploadLimit());
       return safeJson(
         await service.upload(
           dependencies.access,

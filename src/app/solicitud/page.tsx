@@ -4,6 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { resolveDemoSelection, demoPrice } from "../../config/demo-catalog.ts";
 import { Icon } from "../../components/storefront/icon";
+import { redirect } from "next/navigation";
+import { shopEnabled } from "../../config/shop";
 export const metadata: Metadata = { title: "Tu selección de muestra" };
 async function Selection({ searchParams }: PageProps<"/solicitud">) {
   const params = await searchParams;
@@ -54,6 +56,9 @@ async function Selection({ searchParams }: PageProps<"/solicitud">) {
   );
 }
 export default function SelectionPage(props: PageProps<"/solicitud">) {
+  if (shopEnabled()) {
+    redirect("/checkout");
+  }
   return (
     <main id="contenido" className="container selection-page">
       <p className="eyebrow">SOLO PARA IMAGINAR</p>

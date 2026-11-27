@@ -17,6 +17,8 @@ import { readDevelopmentFile } from "../../src/lib/development-files.ts";
 import { productStorageConfiguration } from "../../src/config/product-storage.ts";
 import { photoUrl, PHOTO_BASE, PHOTO_BUCKET } from "../../src/schemas/product-photos.ts";
 import { requireAdministrator } from "../../src/services/auth/authorization.ts";
+import { verifyCommerceStructure } from "../../scripts/db/commerce-contract.mjs";
+import { normalizePhoto } from "../../src/services/administration/photo-content.ts";
 
 test(
   "Aceptación remota aislada: autenticación, fotografías, catálogo, pedidos, pago e inventario",
@@ -26,6 +28,8 @@ test(
     let fixture,
       storage,
       objectKey,
+      objectMetadata,
+      ownsObject = false,
       photoDeleted = false;
     try {
       fixture = await commerceFixture();
@@ -33,6 +37,31 @@ test(
         access = fixture.access(cookies),
         commerce = new CommerceRepository(fixture.pool),
         catalog = new CatalogRepository(fixture.pool, undefined, true);
+      const verified = await verifyCommerceStructure(async (sql, values) => {
+        const result = await fixture.adminQuery(
+          sql.replace(/'zuma'/g, "'" + fixture.namespace + "'"),
+          values?.map((v) =>
+            typeof v === "string" && v.startsWith("zuma.") ? fixture.namespace + v.slice(4) : v,
+          ),
+        );
+        return {
+          ...result,
+          rows: result.rows.map((row) => ({
+            ...row,
+            ...(typeof row.definition === "string"
+              ? { definition: row.definition.replaceAll(fixture.namespace + ".", "zuma.") }
+              : {}),
+          })),
+        };
+      });
+      await t.test(
+        "Migración comercial: estructuras y permisos por columna verificados en PostgreSQL",
+        () => {
+          assert.equal(verified.tables, 13);
+          assert.equal(verified.foreignKeys, 16);
+          assert.equal(verified.columnPrivilegesVerified, true);
+        },
+      );
       await t.test("Better Auth real: sesión autorizada y registro público bloqueado", async () => {
         await requireAdministrator(access);
         const response = await handleAdministrativeAuth(
@@ -43,6 +72,37 @@ test(
         assert.equal(response.status, 404);
         await assert.rejects(requireAdministrator(fixture.access(new Headers())));
       });
+      await t.test(
+        "Límite PostgreSQL real: las solicitudes rechazadas no recuperan presupuesto",
+        async () => {
+          let verified = false;
+          for (let round = 0; round < 2 && !verified; round++) {
+            const subject = randomBytes(32).toString("hex");
+            for (let n = 0; n < 10; n++) {
+              await commerce.rateLimit(subject, "checkout");
+            }
+            let rejected = false;
+            try {
+              await commerce.rateLimit(subject, "checkout");
+            } catch (error) {
+              assert.equal(error.reason, "limit");
+              rejected = true;
+            }
+            const windows = (
+              await fixture.adminQuery(
+                "SELECT hits FROM zuma.checkout_rate_limits WHERE subject_sha256=$1",
+                [subject],
+              )
+            ).rows;
+            if (windows.length === 1) {
+              assert.equal(rejected, true);
+              assert.equal(windows[0].hits, 11);
+              verified = true;
+            }
+          }
+          assert.equal(verified, true, "No se obtuvo una ventana estable para verificar el límite");
+        },
+      );
       const values = parseEnv(await readDevelopmentFile(root, ".env.zuma-storage.local", 16384)),
         configuration = productStorageConfiguration(values);
       const bucket = await fetch(`${PHOTO_BASE}/bucket/${PHOTO_BUCKET}`, {
@@ -122,7 +182,16 @@ test(
       };
       const started = await creation.start(access, request);
       objectKey = `products/${started.productId}/${photoId}.webp`;
-      await fixture.registerObject(objectKey);
+      const expected = await normalizePhoto(source, "image/png");
+      objectMetadata = { sha256: expected.sha256, bytes: expected.bytes };
+      expected.data.fill(0);
+      assert.equal(
+        await storage.verifyIfPresent(objectKey, "0".repeat(64), 1),
+        false,
+        "synthetic_object_key_already_exists",
+      );
+      ownsObject = true;
+      await fixture.registerObject(objectKey, objectMetadata);
       await t.test(
         "Crear con fotografía: borrador hasta completar galería y publicación idempotente",
         async () => {
@@ -242,7 +311,14 @@ test(
       await t.test(
         "Checkout: doble envío recupera un pedido, conserva históricos y no reserva",
         async () => {
-          [one, two] = await Promise.all([commerce.checkout(first), commerce.checkout(second)]);
+          const [registered, retried, other] = await Promise.all([
+            commerce.checkout(first),
+            commerce.checkout(first),
+            commerce.checkout(second),
+          ]);
+          one = registered;
+          two = other;
+          assert.equal(retried.id, one.id);
           assert.equal((await commerce.checkout(first)).id, one.id);
           assert.equal((await commerce.receipt(first.operationId, first.receiptKey)).id, one.id);
           await assert.rejects(
@@ -253,6 +329,8 @@ test(
           );
           assert.equal((await commerce.inventory())[0].reserved, 0);
           assert.equal((await commerce.order(one.id)).paidCents, "0");
+          assert.equal((await commerce.notificationStatus(one.id)).state, "failed");
+          assert.equal((await commerce.notificationStatus(one.id)).lastError, "provider_missing");
           await assert.rejects(
             commerce.receipt(first.operationId, randomBytes(32).toString("hex")),
           );
@@ -366,6 +444,7 @@ test(
             (error) => error.code === "publication_invalid",
           );
           await catalog.deactivateProduct(started.productId);
+          await storage.verify(objectKey, objectMetadata.sha256, objectMetadata.bytes);
           await new ProductPhotos(
             new ProductPhotoRepository(fixture.pool, true),
             checkedStorage,
@@ -397,12 +476,47 @@ test(
           await assert.rejects(requireAdministrator(access));
         },
       );
+      await t.test(
+        "Expiración real: una cookie anterior no autoriza una sesión vencida",
+        async () => {
+          const expired = await fixture.login();
+          await fixture.adminQuery(
+            "UPDATE zuma.admin_auth_session SET created_at=now()-interval '1 hour',expires_at=now()-interval '1 minute' WHERE user_id=$1",
+            [fixture.adminId],
+          );
+          await assert.rejects(requireAdministrator(fixture.access(expired)));
+        },
+      );
+      await t.test(
+        "Revocación real de todas las sesiones, sin confiar solo en HTTP 200",
+        async () => {
+          const first = await fixture.login(),
+            second = await fixture.login();
+          const response = await handleAdministrativeAuth(
+            fixture.request("revoke-all", {}, Object.fromEntries(first)),
+            "revoke-all",
+            fixture.dependencies,
+          );
+          assert.equal(response.status, 200);
+          assert.equal(
+            (await fixture.adminQuery("SELECT count(*)::int AS count FROM zuma.admin_auth_session"))
+              .rows[0].count,
+            0,
+          );
+          await assert.rejects(requireAdministrator(fixture.access(first)));
+          await assert.rejects(requireAdministrator(fixture.access(second)));
+        },
+      );
       await fixture.verifyOriginal();
     } finally {
       let cleanupFailed = false;
       try {
-        if (objectKey && storage && !photoDeleted) {
-          await storage.remove(objectKey);
+        if (objectKey && storage && ownsObject && !photoDeleted) {
+          if (
+            await storage.verifyIfPresent(objectKey, objectMetadata.sha256, objectMetadata.bytes)
+          ) {
+            await storage.remove(objectKey);
+          }
           photoDeleted = true;
           await fixture.objectRemoved(objectKey);
         }

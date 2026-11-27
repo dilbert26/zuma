@@ -4,14 +4,14 @@ import { connection } from "next/server";
 import { notFound, redirect } from "next/navigation";
 import {
   administrationAccess,
-  developmentAdminEnabled,
-  getDevelopmentAdmin,
-} from "./development-admin";
+  administrationEnabled,
+  getAdministrationRuntime,
+} from "./administration-runtime";
 import { AdministrationAccessError, requireAdministrator } from "../services/auth/authorization";
 
 export async function adminPageContext() {
   await connection();
-  if (!developmentAdminEnabled()) {
+  if (!administrationEnabled()) {
     notFound();
   }
   const incoming = new Headers(await headers());
@@ -19,7 +19,7 @@ export async function adminPageContext() {
     redirect("/admin/login");
   }
   try {
-    const runtime = await getDevelopmentAdmin();
+    const runtime = await getAdministrationRuntime();
     const principal = await requireAdministrator(administrationAccess(runtime, incoming));
     return { runtime, principal };
   } catch (error) {

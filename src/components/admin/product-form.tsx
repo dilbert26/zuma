@@ -30,6 +30,7 @@ export function ProductForm({
   photosEnabled = false,
   creationEnabled = false,
   resume,
+  maximumPhotoBytes = 5_000_000,
 }: {
   product?: AdministrativeProductFormData;
   brands: Brand[];
@@ -37,6 +38,7 @@ export function ProductForm({
   photosEnabled?: boolean;
   creationEnabled?: boolean;
   resume?: CreationRequest;
+  maximumPhotoBytes?: number;
 }) {
   const router = useRouter();
   const initial =
@@ -227,6 +229,7 @@ export function ProductForm({
         <h2>Fotografías del producto</h2>
         {isCreation ? (
           <PendingProductPhotos
+            maximumBytes={maximumPhotoBytes}
             photos={photos}
             onChange={setPhotos}
             locked={creationLocked}
@@ -238,6 +241,7 @@ export function ProductForm({
           />
         ) : (
           <ProductPhotosEditor
+            maximumBytes={maximumPhotoBytes}
             productId={product?.id}
             enabled={photosEnabled}
             initialImage={product?.primaryImage ?? null}
@@ -248,8 +252,8 @@ export function ProductForm({
       <section className="admin-card">
         <h2>Presentaciones y precios</h2>
         <p className="admin-muted">
-          Importes en Bs. El costo de adquisición es privado. No hay cantidades de inventario en el
-          esquema actual; elegir «Stock» no confirma existencias ni habilita compras.
+          Importes en Bs, con punto decimal. El costo de adquisición es privado. Gestiona cantidades
+          físicas, reservas y movimientos en Inventario; elegir «Stock» no crea existencias.
         </p>
         {variants.map((variant, index) => (
           <fieldset

@@ -113,6 +113,16 @@ export async function verifyCommerceStructure(query) {
     )
   ).rows[0];
   assert.equal(publicGrants.count, 0);
+  const unexpectedGrants = (
+    await query(
+      `SELECT count(*)::int AS count FROM (
+    SELECT a.grantee,a.is_grantable FROM pg_class c CROSS JOIN LATERAL aclexplode(COALESCE(c.relacl,acldefault('r',c.relowner))) a WHERE c.relnamespace='zuma'::regnamespace AND c.relname=ANY($1::text[])
+    UNION ALL SELECT x.grantee,x.is_grantable FROM pg_class c JOIN pg_attribute a ON a.attrelid=c.oid CROSS JOIN LATERAL aclexplode(CASE WHEN cardinality(a.attacl)>0 THEN a.attacl END) x WHERE c.relnamespace='zuma'::regnamespace AND c.relname=ANY($1::text[])
+  ) p WHERE p.grantee NOT IN(SELECT oid FROM pg_roles WHERE rolname IN ('postgres','zuma_app')) OR (p.is_grantable AND p.grantee=(SELECT oid FROM pg_roles WHERE rolname='zuma_app'))`,
+      [tables],
+    )
+  ).rows[0];
+  assert.equal(unexpectedGrants.count, 0);
   const foreignKeys = constraints.filter((c) => c.type === "f");
   assert.equal(foreignKeys.length, 16);
   assert(

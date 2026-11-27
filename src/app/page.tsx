@@ -3,8 +3,24 @@ import Link from "next/link";
 import { demoProducts } from "../config/demo-catalog.ts";
 import { ProductCard } from "../components/storefront/product-card";
 import { Icon } from "../components/storefront/icon";
+import { Suspense } from "react";
+import { shopEnabled } from "../config/shop";
+import { ShopHome } from "../components/shop/pages";
 
 export default function Home() {
+  if (shopEnabled()) {
+    return (
+      <Suspense
+        fallback={
+          <main id="contenido" className="container shop-section">
+            Preparando la colección…
+          </main>
+        }
+      >
+        <ShopHome />
+      </Suspense>
+    );
+  }
   return (
     <main id="contenido">
       <section className="hero">

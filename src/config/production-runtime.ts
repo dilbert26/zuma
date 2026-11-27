@@ -23,6 +23,12 @@ export function loadProductionRuntimeConfiguration(
     if (!productionAdministrationEnabled(environment as NodeJS.ProcessEnv)) {
       throw new Error();
     }
+    if (
+      environment.NODE_TLS_REJECT_UNAUTHORIZED !== undefined &&
+      environment.NODE_TLS_REJECT_UNAUTHORIZED !== "1"
+    ) {
+      throw new Error();
+    }
     const reference = z
       .string()
       .regex(/^[a-z]{20}$/)

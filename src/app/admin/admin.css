@@ -1,6 +1,9 @@
 body:has([data-admin]) > .site-header,
 body:has([data-admin]) > .preview-bar,
-body:has([data-admin]) > .site-footer {
+body:has([data-admin]) > .site-footer,
+body:has([data-admin]) > .shop-header,
+body:has([data-admin]) > .shop-footer,
+body:has([data-admin]) > .header-fallback {
   display: none;
 }
 .admin-shell {
@@ -233,6 +236,42 @@ body:has([data-admin]) > .site-footer {
 }
 .admin-card h2 {
   margin-bottom: 20px;
+}
+.admin-table-wrap {
+  overflow-x: auto;
+  margin-block: 24px;
+  border: 1px solid #e8dfd7;
+  border-radius: 14px;
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+.admin-table caption {
+  padding: 16px;
+  text-align: left;
+  color: #694957;
+}
+.admin-table th,
+.admin-table td {
+  padding: 16px;
+  border-bottom: 1px solid #eee4df;
+  vertical-align: top;
+}
+.admin-table th {
+  background: #f8eeed;
+  color: #6c243d;
+}
+.admin-table small {
+  display: block;
+  color: #725961;
+  margin-top: 6px;
+}
+.admin-card + .admin-card,
+.admin-grid + .admin-card {
+  margin-top: 24px;
 }
 .admin-fields {
   display: grid;

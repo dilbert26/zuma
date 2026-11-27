@@ -111,6 +111,9 @@ function fixture() {
       if (sql.startsWith("SELECT d.id,d.slug")) {
         return rows(policies);
       }
+      if (sql === "SELECT id FROM zuma.policy_documents ORDER BY id FOR SHARE") {
+        return rows(policies.map((p) => ({ id: p.id })));
+      }
       if (sql.startsWith("SELECT v.id,p.name")) {
         return rows(
           v[0].includes(variantId)
@@ -197,11 +200,15 @@ function fixture() {
             .map((o) => ({ id: o.id })),
         );
       }
-      if (sql.startsWith("SELECT product_name AS")) {
+      if (
+        sql.startsWith('SELECT variant_id AS "variantId",product_name AS') &&
+        sql.endsWith("ORDER BY id")
+      ) {
         return rows(
           state.lines
             .filter((l) => l.orderId === v[0])
-            .map(({ productName, label, quantity, unitCents, totalCents }) => ({
+            .map(({ variantId, productName, label, quantity, unitCents, totalCents }) => ({
+              variantId,
               productName,
               label,
               quantity,

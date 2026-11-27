@@ -10,6 +10,16 @@ import { createRequire } from "node:module";
 import { execute, environment, disposeRuntime } from "../../scripts/security/scan-secrets.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
+const commerceRoutes = [
+  "/admin/inventario",
+  "/admin/inventario/10000000-0000-4000-8000-000000000001",
+  "/admin/pedidos",
+  "/admin/pedidos/10000000-0000-4000-8000-000000000001",
+  "/admin/clientes",
+  "/admin/configuracion",
+  "/admin/politicas",
+  "/admin/politicas/10000000-0000-4000-8000-000000000001",
+];
 const projectRequire = createRequire(import.meta.url);
 const { computeCacheBustingSearchParam } = projectRequire(
   "next/dist/shared/lib/router/utils/cache-busting-search-param.js",
@@ -243,6 +253,7 @@ test("Next HTTP: login local sin registro, con contraseña privada y sin datos i
 });
 test("Next HTTP: páginas administrativas sin sesión no entregan formularios ni costos", async () => {
   for (const route of [
+    ...commerceRoutes,
     "/admin",
     "/admin/productos/nuevo",
     "/admin/clasificaciones",
@@ -280,6 +291,27 @@ test("Next HTTP: catálogo sin configuración no se sustituye por productos fict
   const response = await http(base + "/desarrollo/catalogo");
   const html = await response.text();
   assert.ok(!html.includes("Rosa de seda") && !html.includes("Luz de ámbar"));
+});
+test("Next HTTP: operaciones comerciales fallan cerradas sin configuración ni cookies", async () => {
+  for (const route of [
+    "/api/shop/checkout",
+    "/api/shop/receipt",
+    "/api/admin/commerce/order",
+    "/api/admin/commerce/inventory",
+    "/api/admin/commerce/payment-confirmation",
+    "/api/admin/commerce/configuration",
+  ]) {
+    const response = await http(base + route, {
+      method: "POST",
+      headers: { origin: base, "content-type": "application/json" },
+      body: "{}",
+    });
+    assert.equal(response.status, 503);
+    assert.equal(response.headers.getSetCookie().length, 0);
+    const report = await response.json();
+    assert.deepEqual(Object.keys(report), ["error"]);
+    assert(!JSON.stringify(report).includes("postgres"));
+  }
 });
 test("Next HTTP: demostración pública conserva sus muestras independientes", async () => {
   const response = await http(base + "/catalogo");
@@ -403,6 +435,7 @@ test("Next RSC: navegar entre segmentos del panel conserva la autorización", as
     { children: ["admin", { children: ["login", { children: ["__PAGE__", {}] }] }] },
   ];
   for (const route of [
+    ...commerceRoutes,
     "/admin",
     "/admin/clasificaciones",
     "/admin/productos/nuevo",
@@ -421,7 +454,7 @@ test("Next RSC: navegar entre segmentos del panel conserva la autorización", as
 });
 
 test("Next prefetch: el shell ofrece una espera estática sin adelantar contenido privado", async () => {
-  for (const route of ["/admin/login", "/admin", "/admin/productos/nuevo"]) {
+  for (const route of ["/admin/login", "/admin", "/admin/productos/nuevo", ...commerceRoutes]) {
     const response = await flightRequest(route, {
       RSC: "1",
       "Next-Router-Prefetch": "1",
@@ -429,13 +462,14 @@ test("Next prefetch: el shell ofrece una espera estática sin adelantar contenid
     });
     const shell = await response.text();
     assert.equal(response.status, 200);
-    assert.ok(shell.includes("data-route-loading"));
+    assert.ok(shell.includes("data-route-loading"), `Falta espera estática en ${route}`);
     assert.ok(!shell.includes('"name":"v0.cost"') && !shell.includes('"name":"imageUrl"'));
   }
 });
 
 test("Next: valida las navegaciones administrativas reales sin diagnósticos de Suspense", async () => {
   for (const route of [
+    ...commerceRoutes,
     "/admin/login",
     "/admin",
     "/admin/clasificaciones",

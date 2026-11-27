@@ -1,9 +1,9 @@
 import { ZodError } from "zod";
 import {
-  getDevelopmentAdmin,
+  getAdministrationRuntime,
   administrationAccess,
-  developmentAdminEnabled,
-} from "../../../../lib/development-admin";
+  administrationEnabled,
+} from "../../../../lib/administration-runtime";
 import {
   assertSameOrigin,
   readAdminJson,
@@ -18,11 +18,11 @@ import { AdministrationAccessError } from "../../../../services/auth/authorizati
 import { RepositoryError } from "../../../../repositories/database";
 
 export async function POST(request: Request) {
-  if (!developmentAdminEnabled()) {
+  if (!administrationEnabled()) {
     return safeJson({ error: "No disponible" }, 404);
   }
   try {
-    const runtime = await getDevelopmentAdmin();
+    const runtime = await getAdministrationRuntime();
     assertSameOrigin(request, runtime.origin);
     const value = await readAdminJson(request, 512000);
     const access = administrationAccess(runtime, request.headers);

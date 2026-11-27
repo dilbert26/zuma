@@ -11,13 +11,15 @@ export type PendingCreationPhoto = CreationPhoto & { file: File | null; preview:
 export async function prepareCreationPhoto(
   file: File,
   expected?: CreationPhoto,
+  maximumBytes = 5_000_000,
 ): Promise<PendingCreationPhoto> {
   if (
     !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
     file.size < 1 ||
-    file.size > 5_000_000
+    ![4_000_000, 5_000_000].includes(maximumBytes) ||
+    file.size > maximumBytes
   ) {
-    throw new Error("Usa JPG, PNG o WebP de hasta 5 MB");
+    throw new Error(`Usa JPG, PNG o WebP de hasta ${maximumBytes / 1_000_000} MB`);
   }
   const bytes = await file.arrayBuffer(),
     digest = await crypto.subtle.digest("SHA-256", bytes);
