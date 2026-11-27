@@ -5,7 +5,11 @@ import { receiptRequestSchema } from "../../../../schemas/commerce";
 export async function POST(request: Request, { params }: { params: Promise<{ action: string }> }) {
   try {
     const { action } = await params;
-    if (!["cart", "quote", "checkout", "receipt"].includes(action)) {
+    if (
+      !["cart", "quote", "checkout", "receipt", "accept-revision", "privacy-request"].includes(
+        action,
+      )
+    ) {
       return safeJson({ error: "Ruta no disponible" }, 404);
     }
     const runtime = await shopRuntime();
@@ -18,7 +22,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ act
           ? process.env.ZUMA_PRODUCTION_AUTH_SECRET
           : process.env.ZUMA_DEV_AUTH_SECRET) ?? "",
       ),
-      action === "cart" ? "quote" : (action as "quote" | "checkout" | "receipt"),
+      ["accept-revision", "privacy-request"].includes(action)
+        ? "checkout"
+        : action === "cart"
+          ? "quote"
+          : (action as "quote" | "checkout" | "receipt"),
     );
     if (action === "cart") {
       return safeJson(await runtime.commerce.cart(value));
@@ -28,6 +36,13 @@ export async function POST(request: Request, { params }: { params: Promise<{ act
     }
     if (action === "checkout") {
       return safeJson(await runtime.commerce.checkout(value), 201);
+    }
+    if (action === "accept-revision") {
+      return safeJson(await runtime.commerce.customerAcceptRevision(value));
+    }
+    if (action === "privacy-request") {
+      await runtime.commerce.requestPrivacy(value);
+      return safeJson({ success: true });
     }
     const input = receiptRequestSchema.parse(value);
     return safeJson(await runtime.commerce.receipt(input.operationId, input.receiptKey));

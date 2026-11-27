@@ -41,3 +41,13 @@ export const DEVELOPMENT_COMMERCE_SCHEMA_MARKER = JSON.stringify({
     "0005_commerce.sql": "2c790924af03f5e4fc2c0b6c74a30415dbc1e4cc57b0925ec3ee07432b8553a0",
   },
 });
+
+export const DEVELOPMENT_CONTROLS_SCHEMA_MARKER = JSON.stringify({
+  ...JSON.parse(DEVELOPMENT_COMMERCE_SCHEMA_MARKER),
+  contractVersion: 6,
+  migrations: {
+    ...JSON.parse(DEVELOPMENT_COMMERCE_SCHEMA_MARKER).migrations,
+    "0006_commercial_controls.sql":
+      "92364771ec0fd3ee4a799a23296a47fe5f038214190d5415325f0f73d3539c6c",
+  },
+});

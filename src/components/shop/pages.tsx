@@ -12,8 +12,11 @@ import { ProductGallery } from "./product-gallery";
 
 export function ShopCard({ product }: { product: ShopProduct }) {
   const price = product.variants.reduce(
-    (a, v) => (BigInt(v.regularPriceCents) < a ? BigInt(v.regularPriceCents) : a),
-    BigInt(product.variants[0].regularPriceCents),
+    (a, v) =>
+      BigInt(v.sellingPriceCents ?? v.regularPriceCents) < a
+        ? BigInt(v.sellingPriceCents ?? v.regularPriceCents)
+        : a,
+    BigInt(product.variants[0].sellingPriceCents ?? product.variants[0].regularPriceCents),
   );
   const stock = product.variants.some(
     (v) => v.availabilityMode === "on_request" || (v.available ?? 0) > 0,
@@ -30,7 +33,14 @@ export function ShopCard({ product }: { product: ShopProduct }) {
           unoptimized
         />
         {!stock && <span className="shop-badge">Agotado</span>}
-        {stock && product.isFeatured && <span className="shop-badge">Destacado</span>}
+        {stock &&
+          (product.variants.some(
+            (v) => BigInt(v.sellingPriceCents ?? v.regularPriceCents) < BigInt(v.regularPriceCents),
+          ) ? (
+            <span className="shop-badge">Oferta</span>
+          ) : (
+            product.isFeatured && <span className="shop-badge">Destacado</span>
+          ))}
       </Link>
       <div className="shop-product-copy">
         <p className="eyebrow">{product.brand?.name ?? product.category.name}</p>
@@ -55,10 +65,11 @@ export function ShopCard({ product }: { product: ShopProduct }) {
 export async function ShopHome() {
   await connection();
   const { commerce } = await shopRuntime(),
-    [config, featured, newest] = await Promise.all([
+    [config, featured, newest, offers] = await Promise.all([
       commerce.configuration(),
       commerce.catalog({ featured: true }),
       commerce.catalog({ sort: "newest" }),
+      commerce.catalog({ offers: true }),
     ]);
   return (
     <main id="contenido">
@@ -114,6 +125,24 @@ export async function ShopHome() {
           </div>
         </section>
       )}
+      {offers.products.length > 0 && (
+        <section className="container shop-section">
+          <div className="shop-section-title">
+            <h2>
+              Precios para <em>enamorarte.</em>
+            </h2>
+            <Link href="/catalogo?ofertas=1">Ver ofertas →</Link>
+          </div>
+          <p className="shop-muted">
+            Ofertas sujetas a vigencia y cupos al confirmar tu solicitud.
+          </p>
+          <div className="shop-product-grid">
+            {offers.products.slice(0, 8).map((p) => (
+              <ShopCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+      )}
       <section className="container shop-section">
         <p className="eyebrow">RECIÉN LLEGADOS</p>
         <h2>
@@ -164,12 +193,14 @@ export async function ShopCatalog({
     search: get("q"),
     category: get("categoria"),
     brand: get("marca"),
+    offers: get("ofertas") === "1",
+    availableOnly: get("disponibles") === "1",
     sort: ["relevance", "price_asc", "price_desc", "newest"].includes(sort) ? sort : "relevance",
     page: Number.isInteger(page) && page > 0 && page <= 10000 ? page : 1,
   });
   const link = (next: number) => {
     const query = new URLSearchParams();
-    for (const key of ["q", "categoria", "marca", "orden"]) {
+    for (const key of ["q", "categoria", "marca", "orden", "ofertas", "disponibles"]) {
       if (get(key)) {
         query.set(key, get(key));
       }
@@ -224,6 +255,19 @@ export async function ShopCatalog({
             <option value="price_asc">Menor precio</option>
             <option value="price_desc">Mayor precio</option>
           </select>
+        </label>
+        <label className="shop-filter-check">
+          <input type="checkbox" name="ofertas" value="1" defaultChecked={get("ofertas") === "1"} />
+          Con oferta vigente
+        </label>
+        <label className="shop-filter-check">
+          <input
+            type="checkbox"
+            name="disponibles"
+            value="1"
+            defaultChecked={get("disponibles") === "1"}
+          />
+          Disponibles o por encargo
         </label>
         <button className="button button-wine">Buscar</button>
       </form>

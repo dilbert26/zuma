@@ -3,12 +3,16 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { AdminNavigation } from "../../../../components/admin/navigation";
 import { OrderControls } from "../../../../components/admin/commerce-forms";
+import {
+  OrderRevisionEditor,
+  AdministrativePrivacyRecording,
+} from "../../../../components/admin/commercial-controls";
 import { adminCommerceContext } from "../../../../lib/admin-commerce";
 import { CommerceError } from "../../../../repositories/commerce";
 import { formatBolivianos } from "../../../../services/pricing/money";
 import { orderStatusLabels, orderEventLabels } from "../../../../config/commerce-labels";
 export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {
-  const { commerce } = await adminCommerceContext();
+  const { commerce, runtime } = await adminCommerceContext();
   const parsed = z.uuid().safeParse((await params).id);
   if (!parsed.success) {
     notFound();
@@ -21,6 +25,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   });
   const methods = await commerce.methods(false);
   const notification = await commerce.notificationStatus(order.id);
+  const revisions = await commerce.revisionHistory(order.id);
   return (
     <>
       <AdminNavigation />
@@ -65,6 +70,25 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
           . La solicitud permanece registrada en el panel.
         </p>
         <OrderControls order={order} methods={methods.payment} />
+        {runtime.controlsEnabled && <OrderRevisionEditor order={order} />}
+        {runtime.controlsEnabled && <AdministrativePrivacyRecording orderId={order.id} />}
+        {!!revisions.length && (
+          <section className="admin-card">
+            <h2>Revisiones de la solicitud</h2>
+            <p>Últimas 20 revisiones; el registro inicial se conserva sin cambios.</p>
+            {revisions.map((r) => (
+              <details key={r.id}>
+                <summary>
+                  {new Date(r.createdAt).toLocaleString("es-BO")} · Bs{" "}
+                  {formatBolivianos(BigInt(r.total))} ·{" "}
+                  {r.acceptedAt ? "Aceptada" : "Pendiente de aceptación"}
+                </summary>
+                <p>{r.reason}</p>
+                <p>{r.agreement}</p>
+              </details>
+            ))}
+          </section>
+        )}
         <section className="admin-card">
           <h2>Historial</h2>
           {order.events.map((event, index) => (

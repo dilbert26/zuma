@@ -29,6 +29,7 @@ export default async function CustomersPage({
                 <th>Correo</th>
                 <th>Ciudad</th>
                 <th>Solicitudes</th>
+                <th>Promociones</th>
                 <th>Última solicitud</th>
               </tr>
             </thead>
@@ -40,6 +41,11 @@ export default async function CustomersPage({
                   <td>{c.email || "—"}</td>
                   <td>{c.city || "—"}</td>
                   <td>{c.count}</td>
+                  <td>
+                    {c.promotionalConsent
+                      ? "Consentimiento registrado"
+                      : "Sin consentimiento / retirado"}
+                  </td>
                   <td>
                     <Link href={`/admin/pedidos/${c.id}`}>
                       {new Date(c.createdAt).toLocaleDateString("es-BO")} →

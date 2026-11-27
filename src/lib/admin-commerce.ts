@@ -8,5 +8,8 @@ export async function adminCommerceContext() {
   if (!context.runtime.commerceEnabled) {
     notFound();
   }
-  return { ...context, commerce: new CommerceRepository(context.runtime.pool) };
+  return {
+    ...context,
+    commerce: new CommerceRepository(context.runtime.pool, context.runtime.controlsEnabled),
+  };
 }

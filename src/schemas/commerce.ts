@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { catalogIdSchema, centsSchema, imageReferenceSchema } from "./catalog.ts";
+import { promotionSnapshotSchema, type PromotionSnapshot } from "./promotions.ts";
 
 const text = (max: number) =>
   z
@@ -114,6 +115,8 @@ export const publicVariantSchema = z.strictObject({
   sku: text(64),
   label: text(120),
   regularPriceCents: centsSchema,
+  sellingPriceCents: centsSchema.optional(),
+  promotionName: text(160).optional(),
   availabilityMode: z.enum(["stock", "on_request"]),
   available: z.number().int().nonnegative().nullable(),
 });
@@ -142,6 +145,8 @@ export interface QuotedLine {
   unitCents: string;
   totalCents: string;
   availabilityMode: "stock" | "on_request";
+  promotion?: PromotionSnapshot | null;
+  discountCents?: string;
 }
 export interface ShopQuote {
   lines: QuotedLine[];
@@ -160,6 +165,8 @@ export const cartViewLineSchema = z.strictObject({
   name: text(200),
   label: text(120),
   priceCents: centsSchema.nullable(),
+  totalCents: centsSchema.nullable().optional(),
+  discountCents: centsSchema.optional(),
   available: z.number().int().nonnegative().nullable(),
   canBuy: z.boolean(),
   slug: text(100).nullable(),
@@ -175,6 +182,8 @@ export const quotedLineSchema = z.strictObject({
   unitCents: centsSchema,
   totalCents: centsSchema,
   availabilityMode: z.enum(["stock", "on_request"]),
+  promotion: promotionSnapshotSchema.nullable().optional(),
+  discountCents: centsSchema.optional(),
 });
 export const quoteResponseSchema = z.strictObject({
   lines: z.array(quotedLineSchema).min(1).max(50),
@@ -205,14 +214,18 @@ export const receiptResponseSchema = z.strictObject({
       quantity: true,
       unitCents: true,
       totalCents: true,
+      discountCents: true,
     }),
   ),
   whatsapp: shopConfigurationSchema.shape.whatsapp,
+  revision: z.strictObject({ id: z.uuid(), accepted: z.boolean() }).nullable().optional(),
 });
 export const shopResponseSchemas = {
   cart: z.array(cartViewLineSchema),
   quote: quoteResponseSchema,
   checkout: receiptResponseSchema,
   receipt: receiptResponseSchema,
+  "accept-revision": receiptResponseSchema,
+  "privacy-request": z.strictObject({ success: z.literal(true) }),
 };
 export type ShopReceipt = z.infer<typeof receiptResponseSchema>;

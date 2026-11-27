@@ -44,6 +44,10 @@ Además de productos, fotografías, marcas y categorías:
 - `/admin/configuracion`: contacto, portada, entrega y métodos manuales de pago.
 - `/admin/politicas`: borradores, vista previa y publicación expresa de versiones
   inmutables de las cinco páginas comerciales.
+- `/admin/promociones`: campañas porcentuales y precios especiales, productos o
+  variantes objetivo, vigencia, límites por pedido y cupos totales.
+- `/admin/privacidad`: solicitudes de acceso, corrección, supresión y revocación
+  promocional, con registro de la atención administrativa.
 
 Todas las escrituras exigen sesión administrativa reciente y origen autorizado.
 Las operaciones financieras pendientes conservan solamente identificador y huella en
@@ -67,6 +71,48 @@ juntos. Un COMMIT incierto nunca se repite automáticamente.
 
 No utilizar ese ejecutor contra producción. El estado aplicado y los ensayos remotos
 se documentarán después de su comprobación real; las pruebas simuladas no los sustituyen.
+
+## Contrato 6: promociones, revisiones y privacidad
+
+`0006_commercial_controls.sql` añade seis tablas. Conserva pedidos y artículos
+originales. Añade a cada artículo una copia de la campaña y descuento en centavos,
+inicialmente nulo/cero. Sustituye la igualdad monetaria del contrato 5 por su
+equivalente con descuento explícito: cantidad × precio normal − descuento.
+No permite descuentos negativos, totales cero ni descuentos sin trazabilidad.
+
+La comparación elige una campaña por línea y el mayor ahorro válido para sus
+unidades elegibles. El resto se cobra al precio normal. Los límites de una campaña
+se comparten entre las variantes del pedido, en orden estable de identificador.
+No acumula campañas en una línea ni pretende optimizar combinaciones de todo el
+carrito, previstas para otra fase. Fechas: inicio inclusivo y fin exclusivo. El
+porcentaje se calcula con enteros y el descuento se redondea hacia abajo por unidad.
+
+Las solicitudes pendientes no consumen cupos. Confirmar vuelve a cotizar, bloquea
+las campañas pertinentes y consume el cupo dentro de la misma transacción que la
+reserva. Cancelar un pedido confirmado libera ambos; despacharlo conserva el consumo.
+Los bloqueos son breves y no abarcan llamadas HTTP a Storage ni otros proveedores.
+La contención puede devolver un error recuperable: se conserva el identificador de
+operación y se consulta el estado antes de repetir una acción financiera.
+
+Una revisión solo se prepara mientras el pedido está pendiente. Mantiene intactos
+los artículos iniciales y conserva cada propuesta posterior. Cambiar cantidades o
+actualizar precios exige una nueva aceptación expresa desde la constancia, o el
+registro administrativo de una aceptación ya comunicada. No confirma revisiones
+pendientes ni permite que el nuevo total sea menor que lo ya pagado. La interfaz
+inicial cambia cantidades/quita artículos y conserva los métodos de entrega y pago.
+
+La revocación promocional se registra inmediatamente, sin condicionar compras ni
+borrar el historial. La agrupación de contactos por teléfono no verifica identidad.
+Antes de cualquier comunicación comercial debe revisarse el consentimiento vigente.
+Las solicitudes comunicadas al administrador también pueden registrarse desde el
+pedido; su atención no borra información automáticamente. La supresión requiere
+revisión humana de identidad y obligaciones de conservación.
+
+El ejecutor `node --conditions=react-server scripts/db/apply-commerce.mjs --controls`
+realiza diagnóstico sin escrituras. Añadir `--apply` aplica exclusivamente el contrato 6,
+con huellas fijadas, TLS y destino verificados, protección contra concurrencia y
+comprobación de datos anteriores antes de COMMIT y por una conexión independiente.
+No ejecutarlo sin autorización vigente sobre el destino. No usarlo en producción.
 
 ## Producción y pendientes de aceptación
 
@@ -105,6 +151,7 @@ prueba visual de extremo a extremo desde el navegador.
 
 Siguen pendientes la verificación móvil, el destino productivo autorizado, los datos
 comerciales definitivos, proveedor de correo/recuperación, respaldos verificados y
-restauración ensayada. Las promociones y la revisión controlada de importes también
-necesitan completarse antes de afirmar que se cubre toda la especificación aprobada.
+restauración ensayada. Las pruebas remotas de controles comerciales se ejecutan con
+`tests/integration/commercial-controls.test.mjs` en esquemas efímeros; no sustituyen
+la prueba manual ni una ejecución en Vercel.
 No considerar estos fundamentos una certificación de preparación para vender.

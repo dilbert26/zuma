@@ -12,6 +12,8 @@ export interface CartViewLine {
   name: string;
   label: string;
   priceCents: string | null;
+  totalCents?: string | null;
+  discountCents?: string;
   available: number | null;
   canBuy: boolean;
   slug: string | null;
@@ -90,7 +92,9 @@ export function CartPage() {
   }
   const loading = resolved.signature !== signature,
     total = resolved.rows.reduce(
-      (n, l) => n + BigInt(l.priceCents ?? "0") * BigInt(l.quantity),
+      (n, l) =>
+        n +
+        (l.totalCents ? BigInt(l.totalCents) : BigInt(l.priceCents ?? "0") * BigInt(l.quantity)),
       BigInt(0),
     ),
     valid =
@@ -125,6 +129,12 @@ export function CartPage() {
                       ? `Bs ${formatBolivianos(BigInt(l.priceCents))}`
                       : "No disponible"}
                   </p>
+                  {BigInt(l.discountCents ?? "0") > BigInt(0) && (
+                    <p>
+                      Descuento aplicado: Bs {formatBolivianos(BigInt(l.discountCents!))} · Total de
+                      este artículo: Bs {formatBolivianos(BigInt(l.totalCents!))}
+                    </p>
+                  )}
                   {!l.canBuy && (
                     <p role="alert">
                       Producto no disponible en esta cantidad.{" "}

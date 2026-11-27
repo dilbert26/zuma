@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { CART_KEY, RECEIPT_KEY, readCart, readReceipt, cartMatchesReceipt } from "../../lib/cart";
@@ -8,6 +8,55 @@ import type { ShopReceipt } from "../../schemas/commerce";
 import { formatBolivianos } from "../../services/pricing/money";
 import { shopPost } from "./cart-page";
 export function Receipt() {
+  const pendingPrivacy = useRef<string | null>(null),
+    lock = useRef(false),
+    [busy, setBusy] = useState(false);
+  async function receiptAction(
+    action: "accept-revision" | "privacy-request",
+    extra: Record<string, unknown>,
+  ) {
+    if (lock.current) {
+      return;
+    }
+    lock.current = true;
+    setBusy(true);
+    try {
+      const ref = readReceipt(localStorage.getItem(RECEIPT_KEY));
+      if (!ref) {
+        throw new Error();
+      }
+      if (action === "accept-revision") {
+        setReceipt(
+          await shopPost(action, {
+            operationId: ref.operationId,
+            receiptKey: ref.receiptKey,
+            ...extra,
+          }),
+        );
+      } else {
+        pendingPrivacy.current ??= crypto.randomUUID();
+        await shopPost(action, {
+          operationId: ref.operationId,
+          receiptKey: ref.receiptKey,
+          requestOperationId: pendingPrivacy.current,
+          ...extra,
+        });
+        pendingPrivacy.current = null;
+      }
+      setMessage(
+        action === "accept-revision"
+          ? "Aceptación registrada. La solicitud todavía requiere confirmación administrativa"
+          : "Solicitud de privacidad registrada. La revocación promocional se aplica de inmediato cuando corresponde",
+      );
+    } catch {
+      setMessage(
+        "No se confirmó esta operación. Conserva tu referencia y comprueba nuevamente antes de repetir con otros datos",
+      );
+    } finally {
+      lock.current = false;
+      setBusy(false);
+    }
+  }
   const [receipt, setReceipt] = useState<ShopReceipt | null>(null),
     [message, setMessage] = useState("Recuperando tu solicitud…"),
     [copied, setCopied] = useState(false);
@@ -103,6 +152,23 @@ export function Receipt() {
           </p>
         ))}
         <p className="shop-price">Bs {formatBolivianos(BigInt(receipt.totalCents))}</p>
+        {receipt.revision && !receipt.revision.accepted && receipt.status === "pending" && (
+          <div className="shop-notice">
+            <p>
+              El administrador preparó una revisión. Revisa los artículos, cantidades, entrega y el
+              total mostrado. Aceptar no confirma una venta ni realiza un pago.
+            </p>
+            <button
+              className="button button-wine"
+              disabled={busy}
+              onClick={() =>
+                void receiptAction("accept-revision", { revisionId: receipt.revision!.id })
+              }
+            >
+              He revisado y acepto este importe
+            </button>
+          </div>
+        )}
         <p>
           {receipt.delivery.name} · {receipt.delivery.instructions}
         </p>
@@ -155,6 +221,45 @@ export function Receipt() {
           registra otro pedido.
         </p>
       </section>
+      {receipt.revision !== undefined && (
+        <details className="shop-summary">
+          <summary>Privacidad y consentimiento promocional</summary>
+          <p>
+            Puedes solicitar acceso, corrección o supresión de datos y retirar el consentimiento
+            promocional. La retirada no cancela tu solicitud comercial. La atención de otros
+            derechos puede requerir verificar tu identidad y las obligaciones legales de
+            conservación.
+          </p>
+          <form
+            className="shop-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const f = new FormData(e.currentTarget);
+              void receiptAction("privacy-request", {
+                kind: String(f.get("kind")),
+                request: String(f.get("request") ?? ""),
+              });
+            }}
+          >
+            <label>
+              Solicitud
+              <select name="kind">
+                <option value="withdrawal">Retirar consentimiento promocional</option>
+                <option value="access">Acceso a mis datos</option>
+                <option value="correction">Corregir mis datos</option>
+                <option value="deletion">Solicitar supresión</option>
+              </select>
+            </label>
+            <label>
+              Detalle (no envíes contraseñas ni documentos completos)
+              <textarea name="request" minLength={3} maxLength={2000} required />
+            </label>
+            <button className="button button-outline" disabled={busy}>
+              Registrar solicitud de privacidad
+            </button>
+          </form>
+        </details>
+      )}
       <Link href="/catalogo">Volver a la tienda</Link>
     </main>
   );

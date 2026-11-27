@@ -88,5 +88,11 @@ export async function getAdministrationRuntime() {
       stream,
     );
   });
-  return { ...runtime, photosEnabled: true, creationEnabled: true, commerceEnabled: true };
+  return {
+    ...runtime,
+    photosEnabled: true,
+    creationEnabled: true,
+    commerceEnabled: true,
+    controlsEnabled: true,
+  };
 }

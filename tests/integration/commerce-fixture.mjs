@@ -18,6 +18,7 @@ import {
   DEVELOPMENT_PHOTO_SCHEMA_MARKER,
   DEVELOPMENT_CREATION_SCHEMA_MARKER,
   DEVELOPMENT_COMMERCE_SCHEMA_MARKER,
+  DEVELOPMENT_CONTROLS_SCHEMA_MARKER,
 } from "../../src/config/development-schema.ts";
 import { readAdministratorBinding } from "../../src/repositories/administration.ts";
 import { withClient } from "../../src/repositories/database.ts";
@@ -54,7 +55,11 @@ async function privateConnectionOptions() {
 }
 
 /** Namespace efímero: no crea cuentas/sesiones ni productos en el esquema real zuma. */
-export async function commerceFixture() {
+export async function commerceFixture({
+  extended = false,
+  onDatabaseError = () => {},
+  beforeControls,
+} = {}) {
   if (
     commerceIntegrationSkip ||
     process.env.VERCEL ||
@@ -111,7 +116,11 @@ export async function commerceFixture() {
     assert.equal(r.ssl, true);
     assert.equal(r.version, "TLSv1.3");
     assert(
-      [DEVELOPMENT_CREATION_SCHEMA_MARKER, DEVELOPMENT_COMMERCE_SCHEMA_MARKER].includes(r.marker),
+      [
+        DEVELOPMENT_CREATION_SCHEMA_MARKER,
+        DEVELOPMENT_COMMERCE_SCHEMA_MARKER,
+        DEVELOPMENT_CONTROLS_SCHEMA_MARKER,
+      ].includes(r.marker),
     );
   }
   const fingerprint = async () =>
@@ -143,13 +152,19 @@ export async function commerceFixture() {
       DEVELOPMENT_PHOTO_SCHEMA_MARKER,
       DEVELOPMENT_CREATION_SCHEMA_MARKER,
       DEVELOPMENT_COMMERCE_SCHEMA_MARKER,
+      ...(extended ? [DEVELOPMENT_CONTROLS_SCHEMA_MARKER] : []),
     ];
-    const hashes = JSON.parse(DEVELOPMENT_COMMERCE_SCHEMA_MARKER).migrations;
+    const hashes = JSON.parse(
+      extended ? DEVELOPMENT_CONTROLS_SCHEMA_MARKER : DEVELOPMENT_COMMERCE_SCHEMA_MARKER,
+    ).migrations;
     await admin.query("BEGIN");
     try {
       for (const [index, [name, hash]] of Object.entries(hashes).entries()) {
         const source = await readDevelopmentFile(root, "src/db/migrations/" + name, 65536);
         assert.equal(createHash("sha256").update(source).digest("hex"), hash);
+        if (name === "0006_commercial_controls.sql" && beforeControls) {
+          await beforeControls((sql, values) => admin.query(map(sql), values));
+        }
         const sql = map(source.replace(/^BEGIN;\r?\n/m, "").replace(/^COMMIT;\s*$/m, ""))
           .replace(/\bSCHEMA zuma\b/g, "SCHEMA " + namespace)
           .replace(/'zuma'/g, "'" + namespace + "'");
@@ -194,7 +209,13 @@ export async function commerceFixture() {
       connect: async () => {
         const client = await pool.connect();
         return {
-          query: (sql, v) => client.query(map(sql), v),
+          query: (sql, v) =>
+            client.query(map(sql), v).catch((error) => {
+              if (typeof error.code === "string" && /^[A-Z0-9]{5}$/.test(error.code)) {
+                onDatabaseError(error.code);
+              }
+              throw error;
+            }),
           release: (discard) => client.release(discard),
         };
       },

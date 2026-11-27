@@ -47,8 +47,13 @@ export function verifyCommerceSource(source, marker) {
   assert(!/^\s*(?:DROP|TRUNCATE|DELETE|ALTER|INSERT)\b/im.test(source.replace(/^--.*$/gm, "")));
   return source.replace(/^BEGIN;\r?\n/m, "").replace(/^COMMIT;\s*$/m, "");
 }
-export async function verifyCommerceStructure(query) {
-  const tables = Object.keys(commerceTables);
+export async function verifyCommerceStructure(
+  query,
+  definitions = commerceTables,
+  updates = mutableColumns,
+  expectedForeignKeys = 16,
+) {
+  const tables = Object.keys(definitions);
   const rows = (
     await query(
       `SELECT c.relname AS name,pg_get_userbyid(c.relowner) AS owner,c.relrowsecurity AS rls,c.relforcerowsecurity AS forced,ARRAY(SELECT a.attname::text FROM pg_attribute a WHERE a.attrelid=c.oid AND a.attnum>0 AND NOT a.attisdropped ORDER BY a.attnum) AS columns FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='zuma' AND c.relkind='r' AND c.relname=ANY($1::text[]) ORDER BY c.relname`,
@@ -60,7 +65,7 @@ export async function verifyCommerceStructure(query) {
     assert.equal(row.owner, "postgres");
     assert.equal(row.rls, false);
     assert.equal(row.forced, false);
-    assert.deepEqual(row.columns, commerceTables[row.name].split(","));
+    assert.deepEqual(row.columns, definitions[row.name].split(","));
   }
   const invalid = (
     await query(
@@ -95,7 +100,7 @@ export async function verifyCommerceStructure(query) {
   for (const p of permissions) {
     assert.equal(p.read, true);
     assert.equal(p.insert, true);
-    assert.equal(p.update, (mutableColumns[p.table] ?? "").split(",").includes(p.column));
+    assert.equal(p.update, (updates[p.table] ?? "").split(",").includes(p.column));
   }
   for (const table of tables) {
     const perms = (
@@ -124,10 +129,22 @@ export async function verifyCommerceStructure(query) {
   ).rows[0];
   assert.equal(unexpectedGrants.count, 0);
   const foreignKeys = constraints.filter((c) => c.type === "f");
-  assert.equal(foreignKeys.length, 16);
+  if (definitions === commerceTables) {
+    const pricing = constraints.find(
+      (c) =>
+        c.name === "shop_order_lines" &&
+        c.definition.replace(/[\s()]/g, "").includes("total_cents=quantity*unit_cents"),
+    );
+    assert(pricing, "No se verificó la igualdad monetaria del contrato 5");
+    assert.equal(
+      pricing.definition.replace(/\s/g, ""),
+      "CHECK(((total_cents=(quantity*unit_cents))AND(total_cents<='999999999999'::bigint)))",
+    );
+  }
+  assert.equal(foreignKeys.length, expectedForeignKeys);
   assert(
     foreignKeys.every((c) =>
-      /REFERENCES (zuma\.)?[a-z_]+\([a-z_]+\) ON DELETE RESTRICT$/.test(c.definition),
+      /REFERENCES (zuma\.)?[a-z_]+\([a-z_, ]+\) ON DELETE RESTRICT$/.test(c.definition),
     ),
   );
   return {

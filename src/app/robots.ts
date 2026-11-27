@@ -1,8 +1,14 @@
 import type { MetadataRoute } from "next";
+import { publicShopOrigin, shopEnabled } from "../config/shop";
 export default function robots(): MetadataRoute.Robots {
   const published =
-    process.env.ZUMA_ENVIRONMENT === "production" && process.env.ZUMA_SEARCH_INDEXING === "true";
+    shopEnabled() &&
+    process.env.ZUMA_ENVIRONMENT === "production" &&
+    process.env.ZUMA_SEARCH_INDEXING === "true";
   return {
+    ...(published && publicShopOrigin()
+      ? { sitemap: new URL("/sitemap.xml", publicShopOrigin()).href }
+      : {}),
     rules: {
       userAgent: "*",
       ...(published

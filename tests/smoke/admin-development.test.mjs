@@ -16,6 +16,8 @@ const commerceRoutes = [
   "/admin/pedidos",
   "/admin/pedidos/10000000-0000-4000-8000-000000000001",
   "/admin/clientes",
+  "/admin/promociones",
+  "/admin/privacidad",
   "/admin/configuracion",
   "/admin/politicas",
   "/admin/politicas/10000000-0000-4000-8000-000000000001",
@@ -296,10 +298,16 @@ test("Next HTTP: operaciones comerciales fallan cerradas sin configuración ni c
   for (const route of [
     "/api/shop/checkout",
     "/api/shop/receipt",
+    "/api/shop/accept-revision",
+    "/api/shop/privacy-request",
     "/api/admin/commerce/order",
     "/api/admin/commerce/inventory",
     "/api/admin/commerce/payment-confirmation",
     "/api/admin/commerce/configuration",
+    "/api/admin/commerce/promotion",
+    "/api/admin/commerce/order-revision",
+    "/api/admin/commerce/revision-acceptance",
+    "/api/admin/commerce/privacy-resolution",
   ]) {
     const response = await http(base + route, {
       method: "POST",

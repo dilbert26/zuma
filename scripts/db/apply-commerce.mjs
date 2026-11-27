@@ -9,12 +9,18 @@ import { provisioningConnectionConfig } from "../../src/services/auth/provision-
 import {
   DEVELOPMENT_CREATION_SCHEMA_MARKER,
   DEVELOPMENT_COMMERCE_SCHEMA_MARKER,
+  DEVELOPMENT_CONTROLS_SCHEMA_MARKER,
 } from "../../src/config/development-schema.ts";
 import {
   commerceTables,
   verifyCommerceSource,
   verifyCommerceStructure,
 } from "./commerce-contract.mjs";
+import {
+  controlTables,
+  verifyControlsSource,
+  verifyControlsStructure,
+} from "./commercial-controls-contract.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const schemaQuery =
@@ -64,26 +70,26 @@ async function destination(client, config, expected) {
   assert.equal(row.version, "TLSv1.3");
   assert.equal(row.marker, expected);
 }
-async function snapshots(client, tables) {
+async function snapshots(client, tables, controls = false) {
   const output = {};
   for (const name of tables) {
     assert(/^[a-z_]+$/.test(name));
     output[name] = {
       data: (
         await client.query(
-          `SELECT count(*)::int AS count,encode(sha256(convert_to(coalesce(string_agg(row_to_json(t)::text,E'\n' ORDER BY row_to_json(t)::text),''),'UTF8')),'hex') AS fingerprint FROM zuma.${name} t`,
+          `SELECT count(*)::int AS count,encode(sha256(convert_to(coalesce(string_agg(${controls && ["shop_orders", "shop_order_lines"].includes(name) ? "(to_jsonb(t)-'current_revision_id'-'promotion_snapshot'-'discount_cents')::text" : "row_to_json(t)::text"},E'\n' ORDER BY ${controls && ["shop_orders", "shop_order_lines"].includes(name) ? "(to_jsonb(t)-'current_revision_id'-'promotion_snapshot'-'discount_cents')::text" : "row_to_json(t)::text"}),''),'UTF8')),'hex') AS fingerprint FROM zuma.${name} t`,
         )
       ).rows[0],
       columns: (
         await client.query(
-          "SELECT column_name,data_type,udt_name,is_nullable,column_default FROM information_schema.columns WHERE table_schema='zuma' AND table_name=$1 ORDER BY ordinal_position",
-          [name],
+          "SELECT column_name,data_type,udt_name,is_nullable,column_default FROM information_schema.columns WHERE table_schema='zuma' AND table_name=$1 AND (NOT $2 OR NOT (table_name='shop_orders' AND column_name='current_revision_id' OR table_name='shop_order_lines' AND column_name IN ('promotion_snapshot','discount_cents'))) ORDER BY ordinal_position",
+          [name, controls],
         )
       ).rows,
       constraints: (
         await client.query(
-          "SELECT conname,pg_get_constraintdef(oid) AS definition,convalidated FROM pg_constraint WHERE conrelid=$1::regclass ORDER BY conname",
-          ["zuma." + name],
+          "SELECT conname,pg_get_constraintdef(oid) AS definition,convalidated FROM pg_constraint WHERE conrelid=$1::regclass AND (NOT $2 OR conname NOT IN ('shop_orders_current_revision_fk','shop_order_lines_promotion_snapshot_check','shop_order_lines_check','shop_order_lines_pricing_check')) ORDER BY conname",
+          ["zuma." + name, controls],
         )
       ).rows,
       indexes: (
@@ -128,18 +134,35 @@ async function main() {
     commitConfirmed = false,
     rollbackConfirmed = false,
     phase = "configuration";
-  const apply = process.argv.slice(2).join(" ") === "--apply";
-  if (process.argv.length > 2 && !apply) {
+  const args = process.argv.slice(2),
+    controls = args.includes("--controls"),
+    apply = args.includes("--apply");
+  const expectedMarker = controls
+    ? DEVELOPMENT_COMMERCE_SCHEMA_MARKER
+    : DEVELOPMENT_CREATION_SCHEMA_MARKER;
+  const targetMarker = controls
+    ? DEVELOPMENT_CONTROLS_SCHEMA_MARKER
+    : DEVELOPMENT_COMMERCE_SCHEMA_MARKER;
+  const newTables = controls ? controlTables : commerceTables,
+    verify = controls ? verifyControlsStructure : verifyCommerceStructure;
+  if (
+    new Set(args).size !== args.length ||
+    args.some((a) => !["--apply", "--controls"].includes(a))
+  ) {
     console.log(JSON.stringify({ code: 2, phase, reason: "arguments_invalid" }));
     process.exitCode = 2;
     return;
   }
   try {
-    const source = await readDevelopmentFile(root, "src/db/migrations/0005_commerce.sql", 65536);
-    const body = verifyCommerceSource(source, DEVELOPMENT_COMMERCE_SCHEMA_MARKER);
-    for (const [name, hash] of Object.entries(
-      JSON.parse(DEVELOPMENT_CREATION_SCHEMA_MARKER).migrations,
-    )) {
+    const source = await readDevelopmentFile(
+      root,
+      "src/db/migrations/" + (controls ? "0006_commercial_controls.sql" : "0005_commerce.sql"),
+      65536,
+    );
+    const body = controls
+      ? verifyControlsSource(source, targetMarker)
+      : verifyCommerceSource(source, targetMarker);
+    for (const [name, hash] of Object.entries(JSON.parse(expectedMarker).migrations)) {
       assert.equal(
         createHash("sha256")
           .update(await readDevelopmentFile(root, "src/db/migrations/" + name, 65536))
@@ -151,15 +174,18 @@ async function main() {
     phase = "preflight";
     await client.query("BEGIN READ ONLY");
     begun = true;
-    await destination(client, config, DEVELOPMENT_CREATION_SCHEMA_MARKER);
+    await destination(client, config, expectedMarker);
     await verifyRuntime(client);
     const beforeTables = (
       await client.query(
         "SELECT tablename FROM pg_tables WHERE schemaname='zuma' ORDER BY tablename",
       )
     ).rows.map((r) => r.tablename);
-    assert.equal(beforeTables.length, 13);
-    assert(beforeTables.every((t) => !Object.hasOwn(commerceTables, t)));
+    assert.equal(beforeTables.length, controls ? 26 : 13);
+    assert(beforeTables.every((t) => !Object.hasOwn(newTables, t)));
+    if (controls) {
+      await verifyCommerceStructure(client.query.bind(client));
+    }
     await client.query("ROLLBACK");
     begun = false;
     await activity(client);
@@ -171,8 +197,8 @@ async function main() {
           code: 0,
           mode: "read_only",
           projectRef: "emdbwbiybqbotwdtlula",
-          contract: 4,
-          existingTables: 13,
+          contract: controls ? 5 : 4,
+          existingTables: beforeTables.length,
           sourceVerified: true,
           tlsBoth: "TLSv1.3",
           runtimePrivilegesVerified: true,
@@ -182,38 +208,60 @@ async function main() {
       return;
     }
     phase = "transaction";
-    await destination(client, config, DEVELOPMENT_CREATION_SCHEMA_MARKER);
+    await destination(client, config, expectedMarker);
     await client.query("BEGIN");
     begun = true;
     assert.equal(
-      (await client.query("SELECT pg_try_advisory_xact_lock(928431,5) AS locked")).rows[0].locked,
+      (
+        await client.query("SELECT pg_try_advisory_xact_lock(928431,$1) AS locked", [
+          controls ? 6 : 5,
+        ])
+      ).rows[0].locked,
       true,
     );
-    await destination(client, config, DEVELOPMENT_CREATION_SCHEMA_MARKER);
+    await destination(client, config, expectedMarker);
     await client.query(
       "LOCK TABLE " + beforeTables.map((t) => "zuma." + t).join(",") + " IN SHARE MODE",
     );
-    const before = await snapshots(client, beforeTables);
+    const before = await snapshots(client, beforeTables, controls);
     await client.query(body);
     phase = "structure";
-    const verified = await verifyCommerceStructure(client.query.bind(client));
+    const verified = await verify(client.query.bind(client));
     await verifyRuntime(client);
-    assert.deepEqual(await snapshots(client, beforeTables), before);
-    for (const table of Object.keys(commerceTables)) {
+    assert.deepEqual(await snapshots(client, beforeTables, controls), before);
+    if (controls) {
+      assert.equal(
+        (
+          await client.query(
+            "SELECT count(*)::int AS count FROM zuma.shop_orders WHERE current_revision_id IS NOT NULL",
+          )
+        ).rows[0].count,
+        0,
+      );
+      assert.equal(
+        (
+          await client.query(
+            "SELECT count(*)::int AS count FROM zuma.shop_order_lines WHERE promotion_snapshot IS NOT NULL OR discount_cents<>0",
+          )
+        ).rows[0].count,
+        0,
+      );
+    }
+    for (const table of Object.keys(newTables)) {
       assert.equal(
         (await client.query(`SELECT count(*)::int AS count FROM zuma.${table}`)).rows[0].count,
         0,
       );
     }
     phase = "marker";
-    await destination(client, config, DEVELOPMENT_CREATION_SCHEMA_MARKER);
+    await destination(client, config, expectedMarker);
     const comment = (
       await client.query("SELECT format('COMMENT ON SCHEMA zuma IS %L',$1::text) AS sql", [
-        DEVELOPMENT_COMMERCE_SCHEMA_MARKER,
+        targetMarker,
       ])
     ).rows[0].sql;
     await client.query(comment);
-    await destination(client, config, DEVELOPMENT_COMMERCE_SCHEMA_MARKER);
+    await destination(client, config, targetMarker);
     phase = "commit";
     commitAttempted = true;
     assert.equal((await client.query("COMMIT")).command, "COMMIT");
@@ -225,10 +273,10 @@ async function main() {
     ({ client, config } = await connect());
     await client.query("BEGIN READ ONLY");
     begun = true;
-    await destination(client, config, DEVELOPMENT_COMMERCE_SCHEMA_MARKER);
-    await verifyCommerceStructure(client.query.bind(client));
+    await destination(client, config, targetMarker);
+    await verify(client.query.bind(client));
     await verifyRuntime(client);
-    assert.deepEqual(await snapshots(client, beforeTables), before);
+    assert.deepEqual(await snapshots(client, beforeTables, controls), before);
     await client.query("ROLLBACK");
     begun = false;
     await client.end();
@@ -239,7 +287,7 @@ async function main() {
         projectRef: "emdbwbiybqbotwdtlula",
         commitAttempted,
         commitConfirmed,
-        contract: 5,
+        contract: controls ? 6 : 5,
         verified,
         previousDataAndStructuresIntact: true,
         newTablesEmpty: true,

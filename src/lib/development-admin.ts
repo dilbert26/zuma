@@ -13,6 +13,7 @@ import {
   DEVELOPMENT_PHOTO_SCHEMA_MARKER,
   DEVELOPMENT_CREATION_SCHEMA_MARKER,
   DEVELOPMENT_COMMERCE_SCHEMA_MARKER,
+  DEVELOPMENT_CONTROLS_SCHEMA_MARKER,
 } from "../config/development-schema.ts";
 import { CatalogRepository } from "../repositories/catalog.ts";
 import { readAdministratorBinding } from "../repositories/administration.ts";
@@ -47,7 +48,12 @@ const state = globalThis as typeof globalThis & { zumaDevelopmentRuntime?: Promi
 
 /** Se ejecuta antes de cada operación, nunca durante la compilación ni en Vercel. */
 export async function getDevelopmentAdmin(): Promise<
-  Runtime & { photosEnabled: boolean; creationEnabled: boolean; commerceEnabled: boolean }
+  Runtime & {
+    photosEnabled: boolean;
+    creationEnabled: boolean;
+    commerceEnabled: boolean;
+    controlsEnabled: boolean;
+  }
 > {
   if (!developmentAdminEnabled()) {
     throw new DevelopmentConfigurationError();
@@ -75,6 +81,7 @@ export async function getDevelopmentAdmin(): Promise<
   let photosEnabled = false;
   let creationEnabled = false;
   let commerceEnabled = false;
+  let controlsEnabled = false;
   await withClient(runtime.pool, async (client) => {
     const result = await client.query(`SELECT current_database() AS database,current_user AS role,
       current_schema() AS schema,r.rolsuper AS superuser,r.rolcreatedb AS "createDatabase",
@@ -93,6 +100,7 @@ export async function getDevelopmentAdmin(): Promise<
         DEVELOPMENT_PHOTO_SCHEMA_MARKER,
         DEVELOPMENT_CREATION_SCHEMA_MARKER,
         DEVELOPMENT_COMMERCE_SCHEMA_MARKER,
+        DEVELOPMENT_CONTROLS_SCHEMA_MARKER,
       ].includes(row.marker) ||
       row.owner !== "postgres" ||
       row.ssl !== true ||
@@ -112,7 +120,8 @@ export async function getDevelopmentAdmin(): Promise<
       },
       stream,
     );
-    commerceEnabled = row.marker === DEVELOPMENT_COMMERCE_SCHEMA_MARKER;
+    controlsEnabled = row.marker === DEVELOPMENT_CONTROLS_SCHEMA_MARKER;
+    commerceEnabled = row.marker === DEVELOPMENT_COMMERCE_SCHEMA_MARKER || controlsEnabled;
     creationEnabled = row.marker === DEVELOPMENT_CREATION_SCHEMA_MARKER || commerceEnabled;
     photosEnabled = row.marker === DEVELOPMENT_PHOTO_SCHEMA_MARKER || creationEnabled;
   });
@@ -121,6 +130,7 @@ export async function getDevelopmentAdmin(): Promise<
     photosEnabled,
     creationEnabled,
     commerceEnabled,
+    controlsEnabled,
     catalog: new CatalogRepository(runtime.pool, undefined, photosEnabled),
   };
 }

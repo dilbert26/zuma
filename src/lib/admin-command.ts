@@ -4,6 +4,7 @@ import {
   orderActionSchema,
   paymentConfirmationSchema,
 } from "../schemas/commerce.ts";
+import { revisionSchema, revisionAcceptanceSchema } from "../schemas/order-revisions.ts";
 const pendingSchema = z.strictObject({
   operationId: z.uuid(),
   fingerprint: z.string().regex(/^[a-f0-9]{64}$/),
@@ -35,7 +36,7 @@ export async function adminPost(action: string, value: unknown) {
 }
 /** Solo UUID y huella en sessionStorage: no notas, importes privados, datos personales o credenciales. */
 export async function financialCommand(
-  action: "inventory" | "order" | "payment-confirmation",
+  action: "inventory" | "order" | "payment-confirmation" | "order-revision" | "revision-acceptance",
   targetId: string,
   value: Record<string, unknown>,
 ) {
@@ -47,6 +48,8 @@ export async function financialCommand(
     inventory: inventoryAdjustmentSchema,
     order: orderActionSchema,
     "payment-confirmation": paymentConfirmationSchema,
+    "order-revision": revisionSchema,
+    "revision-acceptance": revisionAcceptanceSchema,
   }[action];
   const input = schema.parse({ ...value, operationId }),
     digest = await fingerprint(input);

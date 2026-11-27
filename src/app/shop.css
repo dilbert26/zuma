@@ -2,6 +2,15 @@
   padding-top: 64px;
   padding-bottom: 64px;
 }
+.shop-filters .shop-filter-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.shop-filter-check input {
+  width: 18px;
+  height: 18px;
+}
 .shop-product-gallery {
   min-width: 0;
 }

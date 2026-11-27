@@ -4,7 +4,7 @@ import { isIP } from "node:net";
 import { z } from "zod";
 import type { PoolConfig } from "pg";
 import { DEVELOPMENT_PROJECT_REF, DevelopmentConfigurationError } from "./development-database.ts";
-import { DEVELOPMENT_COMMERCE_SCHEMA_MARKER } from "./development-schema.ts";
+import { DEVELOPMENT_CONTROLS_SCHEMA_MARKER } from "./development-schema.ts";
 import { developmentAuthenticationSchema } from "../schemas/auth.ts";
 
 const originalProjectHash = "d2117ed701104924fa1d45a297c6e9e0494919c1a121cdddc345d9f132b9f0f2";
@@ -95,7 +95,7 @@ export function loadProductionRuntimeConfiguration(
       connectionTimeoutMillis: 10000,
     };
     const marker = JSON.stringify({
-      ...JSON.parse(DEVELOPMENT_COMMERCE_SCHEMA_MARKER),
+      ...JSON.parse(DEVELOPMENT_CONTROLS_SCHEMA_MARKER),
       purpose: "zuma-production",
       projectRef: reference,
     });

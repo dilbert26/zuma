@@ -2,6 +2,7 @@ import { commerceRuntime } from "../../../../../lib/shop";
 import { assertSameOrigin, readAdminJson, safeJson } from "../../../../../services/auth/http";
 import { requireFreshAdministrator } from "../../../../../services/auth/authorization";
 import { commerceResponse } from "../../../../../services/commerce/http";
+import { PromotionRepository } from "../../../../../repositories/promotions";
 export async function POST(request: Request, { params }: { params: Promise<{ action: string }> }) {
   try {
     const runtime = await commerceRuntime();
@@ -13,7 +14,17 @@ export async function POST(request: Request, { params }: { params: Promise<{ act
     if (action === "operation-status") {
       return safeJson(await runtime.commerce.operationStatus(access, value));
     }
-    if (action === "inventory") {
+    if (action === "promotion" && runtime.controlsEnabled) {
+      await new PromotionRepository(runtime.pool).save(access, value);
+    } else if (action === "order-revision") {
+      return safeJson(await runtime.commerce.reviseOrder(access, value));
+    } else if (action === "revision-acceptance") {
+      await runtime.commerce.acceptRevision(access, value);
+    } else if (action === "privacy-resolution") {
+      await runtime.commerce.resolvePrivacy(access, value);
+    } else if (action === "privacy-recording") {
+      await runtime.commerce.recordAdministrativePrivacy(access, value);
+    } else if (action === "inventory") {
       await runtime.commerce.adjustInventory(access, value);
     } else if (action === "order") {
       await runtime.commerce.orderAction(access, value);

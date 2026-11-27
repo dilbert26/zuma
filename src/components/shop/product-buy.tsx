@@ -25,12 +25,26 @@ export function ProductBuy({ product }: { product: ShopProduct }) {
         >
           {product.variants.map((v) => (
             <option key={v.id} value={v.id}>
-              {v.label} · Bs {formatBolivianos(BigInt(v.regularPriceCents))}
+              {v.label} · Bs {formatBolivianos(BigInt(v.sellingPriceCents ?? v.regularPriceCents))}
             </option>
           ))}
         </select>
       </label>
-      <p className="shop-price">Bs {formatBolivianos(BigInt(variant.regularPriceCents))}</p>
+      {variant.promotionName && (
+        <p className="shop-muted">
+          <del>Bs {formatBolivianos(BigInt(variant.regularPriceCents))}</del> ·{" "}
+          {variant.promotionName}
+        </p>
+      )}
+      <p className="shop-price">
+        Bs {formatBolivianos(BigInt(variant.sellingPriceCents ?? variant.regularPriceCents))}
+      </p>
+      {variant.promotionName && (
+        <p className="shop-muted">
+          Oferta sujeta a vigencia y cupo al confirmar. El precio final de la cantidad elegida se
+          valida en el carrito.
+        </p>
+      )}
       <p>
         {variant.availabilityMode === "on_request"
           ? "Disponible por encargo · plazo por coordinar"

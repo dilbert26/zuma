@@ -6,6 +6,17 @@ import { withClient, withTransaction, RepositoryError, type CatalogPool } from "
 import { lockAdministrativeAuthorization } from "./administration.ts";
 import { requireFreshAdministrator } from "../services/auth/authorization.ts";
 import type { AdministrationAccess, AdministratorPrincipal } from "../types/administration.ts";
+import { loadCampaigns, consumePromotions, releasePromotions } from "./promotions.ts";
+import { applyPromotions } from "../services/pricing/promotions.ts";
+import { promotionSnapshotSchema } from "../schemas/promotions.ts";
+import {
+  revisionSchema,
+  revisionAcceptanceSchema,
+  customerRevisionSchema,
+  privacyRequestSchema,
+  privacyResolutionSchema,
+  administrativePrivacySchema,
+} from "../schemas/order-revisions.ts";
 import {
   cartSchema,
   checkoutSchema,
@@ -22,6 +33,7 @@ import {
   type QuotedLine,
   type DeliveryMethod,
   type PaymentMethod,
+  quotedLineSchema,
 } from "../schemas/commerce.ts";
 
 export class CommerceError extends RepositoryError {
@@ -68,6 +80,7 @@ export interface AdministrativeOrder extends OrderRow {
   payments: OrderPayment[];
   events: OrderEvent[];
   paidCents: string;
+  revision?: { id: string; acceptedAt: Date | null; agreement: string } | null;
 }
 export interface InventoryRow {
   id: string;
@@ -109,8 +122,56 @@ const lock = async (c: PoolClient, id: string) => {
 
 export class CommerceRepository {
   private readonly pool: CatalogPool;
-  constructor(pool: CatalogPool) {
+  private readonly extended: boolean;
+  constructor(pool: CatalogPool, extended = false) {
     this.pool = pool;
+    this.extended = extended;
+  }
+  private async pricedLines<
+    T extends { variantId: string; unitCents: string; quantity: number; totalCents: string },
+  >(c: PoolClient, lines: T[], locking = false, consuming = false) {
+    if (!this.extended) {
+      return lines;
+    }
+    const ids = lines.map((l) => l.variantId),
+      campaigns = await loadCampaigns(c, ids, locking ? (consuming ? "update" : "share") : false);
+    const rows = (
+      await c.query<{ id: string; product_id: string }>(
+        "SELECT id,product_id FROM zuma.product_variants WHERE id=ANY($1::uuid[])",
+        [ids],
+      )
+    ).rows;
+    return applyPromotions(
+      lines,
+      new Map(rows.map((r) => [r.id, r.product_id])),
+      campaigns.rows,
+      campaigns.now,
+    );
+  }
+  private async decorateProducts(c: PoolClient, products: z.infer<typeof shopProductSchema>[]) {
+    if (!this.extended || !products.length) {
+      return products;
+    }
+    const campaigns = await loadCampaigns(
+      c,
+      products.flatMap((p) => p.variants.map((v) => v.id)),
+    );
+    return products.map((p) => ({
+      ...p,
+      variants: p.variants.map((v) => {
+        const priced = applyPromotions(
+          [{ variantId: v.id, quantity: 1, unitCents: v.regularPriceCents }],
+          new Map([[v.id, p.id]]),
+          campaigns.rows,
+          campaigns.now,
+        )[0];
+        return {
+          ...v,
+          sellingPriceCents: priced.totalCents,
+          promotionName: priced.promotion?.name ?? "",
+        };
+      }),
+    }));
   }
   private admin<T>(
     access: AdministrationAccess,
@@ -183,8 +244,16 @@ export class CommerceRepository {
         sort: z.enum(["relevance", "price_asc", "price_desc", "newest"]).default("relevance"),
         page: z.coerce.number().int().min(1).max(10000).default(1),
         featured: z.boolean().default(false),
+        offers: z.boolean().default(false),
+        availableOnly: z.boolean().default(false),
       })
       .parse(value);
+    const minimumPrice = this.extended
+      ? `(SELECT min(LEAST(vv.regular_price_cents,COALESCE((SELECT min(CASE cp.kind WHEN 'special' THEN cp.value ELSE vv.regular_price_cents-(vv.regular_price_cents*cp.value/100) END) FROM zuma.promotions cp WHERE cp.is_active AND cp.starts_at<=now() AND cp.ends_at>now() AND cp.units_consumed<cp.unit_limit AND EXISTS(SELECT 1 FROM zuma.promotion_targets ct WHERE ct.promotion_id=cp.id AND ct.is_active AND (ct.variant_id=vv.id OR ct.product_id=p.id))),vv.regular_price_cents))) FROM zuma.product_variants vv WHERE vv.product_id=p.id AND vv.is_active)`
+      : `(SELECT min(regular_price_cents)FROM zuma.product_variants WHERE product_id=p.id AND is_active)`;
+    const hasOffer = this.extended
+      ? `EXISTS(SELECT 1 FROM zuma.product_variants ov JOIN zuma.promotion_targets ot ON (ot.variant_id=ov.id OR ot.product_id=p.id) JOIN zuma.promotions op ON op.id=ot.promotion_id WHERE ov.product_id=p.id AND ov.is_active AND ot.is_active AND op.is_active AND op.starts_at<=now() AND op.ends_at>now() AND op.units_consumed<op.unit_limit AND (CASE op.kind WHEN 'special' THEN op.value ELSE ov.regular_price_cents-(ov.regular_price_cents*op.value/100) END)<ov.regular_price_cents)`
+      : "false";
     return withClient(this.pool, async (c) => {
       const result = await c.query(
         `SELECT jsonb_build_object('id',p.id,'name',p.name,'slug',p.slug,'description',p.description,'isFeatured',p.is_featured,'brand',CASE WHEN b.id IS NULL THEN NULL ELSE jsonb_build_object('id',b.id,'name',b.name,'slug',b.slug) END,'category',jsonb_build_object('id',cat.id,'name',cat.name,'slug',cat.slug),'primaryImage',jsonb_build_object('url',p.primary_image_url,'alt',p.primary_image_alt),'variants',(SELECT jsonb_agg(jsonb_build_object('id',v.id,'sku',v.sku,'label',v.label,'regularPriceCents',v.regular_price_cents::text,'availabilityMode',v.availability_mode,'available',CASE WHEN v.availability_mode='stock' THEN COALESCE(i.physical-i.reserved,0) ELSE NULL END) ORDER BY v.regular_price_cents,v.sku) FROM zuma.product_variants v LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.product_id=p.id AND v.is_active)) AS product,count(*) OVER()::int AS total
@@ -193,9 +262,11 @@ export class CommerceRepository {
  AND EXISTS(SELECT 1 FROM zuma.product_variants v WHERE v.product_id=p.id AND v.is_active)
  AND ($1='' OR strpos(lower(p.name),lower($1))>0 OR strpos(lower(coalesce(b.name,'')),lower($1))>0 OR EXISTS(SELECT 1 FROM zuma.product_variants v WHERE v.product_id=p.id AND strpos(lower(v.sku),lower($1))>0))
  AND ($2='' OR cat.slug=$2) AND ($3='' OR b.slug=$3) AND (NOT $4 OR p.is_featured)
+ AND (NOT $7 OR ${hasOffer})
+ AND (NOT $8 OR EXISTS(SELECT 1 FROM zuma.product_variants av LEFT JOIN zuma.inventory_balances bi ON bi.variant_id=av.id WHERE av.product_id=p.id AND av.is_active AND (av.availability_mode='on_request' OR coalesce(bi.physical-bi.reserved,0)>0)))
  ORDER BY CASE WHEN $5='relevance' THEN p.is_featured::int END DESC,
- CASE WHEN $5='price_asc' THEN(SELECT min(regular_price_cents)FROM zuma.product_variants WHERE product_id=p.id AND is_active)END ASC,
- CASE WHEN $5='price_desc' THEN(SELECT min(regular_price_cents)FROM zuma.product_variants WHERE product_id=p.id AND is_active)END DESC,
+ CASE WHEN $5='price_asc' THEN ${minimumPrice} END ASC,
+ CASE WHEN $5='price_desc' THEN ${minimumPrice} END DESC,
  CASE WHEN $5='newest' THEN p.created_at END DESC,p.name,p.id LIMIT 24 OFFSET $6`,
         [
           input.search,
@@ -204,6 +275,8 @@ export class CommerceRepository {
           input.featured,
           input.sort,
           (input.page - 1) * 24,
+          input.offers,
+          input.availableOnly,
         ],
       );
       const [categories, brands] = await Promise.all([
@@ -211,7 +284,10 @@ export class CommerceRepository {
         c.query("SELECT id,name,slug FROM zuma.brands WHERE is_active ORDER BY name"),
       ]);
       return {
-        products: result.rows.map((r) => shopProductSchema.parse(r.product)),
+        products: await this.decorateProducts(
+          c,
+          result.rows.map((r) => shopProductSchema.parse(r.product)),
+        ),
         total: result.rows[0]?.total ?? 0,
         page: input.page,
         categories: categories.rows,
@@ -242,7 +318,9 @@ export class CommerceRepository {
           [id],
         )
       ).rows[0];
-      return r && r.variants?.length ? shopProductSchema.parse(r) : null;
+      return r && r.variants?.length
+        ? (await this.decorateProducts(c, [shopProductSchema.parse(r)]))[0]
+        : null;
     });
   }
   async gallery(productId: string) {
@@ -257,6 +335,19 @@ export class CommerceRepository {
         ).rows,
     );
   }
+  async sitemapProducts() {
+    return withClient(this.pool, async (c) => {
+      const rows = (
+        await c.query<{ slug: string }>(
+          "SELECT p.slug FROM zuma.products p JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id WHERE p.status='published' AND p.primary_image_url IS NOT NULL AND cat.is_active AND (b.id IS NULL OR b.is_active) AND EXISTS(SELECT 1 FROM zuma.product_variants v WHERE v.product_id=p.id AND v.is_active) ORDER BY p.slug LIMIT 49991",
+        )
+      ).rows;
+      if (rows.length > 49990) {
+        throw new CommerceError("limit");
+      }
+      return rows;
+    });
+  }
   async quote(value: unknown) {
     const input = quoteRequestSchema.parse(value);
     return withClient(this.pool, (c) => this.quoteOn(c, input, false));
@@ -270,6 +361,18 @@ export class CommerceRepository {
           [input.map((l) => l.variantId)],
         )
       ).rows;
+      const priced = await this.pricedLines(
+        c,
+        rows.map((r) => ({
+          variantId: r.id as string,
+          unitCents: r.price as string,
+          quantity: input.find((l) => l.variantId === r.id)!.quantity,
+          totalCents: (
+            BigInt(r.price) * BigInt(input.find((l) => l.variantId === r.id)!.quantity)
+          ).toString(),
+          discountCents: "0",
+        })),
+      );
       return input.map((line) => {
         const row = rows.find((r) => r.id === line.variantId);
         return row
@@ -277,7 +380,10 @@ export class CommerceRepository {
               ...line,
               name: row.name as string,
               label: row.label as string,
-              priceCents: row.price as string,
+              priceCents:
+                priced.find((p) => p.variantId === row.id)?.unitCents ?? (row.price as string),
+              totalCents: priced.find((p) => p.variantId === row.id)?.totalCents ?? null,
+              discountCents: priced.find((p) => p.variantId === row.id)?.discountCents ?? "0",
               available: row.mode === "stock" ? (row.available as number) : null,
               canBuy: row.mode !== "stock" || row.available >= line.quantity,
               slug: row.slug as string,
@@ -303,6 +409,7 @@ export class CommerceRepository {
     input: z.infer<typeof quoteRequestSchema>,
     locking: boolean,
     enabledRequired = true,
+    consuming = false,
   ): Promise<ShopQuote> {
     const config = await this.configurationOn(c, locking);
     if (enabledRequired && !config.checkoutEnabled) {
@@ -343,7 +450,7 @@ export class CommerceRepository {
     if (rows.length !== input.lines.length) {
       throw new CommerceError("unavailable");
     }
-    const lines: QuotedLine[] = input.lines
+    const baseLines: QuotedLine[] = input.lines
       .map((line) => {
         const row = rows.find((r) => r.id === line.variantId)!;
         if (row.mode === "stock" && row.available < line.quantity) {
@@ -365,6 +472,7 @@ export class CommerceRepository {
         };
       })
       .sort((a, b) => a.variantId.localeCompare(b.variantId));
+    const lines = await this.pricedLines(c, baseLines, locking, consuming);
     const subtotal = lines.reduce((n, l) => n + BigInt(l.totalCents), BigInt(0)),
       total = subtotal + BigInt(delivery.feeCents);
     if (total > maximum) {
@@ -434,7 +542,7 @@ export class CommerceRepository {
       );
       for (const line of quote.lines) {
         await c.query(
-          "INSERT INTO zuma.shop_order_lines(id,order_id,variant_id,product_name,variant_label,sku,availability_mode,quantity,unit_cents,total_cents) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)",
+          `INSERT INTO zuma.shop_order_lines(id,order_id,variant_id,product_name,variant_label,sku,availability_mode,quantity,unit_cents,total_cents${this.extended ? ",promotion_snapshot,discount_cents" : ""}) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10${this.extended ? ",$11::jsonb,$12" : ""})`,
           [
             randomUUID(),
             id,
@@ -446,7 +554,16 @@ export class CommerceRepository {
             line.quantity,
             line.unitCents,
             line.totalCents,
+            ...(this.extended
+              ? [line.promotion ? JSON.stringify(line.promotion) : null, line.discountCents ?? "0"]
+              : []),
           ],
+        );
+      }
+      if (this.extended) {
+        await c.query(
+          "INSERT INTO zuma.consent_events(id,operation_id,order_id,granted,source) VALUES($1,$2,$3,$4,'checkout')",
+          [randomUUID(), input.operationId, id, input.promotionalConsent],
         );
       }
       await c.query(
@@ -495,6 +612,32 @@ export class CommerceRepository {
       )
     ).rows;
     const config = await this.configurationOn(c);
+    if (this.extended) {
+      const current = await this.orderOn(c, id);
+      return {
+        id: current.id,
+        number: current.number,
+        status: current.status,
+        totalCents: current.totalCents,
+        deliveryCents: current.deliveryCents,
+        createdAt: new Date(current.createdAt).toISOString(),
+        payment: current.payment,
+        delivery: current.delivery,
+        lines: current.lines.map((l) => ({
+          variantId: l.variantId,
+          productName: l.productName,
+          label: l.label,
+          quantity: l.quantity,
+          unitCents: l.unitCents,
+          totalCents: l.totalCents,
+          discountCents: l.discountCents ?? "0",
+        })),
+        whatsapp: config.whatsapp,
+        revision: current.revision
+          ? { id: current.revision.id, accepted: !!current.revision.acceptedAt }
+          : null,
+      };
+    }
     return {
       ...order,
       createdAt: new Date(order.createdAt).toISOString(),
@@ -658,7 +801,7 @@ export class CommerceRepository {
       async (c) =>
         (
           await c.query<OrderListRow>(
-            `SELECT o.id,o.number,o.customer_name AS name,o.status,o.total_cents::text AS "totalCents",o.created_at AS "createdAt",o.reviewed_at AS "reviewedAt",coalesce((SELECT sum(amount_cents)::text FROM zuma.manual_payments p WHERE p.order_id=o.id),'0') AS "paidCents" FROM zuma.shop_orders o WHERE $1='' OR strpos(lower(o.number),lower($1))>0 OR strpos(lower(o.customer_name),lower($1))>0 ORDER BY o.created_at DESC LIMIT 100 OFFSET $2`,
+            `SELECT o.id,o.number,o.customer_name AS name,o.status,${this.extended ? "(COALESCE((SELECT total_cents FROM zuma.order_revisions r WHERE r.id=o.current_revision_id),o.total_cents))" : "o.total_cents"}::text AS "totalCents",o.created_at AS "createdAt",o.reviewed_at AS "reviewedAt",coalesce((SELECT sum(amount_cents)::text FROM zuma.manual_payments p WHERE p.order_id=o.id),'0') AS "paidCents" FROM zuma.shop_orders o WHERE $1='' OR strpos(lower(o.number),lower($1))>0 OR strpos(lower(o.customer_name),lower($1))>0 ORDER BY o.created_at DESC LIMIT 100 OFFSET $2`,
             [z.string().max(100).parse(search), (page - 1) * 100],
           )
         ).rows,
@@ -678,8 +821,9 @@ export class CommerceRepository {
             city: string;
             count: number;
             createdAt: Date;
+            promotionalConsent: boolean;
           }>(
-            `SELECT id,customer_name AS name,phone,email,city,count,created_at AS "createdAt" FROM (SELECT id,customer_name,phone,email,city,created_at,count(*) OVER(PARTITION BY phone)::int AS count,row_number() OVER(PARTITION BY phone ORDER BY created_at DESC,id) AS position FROM zuma.shop_orders) latest WHERE position=1 ORDER BY created_at DESC,id LIMIT 100 OFFSET $1`,
+            `SELECT id,customer_name AS name,phone,email,city,count,created_at AS "createdAt",${this.extended ? "COALESCE((SELECT e.granted FROM zuma.consent_events e JOIN zuma.shop_orders own ON own.id=e.order_id WHERE own.phone=latest.phone ORDER BY e.created_at DESC,e.id DESC LIMIT 1),latest.promotional_consent)" : "latest.promotional_consent"} AS "promotionalConsent" FROM (SELECT id,customer_name,phone,email,city,created_at,promotional_consent,count(*) OVER(PARTITION BY phone)::int AS count,row_number() OVER(PARTITION BY phone ORDER BY created_at DESC,id) AS position FROM zuma.shop_orders) latest WHERE position=1 ORDER BY created_at DESC,id LIMIT 100 OFFSET $1`,
             [(page - 1) * 100],
           )
         ).rows,
@@ -688,19 +832,30 @@ export class CommerceRepository {
   async operationStatus(access: AdministrationAccess, value: unknown) {
     const v = z
       .strictObject({
-        action: z.enum(["inventory", "order", "payment-confirmation"]),
+        action: z.enum([
+          "inventory",
+          "order",
+          "payment-confirmation",
+          "order-revision",
+          "revision-acceptance",
+        ]),
         operationId: z.uuid(),
         targetId: z.uuid(),
       })
       .parse(value);
+    if (!this.extended && ["order-revision", "revision-acceptance"].includes(v.action)) {
+      throw new CommerceError("unavailable");
+    }
     return this.admin(access, async (c, actor) => {
       await lock(c, v.operationId);
       const query =
         v.action === "inventory"
           ? "SELECT variant_id AS target,administrator_id AS actor FROM zuma.inventory_movements WHERE operation_id=$1"
-          : v.action === "order"
-            ? "SELECT order_id AS target,administrator_id AS actor FROM zuma.order_events WHERE operation_id=$1"
-            : "SELECT order_id AS target,administrator_id AS actor FROM zuma.manual_payments WHERE operation_id=$1";
+          : v.action === "order-revision"
+            ? "SELECT order_id AS target,administrator_id AS actor FROM zuma.order_revisions WHERE operation_id=$1"
+            : v.action === "order" || v.action === "revision-acceptance"
+              ? "SELECT order_id AS target,administrator_id AS actor FROM zuma.order_events WHERE operation_id=$1"
+              : "SELECT order_id AS target,administrator_id AS actor FROM zuma.manual_payments WHERE operation_id=$1";
       const rows = (await c.query(query, [v.operationId])).rows;
       if (rows.some((row) => row.target !== v.targetId || row.actor !== actor.administratorId)) {
         throw new CommerceError("conflict");
@@ -737,12 +892,33 @@ export class CommerceRepository {
     if (!row) {
       throw new CommerceError("missing");
     }
-    const lines = (
+    let lines = (
       await c.query<QuotedLine>(
-        `SELECT variant_id AS "variantId",product_name AS "productName",variant_label AS label,sku,availability_mode AS "availabilityMode",quantity,unit_cents::text AS "unitCents",total_cents::text AS "totalCents" FROM zuma.shop_order_lines WHERE order_id=$1 ORDER BY variant_id`,
+        `SELECT variant_id AS "variantId",product_name AS "productName",variant_label AS label,sku,availability_mode AS "availabilityMode",quantity,unit_cents::text AS "unitCents",total_cents::text AS "totalCents"${this.extended ? ',promotion_snapshot AS promotion,discount_cents::text AS "discountCents"' : ""} FROM zuma.shop_order_lines WHERE order_id=$1 ORDER BY variant_id`,
         [id],
       )
     ).rows;
+    let revision: AdministrativeOrder["revision"] = null;
+    if (this.extended) {
+      const current = (
+        await c.query(
+          `SELECT r.id,r.lines,r.total_cents::text AS "totalCents",r.delivery_cents::text AS "deliveryCents",r.delivery_method_id AS "deliveryId",r.payment_method_id AS "paymentId",r.delivery_snapshot AS delivery,r.payment_snapshot AS payment,r.accepted_at AS "acceptedAt",r.agreement FROM zuma.order_revisions r JOIN zuma.shop_orders o ON o.current_revision_id=r.id AND o.id=r.order_id WHERE o.id=$1`,
+          [id],
+        )
+      ).rows[0];
+      if (current) {
+        lines = z.array(quotedLineSchema).min(1).max(50).parse(current.lines);
+        Object.assign(row, {
+          totalCents: current.totalCents,
+          deliveryCents: current.deliveryCents,
+          deliveryId: current.deliveryId,
+          paymentId: current.paymentId,
+          delivery: deliveryMethodSchema.parse(current.delivery),
+          payment: paymentMethodSchema.parse(current.payment),
+        });
+        revision = { id: current.id, acceptedAt: current.acceptedAt, agreement: current.agreement };
+      }
+    }
     const events = (
       await c.query<OrderEvent>(
         'SELECT kind,note,created_at AS "createdAt" FROM zuma.order_events WHERE order_id=$1 ORDER BY created_at',
@@ -761,7 +937,274 @@ export class CommerceRepository {
       events,
       payments,
       paidCents: payments.reduce((n, p) => n + BigInt(p.amountCents), BigInt(0)).toString(),
+      ...(this.extended ? { revision } : {}),
     };
+  }
+  async reviseOrder(access: AdministrationAccess, value: unknown) {
+    if (!this.extended) {
+      throw new CommerceError("unavailable");
+    }
+    const v = revisionSchema.parse(value),
+      digest = sha(v);
+    return this.admin(access, async (c, actor) => {
+      await lock(c, v.operationId);
+      await c.query("SELECT id FROM zuma.shop_orders WHERE id=$1 FOR UPDATE", [v.orderId]);
+      const previous = (
+        await c.query(
+          "SELECT id,order_id,request_sha256 FROM zuma.order_revisions WHERE operation_id=$1",
+          [v.operationId],
+        )
+      ).rows[0];
+      if (previous) {
+        if (previous.order_id !== v.orderId || previous.request_sha256 !== digest) {
+          throw new CommerceError("conflict");
+        }
+        return { id: previous.id };
+      }
+      const order = await this.orderOn(c, v.orderId);
+      if (order.status !== "pending") {
+        throw new CommerceError("state");
+      }
+      const quote = await this.quoteOn(c, v, true, false);
+      if (BigInt(order.paidCents) > BigInt(quote.totalCents)) {
+        throw new CommerceError("state");
+      }
+      const id = randomUUID();
+      await c.query(
+        "INSERT INTO zuma.order_revisions(id,order_id,operation_id,request_sha256,lines,delivery_method_id,payment_method_id,delivery_snapshot,payment_snapshot,subtotal_cents,delivery_cents,total_cents,reason,administrator_id) VALUES($1,$2,$3,$4,$5::jsonb,$6,$7,$8::jsonb,$9::jsonb,$10,$11,$12,$13,$14)",
+        [
+          id,
+          v.orderId,
+          v.operationId,
+          digest,
+          JSON.stringify(quote.lines),
+          v.deliveryId,
+          v.paymentId,
+          JSON.stringify(quote.delivery),
+          JSON.stringify(quote.payment),
+          quote.subtotalCents,
+          quote.deliveryCents,
+          quote.totalCents,
+          v.reason,
+          actor.administratorId,
+        ],
+      );
+      await c.query(
+        "UPDATE zuma.shop_orders SET current_revision_id=$2,updated_at=now() WHERE id=$1",
+        [v.orderId, id],
+      );
+      await c.query(
+        "INSERT INTO zuma.order_events(id,order_id,operation_id,request_sha256,kind,note,administrator_id) VALUES($1,$2,$3,$4,'note','Nueva revisión pendiente de aceptación',$5)",
+        [randomUUID(), v.orderId, v.operationId, digest, actor.administratorId],
+      );
+      return { id };
+    });
+  }
+  async acceptRevision(access: AdministrationAccess, value: unknown) {
+    if (!this.extended) {
+      throw new CommerceError("unavailable");
+    }
+    const v = revisionAcceptanceSchema.parse(value);
+    return this.admin(access, async (c, actor) => {
+      await lock(c, v.operationId);
+      await c.query("SELECT id FROM zuma.shop_orders WHERE id=$1 FOR UPDATE", [v.orderId]);
+      const previous = (
+        await c.query("SELECT request_sha256 FROM zuma.order_events WHERE operation_id=$1", [
+          v.operationId,
+        ])
+      ).rows[0];
+      if (previous) {
+        if (previous.request_sha256 !== sha(v)) {
+          throw new CommerceError("conflict");
+        }
+        return;
+      }
+      const order = await this.orderOn(c, v.orderId);
+      if (order.status !== "pending" || order.revision?.id !== v.revisionId) {
+        throw new CommerceError("state");
+      }
+      if (!order.revision.acceptedAt) {
+        await c.query(
+          "UPDATE zuma.order_revisions SET accepted_at=now(),accepted_by='administrator',agreement=$2 WHERE id=$1",
+          [v.revisionId, v.agreement],
+        );
+        await c.query(
+          "INSERT INTO zuma.order_events(id,order_id,operation_id,request_sha256,kind,note,administrator_id) VALUES($1,$2,$3,$4,'note','Aceptación de revisión comunicada por el cliente',$5)",
+          [randomUUID(), v.orderId, v.operationId, sha(v), actor.administratorId],
+        );
+      }
+    });
+  }
+  async revisionHistory(orderId: string, page = 1) {
+    if (!this.extended) {
+      return [];
+    }
+    const id = z.uuid().parse(orderId);
+    z.number().int().min(1).max(10000).parse(page);
+    return withClient(
+      this.pool,
+      async (c) =>
+        (
+          await c.query(
+            'SELECT id,reason,total_cents::text AS total,accepted_at AS "acceptedAt",accepted_by AS "acceptedBy",agreement,created_at AS "createdAt" FROM zuma.order_revisions WHERE order_id=$1 ORDER BY created_at DESC,id LIMIT 20 OFFSET $2',
+            [id, (page - 1) * 20],
+          )
+        ).rows,
+    );
+  }
+  private async provedOrder(c: PoolClient, operationId: string, key: string) {
+    const row = (
+      await c.query(
+        "SELECT id,status,current_revision_id FROM zuma.shop_orders WHERE operation_id=$1 AND receipt_sha256=$2 FOR UPDATE",
+        [operationId, sha(key)],
+      )
+    ).rows[0];
+    if (!row) {
+      throw new CommerceError("missing");
+    }
+    return row;
+  }
+  async customerAcceptRevision(value: unknown) {
+    if (!this.extended) {
+      throw new CommerceError("unavailable");
+    }
+    const v = customerRevisionSchema.parse(value);
+    return withTransaction(this.pool, async (c) => {
+      const order = await this.provedOrder(c, v.operationId, v.receiptKey);
+      if (order.status !== "pending" || order.current_revision_id !== v.revisionId) {
+        throw new CommerceError("state");
+      }
+      const changed = await c.query(
+        "UPDATE zuma.order_revisions SET accepted_at=now(),accepted_by='customer',agreement='Importe revisado y aceptado desde la constancia' WHERE id=$1 AND accepted_at IS NULL",
+        [v.revisionId],
+      );
+      if (changed.rowCount) {
+        await c.query(
+          "INSERT INTO zuma.order_events(id,order_id,operation_id,kind,note) VALUES($1,$2,$3,'note','El cliente aceptó la revisión desde su constancia')",
+          [randomUUID(), order.id, randomUUID()],
+        );
+      }
+      return this.receiptOn(c, order.id, v.receiptKey);
+    });
+  }
+  async requestPrivacy(value: unknown) {
+    if (!this.extended) {
+      throw new CommerceError("unavailable");
+    }
+    const v = privacyRequestSchema.parse(value);
+    return withTransaction(this.pool, async (c) => {
+      await lock(c, v.requestOperationId);
+      const order = await this.provedOrder(c, v.operationId, v.receiptKey);
+      return this.recordPrivacyOn(c, order.id, v.requestOperationId, v.kind, v.request, "receipt");
+    });
+  }
+  private async recordPrivacyOn(
+    c: PoolClient,
+    orderId: string,
+    operationId: string,
+    kind: string,
+    request: string,
+    source: "receipt" | "administrator",
+  ) {
+    const prior = (
+      await c.query(
+        "SELECT order_id,kind,request FROM zuma.privacy_requests WHERE operation_id=$1",
+        [operationId],
+      )
+    ).rows[0];
+    if (prior) {
+      if (prior.order_id !== orderId || prior.kind !== kind || prior.request !== request) {
+        throw new CommerceError("conflict");
+      }
+      return false;
+    }
+    await c.query(
+      "INSERT INTO zuma.privacy_requests(id,operation_id,order_id,kind,request) VALUES($1,$2,$3,$4,$5)",
+      [randomUUID(), operationId, orderId, kind, request],
+    );
+    if (kind === "withdrawal") {
+      await c.query(
+        "INSERT INTO zuma.consent_events(id,operation_id,order_id,granted,source) VALUES($1,$2,$3,false,$4)",
+        [randomUUID(), operationId, orderId, source],
+      );
+    }
+    return true;
+  }
+  async recordAdministrativePrivacy(access: AdministrationAccess, value: unknown) {
+    if (!this.extended) {
+      throw new CommerceError("unavailable");
+    }
+    const v = administrativePrivacySchema.parse(value);
+    return this.admin(access, async (c, actor) => {
+      await lock(c, v.operationId);
+      const order = (
+        await c.query("SELECT id FROM zuma.shop_orders WHERE id=$1 FOR UPDATE", [v.orderId])
+      ).rows[0];
+      if (!order) {
+        throw new CommerceError("missing");
+      }
+      if (
+        await this.recordPrivacyOn(c, v.orderId, v.operationId, v.kind, v.request, "administrator")
+      ) {
+        await c.query(
+          "INSERT INTO zuma.order_events(id,order_id,operation_id,request_sha256,kind,note,administrator_id) VALUES($1,$2,$3,$4,'note','Solicitud de privacidad comunicada al administrador',$5)",
+          [randomUUID(), v.orderId, v.operationId, sha(v), actor.administratorId],
+        );
+      }
+    });
+  }
+  async privacyRequests(page = 1) {
+    if (!this.extended) {
+      return [];
+    }
+    z.number().int().min(1).max(10000).parse(page);
+    return withClient(
+      this.pool,
+      async (c) =>
+        (
+          await c.query(
+            'SELECT r.id,r.order_id AS "orderId",o.number,r.kind,r.request,r.resolution,r.resolved_at AS "resolvedAt",r.created_at AS "createdAt" FROM zuma.privacy_requests r JOIN zuma.shop_orders o ON o.id=r.order_id ORDER BY r.resolved_at NULLS FIRST,r.created_at DESC LIMIT 100 OFFSET $1',
+            [(page - 1) * 100],
+          )
+        ).rows,
+    );
+  }
+  async resolvePrivacy(access: AdministrationAccess, value: unknown) {
+    if (!this.extended) {
+      throw new CommerceError("unavailable");
+    }
+    const v = privacyResolutionSchema.parse(value);
+    return this.admin(access, async (c, actor) => {
+      await lock(c, v.operationId);
+      const previous = (
+        await c.query("SELECT request_sha256 FROM zuma.order_events WHERE operation_id=$1", [
+          v.operationId,
+        ])
+      ).rows[0];
+      if (previous) {
+        if (previous.request_sha256 !== sha(v)) {
+          throw new CommerceError("conflict");
+        }
+        return;
+      }
+      const request = (
+        await c.query(
+          "SELECT order_id,resolved_at FROM zuma.privacy_requests WHERE id=$1 FOR UPDATE",
+          [v.id],
+        )
+      ).rows[0];
+      if (!request || request.resolved_at) {
+        throw new CommerceError("state");
+      }
+      await c.query(
+        "UPDATE zuma.privacy_requests SET resolution=$2,resolved_at=now(),administrator_id=$3 WHERE id=$1",
+        [v.id, v.resolution, actor.administratorId],
+      );
+      await c.query(
+        "INSERT INTO zuma.order_events(id,order_id,operation_id,request_sha256,kind,note,administrator_id) VALUES($1,$2,$3,$4,'note','Solicitud de privacidad atendida',$5)",
+        [randomUUID(), request.order_id, v.operationId, sha(v), actor.administratorId],
+      );
+    });
   }
   async orderAction(access: AdministrationAccess, value: unknown) {
     const input = orderActionSchema.parse(value);
@@ -793,6 +1236,9 @@ export class CommerceRepository {
         if (order.status !== "pending") {
           throw new CommerceError("state");
         }
+        if (order.revision && !order.revision.acceptedAt) {
+          throw new CommerceError("changed");
+        }
         const quote = await this.quoteOn(
           c,
           {
@@ -804,17 +1250,26 @@ export class CommerceRepository {
           },
           true,
           false,
+          true,
         );
         if (
           quote.totalCents !== order.totalCents ||
           quote.lines.some((l) => {
             const old = order.lines.find((r) => r.variantId === l.variantId);
             return (
-              !old || old.unitCents !== l.unitCents || old.availabilityMode !== l.availabilityMode
+              !old ||
+              old.unitCents !== l.unitCents ||
+              old.totalCents !== l.totalCents ||
+              old.availabilityMode !== l.availabilityMode ||
+              sha(old.promotion ? promotionSnapshotSchema.parse(old.promotion) : null) !==
+                sha(l.promotion ?? null)
             );
           })
         ) {
           throw new CommerceError("changed");
+        }
+        if (this.extended) {
+          await consumePromotions(c, input.orderId, quote.lines);
         }
       }
       if (
@@ -822,6 +1277,9 @@ export class CommerceRepository {
         (input.action === "dispatch" && order.status !== "confirmed")
       ) {
         throw new CommerceError("state");
+      }
+      if (this.extended && input.action === "cancel" && order.status === "confirmed") {
+        await releasePromotions(c, input.orderId);
       }
       if (
         input.action === "confirm" ||
