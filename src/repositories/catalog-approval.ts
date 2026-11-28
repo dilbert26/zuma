@@ -22,7 +22,14 @@ import { DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER } from "../config/development-
 
 export class CatalogApprovalError extends RepositoryError {
   readonly reason:
-    "unavailable" | "changed" | "issues" | "already_approved" | "photo" | "taxonomy" | "identity";
+    | "unavailable"
+    | "changed"
+    | "issues"
+    | "already_approved"
+    | "photo"
+    | "taxonomy"
+    | "identity"
+    | "busy";
   constructor(reason: CatalogApprovalError["reason"]) {
     super("constraint_violation");
     this.reason = reason;
@@ -217,9 +224,13 @@ export class CatalogApprovalRepository {
         throw new CatalogApprovalError("unavailable");
       }
       await lockAdministrativeAuthorization(client, actor);
-      await client.query("SELECT pg_advisory_xact_lock(hashtextextended($1,0))", [
-        `catalog-approval:${input.operationId}`,
-      ]);
+      const claim = await client.query(
+        "SELECT pg_try_advisory_xact_lock(hashtextextended($1,0)) AND pg_try_advisory_xact_lock(hashtextextended($2,0)) AS locked",
+        [`catalog-approval:${input.operationId}`, `catalog-approval:source:${input.sourceId}`],
+      );
+      if (claim.rows[0]?.locked !== true) {
+        throw new CatalogApprovalError("busy");
+      }
       const operation = (
         await client.query(
           "SELECT source_id FROM zuma.catalog_commercial_approvals WHERE operation_id=$1",

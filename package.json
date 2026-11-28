@@ -25,7 +25,8 @@
     "test:admin:http": "node --test tests/smoke/admin-development.test.mjs",
     "test:security": "node tests/security/scan-secrets.test.mjs",
     "security:test": "node tests/security/scan-secrets.test.mjs",
-    "security:scan": "node scripts/security/scan-secrets.mjs"
+    "security:scan": "node scripts/security/scan-secrets.mjs",
+    "test:catalog-approvals:integration": "node --conditions=react-server --test tests/integration/catalog-approval.test.mjs"
   },
   "dependencies": {
     "better-auth": "1.7.28",

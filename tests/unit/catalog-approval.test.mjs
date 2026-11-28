@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { randomUUID } from "node:crypto";
+import { randomUUID, createHash } from "node:crypto";
 import { DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER } from "../../src/config/development-schema.ts";
 import { readFile } from "node:fs/promises";
 import { NextRequest } from "next/server.js";
@@ -144,6 +144,7 @@ function access({ denied = false, fresh = true, actor = "synthetic-admin" } = {}
 }
 function fixture({
   enabled = true,
+  busy = false,
   failAudit = false,
   unauthorized = false,
   wrongTarget = false,
@@ -161,6 +162,9 @@ function fixture({
   const client = {
     async query(sql, values = []) {
       calls.push({ sql, values });
+      if (sql.includes("pg_try_advisory_xact_lock")) {
+        return { rows: [{ locked: !busy }] };
+      }
       if (sql === "BEGIN") {
         snapshot = structuredClone({ row, variants, movements });
       }
@@ -652,6 +656,10 @@ test("CSV rechaza comillas incompletas, límites, fórmulas en entradas y neutra
 });
 test("migración es aditiva, destino limitado y permisos inmutables mínimos", async () => {
   const sql = await readFile("src/db/migrations/0009_catalog_commercial_approvals.sql", "utf8");
+  assert.equal(
+    createHash("sha256").update(sql).digest("hex"),
+    "9c63107a2d23c5bf729f0273ea26d69cacb00686be4a033e85a1b21d101e47f6",
+  );
   assert.match(sql, /BEGIN;/);
   assert.match(sql, /COMMIT;/);
   assert.match(sql, /emdbwbiybqbotwdtlula/);
@@ -725,6 +733,18 @@ test("vista previa de un reintento confirmado permite recuperar el mismo resulta
   const before = f.state().variants;
   assert.equal((await store.preview(access(), { rows: [input] })).rows.length, 1);
   assert.equal(f.state().variants, before);
+});
+
+test("contención devuelve busy controlado, revierte y no inicia escrituras ni reintentos", async () => {
+  const f = fixture({ busy: true });
+  const result = await new CatalogApprovalRepository(f.pool).approve(access(), {
+    rows: [decision()],
+  });
+  assert.equal(result.rows[0].state, "rejected");
+  assert.equal(result.rows[0].reason, "busy");
+  assert.equal(f.state().variants, 0);
+  assert.equal(f.state().rollbacks, 1);
+  assert.equal(f.calls.filter((c) => c.sql === "BEGIN").length, 1);
 });
 
 test("NextRequest real acepta el origen numérico autorizado aunque su URL interna se normalice", async () => {

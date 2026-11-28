@@ -14,6 +14,7 @@ export const approvalMessages = {
   photo: "Falta una fotografía principal adecuada y aprobada",
   taxonomy: "Confirma la activación de su marca y categoría antes de publicar",
   identity: "No se pudo comprobar la identidad documental del artículo",
+  busy: "Hay otra aprobación en curso. Espera, consulta el estado y reintenta con la misma operación",
 };
 export function approvalErrorResponse(error: unknown) {
   if (error instanceof CatalogApprovalError) {

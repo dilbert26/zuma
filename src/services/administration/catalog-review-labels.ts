@@ -7,4 +7,5 @@ export const approvalMessages: Record<string, string> = {
   photo: "Falta fotografía adecuada aprobada",
   taxonomy: "Marca o categoría pendiente de activación expresa",
   identity: "Identidad documental no comprobada",
+  busy: "Hay otra aprobación en curso. Espera, consulta el estado y reintenta con la misma operación",
 };
