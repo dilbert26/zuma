@@ -1,0 +1,142 @@
+{
+  "campaign": "2026-18",
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "entries": [
+    {
+      "brand": "esika",
+      "code": "07520",
+      "page": 109,
+      "crop": [407, 180, 140, 430],
+      "status": "approved",
+      "note": "Correspondencia de c?digo, nombre y presentaci?n comprobada en la p?gina original y el recorte. No se infieren existencias, precios vigentes ni componentes no identificados."
+    },
+    {
+      "brand": "esika",
+      "code": "21202",
+      "page": 109,
+      "crop": [80, 175, 480, 440],
+      "status": "approved",
+      "note": "C?digo propio de set con crema facial 120 g y suero 28 ml. Se conservan ambos componentes; no se asocia a las cremas individuales de 200 g."
+    },
+    {
+      "brand": "esika",
+      "code": "21198",
+      "page": 109,
+      "crop": [70, 665, 205, 220],
+      "status": "approved",
+      "note": "C?digo propio de set con crema facial 120 g y suero 28 ml. Se conservan ambos componentes; no se asocia a las cremas individuales de 200 g."
+    },
+    {
+      "brand": "esika",
+      "code": "21200",
+      "page": 109,
+      "crop": [380, 660, 210, 225],
+      "status": "approved",
+      "note": "C?digo propio de set con crema facial 120 g y suero 28 ml. Se conservan ambos componentes; no se asocia a las cremas individuales de 200 g."
+    },
+    {
+      "brand": "esika",
+      "code": "21199",
+      "page": 110,
+      "crop": [210, 595, 590, 390],
+      "status": "approved",
+      "note": "Correspondencia de c?digo, nombre y presentaci?n comprobada en la p?gina original y el recorte. No se infieren existencias, precios vigentes ni componentes no identificados."
+    },
+    {
+      "brand": "esika",
+      "code": "21201",
+      "page": 111,
+      "crop": [280, 630, 395, 350],
+      "status": "approved",
+      "note": "Correspondencia de c?digo, nombre y presentaci?n comprobada en la p?gina original y el recorte. No se infieren existencias, precios vigentes ni componentes no identificados."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35097",
+      "page": 57,
+      "crop": [50, 145, 555, 450],
+      "status": "approved",
+      "note": "Estuche de 20 pares de aretes, c?digo 35097; se verific? la composici?n fotografiada de 40 piezas. No se crean referencias individuales para sus componentes."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35095",
+      "page": 60,
+      "crop": [235, 540, 305, 480],
+      "status": "approved",
+      "note": "Correspondencia de c?digo, nombre y presentaci?n comprobada en la p?gina original y el recorte. No se infieren existencias, precios vigentes ni componentes no identificados.",
+      "polygon": [
+        [0, 0],
+        [250, 0],
+        [250, 70],
+        [305, 70],
+        [305, 480],
+        [0, 480]
+      ]
+    },
+    {
+      "brand": "cyzone",
+      "code": "35066",
+      "page": 60,
+      "crop": [260, 15, 500, 570],
+      "status": "approved",
+      "note": "El c?digo 35066 corresponde al bolso Sarela 2 en 1 con estuche removible. Se muestran ambos y se excluye el asa del bolso Cyn contiguo.",
+      "polygon": [
+        [0, 0],
+        [500, 0],
+        [500, 570],
+        [255, 570],
+        [255, 535],
+        [0, 535]
+      ]
+    },
+    {
+      "brand": "cyzone",
+      "code": "35087",
+      "page": 61,
+      "crop": [200, 170, 640, 430],
+      "status": "approved",
+      "note": "Correspondencia de c?digo, nombre y presentaci?n comprobada en la p?gina original y el recorte. No se infieren existencias, precios vigentes ni componentes no identificados."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35086",
+      "page": 61,
+      "crop": [15, 595, 600, 420],
+      "status": "approved",
+      "note": "Correspondencia de c?digo, nombre y presentaci?n comprobada en la p?gina original y el recorte. No se infieren existencias, precios vigentes ni componentes no identificados."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35103",
+      "page": 63,
+      "crop": [40, 395, 385, 520],
+      "status": "approved",
+      "note": "Mochila Olen azul, c?digo 35103. La lata mostrada en el bolsillo es utiler?a: el cat?logo especifica que no incluye productos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35104",
+      "page": 63,
+      "crop": [430, 400, 390, 530],
+      "status": "approved",
+      "note": "Mochila Mare rosada, c?digo 35104. La lata mostrada en el bolsillo es utiler?a: el cat?logo especifica que no incluye productos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35101",
+      "page": 64,
+      "crop": [360, 140, 450, 405],
+      "status": "approved",
+      "note": "Correspondencia de c?digo, nombre y presentaci?n comprobada en la p?gina original y el recorte. No se infieren existencias, precios vigentes ni componentes no identificados."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35064",
+      "page": 64,
+      "crop": [35, 560, 810, 450],
+      "status": "approved",
+      "note": "Correspondencia de c?digo, nombre y presentaci?n comprobada en la p?gina original y el recorte. No se infieren existencias, precios vigentes ni componentes no identificados."
+    }
+  ]
+}

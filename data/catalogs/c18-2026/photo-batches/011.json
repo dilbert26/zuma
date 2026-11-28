@@ -1,0 +1,185 @@
+{
+  "campaign": "2026-18",
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "entries": [
+    {
+      "brand": "cyzone",
+      "code": "21065",
+      "page": 10,
+      "crop": [570, 195, 165, 705],
+      "status": "approved",
+      "note": "C?digo, nombre y tama?o cotejados en la p?gina original. El recorte muestra el envase individual completo y no se asigna a otro tama?o o tono."
+    },
+    {
+      "brand": "cyzone",
+      "code": "00536",
+      "page": 11,
+      "crop": [320, 470, 515, 405],
+      "status": "approved",
+      "note": "C?digo, nombre y tama?o cotejados en la p?gina original. El recorte muestra el envase individual completo y no se asigna a otro tama?o o tono."
+    },
+    {
+      "brand": "cyzone",
+      "code": "07837",
+      "page": 12,
+      "crop": [285, 550, 70, 320],
+      "status": "approved",
+      "note": "Se aisl? exclusivamente el probador de 2 ml identificado por 07837; no se us? el frasco grande ilustrativo de otro tama?o."
+    },
+    {
+      "brand": "cyzone",
+      "code": "07606",
+      "page": 14,
+      "crop": [215, 195, 340, 720],
+      "status": "rejected",
+      "note": "El rect?ngulo incluye el labial contiguo. Se requiere aislar con mayor precisi?n el contorno sinuoso del perfume antes de asociarlo."
+    },
+    {
+      "brand": "cyzone",
+      "code": "12854",
+      "page": 15,
+      "crop": [325, 110, 105, 915],
+      "status": "approved",
+      "note": "C?digo, nombre y tama?o cotejados en la p?gina original. El recorte muestra el envase individual completo y no se asigna a otro tama?o o tono."
+    },
+    {
+      "brand": "cyzone",
+      "code": "02935",
+      "page": 15,
+      "crop": [455, 110, 110, 915],
+      "status": "approved",
+      "note": "C?digo, nombre y tama?o cotejados en la p?gina original. El recorte muestra el envase individual completo y no se asigna a otro tama?o o tono."
+    },
+    {
+      "brand": "lbel",
+      "code": "19782",
+      "page": 9,
+      "crop": [505, 360, 315, 425],
+      "status": "approved",
+      "polygon": [
+        [40, 0],
+        [275, 0],
+        [275, 130],
+        [315, 175],
+        [310, 360],
+        [250, 420],
+        [65, 425],
+        [0, 350],
+        [0, 180],
+        [45, 140]
+      ],
+      "note": "C?digo, nombre y tama?o cotejados en la p?gina original. El recorte muestra el envase individual completo y no se asigna a otro tama?o o tono."
+    },
+    {
+      "brand": "lbel",
+      "code": "15051",
+      "page": 22,
+      "crop": [300, 320, 345, 490],
+      "status": "approved",
+      "polygon": [
+        [100, 0],
+        [240, 0],
+        [240, 135],
+        [340, 160],
+        [340, 490],
+        [0, 490],
+        [0, 160],
+        [100, 135]
+      ],
+      "note": "La p?gina identifica el perfume de 100 ml. Se aisl? ?nicamente el frasco frontal de la misma referencia; no se infiere un set de dos unidades."
+    },
+    {
+      "brand": "lbel",
+      "code": "00516",
+      "page": 23,
+      "crop": [340, 380, 345, 500],
+      "status": "approved",
+      "polygon": [
+        [95, 0],
+        [240, 0],
+        [240, 130],
+        [345, 160],
+        [345, 500],
+        [0, 500],
+        [0, 160],
+        [95, 130]
+      ],
+      "note": "La p?gina identifica el perfume de 100 ml. Se aisl? ?nicamente el frasco frontal de la misma referencia; no se infiere un set de dos unidades."
+    },
+    {
+      "brand": "lbel",
+      "code": "08623",
+      "page": 28,
+      "crop": [356, 212, 205, 595],
+      "status": "approved",
+      "note": "C?digo, nombre y tama?o cotejados en la p?gina original. El recorte muestra el envase individual completo y no se asigna a otro tama?o o tono."
+    },
+    {
+      "brand": "lbel",
+      "code": "13502",
+      "page": 28,
+      "crop": [562, 212, 205, 600],
+      "status": "approved",
+      "note": "C?digo, nombre y tama?o cotejados en la p?gina original. El recorte muestra el envase individual completo y no se asigna a otro tama?o o tono."
+    },
+    {
+      "brand": "esika",
+      "code": "09368",
+      "page": 139,
+      "crop": [214, 195, 273, 790],
+      "status": "approved",
+      "note": "C?digo, nombre y tama?o cotejados en la p?gina original. El recorte muestra el envase individual completo y no se asigna a otro tama?o o tono."
+    },
+    {
+      "brand": "esika",
+      "code": "13054",
+      "page": 142,
+      "crop": [170, 325, 400, 710],
+      "status": "approved",
+      "polygon": [
+        [0, 50],
+        [220, 0],
+        [285, 200],
+        [400, 650],
+        [160, 710],
+        [0, 150]
+      ],
+      "note": "C?digo, nombre y tama?o cotejados en la p?gina original. El recorte muestra el envase individual completo y no se asigna a otro tama?o o tono."
+    },
+    {
+      "brand": "esika",
+      "code": "19813",
+      "page": 142,
+      "crop": [460, 70, 360, 580],
+      "status": "approved",
+      "polygon": [
+        [140, 0],
+        [310, 0],
+        [310, 130],
+        [360, 165],
+        [290, 580],
+        [0, 510],
+        [60, 135]
+      ],
+      "note": "C?digo, nombre y tama?o cotejados en la p?gina original. El recorte muestra el envase individual completo y no se asigna a otro tama?o o tono."
+    },
+    {
+      "brand": "esika",
+      "code": "07208",
+      "page": 143,
+      "crop": [115, 325, 315, 610],
+      "status": "approved",
+      "note": "C?digo, nombre y tama?o cotejados en la p?gina original. El recorte muestra el envase individual completo y no se asigna a otro tama?o o tono.",
+      "polygon": [
+        [80, 10],
+        [240, 10],
+        [240, 145],
+        [310, 155],
+        [315, 610],
+        [0, 610],
+        [0, 155],
+        [80, 145]
+      ]
+    }
+  ]
+}

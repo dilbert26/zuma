@@ -1,0 +1,103 @@
+{
+  "campaign": "2026-18",
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "entries": [
+    {
+      "brand": "esika",
+      "code": "02624",
+      "page": 153,
+      "crop": [90, 255, 165, 690],
+      "status": "approved",
+      "note": "C?digo, nombre y presentaci?n cotejados con la ficha y el envase fotografiado. No se intercambian aromas, tama?os ni productos de la misma familia."
+    },
+    {
+      "brand": "esika",
+      "code": "08906",
+      "page": 153,
+      "crop": [250, 250, 235, 690],
+      "status": "approved",
+      "polygon": [
+        [0, 20],
+        [150, 0],
+        [190, 240],
+        [235, 630],
+        [235, 690],
+        [65, 690],
+        [20, 260]
+      ],
+      "note": "C?digo, nombre y presentaci?n cotejados con la ficha y el envase fotografiado. No se intercambian aromas, tama?os ni productos de la misma familia."
+    },
+    {
+      "brand": "esika",
+      "code": "08245",
+      "page": 153,
+      "crop": [475, 230, 165, 680],
+      "status": "approved",
+      "note": "C?digo, nombre y presentaci?n cotejados con la ficha y el envase fotografiado. No se intercambian aromas, tama?os ni productos de la misma familia."
+    },
+    {
+      "brand": "esika",
+      "code": "09330",
+      "page": 155,
+      "crop": [35, 20, 325, 555],
+      "status": "approved",
+      "note": "C?digo, nombre y presentaci?n cotejados con la ficha y el envase fotografiado. No se intercambian aromas, tama?os ni productos de la misma familia."
+    },
+    {
+      "brand": "esika",
+      "code": "19631",
+      "page": 155,
+      "crop": [360, 100, 280, 525],
+      "status": "approved",
+      "note": "C?digo, nombre y presentaci?n cotejados con la ficha y el envase fotografiado. No se intercambian aromas, tama?os ni productos de la misma familia."
+    },
+    {
+      "brand": "esika",
+      "code": "21502",
+      "page": 155,
+      "crop": [115, 625, 540, 390],
+      "status": "rejected",
+      "note": "La base del frasco Kalos Max est? cortada en la imagen original y oculta por la franja inferior. No se reconstruye el envase."
+    },
+    {
+      "brand": "esika",
+      "code": "07845",
+      "page": 157,
+      "crop": [145, 210, 470, 705],
+      "status": "rejected",
+      "note": "Una cinta publicitaria cruza y oculta parte del frasco Kalos Sport; no se elimina ni se reconstruye esa zona."
+    },
+    {
+      "brand": "esika",
+      "code": "06338",
+      "page": 159,
+      "crop": [65, 545, 425, 455],
+      "status": "approved",
+      "note": "El lateral turquesa forma parte del frasco geom?trico Kromo Black, no es un segundo producto. C?digo 06338 y presentaci?n 90 ml cotejados en la ficha."
+    },
+    {
+      "brand": "esika",
+      "code": "08944",
+      "page": 159,
+      "crop": [485, 375, 315, 635],
+      "status": "approved",
+      "note": "C?digo, nombre y presentaci?n cotejados con la ficha y el envase fotografiado. No se intercambian aromas, tama?os ni productos de la misma familia."
+    },
+    {
+      "brand": "esika",
+      "code": "21512",
+      "page": 160,
+      "crop": [80, 310, 280, 520],
+      "status": "approved",
+      "note": "C?digo, nombre y presentaci?n cotejados con la ficha y el envase fotografiado. No se intercambian aromas, tama?os ni productos de la misma familia."
+    },
+    {
+      "brand": "esika",
+      "code": "07689",
+      "page": 160,
+      "crop": [330, 155, 280, 510],
+      "status": "rejected",
+      "note": "Magnat Elite oculta parte del borde izquierdo de Magnat Select en la fotograf?a conjunta. Se requiere una fotograf?a individual inequ?voca."
+    }
+  ]
+}

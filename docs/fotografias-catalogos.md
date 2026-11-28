@@ -131,3 +131,34 @@ La conversión **no es automática ni está completada**:
 No es necesaria una adaptación destructiva del catálogo para asociar fotos.
 La revisión comercial y las tres incidencias anteriores son requisitos previos
 a la activación; no se publican ni se crean variantes con valores inventados.
+
+## Resultado verificado de los lotes 002–013
+
+| Marca  | Borradores | Fotos previas | Nuevas | Con principal | Sin foto verificada | Recortes rechazados |
+| ------ | ---------- | ------------- | ------ | ------------- | ------------------- | ------------------- |
+| Ésika  | 497        | 9             | 71     | 80            | 417                 | 15                  |
+| Cyzone | 351        | 4             | 67     | 71            | 280                 | 3                   |
+| L'Bel  | 229        | 8             | 42     | 50            | 179                 | 2                   |
+| Total  | 1.077      | 21            | 180    | 201           | 876                 | 20                  |
+
+La lectura independiente comprobó una principal asociada por referencia,
+201 SHA-256 distintos, cero fotografías pendientes de finalización y conservación
+exacta de la evidencia documental. Cada lote verificó también precios, variantes,
+existencias, productos ajenos y estructuras. El bucket contiene 204 objetos
+(incluidos tres anteriores ajenos a esta importación), con 4.292.908 bytes.
+
+La repetición real del lote 003 reutilizó nueve asociaciones: cero filas nuevas
+y cero objetos añadidos. Se comprobó por HTTP público y sin credenciales una
+imagen por marca, comparando sus bytes con el SHA-256 aprobado.
+
+Pasaron 595 pruebas unitarias, seis de Preview, ESLint, TypeScript, Prettier,
+`npm run check` y compilación sobre copias del índice sin credenciales y con
+conexiones PostgreSQL bloqueadas. Quince pruebas corresponden a esta herramienta,
+incluidos rollback, propiedad, recuperación de POST incierto y repetición.
+
+**La preparación fotográfica de todo el catálogo todavía no está completada.**
+De las 876 referencias sin asociación, 20 tienen un recorte rechazado con motivo
+registrado; las otras 856 siguen pendientes de preparación o comprobación
+individual. No se afirma que todas sean ambiguas ni que no exista otra fotografía
+utilizable. Sesenta y nueve imágenes asociadas tienen un lado menor a 200 píxeles;
+necesitan revisión de calidad antes de su publicación comercial.
