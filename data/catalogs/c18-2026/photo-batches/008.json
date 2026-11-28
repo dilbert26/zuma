@@ -1,0 +1,160 @@
+{
+  "campaign": "2026-18",
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "entries": [
+    {
+      "brand": "esika",
+      "code": "19700",
+      "page": 125,
+      "crop": [90, 320, 255, 715],
+      "status": "rejected",
+      "note": "El margen incluye parte de otro aroma. Requiere un aislamiento m?s preciso del contorno sin modificar el envase."
+    },
+    {
+      "brand": "esika",
+      "code": "10498",
+      "page": 128,
+      "crop": [575, 230, 255, 465],
+      "status": "approved",
+      "note": "Correspondencia visual de c?digo, nombre y presentaci?n comprobada. Art?culo completo recortado de la imagen original; no se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "10502",
+      "page": 128,
+      "crop": [395, 565, 260, 460],
+      "status": "approved",
+      "note": "Correspondencia visual de c?digo, nombre y presentaci?n comprobada. Art?culo completo recortado de la imagen original; no se reconstruyeron detalles.",
+      "polygon": [
+        [0, 0],
+        [150, 0],
+        [150, 100],
+        [260, 260],
+        [260, 460],
+        [0, 460]
+      ]
+    },
+    {
+      "brand": "lbel",
+      "code": "01279",
+      "page": 29,
+      "crop": [395, 285, 370, 525],
+      "status": "approved",
+      "note": "Correspondencia visual de c?digo, nombre y presentaci?n comprobada. Art?culo completo recortado de la imagen original; no se reconstruyeron detalles.",
+      "polygon": [
+        [105, 0],
+        [260, 0],
+        [265, 160],
+        [365, 190],
+        [370, 525],
+        [10, 525],
+        [12, 190],
+        [100, 165]
+      ]
+    },
+    {
+      "brand": "lbel",
+      "code": "35322",
+      "page": 31,
+      "crop": [110, 210, 490, 625],
+      "status": "approved",
+      "note": "Correspondencia visual de c?digo, nombre y presentaci?n comprobada. Art?culo completo recortado de la imagen original; no se reconstruyeron detalles."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35067",
+      "page": 65,
+      "crop": [90, 230, 490, 400],
+      "status": "approved",
+      "note": "Ambas vistas corresponden al mismo Monedero Love & Lock, c?digo 35067. La moneda es utiler?a, no un componente vendido."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35093",
+      "page": 65,
+      "crop": [65, 625, 570, 405],
+      "status": "approved",
+      "note": "Correspondencia visual de c?digo, nombre y presentaci?n comprobada. Art?culo completo recortado de la imagen original; no se reconstruyeron detalles."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35039",
+      "page": 66,
+      "crop": [350, 470, 235, 535],
+      "status": "approved",
+      "note": "Correspondencia visual de c?digo, nombre y presentaci?n comprobada. Art?culo completo recortado de la imagen original; no se reconstruyeron detalles."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35100",
+      "page": 66,
+      "crop": [150, 75, 645, 405],
+      "status": "approved",
+      "note": "Se fotograf?an las dos pulseras del ?nico c?digo 35100, sin convertirlas en productos individuales ni inferir stock por componente."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35038",
+      "page": 67,
+      "crop": [40, 495, 490, 510],
+      "status": "approved",
+      "note": "Correspondencia visual de c?digo, nombre y presentaci?n comprobada. Art?culo completo recortado de la imagen original; no se reconstruyeron detalles.",
+      "polygon": [
+        [0, 0],
+        [365, 0],
+        [365, 80],
+        [490, 80],
+        [490, 510],
+        [0, 510]
+      ]
+    },
+    {
+      "brand": "cyzone",
+      "code": "35070",
+      "page": 68,
+      "crop": [210, 625, 550, 375],
+      "status": "approved",
+      "note": "Correspondencia visual de c?digo, nombre y presentaci?n comprobada. Art?culo completo recortado de la imagen original; no se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "35229",
+      "page": 101,
+      "crop": [100, 720, 380, 160],
+      "status": "approved",
+      "note": "Correspondencia visual de c?digo, nombre y presentaci?n comprobada. Art?culo completo recortado de la imagen original; no se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "35235",
+      "page": 101,
+      "crop": [520, 405, 270, 485],
+      "status": "approved",
+      "note": "Correspondencia visual de c?digo, nombre y presentaci?n comprobada. Art?culo completo recortado de la imagen original; no se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "35181",
+      "page": 102,
+      "crop": [455, 670, 340, 320],
+      "status": "approved",
+      "note": "Se verificaron cuatro pares de aretes (ocho piezas) de Garden Fairy, c?digo propio 35181; se conserva la imagen conjunta del set."
+    },
+    {
+      "brand": "esika",
+      "code": "35276",
+      "page": 103,
+      "crop": [415, 670, 385, 345],
+      "status": "approved",
+      "note": "Correspondencia visual de c?digo, nombre y presentaci?n comprobada. Art?culo completo recortado de la imagen original; no se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "35205",
+      "page": 104,
+      "crop": [55, 605, 370, 430],
+      "status": "approved",
+      "note": "Correspondencia visual de c?digo, nombre y presentaci?n comprobada. Art?culo completo recortado de la imagen original; no se reconstruyeron detalles."
+    }
+  ]
+}

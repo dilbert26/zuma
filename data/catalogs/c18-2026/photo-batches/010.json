@@ -1,0 +1,94 @@
+{
+  "campaign": "2026-18",
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "entries": [
+    {
+      "brand": "esika",
+      "code": "35183",
+      "page": 93,
+      "crop": [395, 320, 455, 320],
+      "status": "approved",
+      "note": "C?digo, nombre y art?culo cotejados visualmente con la p?gina original y el contacto de recortes. El conjunto conserva todos los art?culos de su c?digo; no se infiere inventario de componentes."
+    },
+    {
+      "brand": "esika",
+      "code": "35274",
+      "page": 94,
+      "crop": [70, 280, 210, 250],
+      "status": "approved",
+      "note": "C?digo, nombre y art?culo cotejados visualmente con la p?gina original y el contacto de recortes. El conjunto conserva todos los art?culos de su c?digo; no se infiere inventario de componentes."
+    },
+    {
+      "brand": "esika",
+      "code": "35275",
+      "page": 94,
+      "crop": [570, 670, 240, 290],
+      "status": "approved",
+      "note": "C?digo, nombre y art?culo cotejados visualmente con la p?gina original y el contacto de recortes. El conjunto conserva todos los art?culos de su c?digo; no se infiere inventario de componentes."
+    },
+    {
+      "brand": "esika",
+      "code": "35273",
+      "page": 94,
+      "crop": [35, 720, 455, 195],
+      "status": "approved",
+      "note": "C?digo, nombre y art?culo cotejados visualmente con la p?gina original y el contacto de recortes. El conjunto conserva todos los art?culos de su c?digo; no se infiere inventario de componentes."
+    },
+    {
+      "brand": "esika",
+      "code": "35244",
+      "page": 95,
+      "crop": [120, 590, 580, 400],
+      "status": "approved",
+      "note": "C?digo, nombre y art?culo cotejados visualmente con la p?gina original y el contacto de recortes. El conjunto conserva todos los art?culos de su c?digo; no se infiere inventario de componentes."
+    },
+    {
+      "brand": "esika",
+      "code": "35212",
+      "page": 96,
+      "crop": [470, 400, 330, 620],
+      "status": "approved",
+      "note": "C?digo, nombre y art?culo cotejados visualmente con la p?gina original y el contacto de recortes. El conjunto conserva todos los art?culos de su c?digo; no se infiere inventario de componentes."
+    },
+    {
+      "brand": "esika",
+      "code": "35240",
+      "page": 96,
+      "crop": [205, 730, 265, 270],
+      "status": "approved",
+      "note": "C?digo, nombre y art?culo cotejados visualmente con la p?gina original y el contacto de recortes. El conjunto conserva todos los art?culos de su c?digo; no se infiere inventario de componentes."
+    },
+    {
+      "brand": "esika",
+      "code": "35246",
+      "page": 97,
+      "crop": [415, 600, 410, 360],
+      "status": "approved",
+      "note": "C?digo, nombre y art?culo cotejados visualmente con la p?gina original y el contacto de recortes. El conjunto conserva todos los art?culos de su c?digo; no se infiere inventario de componentes."
+    },
+    {
+      "brand": "esika",
+      "code": "35260",
+      "page": 99,
+      "crop": [100, 530, 640, 425],
+      "status": "approved",
+      "note": "C?digo, nombre y art?culo cotejados visualmente con la p?gina original y el contacto de recortes. El conjunto conserva todos los art?culos de su c?digo; no se infiere inventario de componentes."
+    },
+    {
+      "brand": "esika",
+      "code": "35271",
+      "page": 100,
+      "crop": [25, 290, 250, 330],
+      "status": "approved",
+      "note": "C?digo, nombre y art?culo cotejados visualmente con la p?gina original y el contacto de recortes. El conjunto conserva todos los art?culos de su c?digo; no se infiere inventario de componentes."
+    },
+    {
+      "brand": "esika",
+      "code": "35236",
+      "page": 100,
+      "crop": [485, 500, 320, 530],
+      "status": "approved",
+      "note": "C?digo, nombre y art?culo cotejados visualmente con la p?gina original y el contacto de recortes. El conjunto conserva todos los art?culos de su c?digo; no se infiere inventario de componentes."
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "campaign": "2026-18",
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "entries": [
+    {
+      "brand": "lbel",
+      "code": "04395",
+      "page": 34,
+      "crop": [315, 335, 165, 475],
+      "status": "approved",
+      "note": "Artículo cotejado por código y nombre; presentación y componentes visibles conservados, sin reconstrucción."
+    },
+    {
+      "brand": "lbel",
+      "code": "05019",
+      "page": 34,
+      "crop": [595, 335, 145, 475],
+      "status": "approved",
+      "note": "Artículo cotejado por código y nombre; presentación y componentes visibles conservados, sin reconstrucción."
+    },
+    {
+      "brand": "lbel",
+      "code": "07551",
+      "page": 35,
+      "crop": [160, 330, 170, 495],
+      "status": "approved",
+      "note": "Artículo cotejado por código y nombre; presentación y componentes visibles conservados, sin reconstrucción."
+    },
+    {
+      "brand": "lbel",
+      "code": "06213",
+      "page": 35,
+      "crop": [520, 325, 155, 490],
+      "status": "approved",
+      "note": "Artículo cotejado por código y nombre; presentación y componentes visibles conservados, sin reconstrucción."
+    },
+    {
+      "brand": "lbel",
+      "code": "09079",
+      "page": 36,
+      "crop": [390, 280, 175, 535],
+      "status": "approved",
+      "note": "Artículo cotejado por código y nombre; presentación y componentes visibles conservados, sin reconstrucción."
+    },
+    {
+      "brand": "lbel",
+      "code": "18475",
+      "page": 37,
+      "crop": [205, 240, 155, 590],
+      "status": "approved",
+      "note": "Artículo cotejado por código y nombre; presentación y componentes visibles conservados, sin reconstrucción."
+    },
+    {
+      "brand": "lbel",
+      "code": "20352",
+      "page": 37,
+      "crop": [405, 240, 155, 590],
+      "status": "rejected",
+      "note": "El inventario previo conserva 20352, pero la ficha original ampliada de p.37 indica 00352. No asociar ni corregir silenciosamente la identidad histórica."
+    },
+    {
+      "brand": "lbel",
+      "code": "35316",
+      "page": 37,
+      "crop": [200, 235, 365, 600],
+      "status": "approved",
+      "note": "Artículo cotejado por código y nombre; presentación y componentes visibles conservados, sin reconstrucción."
+    },
+    {
+      "brand": "lbel",
+      "code": "09096",
+      "page": 42,
+      "crop": [448, 195, 170, 595],
+      "status": "approved",
+      "note": "Artículo cotejado por código y nombre; presentación y componentes visibles conservados, sin reconstrucción."
+    },
+    {
+      "brand": "lbel",
+      "code": "35369",
+      "page": 44,
+      "crop": [125, 235, 645, 690],
+      "status": "approved",
+      "note": "Artículo cotejado por código y nombre; presentación y componentes visibles conservados, sin reconstrucción."
+    },
+    {
+      "brand": "lbel",
+      "code": "10398",
+      "page": 44,
+      "crop": [275, 390, 290, 535],
+      "status": "rejected",
+      "note": "El recorte rectangular deja parte de otro artículo y corta el lateral del protector; requiere aislamiento geométrico o foto individual clara."
+    },
+    {
+      "brand": "lbel",
+      "code": "08395",
+      "page": 44,
+      "crop": [530, 275, 230, 650],
+      "status": "approved",
+      "polygon": [
+        [0, 0],
+        [230, 0],
+        [230, 650],
+        [18, 650],
+        [18, 100],
+        [0, 100]
+      ],
+      "note": "Artículo cotejado por código y nombre; presentación y componentes visibles conservados, sin reconstrucción."
+    }
+  ]
+}

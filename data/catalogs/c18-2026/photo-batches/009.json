@@ -1,0 +1,70 @@
+{
+  "campaign": "2026-18",
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "entries": [
+    {
+      "brand": "cyzone",
+      "code": "09562",
+      "page": 85,
+      "crop": [305, 385, 275, 600],
+      "status": "approved",
+      "note": "La etiqueta del tubo fotografiado indica Tono medio: corresponde a 09562. No se reutiliza para Claro 09563 ni Sin color 09495."
+    },
+    {
+      "brand": "cyzone",
+      "code": "07735",
+      "page": 86,
+      "crop": [280, 435, 160, 600],
+      "status": "approved",
+      "note": "C?digo, presentaci?n y envase cotejados visualmente en el original y el recorte. No se reutiliza para otros aromas o tonos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "19838",
+      "page": 87,
+      "crop": [415, 495, 195, 550],
+      "status": "rejected",
+      "note": "El sello publicitario 48h oculta parte del contorno izquierdo del envase. No se borra el sello ni se reconstruye la zona no visible."
+    },
+    {
+      "brand": "cyzone",
+      "code": "05940",
+      "page": 88,
+      "crop": [45, 170, 235, 240],
+      "status": "approved",
+      "note": "C?digo, presentaci?n y envase cotejados visualmente en el original y el recorte. No se reutiliza para otros aromas o tonos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "08887",
+      "page": 88,
+      "crop": [305, 170, 250, 240],
+      "status": "approved",
+      "note": "C?digo, presentaci?n y envase cotejados visualmente en el original y el recorte. No se reutiliza para otros aromas o tonos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "14326",
+      "page": 88,
+      "crop": [575, 170, 245, 250],
+      "status": "approved",
+      "note": "C?digo, presentaci?n y envase cotejados visualmente en el original y el recorte. No se reutiliza para otros aromas o tonos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "05944",
+      "page": 88,
+      "crop": [325, 530, 210, 365],
+      "status": "approved",
+      "note": "C?digo, presentaci?n y envase cotejados visualmente en el original y el recorte. No se reutiliza para otros aromas o tonos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "16759",
+      "page": 88,
+      "crop": [630, 575, 175, 325],
+      "status": "approved",
+      "note": "C?digo, presentaci?n y envase cotejados visualmente en el original y el recorte. No se reutiliza para otros aromas o tonos."
+    }
+  ]
+}

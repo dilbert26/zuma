@@ -1,0 +1,276 @@
+{
+  "campaign": "2026-18",
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "entries": [
+    {
+      "brand": "esika",
+      "code": "10209",
+      "page": 121,
+      "crop": [160, 242, 131, 330],
+      "status": "rejected",
+      "note": "Envases contiguos con fragmentos ajenos en el margen. La m?scara ensayada no garantiza conservar ?ntegramente el contorno; requiere un aislamiento m?s preciso.",
+      "polygon": [
+        [0, 0],
+        [131, 0],
+        [122, 200],
+        [111, 315],
+        [92, 330],
+        [32, 330],
+        [22, 310],
+        [4, 110]
+      ]
+    },
+    {
+      "brand": "esika",
+      "code": "21402",
+      "page": 121,
+      "crop": [294, 308, 103, 266],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n.",
+      "polygon": [
+        [0, 0],
+        [103, 0],
+        [95, 220],
+        [81, 263],
+        [25, 263],
+        [14, 240]
+      ]
+    },
+    {
+      "brand": "esika",
+      "code": "08305",
+      "page": 121,
+      "crop": [397, 308, 110, 266],
+      "status": "rejected",
+      "note": "Envases contiguos con fragmentos ajenos en el margen. La m?scara ensayada no garantiza conservar ?ntegramente el contorno; requiere un aislamiento m?s preciso.",
+      "polygon": [
+        [0, 0],
+        [110, 0],
+        [100, 225],
+        [88, 263],
+        [25, 263],
+        [14, 235]
+      ]
+    },
+    {
+      "brand": "esika",
+      "code": "15857",
+      "page": 121,
+      "crop": [505, 300, 130, 280],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "esika",
+      "code": "06904",
+      "page": 121,
+      "crop": [60, 595, 140, 410],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "esika",
+      "code": "08134",
+      "page": 121,
+      "crop": [505, 595, 135, 410],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "esika",
+      "code": "03578",
+      "page": 122,
+      "crop": [175, 485, 310, 570],
+      "status": "rejected",
+      "note": "El recorte rectangular incluye un fragmento del otro tono Bodyglow. Requiere aislamiento adicional antes de subirlo."
+    },
+    {
+      "brand": "cyzone",
+      "code": "18447",
+      "page": 82,
+      "crop": [30, 295, 220, 585],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "08663",
+      "page": 82,
+      "crop": [275, 307, 205, 570],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "14768",
+      "page": 82,
+      "crop": [486, 420, 110, 450],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "06197",
+      "page": 82,
+      "crop": [620, 410, 195, 475],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "20436",
+      "page": 83,
+      "crop": [217, 285, 143, 590],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "01086",
+      "page": 83,
+      "crop": [435, 285, 320, 620],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n.",
+      "polygon": [
+        [10, 0],
+        [100, 0],
+        [230, 170],
+        [310, 185],
+        [320, 400],
+        [260, 600],
+        [135, 620],
+        [70, 500],
+        [125, 230],
+        [0, 95]
+      ]
+    },
+    {
+      "brand": "cyzone",
+      "code": "20438",
+      "page": 84,
+      "crop": [255, 205, 190, 740],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "03497",
+      "page": 89,
+      "crop": [45, 167, 125, 278],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "07766",
+      "page": 89,
+      "crop": [45, 455, 125, 270],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "07777",
+      "page": 89,
+      "crop": [171, 455, 113, 270],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "07776",
+      "page": 89,
+      "crop": [287, 455, 113, 270],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "07768",
+      "page": 89,
+      "crop": [48, 764, 113, 251],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "07767",
+      "page": 89,
+      "crop": [168, 745, 113, 270],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "08018",
+      "page": 89,
+      "crop": [288, 745, 110, 270],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "07754",
+      "page": 89,
+      "crop": [405, 745, 105, 270],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "09252",
+      "page": 89,
+      "crop": [550, 185, 130, 340],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "19110",
+      "page": 89,
+      "crop": [690, 405, 145, 345],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "19109",
+      "page": 89,
+      "crop": [550, 525, 140, 345],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "08890",
+      "page": 90,
+      "crop": [265, 205, 315, 655],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "09621",
+      "page": 91,
+      "crop": [465, 225, 335, 700],
+      "status": "approved",
+      "note": "C?digo, nombre, presentaci?n y envase cotejados en la p?gina original y el contacto del recorte. Se conservan los p?xeles originales sin reconstrucci?n."
+    },
+    {
+      "brand": "esika",
+      "code": "07698",
+      "page": 121,
+      "crop": [200, 595, 150, 410],
+      "status": "approved",
+      "note": "C?digo impreso ampliado y rotado cotejado con el inventario: Expression 07698 y Expression Spirit 10747; envase completo y presentaci?n 130 ml."
+    },
+    {
+      "brand": "esika",
+      "code": "10747",
+      "page": 121,
+      "crop": [355, 595, 140, 410],
+      "status": "approved",
+      "note": "C?digo impreso ampliado y rotado cotejado con el inventario: Expression 07698 y Expression Spirit 10747; envase completo y presentaci?n 130 ml."
+    }
+  ]
+}

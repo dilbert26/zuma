@@ -1,0 +1,118 @@
+{
+  "campaign": "2026-18",
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "entries": [
+    {
+      "brand": "lbel",
+      "code": "10192",
+      "page": 45,
+      "crop": [395, 340, 230, 410],
+      "status": "approved",
+      "note": "C?digo, nombre y presentaci?n cotejados visualmente con la p?gina original. El recorte conserva el envase sin reconstrucci?n."
+    },
+    {
+      "brand": "lbel",
+      "code": "10419",
+      "page": 46,
+      "crop": [275, 240, 170, 715],
+      "status": "approved",
+      "note": "C?digo, nombre y presentaci?n cotejados visualmente con la p?gina original. El recorte conserva el envase sin reconstrucci?n."
+    },
+    {
+      "brand": "lbel",
+      "code": "06749",
+      "page": 51,
+      "crop": [250, 325, 365, 555],
+      "status": "approved",
+      "note": "La etiqueta del polvo fotografiado indica Translucide 06749. No se reutiliza para Porcelaine 06745, cuyo tono no est? representado."
+    },
+    {
+      "brand": "lbel",
+      "code": "09364",
+      "page": 52,
+      "crop": [305, 325, 440, 480],
+      "status": "approved",
+      "note": "El compacto fotografiado indica Beige 220, vinculado expl?citamente al c?digo 09364 en la tabla. No se reutiliza en otros tonos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "07509",
+      "page": 93,
+      "crop": [65, 330, 240, 515],
+      "status": "approved",
+      "note": "C?digo, nombre y presentaci?n cotejados visualmente con la p?gina original. El recorte conserva el envase sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "18431",
+      "page": 93,
+      "crop": [330, 300, 220, 550],
+      "status": "approved",
+      "note": "C?digo, nombre y presentaci?n cotejados visualmente con la p?gina original. El recorte conserva el envase sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "07787",
+      "page": 93,
+      "crop": [595, 300, 220, 550],
+      "status": "approved",
+      "note": "C?digo, nombre y presentaci?n cotejados visualmente con la p?gina original. El recorte conserva el envase sin reconstrucci?n."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35003",
+      "page": 95,
+      "crop": [65, 240, 520, 630],
+      "status": "approved",
+      "note": "C?digo 35003 identifica perfume con roll-on incluido; se muestran ambos, no se asigna esta imagen al perfume individual."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35009",
+      "page": 96,
+      "crop": [40, 330, 410, 530],
+      "status": "approved",
+      "note": "C?digo propio del set perfume m?s roll-on y bolsa. El original muestra perfume y roll-on completos; la bolsa descrita est? fuera del recorte. No se inventa su fotograf?a."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35002",
+      "page": 96,
+      "crop": [445, 330, 380, 530],
+      "status": "approved",
+      "note": "C?digo propio del set perfume m?s roll-on y bolsa. El original muestra perfume y roll-on completos; la bolsa descrita est? fuera del recorte. No se inventa su fotograf?a."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35001",
+      "page": 97,
+      "crop": [200, 330, 520, 535],
+      "status": "approved",
+      "note": "C?digo propio del set perfume m?s roll-on y bolsa. El original muestra perfume y roll-on completos; la bolsa descrita est? fuera del recorte. No se inventa su fotograf?a."
+    },
+    {
+      "brand": "cyzone",
+      "code": "12988",
+      "page": 99,
+      "crop": [140, 205, 435, 650],
+      "status": "approved",
+      "note": "C?digo, nombre y presentaci?n cotejados visualmente con la p?gina original. El recorte conserva el envase sin reconstrucci?n."
+    },
+    {
+      "brand": "esika",
+      "code": "35124",
+      "page": 149,
+      "crop": [105, 185, 750, 820],
+      "status": "approved",
+      "note": "C?digo, nombre y presentaci?n cotejados visualmente con la p?gina original. El recorte conserva el envase sin reconstrucci?n."
+    },
+    {
+      "brand": "esika",
+      "code": "35114",
+      "page": 151,
+      "crop": [170, 435, 475, 575],
+      "status": "approved",
+      "note": "Oferta Cardigan con roll-on incluido; se muestran ambos completos. La bolsa vendida aparte se excluye; las cajas del fondo son escenograf?a publicitaria."
+    }
+  ]
+}

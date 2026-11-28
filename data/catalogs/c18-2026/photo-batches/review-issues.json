@@ -1,0 +1,31 @@
+[
+  {
+    "brand": "lbel",
+    "code": "20352",
+    "page": 37,
+    "observedCode": "00352",
+    "kind": "commercial_code_conflict",
+    "blocksPhoto": true,
+    "blocksCommercialConversion": true,
+    "note": "La ficha original ampliada de Spécialiste Antimanchas PM indica 00352. El inventario histórico conserva 20352; requiere una corrección trazable, sin reescribir su evidencia original."
+  },
+  {
+    "brand": "esika",
+    "code": "10889",
+    "page": 133,
+    "observedCode": "10869",
+    "kind": "commercial_code_conflict",
+    "blocksPhoto": true,
+    "blocksCommercialConversion": true,
+    "note": "El código impreso verticalmente en el envase Aclarant Protect es 10869; la referencia histórica importada conserva 10889. No asociar la fotografía al código equivocado."
+  },
+  {
+    "brand": "lbel",
+    "code": "07753",
+    "page": 42,
+    "kind": "content_unit_conflict",
+    "blocksPhoto": true,
+    "blocksCommercialConversion": true,
+    "note": "La ficha individual indica 15 g, mientras el envase fotografiado y el encabezado del set indican 15 ml. No convertir unidades ni resolver la discrepancia por suposición."
+  }
+]

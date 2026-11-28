@@ -1,0 +1,146 @@
+{
+  "campaign": "2026-18",
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "entries": [
+    {
+      "brand": "esika",
+      "code": "35117",
+      "page": 5,
+      "crop": [85, 250, 555, 690],
+      "status": "approved",
+      "note": "Página y recorte comprobados visualmente; sin reconstrucción del envase. Las máscaras solo eliminan fondo exterior y fragmentos ajenos."
+    },
+    {
+      "brand": "esika",
+      "code": "35126",
+      "page": 7,
+      "crop": [80, 160, 685, 840],
+      "status": "approved",
+      "note": "Página y recorte comprobados visualmente; sin reconstrucción del envase. Las máscaras solo eliminan fondo exterior y fragmentos ajenos."
+    },
+    {
+      "brand": "esika",
+      "code": "35116",
+      "page": 8,
+      "crop": [175, 150, 620, 840],
+      "status": "approved",
+      "note": "Página y recorte comprobados visualmente; sin reconstrucción del envase. Las máscaras solo eliminan fondo exterior y fragmentos ajenos."
+    },
+    {
+      "brand": "esika",
+      "code": "35168",
+      "page": 14,
+      "crop": [20, 170, 685, 880],
+      "status": "approved",
+      "note": "Página y recorte comprobados visualmente; sin reconstrucción del envase. Las máscaras solo eliminan fondo exterior y fragmentos ajenos."
+    },
+    {
+      "brand": "esika",
+      "code": "09801",
+      "page": 14,
+      "identityPage": 13,
+      "crop": [110, 400, 310, 430],
+      "status": "approved",
+      "note": "Código 09801 en p.13; en p.14 el componente 1 es Dream Glow 45 ml y el envase mantiene su etiqueta inequívoca. Página y recorte comprobados visualmente; sin reconstrucción del envase. Las máscaras solo eliminan fondo exterior y fragmentos ajenos.",
+      "polygon": [
+        [0, 0],
+        [180, 0],
+        [245, 100],
+        [300, 290],
+        [295, 355],
+        [235, 410],
+        [140, 430],
+        [60, 410],
+        [0, 210]
+      ]
+    },
+    {
+      "brand": "esika",
+      "code": "13818",
+      "page": 14,
+      "identityPage": 13,
+      "crop": [405, 175, 295, 550],
+      "status": "approved",
+      "note": "Código 13818 en p.13; p.14 identifica el componente 2 como crema Dream Glow 130 ml, con etiqueta y envase correspondientes. Página y recorte comprobados visualmente; sin reconstrucción del envase. Las máscaras solo eliminan fondo exterior y fragmentos ajenos.",
+      "polygon": [
+        [85, 0],
+        [295, 0],
+        [295, 210],
+        [155, 550],
+        [0, 550],
+        [0, 360]
+      ]
+    },
+    {
+      "brand": "esika",
+      "code": "19648",
+      "page": 16,
+      "crop": [195, 330, 315, 575],
+      "status": "rejected",
+      "note": "Aura Lila oculta parte del borde derecho de Dream. Una máscara no recupera los píxeles ocultos."
+    },
+    {
+      "brand": "esika",
+      "code": "01533",
+      "page": 16,
+      "identityPage": 17,
+      "crop": [440, 405, 400, 590],
+      "status": "rejected",
+      "note": "El recorte conserva fragmentos del frasco Dream superpuesto en el borde; requiere una fotografía aislada de Aura Lila.",
+      "polygon": [
+        [95, 0],
+        [300, 0],
+        [300, 160],
+        [395, 245],
+        [400, 430],
+        [370, 535],
+        [315, 590],
+        [55, 590],
+        [15, 520],
+        [0, 385],
+        [25, 265],
+        [95, 180]
+      ]
+    },
+    {
+      "brand": "esika",
+      "code": "10177",
+      "page": 17,
+      "crop": [420, 380, 360, 545],
+      "status": "approved",
+      "note": "Página y recorte comprobados visualmente; sin reconstrucción del envase. Las máscaras solo eliminan fondo exterior y fragmentos ajenos."
+    },
+    {
+      "brand": "esika",
+      "code": "10826",
+      "page": 29,
+      "crop": [170, 305, 635, 590],
+      "status": "approved",
+      "note": "Página y recorte comprobados visualmente; sin reconstrucción del envase. Las máscaras solo eliminan fondo exterior y fragmentos ajenos."
+    },
+    {
+      "brand": "esika",
+      "code": "01426",
+      "page": 30,
+      "crop": [130, 190, 220, 570],
+      "status": "approved",
+      "note": "Página y recorte comprobados visualmente; sin reconstrucción del envase. Las máscaras solo eliminan fondo exterior y fragmentos ajenos."
+    },
+    {
+      "brand": "esika",
+      "code": "08218",
+      "page": 30,
+      "crop": [425, 190, 220, 570],
+      "status": "rejected",
+      "note": "La cartela publicitaria de última aparición tapa parte de la botella. No eliminarla mediante reconstrucción."
+    },
+    {
+      "brand": "esika",
+      "code": "16257",
+      "page": 31,
+      "crop": [200, 120, 270, 655],
+      "status": "rejected",
+      "note": "La caja de regalo oculta la base de esta presentación de 90 ml; no sustituir por la foto de 50 ml."
+    }
+  ]
+}

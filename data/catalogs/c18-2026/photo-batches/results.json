@@ -1,0 +1,95 @@
+{
+  "code": 0,
+  "projectRef": "emdbwbiybqbotwdtlula",
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "byBrand": [
+    {
+      "brand": "esika",
+      "drafts": 497,
+      "existingPhotos": 9,
+      "newPhotos": 53,
+      "associated": 62,
+      "pending": 435,
+      "rejectedCrops": 12,
+      "identityOrUnitIssues": 1,
+      "lowResolution": 20
+    },
+    {
+      "brand": "cyzone",
+      "drafts": 351,
+      "existingPhotos": 4,
+      "newPhotos": 53,
+      "associated": 57,
+      "pending": 294,
+      "rejectedCrops": 2,
+      "identityOrUnitIssues": 0,
+      "lowResolution": 22
+    },
+    {
+      "brand": "lbel",
+      "drafts": 229,
+      "existingPhotos": 8,
+      "newPhotos": 37,
+      "associated": 45,
+      "pending": 184,
+      "rejectedCrops": 2,
+      "identityOrUnitIssues": 2,
+      "lowResolution": 20
+    }
+  ],
+  "batches": [
+    {
+      "number": "002",
+      "manifestSha256": "36ea17260322674322dc5e8c4fad0a780650875b1d1a41933d3640ac57938dbe",
+      "created": 35
+    },
+    {
+      "number": "003",
+      "manifestSha256": "3e64600e87892c3df3ac994e00f2186e463c3d209dd32407101f5107d33a8961",
+      "created": 9
+    },
+    {
+      "number": "004",
+      "manifestSha256": "4e0ff74cec6657b46495298d1d364014d5eda98d0399d9f4889fea82ca5702ca",
+      "created": 10
+    },
+    {
+      "number": "005",
+      "manifestSha256": "0c2c47701f3b2d66f25d9532b7c7a573c873580e6519e0a9f364d011ec2e60d7",
+      "created": 16
+    },
+    {
+      "number": "006",
+      "manifestSha256": "83c5d61a599b2b98fd27ae2d7c576bcc17a786a36f0d21c0d8c62dbed23eebc1",
+      "created": 26
+    },
+    {
+      "number": "007",
+      "manifestSha256": "e33cc8327c453c43186f762e164242a954fd8bfba6e686dd550da58f97482815",
+      "created": 14
+    },
+    {
+      "number": "008",
+      "manifestSha256": "c86668e702b05a927a22665b98173302240c030f2da1f2b366a53b9db4ed29ab",
+      "created": 15
+    },
+    {
+      "number": "009",
+      "manifestSha256": "c5ec701935361b8ba6789961c4c8d561bcf88b5bd1ff48c96b15ef872a2e3a8a",
+      "created": 7
+    },
+    {
+      "number": "010",
+      "manifestSha256": "7438962b2303d35bd9ef3990620007c8f19dc8792f94e99d87b6ddeb195810a0",
+      "created": 11
+    }
+  ],
+  "draftsOnly": true,
+  "operationalVariants": 0,
+  "documentaryEvidenceIntact": true,
+  "pendingPhotos": 0,
+  "storageObjects": 167,
+  "storageBytes": "3580840",
+  "conversionReady": false,
+  "storagePolicySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}

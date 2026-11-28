@@ -1,0 +1,294 @@
+{
+  "campaign": "2026-18",
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "entries": [
+    {
+      "brand": "lbel",
+      "code": "35311",
+      "page": 5,
+      "crop": [170, 210, 530, 650],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "13855",
+      "page": 7,
+      "crop": [466, 565, 83, 442],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "13856",
+      "page": 7,
+      "crop": [549, 568, 80, 440],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "01285",
+      "page": 10,
+      "crop": [74, 440, 246, 336],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "08943",
+      "page": 10,
+      "crop": [320, 174, 164, 605],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "01920",
+      "page": 10,
+      "crop": [486, 173, 160, 606],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "35351",
+      "page": 11,
+      "crop": [120, 220, 675, 765],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "01598",
+      "page": 13,
+      "crop": [190, 245, 480, 535],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "35318",
+      "page": 14,
+      "crop": [405, 105, 365, 380],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "35308",
+      "page": 14,
+      "crop": [404, 565, 380, 385],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "09529",
+      "page": 15,
+      "crop": [290, 140, 190, 765],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "35307",
+      "page": 16,
+      "crop": [75, 165, 670, 800],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "01273",
+      "page": 17,
+      "crop": [275, 187, 145, 650],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "18433",
+      "page": 17,
+      "crop": [420, 187, 145, 650],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "35313",
+      "page": 19,
+      "crop": [165, 105, 370, 845],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "09583",
+      "page": 20,
+      "crop": [200, 160, 188, 650],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "09584",
+      "page": 20,
+      "crop": [390, 160, 182, 650],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "09581",
+      "page": 20,
+      "crop": [575, 160, 182, 650],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "35365",
+      "page": 26,
+      "crop": [360, 100, 425, 385],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "35320",
+      "page": 26,
+      "crop": [350, 555, 435, 375],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "lbel",
+      "code": "35310",
+      "page": 27,
+      "crop": [40, 130, 590, 835],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35033",
+      "page": 7,
+      "crop": [60, 40, 565, 955],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35035",
+      "page": 6,
+      "crop": [270, 40, 565, 960],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "08650",
+      "page": 18,
+      "crop": [85, 305, 250, 550],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "11382",
+      "page": 18,
+      "crop": [355, 330, 215, 525],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "02916",
+      "page": 18,
+      "crop": [610, 165, 172, 690],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "09148",
+      "page": 19,
+      "crop": [55, 320, 235, 535],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "07507",
+      "page": 19,
+      "crop": [325, 320, 238, 540],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "13254",
+      "page": 19,
+      "crop": [580, 285, 237, 575],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "20447",
+      "page": 21,
+      "crop": [155, 150, 170, 775],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "07642",
+      "page": 21,
+      "crop": [329, 260, 245, 665],
+      "status": "rejected",
+      "note": "El borde izquierdo del envase está oculto por la colonia; no reconstruir ni recortar el cuerpo."
+    },
+    {
+      "brand": "cyzone",
+      "code": "20448",
+      "page": 20,
+      "crop": [120, 150, 180, 775],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "21039",
+      "page": 20,
+      "crop": [455, 150, 180, 775],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "cyzone",
+      "code": "10800",
+      "page": 23,
+      "crop": [580, 205, 205, 645],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "esika",
+      "code": "35113",
+      "page": 25,
+      "crop": [120, 90, 735, 915],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    },
+    {
+      "brand": "esika",
+      "code": "05088",
+      "page": 28,
+      "crop": [60, 330, 620, 595],
+      "status": "approved",
+      "note": "Correspondencia de código, nombre y envase comprobada visualmente en página original y contacto del recorte; los conjuntos conservan todos sus componentes incluidos."
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "campaign": "2026-18",
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "entries": [
+    {
+      "brand": "esika",
+      "code": "07740",
+      "page": 133,
+      "crop": [28, 125, 95, 220],
+      "status": "approved",
+      "note": "Correspondencia visual de código, nombre y presentación verificada en el original y el recorte. No se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "07756",
+      "page": 133,
+      "crop": [128, 125, 95, 220],
+      "status": "approved",
+      "note": "Correspondencia visual de código, nombre y presentación verificada en el original y el recorte. No se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "07765",
+      "page": 133,
+      "crop": [228, 125, 95, 220],
+      "status": "approved",
+      "note": "Correspondencia visual de código, nombre y presentación verificada en el original y el recorte. No se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "07739",
+      "page": 133,
+      "crop": [328, 125, 95, 220],
+      "status": "approved",
+      "note": "Correspondencia visual de código, nombre y presentación verificada en el original y el recorte. No se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "07786",
+      "page": 133,
+      "crop": [125, 395, 105, 225],
+      "status": "approved",
+      "note": "Correspondencia visual de código, nombre y presentación verificada en el original y el recorte. No se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "10877",
+      "page": 133,
+      "crop": [135, 640, 160, 235],
+      "status": "approved",
+      "note": "Correspondencia visual de código, nombre y presentación verificada en el original y el recorte. No se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "10889",
+      "page": 133,
+      "crop": [285, 650, 95, 220],
+      "status": "rejected",
+      "note": "El código fotografiado en el envase es 10869, pero el inventario previo registra 10889. No asociar a la referencia errónea ni alterar silenciosamente el historial."
+    },
+    {
+      "brand": "esika",
+      "code": "15151",
+      "page": 136,
+      "crop": [280, 320, 165, 410],
+      "status": "rejected",
+      "note": "El envase aparece parcialmente oculto por otro artículo, juguete o pedestal. No reconstruir ni cortar partes del producto."
+    },
+    {
+      "brand": "esika",
+      "code": "02060",
+      "page": 136,
+      "crop": [440, 385, 165, 410],
+      "status": "rejected",
+      "note": "El envase aparece parcialmente oculto por otro artículo, juguete o pedestal. No reconstruir ni cortar partes del producto."
+    },
+    {
+      "brand": "esika",
+      "code": "08350",
+      "page": 136,
+      "crop": [590, 460, 180, 420],
+      "status": "rejected",
+      "note": "El envase aparece parcialmente oculto por otro artículo, juguete o pedestal. No reconstruir ni cortar partes del producto."
+    },
+    {
+      "brand": "esika",
+      "code": "02914",
+      "page": 137,
+      "crop": [105, 295, 165, 390],
+      "status": "approved",
+      "note": "Correspondencia visual de código, nombre y presentación verificada en el original y el recorte. No se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "02913",
+      "page": 137,
+      "crop": [280, 390, 185, 465],
+      "status": "approved",
+      "note": "Correspondencia visual de código, nombre y presentación verificada en el original y el recorte. No se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "00662",
+      "page": 137,
+      "crop": [460, 295, 170, 310],
+      "status": "approved",
+      "note": "Correspondencia visual de código, nombre y presentación verificada en el original y el recorte. No se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "00878",
+      "page": 137,
+      "crop": [615, 480, 190, 335],
+      "status": "approved",
+      "note": "Correspondencia visual de código, nombre y presentación verificada en el original y el recorte. No se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "35120",
+      "page": 139,
+      "crop": [35, 165, 805, 865],
+      "status": "approved",
+      "note": "Correspondencia visual de código, nombre y presentación verificada en el original y el recorte. No se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "35118",
+      "page": 143,
+      "crop": [105, 305, 715, 735],
+      "status": "approved",
+      "note": "Correspondencia visual de código, nombre y presentación verificada en el original y el recorte. No se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "35165",
+      "page": 145,
+      "crop": [155, 200, 625, 795],
+      "status": "approved",
+      "note": "Correspondencia visual de código, nombre y presentación verificada en el original y el recorte. No se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "06996",
+      "page": 146,
+      "crop": [70, 180, 370, 610],
+      "status": "approved",
+      "note": "Correspondencia visual de código, nombre y presentación verificada en el original y el recorte. No se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "02957",
+      "page": 148,
+      "crop": [125, 425, 255, 405],
+      "status": "approved",
+      "note": "Correspondencia visual de código, nombre y presentación verificada en el original y el recorte. No se reconstruyeron detalles."
+    },
+    {
+      "brand": "esika",
+      "code": "35123",
+      "page": 148,
+      "crop": [435, 425, 370, 410],
+      "status": "approved",
+      "note": "La opción 2 está identificada por 35123 y muestra perfume y roll-on. La bolsa figura incluida en el texto, pero no se fotografía; no agregar una bolsa ficticia. Correspondencia visual de código, nombre y presentación verificada en el original y el recorte. No se reconstruyeron detalles."
+    }
+  ]
+}
