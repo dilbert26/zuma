@@ -1,0 +1,292 @@
+{
+  "brand": "lbel",
+  "reviews": {
+    "25": "BleuInfinite09538 100ml309.",
+    "26": "Extrême09327 yBleuAcqua00126 100ml429; sets35365 439 y35320 479, desde439 no precio de ambos.",
+    "27": "BleuIntense14011 100ml429 repetido5; set35310 479 con espuma100ml y bolsa; espuma08163 individual189.",
+    "28": "Homme03307732 100ml359, EmpireUltimate08623/Empire13502 100ml324.",
+    "29": "LivePolo04189 yFrontier01279 100ml324 cada uno.",
+    "30": "Publicidad sin código ni precio nuevo.",
+    "31": "L'Attraction35322 incluye roll-on50g359; roll-on05384 individual78. No transferir720 regular del perfume al conjunto.",
+    "32": "Seis sueros ilustrados, desde189 no todos189; códigos y precios33a36. ConcentréTotal figura30ml aquí y30ml34; porcentajes no son contenido.",
+    "33": "Concentré reductor14840 27ml189; afirmaciones clínicas se conservan solo como publicidad fuente, no descripción técnica validada.",
+    "34": "SueroDual09106 30ml279, Antimanchas04395 30ml239, PM05019 27ml239.",
+    "35": "Nocturne07551 yLumiAge06213 ambos27ml189; instrucciones de uso distintas, no inferir compatibilidad médica.",
+    "36": "Spécialiste09079 27ml239; porcentajes y reducción manchas son afirmaciones del catálogo."
+  },
+  "items": [
+    {
+      "page": 25,
+      "code": "09538",
+      "name": "Bleu Infinite",
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Parfum",
+      "regular": "720",
+      "campaign": "309"
+    },
+    {
+      "page": 26,
+      "code": "09327",
+      "name": "Extrême L'Bel",
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Parfum",
+      "regular": "720",
+      "campaign": "429"
+    },
+    {
+      "page": 26,
+      "code": "00126",
+      "name": "Bleu Acqua",
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Parfum",
+      "regular": "720",
+      "campaign": "429"
+    },
+    {
+      "page": 26,
+      "code": "05269",
+      "name": "Homme Expert hidratante antiedad facial en gel",
+      "category": "cuidado-facial",
+      "net": "75 ml",
+      "regular": "350",
+      "campaign": "239"
+    },
+    {
+      "page": 26,
+      "code": "35365",
+      "name": "Set Extrême L'Bel",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 3,
+      "regular": "1080",
+      "campaign": "439",
+      "components": [
+        {
+          "name": "Extrême L'Bel Parfum",
+          "net": "100 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Hidratante Homme Expert",
+          "net": "75 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa grande",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "code": "35320",
+      "name": "Set Bleu Acqua",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 3,
+      "regular": "1030",
+      "campaign": "479",
+      "components": [
+        {
+          "name": "Bleu Acqua Parfum",
+          "net": "100 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Espuma de afeitar Homme Expert",
+          "net": "100 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa grande",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "code": "14011",
+      "name": "Bleu Intense",
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Parfum",
+      "regular": "720",
+      "campaign": "429"
+    },
+    {
+      "page": 27,
+      "code": "08163",
+      "name": "Homme Expert espuma de afeitar3en1",
+      "category": "cuidado-corporal",
+      "net": "100 ml",
+      "regular": "300",
+      "campaign": "189"
+    },
+    {
+      "page": 27,
+      "code": "35310",
+      "name": "Set Bleu Intense",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 3,
+      "regular": "1030",
+      "campaign": "479",
+      "components": [
+        {
+          "name": "Bleu Intense Parfum",
+          "net": "100 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Espuma de afeitar Homme Expert",
+          "net": "100 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa grande",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 28,
+      "code": "07732",
+      "name": "Homme033",
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Parfum",
+      "regular": "800",
+      "campaign": "359"
+    },
+    {
+      "page": 31,
+      "code": "35322",
+      "name": "L'Attraction con roll-on incluido",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 2,
+      "campaign": "359",
+      "conditions": "Incluye roll-on HommeExpert50g por compra del perfume;720 regular del perfume,130 valorizado del obsequio, no regular conjunto.",
+      "components": [
+        {
+          "name": "L'Attraction Parfum",
+          "net": "100 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Homme Expert desodorante roll-on",
+          "net": "50 g",
+          "quantity": 1,
+          "gift": true
+        }
+      ]
+    },
+    {
+      "page": 31,
+      "code": "05384",
+      "name": "Homme Expert desodorante roll-on",
+      "category": "cuidado-corporal",
+      "net": "50 g",
+      "regular": "130",
+      "campaign": "78"
+    },
+    {
+      "page": 33,
+      "code": "14840",
+      "name": "Concentré suero reductor de arrugas",
+      "category": "cuidado-facial",
+      "net": "27 ml",
+      "regular": "480",
+      "campaign": "189",
+      "extraSources": [32]
+    },
+    {
+      "page": 34,
+      "code": "09106",
+      "name": "Concentré suero dual firmeza",
+      "category": "cuidado-facial",
+      "net": "30 ml",
+      "regular": "700",
+      "campaign": "279"
+    },
+    {
+      "page": 34,
+      "code": "04395",
+      "name": "Concentré Total suero antimanchas",
+      "category": "cuidado-facial",
+      "net": "30 ml",
+      "regular": "600",
+      "campaign": "239",
+      "extraSources": [32]
+    },
+    {
+      "page": 34,
+      "code": "05019",
+      "name": "Concentré suero antiarrugas profundas y firmeza PM",
+      "category": "cuidado-facial",
+      "net": "27 ml",
+      "regular": "600",
+      "campaign": "239",
+      "extraSources": [32]
+    },
+    {
+      "page": 35,
+      "code": "07551",
+      "name": "Nocturne suero PM",
+      "category": "cuidado-facial",
+      "net": "27 ml",
+      "regular": "480",
+      "campaign": "189",
+      "extraSources": [32]
+    },
+    {
+      "page": 35,
+      "code": "06213",
+      "name": "Lumi-Age suero AM",
+      "category": "cuidado-facial",
+      "net": "27 ml",
+      "regular": "480",
+      "campaign": "189",
+      "extraSources": [32]
+    },
+    {
+      "page": 36,
+      "code": "09079",
+      "name": "Spécialiste suero antimanchas",
+      "category": "cuidado-facial",
+      "net": "27 ml",
+      "regular": "600",
+      "campaign": "239",
+      "extraSources": [32]
+    }
+  ],
+  "groups": [
+    {
+      "page": 28,
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Parfum",
+      "regular": "720",
+      "campaign": "324",
+      "namedCodes": [
+        ["08623", "Empire Ultimate"],
+        ["13502", "Empire"]
+      ]
+    },
+    {
+      "page": 29,
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Parfum",
+      "regular": "720",
+      "campaign": "324",
+      "namedCodes": [
+        ["04189", "Live Polo"],
+        ["01279", "Live Frontier"]
+      ]
+    }
+  ]
+}

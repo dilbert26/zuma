@@ -1,0 +1,277 @@
+{
+  "brand": "esika",
+  "reviews": {
+    "25": "Set Expression opción 3 con cinco componentes; no aplicar el desde 279 al set de 309.",
+    "26": "Vanilla Hombre 75 ml y Vanilla Scent 50 ml, precios 216 y 189 respectivamente.",
+    "27": "Fotografía de las dos fragancias de página 26; desde 189 no corresponde a ambas.",
+    "28": "Grazzia código 05088 y 50 ml; el precio común se especifica en página 29.",
+    "29": "Grazzia Viva 10826 y precio 165 para ambas Grazzia.",
+    "30": "You Live y You Good Vibes 90 ml, dos códigos y precios individuales.",
+    "31": "You 90 ml, código 16257; no confundir con el You de 50 ml del set siguiente.",
+    "32": "Página girada: colonia Colors in Nature 200 ml, precio común 105; siete códigos en página 33.",
+    "33": "Siete aromas identificados en texto girado; códigos separados, sin fusionar aromas.",
+    "34": "Set 35301 condicionado a compra de otro producto Ésika; promoción no activada automáticamente.",
+    "35": "Fotografía del set de página 34, sin nuevos artículos individualmente codificados.",
+    "36": "Cinco máscaras con códigos y precios; las medidas no se infieren a partir del tipo de producto."
+  },
+  "items": [
+    {
+      "page": 25,
+      "code": "35113",
+      "name": "Set Expression opción 3",
+      "category": "sets",
+      "kind": "set",
+      "regular": "990",
+      "campaign": "309",
+      "components": [
+        {
+          "name": "Expression Eau de parfum",
+          "net": "50 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Loción corporal",
+          "net": "130 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Desodorante roll-on",
+          "net": "50 g",
+          "quantity": 1
+        },
+        {
+          "name": "Talco perfumado",
+          "net": "140 g",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "code": "13013",
+      "name": "Vanilla Hombre",
+      "category": "perfumes",
+      "net": "75 ml",
+      "presentation": "Eau de toilette",
+      "regular": "480",
+      "campaign": "216",
+      "extraSources": [27]
+    },
+    {
+      "page": 26,
+      "code": "13014",
+      "name": "Vanilla Scent",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de parfum",
+      "regular": "420",
+      "campaign": "189",
+      "extraSources": [27]
+    },
+    {
+      "page": 28,
+      "code": "05088",
+      "name": "Grazzia",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de parfum",
+      "regular": "420",
+      "campaign": "165",
+      "extraSources": [29]
+    },
+    {
+      "page": 29,
+      "code": "10826",
+      "name": "Grazzia Viva",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de parfum",
+      "regular": "420",
+      "campaign": "165"
+    },
+    {
+      "page": 30,
+      "code": "01426",
+      "name": "You Live",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Eau de toilette",
+      "regular": "450",
+      "campaign": "199"
+    },
+    {
+      "page": 30,
+      "code": "08218",
+      "name": "You Good Vibes",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Eau de toilette",
+      "regular": "450",
+      "campaign": "199"
+    },
+    {
+      "page": 31,
+      "code": "16257",
+      "name": "You",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Eau de toilette",
+      "regular": "450",
+      "campaign": "199"
+    },
+    {
+      "page": 33,
+      "code": "08556",
+      "name": "Colors in Nature Golden Vanilla",
+      "category": "perfumes",
+      "net": "200 ml",
+      "presentation": "Colonia",
+      "regular": "200",
+      "campaign": "105",
+      "extraSources": [32]
+    },
+    {
+      "page": 33,
+      "code": "10584",
+      "name": "Colors in Nature Flower City Vibes",
+      "category": "perfumes",
+      "net": "200 ml",
+      "presentation": "Colonia",
+      "regular": "200",
+      "campaign": "105",
+      "extraSources": [32]
+    },
+    {
+      "page": 33,
+      "code": "10759",
+      "name": "Colors in Nature Caramel Bliss",
+      "category": "perfumes",
+      "net": "200 ml",
+      "presentation": "Colonia",
+      "regular": "200",
+      "campaign": "105",
+      "extraSources": [32]
+    },
+    {
+      "page": 33,
+      "code": "08161",
+      "name": "Colors in Nature Red Rose",
+      "category": "perfumes",
+      "net": "200 ml",
+      "presentation": "Colonia",
+      "regular": "200",
+      "campaign": "105",
+      "extraSources": [32]
+    },
+    {
+      "page": 33,
+      "code": "01636",
+      "name": "Colors in Nature Pink Blossom",
+      "category": "perfumes",
+      "net": "200 ml",
+      "presentation": "Colonia",
+      "regular": "200",
+      "campaign": "105",
+      "extraSources": [32]
+    },
+    {
+      "page": 33,
+      "code": "01645",
+      "name": "Colors in Nature Purple Berry",
+      "category": "perfumes",
+      "net": "200 ml",
+      "presentation": "Colonia",
+      "regular": "200",
+      "campaign": "105",
+      "extraSources": [32]
+    },
+    {
+      "page": 33,
+      "code": "01630",
+      "name": "Colors in Nature Green Coconut",
+      "category": "perfumes",
+      "net": "200 ml",
+      "presentation": "Colonia",
+      "regular": "200",
+      "campaign": "105",
+      "extraSources": [32]
+    },
+    {
+      "page": 34,
+      "code": "35301",
+      "name": "Set tres productos top Ésika",
+      "category": "sets",
+      "kind": "set",
+      "regular": "740",
+      "campaign": "219",
+      "priceKind": "conditional",
+      "conditions": "Por la compra de 1 producto del catálogo Ésika; no acumulable con demostradores ni otros especiales; hasta agotar existencias.",
+      "extraSources": [35],
+      "components": [
+        {
+          "name": "Mega Full Size máscara APA negro",
+          "net": "8 g",
+          "quantity": 1
+        },
+        {
+          "name": "Pincel Eye Pro delineador líquido intenso negro",
+          "net": "3 ml",
+          "quantity": 1
+        },
+        {
+          "name": "You eau de toilette",
+          "net": "50 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 36,
+      "code": "07340",
+      "name": "Mega Tubing Extensions",
+      "category": "maquillaje",
+      "variant": "negro",
+      "campaign": "85"
+    },
+    {
+      "page": 36,
+      "code": "07325",
+      "name": "Mega Full Size PRO",
+      "category": "maquillaje",
+      "variant": "negro",
+      "campaign": "76"
+    },
+    {
+      "page": 36,
+      "code": "07330",
+      "name": "Mega Full Volume 4D PRO",
+      "category": "maquillaje",
+      "variant": "negro",
+      "campaign": "85"
+    },
+    {
+      "page": 36,
+      "code": "11405",
+      "name": "Mega Full Size Extender Primer PRO",
+      "category": "maquillaje",
+      "variant": "negro",
+      "campaign": "76"
+    },
+    {
+      "page": 36,
+      "code": "11002",
+      "name": "Colorfix Power Lash",
+      "category": "maquillaje",
+      "variant": "negro",
+      "campaign": "85"
+    }
+  ]
+}

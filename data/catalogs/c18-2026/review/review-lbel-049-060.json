@@ -1,0 +1,230 @@
+{
+  "brand": "lbel",
+  "reviews": {
+    "49": "ExpertéElixir09513 90ml149, envase recortado en borde inferior no fotografía principal íntegra.",
+    "50": "Guía equivalencia tonos bases/polvos, sin códigos; no son artículos diferentes por cada rostro.",
+    "51": "Foreverpolvossueltos8g dos tonos06749/06745 a185.",
+    "52": "TablaBase10684a10693 ypolvosForeverMatte9g siete tonos; relación base con nueva fórmula53 no inequívoca, dejar códigos106xx pendientes.",
+    "53": "ForeverMattebase27g185; códigos20425a20433 en54 asociados a esta base; distinguir de tabla52.",
+    "54": "PolvosSolutionsProHialuron10g con seis tonos09676/09686/09708/09710/09711/09712; precio especial185 de encabezado55, no regular520.",
+    "55": "ProHialuronbasesérum30ml185; tabla de bases034xx en56 debe confirmarse inequívocamente antes de vincular familia.",
+    "56": "ProClartépolvo9g sin código dentro imagen; tabla lateral marcadaBase034xx, no asignar esos códigos al polvo9g. Asociación del catálogo ambigua, requiere revisión.",
+    "57": "ProNudeSkinbase26ml185; nueve códigos137xx en58.",
+    "58": "TablaBase137xx yPolvos050xx; base se vincula por secuencia a57; polvo se vincula aDivine59, requiere comprobación de denominación antes deimportación.",
+    "59": "Divinepolvos10g185; tablaPolvos058 continúa en58, siete tonos, no confundir conbase26ml.",
+    "60": "Tres delineadores con contenidos distintos1,2g/0,8ml/3ml; dos182 total en cualquier combinación, no precio individual91."
+  },
+  "items": [
+    {
+      "page": 49,
+      "code": "09513",
+      "name": "Experté Elixir de Luxe",
+      "category": "cuidado-capilar",
+      "net": "90 ml",
+      "regular": "340",
+      "campaign": "149",
+      "extraSources": [48]
+    },
+    {
+      "page": 60,
+      "code": "20964",
+      "name": "Gel Intense delineador",
+      "category": "maquillaje",
+      "variant": "Noir",
+      "net": "1.2 g",
+      "regular": "220",
+      "priceKind": "quantity",
+      "priceOffers": [
+        {
+          "kind": "quantity",
+          "basis": "bundle_total",
+          "minimumQuantity": 2,
+          "campaign": "182",
+          "conditions": "Pide2paga1, cualquier combinación entre tres delineadores de esta oferta."
+        }
+      ]
+    },
+    {
+      "page": 60,
+      "code": "08429",
+      "name": "Liner Précis Intense delineador plumón",
+      "category": "maquillaje",
+      "variant": "Noir",
+      "net": "0.8 ml",
+      "regular": "240",
+      "priceKind": "quantity",
+      "priceOffers": [
+        {
+          "kind": "quantity",
+          "basis": "bundle_total",
+          "minimumQuantity": 2,
+          "campaign": "182",
+          "conditions": "Pide2paga1, cualquier combinación entre tres delineadores."
+        }
+      ]
+    },
+    {
+      "page": 60,
+      "code": "04615",
+      "name": "Liner Résist Intense delineador líquido",
+      "category": "maquillaje",
+      "variant": "Noir",
+      "net": "3 ml",
+      "regular": "240",
+      "priceKind": "quantity",
+      "priceOffers": [
+        {
+          "kind": "quantity",
+          "basis": "bundle_total",
+          "minimumQuantity": 2,
+          "campaign": "182",
+          "conditions": "Pide2paga1, cualquier combinación entre tres delineadores."
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "page": 51,
+      "name": "Forever polvos sueltos fijadores FPS15",
+      "category": "maquillaje",
+      "net": "8 g",
+      "regular": "370",
+      "campaign": "185",
+      "codes": [
+        ["06749", "Translucide"],
+        ["06745", "Porcelaine"]
+      ]
+    },
+    {
+      "page": 52,
+      "name": "Forever Matte polvos compactos",
+      "category": "maquillaje",
+      "net": "9 g",
+      "regular": "370",
+      "campaign": "185",
+      "extraSources": [50, 53],
+      "codes": [
+        ["09358", "Crème110"],
+        ["09362", "Champagne170"],
+        ["09364", "Beige220"],
+        ["09365", "Almendra230"],
+        ["09367", "Avellana270"],
+        ["09369", "Capuccino310"],
+        ["13040", "Mocha420"]
+      ]
+    },
+    {
+      "page": 52,
+      "name": "Base indicada en tabla Forever Matte",
+      "category": "maquillaje",
+      "campaign": "185",
+      "pendingReason": "Códigos106xx no coinciden con tabla204xx de base nueva27g; presentación/fórmula no inequívocas.",
+      "codes": [
+        ["10684", "Crème110C"],
+        ["10685", "Champagne170N"],
+        ["10686", "Latte180F"],
+        ["10687", "Caramel210F"],
+        ["10688", "Beige220C"],
+        ["10689", "Almendra230N"],
+        ["10690", "Avellana270C"],
+        ["10691", "Capuccino310C"],
+        ["10692", "Cacao350N"],
+        ["10693", "Mocha420C"]
+      ]
+    },
+    {
+      "page": 53,
+      "name": "Forever Matte base FPS15",
+      "category": "maquillaje",
+      "net": "27 g",
+      "regular": "370",
+      "campaign": "185",
+      "extraSources": [54],
+      "codes": [
+        ["20425", "Crème110C"],
+        ["20426", "Champagne170N"],
+        ["20427", "Latte180F"],
+        ["20428", "Caramel210F"],
+        ["20429", "Beige220C"],
+        ["20430", "Almendra230N"],
+        ["20431", "Avellana270C"],
+        ["20432", "Capuccino310C"],
+        ["20433", "Cacao350N"]
+      ]
+    },
+    {
+      "page": 54,
+      "name": "Solutions Pro-Hialuron polvos",
+      "category": "maquillaje",
+      "net": "10 g",
+      "regular": "520",
+      "campaign": "185",
+      "extraSources": [50, 55],
+      "codes": [
+        ["09676", "Crème110"],
+        ["09686", "Champagne170"],
+        ["09708", "Beige220"],
+        ["09710", "Almendra230"],
+        ["09711", "Avellana270"],
+        ["09712", "Capuccino310"]
+      ]
+    },
+    {
+      "page": 56,
+      "name": "Base indicada en tabla Pro-Clarté",
+      "category": "maquillaje",
+      "campaign": "185",
+      "pendingReason": "Tabla diceBase034xx, contigua aProHialuronbase30ml yProClartépolvos9g; no asignar familia/contenido hasta corroborar.",
+      "codes": [
+        ["03450", "Crème110"],
+        ["03469", "Champagne170"],
+        ["03471", "Latte180"],
+        ["03472", "Caramel210"],
+        ["03476", "Beige220"],
+        ["03477", "Almendra230"],
+        ["03478", "Avellana270"],
+        ["03483", "Capuccino310"],
+        ["03486", "Cacao350"]
+      ]
+    },
+    {
+      "page": 57,
+      "name": "Solutions Pro-Nude Skin base sérum tint FPS15",
+      "category": "maquillaje",
+      "net": "26 ml",
+      "regular": "400",
+      "campaign": "185",
+      "extraSources": [58],
+      "codes": [
+        ["13726", "Crème110C"],
+        ["13733", "Champagne170N"],
+        ["13741", "Latte180F"],
+        ["13772", "Caramel210F"],
+        ["13774", "Beige220C"],
+        ["13775", "Almendra230N"],
+        ["13778", "Avellana270C"],
+        ["13784", "Capuccino310C"],
+        ["13787", "Cacao350N"]
+      ]
+    },
+    {
+      "page": 59,
+      "name": "Divine polvos doble uso FPS15",
+      "category": "maquillaje",
+      "net": "10 g",
+      "regular": "400",
+      "campaign": "185",
+      "extraSources": [58],
+      "pendingReason": "Confirmar asociación tablaPolvos050xx en58 conDivine59, no conProClarté56.",
+      "codes": [
+        ["05044", "Crème110"],
+        ["05049", "Champagne170"],
+        ["05050", "Beige220"],
+        ["05051", "Almendra230"],
+        ["05053", "Avellana270"],
+        ["05058", "Capuccino310"]
+      ]
+    }
+  ]
+}

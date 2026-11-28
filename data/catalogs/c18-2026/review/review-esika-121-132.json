@@ -1,0 +1,297 @@
+{
+  "brand": "esika",
+  "reviews": {
+    "121": "Nueve cremas/lociones: manos en gramos, corporales 130 ml; precios 159, 109, 95 y 105 según grupo.",
+    "122": "Dos Bodyglow 210 ml, precio por unidad 105; no inferir tono de piel como variante de inventario adicional.",
+    "123": "Freshing 750 ml, no 75 ml; código 15225.",
+    "124": "Natural Care vainilla y jazmín 1 L; mismo grupo de precio de página 125.",
+    "125": "Tres variantes Natural Care 1 L a 175; referencias se mantienen separadas.",
+    "126": "Multicrem Nutrients 180 ml y 1 L, códigos 00047 y 21454; precios diferentes y ceros iniciales conservados.",
+    "127": "Triple Acción Max loción corporal 1 L, precio 319; desde 145 no se le asigna.",
+    "128": "Tres talcos perfumados 140 g; no inferir ml a partir del envase.",
+    "129": "Talco Xtreme de 230 y 120 g, códigos y precios separados.",
+    "130": "Publicidad de protección de talco sin código ni oferta adicional.",
+    "131": "Multicare talco 500 g y 230 g; desde 119 no se usa para ambos.",
+    "132": "Siete roll-on 50 g y dos Total Sec 50 ml; los dos tipos conservan unidades distintas, precio 39 c/u."
+  },
+  "items": [
+    {
+      "page": 121,
+      "code": "15224",
+      "name": "Manos y Uñas Perfectas",
+      "category": "cuidado-corporal",
+      "net": "180 g",
+      "regular": "320",
+      "campaign": "159"
+    },
+    {
+      "page": 121,
+      "code": "10209",
+      "name": "Triple Acción Max crema para manos antiedad",
+      "category": "cuidado-corporal",
+      "net": "100 g",
+      "regular": "220",
+      "campaign": "109"
+    },
+    {
+      "page": 121,
+      "code": "21402",
+      "name": "Crema nutritiva para manos Dream",
+      "category": "cuidado-corporal",
+      "net": "75 g",
+      "regular": "190",
+      "campaign": "95"
+    },
+    {
+      "page": 121,
+      "code": "08305",
+      "name": "Crema nutritiva para manos Impredecible",
+      "category": "cuidado-corporal",
+      "net": "75 g",
+      "regular": "190",
+      "campaign": "95"
+    },
+    {
+      "page": 121,
+      "code": "15857",
+      "name": "Crema nutritiva para manos Vibranza Blanc",
+      "category": "cuidado-corporal",
+      "net": "75 g",
+      "regular": "190",
+      "campaign": "95"
+    },
+    {
+      "page": 121,
+      "code": "06904",
+      "name": "Crema perfumada corporal Aura Lila",
+      "category": "cuidado-corporal",
+      "net": "130 ml",
+      "regular": "210",
+      "campaign": "105"
+    },
+    {
+      "page": 121,
+      "code": "07698",
+      "name": "Crema perfumada corporal Expression",
+      "category": "cuidado-corporal",
+      "net": "130 ml",
+      "regular": "210",
+      "campaign": "105"
+    },
+    {
+      "page": 121,
+      "code": "10747",
+      "name": "Crema perfumada corporal Expression Spirit",
+      "category": "cuidado-corporal",
+      "net": "130 ml",
+      "regular": "210",
+      "campaign": "105"
+    },
+    {
+      "page": 121,
+      "code": "08134",
+      "name": "Crema perfumada corporal City Love",
+      "category": "cuidado-corporal",
+      "net": "130 ml",
+      "regular": "210",
+      "campaign": "105"
+    },
+    {
+      "page": 122,
+      "code": "03731",
+      "name": "Bodyglow Perfect Bronze",
+      "category": "cuidado-corporal",
+      "net": "210 ml",
+      "regular": "210",
+      "campaign": "105"
+    },
+    {
+      "page": 122,
+      "code": "03578",
+      "name": "Bodyglow Natural Gold",
+      "category": "cuidado-corporal",
+      "net": "210 ml",
+      "regular": "210",
+      "campaign": "105"
+    },
+    {
+      "page": 123,
+      "code": "15225",
+      "name": "Freshing colonia cítrica",
+      "category": "perfumes",
+      "net": "750 ml",
+      "regular": "580",
+      "campaign": "289"
+    },
+    {
+      "page": 124,
+      "code": "19701",
+      "name": "Natural Care loción humectante corporal",
+      "category": "cuidado-corporal",
+      "variant": "Vainilla y jazmín",
+      "net": "1 L",
+      "regular": "420",
+      "campaign": "175",
+      "extraSources": [125]
+    },
+    {
+      "page": 125,
+      "code": "19700",
+      "name": "Natural Care loción humectante corporal",
+      "category": "cuidado-corporal",
+      "variant": "Durazno y coco",
+      "net": "1 L",
+      "regular": "420",
+      "campaign": "175"
+    },
+    {
+      "page": 125,
+      "code": "20102",
+      "name": "Natural Care loción humectante corporal",
+      "category": "cuidado-corporal",
+      "variant": "Granada y canela",
+      "net": "1 L",
+      "regular": "420",
+      "campaign": "175"
+    },
+    {
+      "page": 125,
+      "code": "19702",
+      "name": "Natural Care loción humectante corporal",
+      "category": "cuidado-corporal",
+      "variant": "Flor de naranjo y maracuyá",
+      "net": "1 L",
+      "regular": "420",
+      "campaign": "175"
+    },
+    {
+      "page": 126,
+      "code": "00047",
+      "name": "Multicrem Nutrients",
+      "category": "cuidado-corporal",
+      "net": "180 ml",
+      "regular": "210",
+      "campaign": "145"
+    },
+    {
+      "page": 126,
+      "code": "21454",
+      "name": "Multicrem Nutrients",
+      "category": "cuidado-corporal",
+      "net": "1 L",
+      "regular": "450",
+      "campaign": "265"
+    },
+    {
+      "page": 127,
+      "code": "21453",
+      "name": "Triple Acción Max loción corporal multibeneficios",
+      "category": "cuidado-corporal",
+      "net": "1 L",
+      "regular": "470",
+      "campaign": "319"
+    },
+    {
+      "page": 128,
+      "code": "16674",
+      "name": "Talco perfumado Expression",
+      "category": "cuidado-corporal",
+      "net": "140 g",
+      "regular": "270",
+      "campaign": "175"
+    },
+    {
+      "page": 128,
+      "code": "10498",
+      "name": "Talco perfumado Kalos Sport",
+      "category": "cuidado-corporal",
+      "net": "140 g",
+      "regular": "270",
+      "campaign": "175"
+    },
+    {
+      "page": 128,
+      "code": "10502",
+      "name": "Talco perfumado Salvaje",
+      "category": "cuidado-corporal",
+      "net": "140 g",
+      "regular": "270",
+      "campaign": "175"
+    },
+    {
+      "page": 129,
+      "code": "10507",
+      "name": "Talco Xtreme",
+      "category": "cuidado-corporal",
+      "net": "230 g",
+      "regular": "290",
+      "campaign": "189"
+    },
+    {
+      "page": 129,
+      "code": "10508",
+      "name": "Talco Xtreme",
+      "category": "cuidado-corporal",
+      "net": "120 g",
+      "regular": "250",
+      "campaign": "159"
+    },
+    {
+      "page": 131,
+      "code": "01079",
+      "name": "Multicare talco para pies",
+      "category": "cuidado-corporal",
+      "net": "500 g",
+      "regular": "380",
+      "campaign": "149"
+    },
+    {
+      "page": 131,
+      "code": "01082",
+      "name": "Multicare talco para pies",
+      "category": "cuidado-corporal",
+      "net": "230 g",
+      "regular": "290",
+      "campaign": "119"
+    },
+    {
+      "page": 132,
+      "code": "00070",
+      "name": "Total Sec",
+      "category": "cuidado-corporal",
+      "variant": "Mujer",
+      "net": "50 ml",
+      "regular": "80",
+      "campaign": "39"
+    },
+    {
+      "page": 132,
+      "code": "00954",
+      "name": "Total Sec",
+      "category": "cuidado-corporal",
+      "variant": "Unisex",
+      "net": "50 ml",
+      "regular": "80",
+      "campaign": "39"
+    }
+  ],
+  "groups": [
+    {
+      "page": 132,
+      "name": "Desodorante roll-on perfumado",
+      "category": "cuidado-corporal",
+      "net": "50 g",
+      "regular": "80",
+      "campaign": "39",
+      "codes": [
+        ["07761", "Kalos Sport"],
+        ["07746", "Pulso Absolute"],
+        ["07748", "Leyenda Absolute"],
+        ["07755", "Magnat"],
+        ["07745", "Expression"],
+        ["07785", "Vanilla Scent"],
+        ["07749", "Expression Sens"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "brand": "lbel",
+  "reviews": {
+    "13": "Rêve Sensuelle01598 50ml305.",
+    "14": "Mithyka L'Encant y Elixir individuales385, cremas215; sets35318 y35308 419, no fusionar códigos de conjunto/frasco.",
+    "15": "Mithyka Royal09529 50ml285, nuevo según catálogo.",
+    "16": "Liasson04287 50ml429, crema07622 130ml215 y set35307 449.",
+    "17": "Satin Violet01273/Nude18433 50ml339cadauno.",
+    "18": "Publicidad Satin Rouge sin nueva oferta codificada.",
+    "19": "Satin Rouge35313 50ml339 incluye loción130ml; loción19764 individual215.",
+    "20": "Destiné Budapest09583/Florence09584/Marsella09581 200ml139 cada uno, no corresponde aplicar precio de frasco50ml.",
+    "21": "I.D.35305 compra100ml incluye50ml409; no sumar como frasco150ml ni inventar código individual del pequeño.",
+    "22": "Bleu Night15051 100ml regular720, precio unitario429 en23.",
+    "23": "BleuGlacial00516 100ml, uno429 y dos329cadauno en combinación conNight; no interpretar329 total.",
+    "24": "Publicidad de regalos sin producto codificado nuevo."
+  },
+  "items": [
+    {
+      "page": 13,
+      "code": "01598",
+      "name": "Rêve Sensuelle",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de parfum",
+      "regular": "680",
+      "campaign": "305"
+    },
+    {
+      "page": 14,
+      "code": "35318",
+      "name": "Set Mithyka L'Encant",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 3,
+      "regular": "960",
+      "campaign": "419",
+      "components": [
+        {
+          "name": "Mithyka L'Encant",
+          "net": "50 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Crema Mithyka L'Encant",
+          "net": "130 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa grande",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "code": "35308",
+      "name": "Set Mithyka Elixir",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 3,
+      "regular": "960",
+      "campaign": "419",
+      "components": [
+        {
+          "name": "Mithyka Elixir",
+          "net": "50 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Crema Mithyka Elixir",
+          "net": "130 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa grande",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "code": "21058",
+      "name": "Mithyka L'Encant",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Parfum",
+      "regular": "640",
+      "campaign": "385"
+    },
+    {
+      "page": 14,
+      "code": "09256",
+      "name": "Mithyka Elixir",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Parfum",
+      "regular": "640",
+      "campaign": "385"
+    },
+    {
+      "page": 14,
+      "code": "21062",
+      "name": "Mithyka L'Encant crema perfumada corporal",
+      "category": "cuidado-corporal",
+      "net": "130 ml",
+      "regular": "310",
+      "campaign": "215"
+    },
+    {
+      "page": 14,
+      "code": "07625",
+      "name": "Mithyka Elixir crema perfumada corporal",
+      "category": "cuidado-corporal",
+      "net": "130 ml",
+      "regular": "310",
+      "campaign": "215"
+    },
+    {
+      "page": 15,
+      "code": "09529",
+      "name": "Mithyka Royal",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Parfum",
+      "regular": "640",
+      "campaign": "285"
+    },
+    {
+      "page": 16,
+      "code": "04287",
+      "name": "Liasson",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Parfum",
+      "regular": "680",
+      "campaign": "429"
+    },
+    {
+      "page": 16,
+      "code": "07622",
+      "name": "Liasson crema perfumada corporal",
+      "category": "cuidado-corporal",
+      "net": "130 ml",
+      "regular": "310",
+      "campaign": "215"
+    },
+    {
+      "page": 16,
+      "code": "35307",
+      "name": "Set Liasson",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 3,
+      "regular": "1000",
+      "campaign": "449",
+      "components": [
+        {
+          "name": "Liasson Parfum",
+          "net": "50 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Crema Liasson",
+          "net": "130 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa grande",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "code": "35313",
+      "name": "Satin Rouge con loción incluida",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 2,
+      "campaign": "339",
+      "extraSources": [18],
+      "conditions": "Por compra de Satin Rouge incluye loción130ml;680 regular del perfume no del conjunto.",
+      "components": [
+        {
+          "name": "Satin Rouge Parfum",
+          "net": "50 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Loción hidratante perfumada Satin Rouge",
+          "net": "130 ml",
+          "quantity": 1,
+          "gift": true
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "code": "19764",
+      "name": "Satin Rouge loción hidratante perfumada",
+      "category": "cuidado-corporal",
+      "net": "130 ml",
+      "regular": "310",
+      "campaign": "215"
+    },
+    {
+      "page": 21,
+      "code": "35305",
+      "name": "I.D. con frasco50ml incluido",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 2,
+      "campaign": "409",
+      "conditions": "Por compra de I.D.100ml incluye I.D.50ml;660 regular del frasco100ml,440 valorizado del obsequio.",
+      "components": [
+        {
+          "name": "I.D. Eau de toilette",
+          "net": "100 ml",
+          "quantity": 1
+        },
+        {
+          "name": "I.D. Eau de toilette",
+          "net": "50 ml",
+          "quantity": 1,
+          "gift": true
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "page": 17,
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Parfum",
+      "regular": "680",
+      "campaign": "339",
+      "namedCodes": [
+        ["01273", "Satin Violet"],
+        ["18433", "Satin Nude"]
+      ]
+    },
+    {
+      "page": 20,
+      "category": "perfumes",
+      "net": "200 ml",
+      "presentation": "Fine Fragrance Mist",
+      "regular": "310",
+      "campaign": "139",
+      "namedCodes": [
+        ["09583", "Destiné Budapest Citrus Limón"],
+        ["09584", "Destiné Florence Floral Rosé"],
+        ["09581", "Destiné Marsella Berry Bouquet"]
+      ]
+    },
+    {
+      "page": 23,
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Parfum",
+      "regular": "720",
+      "campaign": "429",
+      "extraSources": [22],
+      "namedCodes": [
+        ["15051", "Bleu Night"],
+        ["00516", "Bleu Glacial"]
+      ],
+      "priceOffers": [
+        {
+          "kind": "quantity",
+          "basis": "per_item_when_quantity",
+          "minimumQuantity": 2,
+          "campaign": "329",
+          "conditions": "Cualquier combinación entreBleuNight yGlacial,329cadauno solicitando2."
+        }
+      ]
+    }
+  ]
+}

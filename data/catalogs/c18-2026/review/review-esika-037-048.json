@@ -1,0 +1,285 @@
+{
+  "brand": "esika",
+  "reviews": {
+    "37": "Primer negro 11405, 8 g; las promesas de crecimiento no se registran como hechos técnicos comprobados.",
+    "38": "Publicidad de máscara Mega Full Size; referencia comercial en página 39.",
+    "39": "Cuatro variantes 8 g y códigos distintos, incluido fácil retirado; precio 76.",
+    "40": "Publicidad Mega Full Volume 4D; códigos y oferta en página 41.",
+    "41": "Tres tonos de máscara 8 g; nuevo burgundy conserva código 15471.",
+    "42": "Publicidad Mega Tubing; oferta y códigos en página 43.",
+    "43": "Mega Tubing 8 g, tres tonos; negro 07340 coincide con páginas 3 y 36.",
+    "44": "Publicidad Power Lash; código 11002, precio y peso en página 45.",
+    "45": "Power Lash 11002, 8 g, negro, 85; foto grande cortada por borde de página, no usar principal incompleta.",
+    "46": "Resumen de tipos de delineador; dos tonos retráctiles identificados y precios de otros tipos remiten a páginas 48–50.",
+    "47": "Retráctil PRO 0.30 g; cinco tonos contando mocha de página 46, precio 69.",
+    "48": "Seis tonos de lápiz gel 1.2 g y tres de cejas 1.1 g; no confundir fotos de ojos con fotos principales del envase."
+  },
+  "items": [
+    {
+      "page": 37,
+      "code": "11405",
+      "name": "Mega Full Size Extender Primer PRO",
+      "category": "maquillaje",
+      "variant": "negro",
+      "net": "8 g",
+      "regular": "190",
+      "campaign": "76"
+    },
+    {
+      "page": 39,
+      "code": "07325",
+      "name": "Mega Full Size PRO",
+      "category": "maquillaje",
+      "variant": "negro",
+      "net": "8 g",
+      "regular": "190",
+      "campaign": "76"
+    },
+    {
+      "page": 39,
+      "code": "07329",
+      "name": "Mega Full Size PRO",
+      "category": "maquillaje",
+      "variant": "negro-marrón",
+      "net": "8 g",
+      "regular": "190",
+      "campaign": "76"
+    },
+    {
+      "page": 39,
+      "code": "07326",
+      "name": "Mega Full Size PRO",
+      "category": "maquillaje",
+      "variant": "azul",
+      "net": "8 g",
+      "regular": "190",
+      "campaign": "76"
+    },
+    {
+      "page": 39,
+      "code": "07334",
+      "name": "Mega Full Size PRO fácil retirado",
+      "category": "maquillaje",
+      "variant": "negro",
+      "net": "8 g",
+      "regular": "190",
+      "campaign": "76"
+    },
+    {
+      "page": 41,
+      "code": "15471",
+      "name": "Mega Full Volume 4D PRO",
+      "category": "maquillaje",
+      "variant": "burgundy",
+      "net": "8 g",
+      "regular": "190",
+      "campaign": "85"
+    },
+    {
+      "page": 41,
+      "code": "07332",
+      "name": "Mega Full Volume 4D PRO",
+      "category": "maquillaje",
+      "variant": "azul",
+      "net": "8 g",
+      "regular": "190",
+      "campaign": "85"
+    },
+    {
+      "page": 41,
+      "code": "07330",
+      "name": "Mega Full Volume 4D PRO",
+      "category": "maquillaje",
+      "variant": "negro",
+      "net": "8 g",
+      "regular": "190",
+      "campaign": "85"
+    },
+    {
+      "page": 43,
+      "code": "12786",
+      "name": "Mega Tubing Extensions",
+      "category": "maquillaje",
+      "variant": "azul",
+      "net": "8 g",
+      "regular": "190",
+      "campaign": "85"
+    },
+    {
+      "page": 43,
+      "code": "12800",
+      "name": "Mega Tubing Extensions",
+      "category": "maquillaje",
+      "variant": "burgundy",
+      "net": "8 g",
+      "regular": "190",
+      "campaign": "85"
+    },
+    {
+      "page": 43,
+      "code": "07340",
+      "name": "Mega Tubing Extensions",
+      "category": "maquillaje",
+      "variant": "negro",
+      "net": "8 g",
+      "regular": "190",
+      "campaign": "85"
+    },
+    {
+      "page": 45,
+      "code": "11002",
+      "name": "Colorfix Power Lash",
+      "category": "maquillaje",
+      "variant": "negro",
+      "net": "8 g",
+      "regular": "190",
+      "campaign": "85",
+      "extraSources": [44]
+    },
+    {
+      "page": 47,
+      "code": "15145",
+      "name": "Delineador Retráctil PRO",
+      "category": "maquillaje",
+      "variant": "deep blue matte",
+      "net": "0.30 g",
+      "regular": "155",
+      "campaign": "69",
+      "extraSources": [46]
+    },
+    {
+      "page": 47,
+      "code": "15141",
+      "name": "Delineador Retráctil PRO",
+      "category": "maquillaje",
+      "variant": "mocha brown matte",
+      "net": "0.30 g",
+      "regular": "155",
+      "campaign": "69",
+      "extraSources": [46]
+    },
+    {
+      "page": 47,
+      "code": "15146",
+      "name": "Delineador Retráctil PRO",
+      "category": "maquillaje",
+      "variant": "chrome green shimmer",
+      "net": "0.30 g",
+      "regular": "155",
+      "campaign": "69"
+    },
+    {
+      "page": 47,
+      "code": "15147",
+      "name": "Delineador Retráctil PRO",
+      "category": "maquillaje",
+      "variant": "liquid silver shimmer",
+      "net": "0.30 g",
+      "regular": "155",
+      "campaign": "69"
+    },
+    {
+      "page": 47,
+      "code": "14761",
+      "name": "Delineador Retráctil PRO",
+      "category": "maquillaje",
+      "variant": "black ink matte",
+      "net": "0.30 g",
+      "regular": "155",
+      "campaign": "69"
+    },
+    {
+      "page": 48,
+      "code": "19564",
+      "name": "Delineador Lápiz Gel PRO",
+      "category": "maquillaje",
+      "variant": "marrón invencible",
+      "net": "1.2 g",
+      "regular": "170",
+      "campaign": "75",
+      "extraSources": [46]
+    },
+    {
+      "page": 48,
+      "code": "19562",
+      "name": "Delineador Lápiz Gel PRO",
+      "category": "maquillaje",
+      "variant": "plata brillante",
+      "net": "1.2 g",
+      "regular": "170",
+      "campaign": "75",
+      "extraSources": [46]
+    },
+    {
+      "page": 48,
+      "code": "19561",
+      "name": "Delineador Lápiz Gel PRO",
+      "category": "maquillaje",
+      "variant": "negro extremo",
+      "net": "1.2 g",
+      "regular": "170",
+      "campaign": "75",
+      "extraSources": [46]
+    },
+    {
+      "page": 48,
+      "code": "19566",
+      "name": "Delineador Lápiz Gel PRO",
+      "category": "maquillaje",
+      "variant": "verde fortaleza",
+      "net": "1.2 g",
+      "regular": "170",
+      "campaign": "75",
+      "extraSources": [46]
+    },
+    {
+      "page": 48,
+      "code": "19565",
+      "name": "Delineador Lápiz Gel PRO",
+      "category": "maquillaje",
+      "variant": "rojo imparable",
+      "net": "1.2 g",
+      "regular": "170",
+      "campaign": "75",
+      "extraSources": [46]
+    },
+    {
+      "page": 48,
+      "code": "19563",
+      "name": "Delineador Lápiz Gel PRO",
+      "category": "maquillaje",
+      "variant": "azul valiente",
+      "net": "1.2 g",
+      "regular": "170",
+      "campaign": "75",
+      "extraSources": [46]
+    },
+    {
+      "page": 48,
+      "code": "08620",
+      "name": "Delineador en lápiz para cejas PRO",
+      "category": "maquillaje",
+      "variant": "mocha oscuro",
+      "net": "1.1 g",
+      "regular": "125"
+    },
+    {
+      "page": 48,
+      "code": "08621",
+      "name": "Delineador en lápiz para cejas PRO",
+      "category": "maquillaje",
+      "variant": "natural cacao",
+      "net": "1.1 g",
+      "regular": "125"
+    },
+    {
+      "page": 48,
+      "code": "08622",
+      "name": "Delineador en lápiz para cejas PRO",
+      "category": "maquillaje",
+      "variant": "café suave",
+      "net": "1.1 g",
+      "regular": "125"
+    }
+  ]
+}

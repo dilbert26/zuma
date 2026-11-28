@@ -1,0 +1,280 @@
+{
+  "brand": "cyzone",
+  "reviews": {
+    "61": "Monederos Estre35087/Lanci35086, 159, 10,2x9x1,5cm; dinero y documentos son utilería no incluida.",
+    "62": "Josefa35054 449 y Mónaco35060 339, medidas independientes.",
+    "63": "Mochilas Olen35103 y Mare35104 409, poliéster25,5x30x10cm; no incluyen productos.",
+    "64": "Pulsera Magic Garden35101 119 y bolso Dalis35064 339; cuatro dijes integrados no cuatro productos.",
+    "65": "Monedero Love&Lock35067 219 y mini bolso Arenne35093 320; tamaños distintos.",
+    "66": "Pulseras Tropic Touch35100 dos piezas145 y reloj Girl Spark35039 457.",
+    "67": "Saray35056 320 y Eline35038 339; material tipo cuero, no piel genuina afirmada.",
+    "68": "Conjunto Gold Spark35052 collar y par de aretes229; Charming Hearts35070 119. Baño18K es declaración del catálogo, no certificación independiente.",
+    "69": "Morral Corie35061 355 y portatodo Ninny35096 285 de poliéster.",
+    "70": "Charming Pack35059 295 dos neceseres juntos/separables, Cool Stuff35071 295; cosméticos no incluidos.",
+    "71": "Colory35065 289 y Malela35055 449; dimensiones20x11,5x7,5 y38,5x27,5x13cm.",
+    "72": "Pierre35058 329 con llavero y Fabian35069 299; RFID es publicidad del catálogo, no comprobación técnica."
+  },
+  "items": [
+    {
+      "page": 62,
+      "code": "35054",
+      "name": "Bolso Josefa",
+      "category": "accesorios",
+      "variant": "Marrón",
+      "material": "Material tipo cuero",
+      "dimensionsText": "31 x 21.2 x 13.3 cm",
+      "regular": "750",
+      "campaign": "449"
+    },
+    {
+      "page": 62,
+      "code": "35060",
+      "name": "Bolso Mónaco",
+      "category": "accesorios",
+      "material": "Material tipo cuero",
+      "dimensionsText": "17 x 17.5 x 5.5 cm",
+      "regular": "570",
+      "campaign": "339"
+    },
+    {
+      "page": 64,
+      "code": "35101",
+      "name": "Pulsera Magic Garden",
+      "category": "joyeria",
+      "material": "Metal dorado, según catálogo",
+      "dimensionsText": "15.5 cm + 5 cm de extensión",
+      "regular": "170",
+      "campaign": "119"
+    },
+    {
+      "page": 64,
+      "code": "35064",
+      "name": "Bolso Dalis",
+      "category": "accesorios",
+      "variant": "Negro",
+      "material": "Material tipo cuero",
+      "dimensionsText": "23.5 x 13.8 x 8 cm",
+      "regular": "570",
+      "campaign": "339"
+    },
+    {
+      "page": 65,
+      "code": "35067",
+      "name": "Monedero Love & Lock",
+      "category": "accesorios",
+      "variant": "Rojo",
+      "material": "Material tipo cuero",
+      "dimensionsText": "11.8 x 8 x 2 cm",
+      "regular": "280",
+      "campaign": "219"
+    },
+    {
+      "page": 65,
+      "code": "35093",
+      "name": "Mini bolso Arenne",
+      "category": "accesorios",
+      "variant": "Rojo",
+      "material": "Material tipo cuero",
+      "dimensionsText": "19.8 x 13 x 6 cm",
+      "regular": "520",
+      "campaign": "320"
+    },
+    {
+      "page": 66,
+      "code": "35100",
+      "name": "Pulseras Tropic Touch x2",
+      "category": "joyeria",
+      "kind": "set",
+      "pieces": 2,
+      "material": "Metal dorado",
+      "dimensionsText": "14 cm + 5 cm de extensión",
+      "regular": "220",
+      "campaign": "145",
+      "components": [
+        {
+          "name": "Pulsera",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "page": 66,
+      "code": "35039",
+      "name": "Reloj Girl Spark",
+      "category": "accesorios",
+      "material": "Correa en material tipo cuero",
+      "dimensionsText": "Ancho de caja 2.4 cm; largo de caja 3.3 cm",
+      "regular": "690",
+      "campaign": "457"
+    },
+    {
+      "page": 67,
+      "code": "35056",
+      "name": "Mini bolso Saray",
+      "category": "accesorios",
+      "variant": "Negro",
+      "material": "Material tipo cuero",
+      "dimensionsText": "18.5 x 17 x 6.2 cm",
+      "regular": "520",
+      "campaign": "320"
+    },
+    {
+      "page": 67,
+      "code": "35038",
+      "name": "Bolso Eline",
+      "category": "accesorios",
+      "variant": "Negro",
+      "material": "Material tipo cuero",
+      "dimensionsText": "23.5 x 25 x 8.5 cm",
+      "regular": "570",
+      "campaign": "339"
+    },
+    {
+      "page": 68,
+      "code": "35052",
+      "name": "Collar y aretes Gold Spark",
+      "category": "joyeria",
+      "kind": "set",
+      "pieces": 3,
+      "material": "Declarado bañado en oro18K y cristales cubic zirconia",
+      "dimensionsText": "Collar regulable42 a49 cm; aretes0.4 cm de largo",
+      "regular": "340",
+      "campaign": "229",
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 68,
+      "code": "35070",
+      "name": "Pulsera Charming Hearts",
+      "category": "joyeria",
+      "material": "Dorado con perla acrílica",
+      "dimensionsText": "15.5 cm + 5 cm de extensión",
+      "regular": "170",
+      "campaign": "119"
+    },
+    {
+      "page": 69,
+      "code": "35061",
+      "name": "Morral Corie",
+      "category": "accesorios",
+      "variant": "Rosado",
+      "material": "Tela poliéster",
+      "dimensionsText": "26.2 x 15.5 x 7 cm",
+      "regular": "570",
+      "campaign": "355"
+    },
+    {
+      "page": 69,
+      "code": "35096",
+      "name": "Portatodo Ninny",
+      "category": "accesorios",
+      "variant": "Marrón",
+      "material": "Tela poliéster",
+      "dimensionsText": "12 x 19 x 4.5 cm",
+      "regular": "480",
+      "campaign": "285"
+    },
+    {
+      "page": 70,
+      "code": "35059",
+      "name": "Neceser Charming Pack",
+      "category": "accesorios",
+      "variant": "Negro y rosado",
+      "material": "Material tipo cuero",
+      "dimensionsText": "20 x 14 x 1.5 cm",
+      "regular": "460",
+      "campaign": "295",
+      "notes": "Dos partes separables; no incluye cosméticos."
+    },
+    {
+      "page": 70,
+      "code": "35071",
+      "name": "Neceser Cool Stuff",
+      "category": "accesorios",
+      "material": "Tela poliéster",
+      "dimensionsText": "25 x 10 x 18 cm",
+      "regular": "460",
+      "campaign": "295"
+    },
+    {
+      "page": 71,
+      "code": "35065",
+      "name": "Mini bolso XS Colory",
+      "category": "accesorios",
+      "variant": "Amarillo",
+      "material": "Material tipo cuero",
+      "dimensionsText": "20 x 11.5 x 7.5 cm",
+      "regular": "490",
+      "campaign": "289"
+    },
+    {
+      "page": 71,
+      "code": "35055",
+      "name": "Bolso Malela",
+      "category": "accesorios",
+      "variant": "Amarillo",
+      "material": "Tela poliéster",
+      "dimensionsText": "38.5 x 27.5 x 13 cm",
+      "regular": "750",
+      "campaign": "449"
+    },
+    {
+      "page": 72,
+      "code": "35058",
+      "name": "Billetera Pierre con llavero",
+      "category": "accesorios",
+      "variant": "Negro",
+      "material": "Material tipo cuero",
+      "dimensionsText": "10.5 x 8.8 x 1.5 cm",
+      "regular": "480",
+      "campaign": "329",
+      "notes": "2en1 billetera y llavero; no contar como dos billeteras."
+    },
+    {
+      "page": 72,
+      "code": "35069",
+      "name": "Billetera Fabian",
+      "category": "accesorios",
+      "variant": "Negro",
+      "material": "Material tipo cuero",
+      "dimensionsText": "12.4 x 9 x 2.5 cm",
+      "regular": "480",
+      "campaign": "299"
+    }
+  ],
+  "groups": [
+    {
+      "page": 61,
+      "category": "accesorios",
+      "material": "Material tipo cuero",
+      "dimensionsText": "10.2 x 9 x 1.5 cm",
+      "regular": "270",
+      "campaign": "159",
+      "namedCodes": [
+        ["35087", "Monedero Estre morado"],
+        ["35086", "Monedero Lanci rojo"]
+      ]
+    },
+    {
+      "page": 63,
+      "category": "accesorios",
+      "material": "Tela poliéster",
+      "dimensionsText": "25.5 x 30 x 10 cm",
+      "regular": "690",
+      "campaign": "409",
+      "namedCodes": [
+        ["35103", "Mochila Olen azul"],
+        ["35104", "Mochila Mare rosada"]
+      ]
+    }
+  ]
+}

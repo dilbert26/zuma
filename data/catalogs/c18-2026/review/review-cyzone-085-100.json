@@ -1,0 +1,368 @@
+{
+  "brand": "cyzone",
+  "reviews": {
+    "85": "Skin First protector facial50ml tres tonos117; FPS50 no es contenido.",
+    "86": "Óleo Shot60ml07735 145 y TermoProtect105ml20015 159; afirmaciones de protección no son pruebas propias.",
+    "87": "Rizos19837 y Liso Power19838 cremas200ml139; título Rizos Chic y etiqueta Rizos Cool discrepan, conservar como Rizos con nota.",
+    "88": "Tres exfoliantes200g139, dos cremas180ml139 y jabón íntimo150ml225; no convertir g a ml.",
+    "89": "Clarity50ml45; siete roll-on50g45; tres Trax103g145. La palabra colonia no autoriza convertir peso a volumen.",
+    "90": "All Black VIP08890 90ml198.",
+    "91": "Icon09621 90ml198.",
+    "92": "Forze19699 50ml199, Nitro Ocean20832 90ml269, Nitro Vision05610 100ml245.",
+    "93": "Blue&Blue For Him07509 90ml209; New Cool18431 y Limitless07787 75ml169.",
+    "94": "Publicidad Nitro Intense, datos en95, sin código adicional.",
+    "95": "Nitro Intense con roll-on incluido35003 199; código de oferta, no asignar regular400 del perfume al conjunto.",
+    "96": "Nitro Night19674 y Air04895 100ml245; sets35009/35002 265 con roll-on y bolsa.",
+    "97": "Nitro10989 100ml245 ya visto3, set35001 265 separado.",
+    "98": "Contraportada publicitaria Nitro Night; franja legal y redes no productos nuevos.",
+    "99": "Nitro Night edición limitada12988 100ml159 condicionado a compra de cualquier producto, excluye otras promociones/muestras/moda sale; no activar como descuento simple.",
+    "100": "All Black09551 90ml169, individual."
+  },
+  "items": [
+    {
+      "page": 86,
+      "code": "07735",
+      "name": "My Moment Óleo Shot tratamiento capilar",
+      "category": "cuidado-capilar",
+      "net": "60 ml",
+      "regular": "290",
+      "campaign": "145"
+    },
+    {
+      "page": 86,
+      "code": "20015",
+      "name": "My Moment Termo Protect protector térmico",
+      "category": "cuidado-capilar",
+      "net": "105 ml",
+      "regular": "320",
+      "campaign": "159"
+    },
+    {
+      "page": 88,
+      "code": "16759",
+      "name": "My Moment jabón íntimo caléndula y manzanilla",
+      "category": "cuidado-corporal",
+      "net": "150 ml",
+      "regular": "320",
+      "campaign": "225"
+    },
+    {
+      "page": 89,
+      "code": "03497",
+      "name": "Xpress Your Body Clarity desodorante",
+      "category": "cuidado-corporal",
+      "net": "50 ml",
+      "regular": "80",
+      "campaign": "45"
+    },
+    {
+      "page": 90,
+      "code": "08890",
+      "name": "All Black VIP",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Eau de parfum",
+      "regular": "440",
+      "campaign": "198"
+    },
+    {
+      "page": 91,
+      "code": "09621",
+      "name": "Icon",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Eau de parfum",
+      "regular": "440",
+      "campaign": "198"
+    },
+    {
+      "page": 92,
+      "code": "19699",
+      "name": "Forze",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de toilette",
+      "regular": "320",
+      "campaign": "199"
+    },
+    {
+      "page": 92,
+      "code": "20832",
+      "name": "Nitro Ocean",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Eau de parfum",
+      "regular": "440",
+      "campaign": "269"
+    },
+    {
+      "page": 92,
+      "code": "05610",
+      "name": "Nitro Vision",
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Eau de toilette",
+      "regular": "400",
+      "campaign": "245"
+    },
+    {
+      "page": 93,
+      "code": "07509",
+      "name": "Blue&Blue For Him",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Eau de toilette",
+      "regular": "340",
+      "campaign": "209"
+    },
+    {
+      "page": 95,
+      "code": "35003",
+      "name": "Nitro Intense con roll-on incluido",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 2,
+      "campaign": "199",
+      "extraSources": [94],
+      "conditions": "Por compra de Nitro Intense incluye desodorante Nitro; 400 es regular del perfume, no conjunto declarado.",
+      "components": [
+        {
+          "name": "Nitro Intense Eau de toilette",
+          "net": "100 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Nitro desodorante antitranspirante roll-on",
+          "net": "50 g",
+          "quantity": 1,
+          "gift": true
+        }
+      ]
+    },
+    {
+      "page": 96,
+      "code": "19674",
+      "name": "Nitro Night",
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Eau de toilette",
+      "regular": "400",
+      "campaign": "245"
+    },
+    {
+      "page": 96,
+      "code": "04895",
+      "name": "Nitro Air",
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Eau de toilette",
+      "regular": "400",
+      "campaign": "245"
+    },
+    {
+      "page": 96,
+      "code": "35009",
+      "name": "Set Nitro Night",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 3,
+      "regular": "490",
+      "campaign": "265",
+      "components": [
+        {
+          "name": "Nitro Night Eau de toilette",
+          "net": "100 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Desodorante roll-on",
+          "net": "50 g",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 96,
+      "code": "35002",
+      "name": "Set Nitro Air",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 3,
+      "regular": "490",
+      "campaign": "265",
+      "components": [
+        {
+          "name": "Nitro Air Eau de toilette",
+          "net": "100 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Desodorante roll-on",
+          "net": "50 g",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 97,
+      "code": "35001",
+      "name": "Set Nitro",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 3,
+      "regular": "490",
+      "campaign": "265",
+      "components": [
+        {
+          "name": "Nitro Eau de toilette",
+          "net": "100 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Desodorante roll-on",
+          "net": "50 g",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 97,
+      "code": "10989",
+      "name": "Nitro",
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Eau de toilette",
+      "regular": "400",
+      "campaign": "245"
+    },
+    {
+      "page": 99,
+      "code": "12988",
+      "name": "Nitro Night edición limitada",
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Eau de toilette",
+      "regular": "400",
+      "campaign": "159",
+      "priceKind": "conditional",
+      "conditions": "Por compra de cualquier producto del catálogo Cyzone. No incluye otras promociones, muestras ni moda sale.",
+      "extraSources": [98]
+    },
+    {
+      "page": 100,
+      "code": "09551",
+      "name": "All Black",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Eau de parfum",
+      "regular": "440",
+      "campaign": "169"
+    }
+  ],
+  "groups": [
+    {
+      "page": 85,
+      "name": "Skin First protector solar facial mate FPS50",
+      "category": "cuidado-facial",
+      "net": "50 ml",
+      "regular": "260",
+      "campaign": "117",
+      "codes": [
+        ["09563", "Claro"],
+        ["09562", "Medio"],
+        ["09495", "Sin color"]
+      ]
+    },
+    {
+      "page": 87,
+      "category": "cuidado-capilar",
+      "net": "200 ml",
+      "regular": "280",
+      "campaign": "139",
+      "notes": "Artículo19837: título Rizos Chic, envase Rizos Cool. No inventar una tercera denominación de línea.",
+      "namedCodes": [
+        ["19837", "My Moment crema para peinar Rizos"],
+        ["19838", "My Moment crema para peinar Liso Power"]
+      ]
+    },
+    {
+      "page": 88,
+      "name": "My Moment exfoliante corporal",
+      "category": "cuidado-corporal",
+      "net": "200 g",
+      "regular": "200",
+      "campaign": "139",
+      "codes": [
+        ["05940", "Glow to Bloom"],
+        ["08887", "Sandía Sand"],
+        ["14326", "Cookies & Cream edición limitada"]
+      ]
+    },
+    {
+      "page": 88,
+      "name": "My Moment crema corporal hidratante",
+      "category": "cuidado-corporal",
+      "net": "180 ml",
+      "regular": "200",
+      "campaign": "139",
+      "codes": [
+        ["18393", "Sweet Shimmer con brillo"],
+        ["05944", "Pistacho Party"]
+      ]
+    },
+    {
+      "page": 89,
+      "name": "Desodorante antitranspirante roll-on",
+      "category": "cuidado-corporal",
+      "net": "50 g",
+      "regular": "80",
+      "campaign": "45",
+      "codes": [
+        ["07766", "Girlink"],
+        ["07777", "Sweet Black"],
+        ["07776", "Dancing Night"],
+        ["07768", "Nitro"],
+        ["07767", "Cyzone"],
+        ["08018", "All Black"],
+        ["07754", "Xpress Your Body"]
+      ]
+    },
+    {
+      "page": 89,
+      "name": "Trax colonia desodorante",
+      "category": "cuidado-corporal",
+      "net": "103 g",
+      "regular": "290",
+      "campaign": "145",
+      "codes": [
+        ["09252", "Mysterious"],
+        ["19110", "So Close"],
+        ["19109", "Make Out"]
+      ]
+    },
+    {
+      "page": 93,
+      "category": "perfumes",
+      "net": "75 ml",
+      "presentation": "Eau de toilette",
+      "regular": "340",
+      "campaign": "169",
+      "namedCodes": [
+        ["18431", "New Cool"],
+        ["07787", "New Cool Limitless"]
+      ]
+    }
+  ]
+}

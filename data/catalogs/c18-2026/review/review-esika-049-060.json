@@ -1,0 +1,306 @@
+{
+  "brand": "esika",
+  "reviews": {
+    "49": "Lápices labios/ojos 1.1 g: nueve ojos y siete labios; 75 individual, 62 cada uno llevando 2. No generalizar a lápices de cejas.",
+    "50": "Diez tonos pincel y diez plumón; códigos de cinco dígitos con ceros iniciales conservados.",
+    "51": "Ambos delineadores líquidos 3 ml; precio 74, regular 180; precio DCTO tachado 109 no se usa como precio vigente.",
+    "52": "Plumón Tattoo negro 1 ml y tonos marrón/terracota 0.8 ml: contenidos diferentes.",
+    "53": "Estuche integrado 4 en 1 de 4.7 g y seis paletas Eye PRO de 8.2 g; 4 funciones no implica kit de 4 productos.",
+    "54": "Tabla de tonos Barra Tattoo; completar dos códigos de página 55. El texto 19 tonos no sustituye el conteo de códigos visibles.",
+    "55": "Barra Tattoo 2 g, 105; dos tonos adicionales identificados por código.",
+    "56": "Duo Tattoo: tonos y códigos, contenido mixto precisado en página 57; no sumar ml y g.",
+    "57": "Duo Tattoo de dos extremos: 2.6 ml y 1.7 g; 89, regular 210, sin convertir el precio DCTO 125 en precio regular.",
+    "58": "Liquid Tattoo: tabla de 16 tonos/códigos; no confundir con Duo Tattoo.",
+    "59": "Liquid Tattoo, declaración impresa 2.6 ml y 1.7 g; se conservan ambas sin conversión automática. Precio 94.",
+    "60": "Hidracolor Matte PRO: 14 tonos, falta completar contenido y precio desde página contigua."
+  },
+  "items": [
+    {
+      "page": 52,
+      "code": "07851",
+      "name": "Colorfix Plumón Tattoo",
+      "category": "maquillaje",
+      "variant": "negro",
+      "net": "1 ml",
+      "regular": "200",
+      "campaign": "99"
+    },
+    {
+      "page": 52,
+      "code": "12284",
+      "name": "Colorfix Plumón Tattoo",
+      "category": "maquillaje",
+      "variant": "marrón tattoo",
+      "net": "0.8 ml",
+      "regular": "200",
+      "campaign": "99"
+    },
+    {
+      "page": 52,
+      "code": "12289",
+      "name": "Colorfix Plumón Tattoo",
+      "category": "maquillaje",
+      "variant": "terracota tattoo",
+      "net": "0.8 ml",
+      "regular": "200",
+      "campaign": "99"
+    },
+    {
+      "page": 53,
+      "code": "18041",
+      "name": "Estuche 4 en 1 para ojos y cejas PRO",
+      "category": "maquillaje",
+      "net": "4.7 g",
+      "regular": "450",
+      "campaign": "225",
+      "notes": "Paleta integrada multifunción, no cuatro productos con inventarios independientes."
+    }
+  ],
+  "groups": [
+    {
+      "page": 49,
+      "name": "Delineador en lápiz para labios y ojos PRO",
+      "category": "maquillaje",
+      "net": "1.1 g",
+      "regular": "125",
+      "campaign": "75",
+      "priceOffers": [
+        {
+          "kind": "quantity",
+          "campaign": "62",
+          "basis": "per_item_when_quantity",
+          "minimumQuantity": 2,
+          "conditions": "62 cada uno al llevar 2; cualquier combinación entre delineadores en lápiz y gel PRO. No activar automáticamente."
+        }
+      ],
+      "codes": [
+        ["06184", "blanco audaz"],
+        ["06185", "verde esperanza"],
+        ["06186", "plata audaz"],
+        ["06189", "mora magnífica"],
+        ["06176", "negro extremo"],
+        ["06182", "azul pacífico"],
+        ["06188", "marrón empoderada"],
+        ["06190", "cobre brillante"],
+        ["06187", "azul enérgico"],
+        ["10242", "fucsia fantástico"],
+        ["10252", "pimienta caliente"],
+        ["10267", "nude rosé"],
+        ["10240", "rosa auténtico"],
+        ["10244", "rojo fuerza"],
+        ["10241", "marrón optimista"],
+        ["09380", "vino inspiración"]
+      ]
+    },
+    {
+      "page": 50,
+      "name": "Pincel Eye PRO",
+      "category": "maquillaje",
+      "net": "3 ml",
+      "regular": "180",
+      "campaign": "74",
+      "extraSources": [46, 51],
+      "codes": [
+        ["03588", "negro extremo"],
+        ["03621", "blanco inspiración"],
+        ["03590", "plata genuino"],
+        ["03617", "verde única"],
+        ["03633", "lavanda"],
+        ["03628", "morado amareth"],
+        ["03632", "rojo barberry"],
+        ["03616", "azul impactante"],
+        ["03634", "gris azulado"],
+        ["03589", "marrón admirable"]
+      ]
+    },
+    {
+      "page": 50,
+      "name": "Plumón Eye PRO",
+      "category": "maquillaje",
+      "net": "3 ml",
+      "regular": "180",
+      "campaign": "74",
+      "extraSources": [46, 51],
+      "codes": [
+        ["03646", "negro extremo"],
+        ["03680", "azul impactante"],
+        ["03695", "gris azulado"],
+        ["03679", "plata genuino"],
+        ["03682", "verde única"],
+        ["03693", "rojo barberry"],
+        ["03688", "morado amareth"],
+        ["03676", "marrón admirable"],
+        ["03683", "blanco inspiración"],
+        ["03694", "lavanda"]
+      ]
+    },
+    {
+      "page": 53,
+      "name": "Paleta Eye PRO",
+      "category": "maquillaje",
+      "net": "8.2 g",
+      "regular": "490",
+      "campaign": "245",
+      "codes": [
+        ["07843", "romantic berry"],
+        ["07844", "heat bronze"],
+        ["07846", "real nude"],
+        ["07842", "smokey night"],
+        ["07847", "tropical mood"],
+        ["07840", "chic nude"]
+      ]
+    },
+    {
+      "page": 54,
+      "name": "Colorfix Barra Tattoo",
+      "category": "maquillaje",
+      "net": "2 g",
+      "regular": "180",
+      "campaign": "105",
+      "extraSources": [55],
+      "codes": [
+        ["16608", "coral natural"],
+        ["16572", "rojo imparable"],
+        ["16656", "nude pétalo"],
+        ["16651", "rosa suspiro"],
+        ["16636", "rosa guerrera"],
+        ["16655", "nude lazos"],
+        ["16627", "rosa esencia"],
+        ["16612", "rojo energía"],
+        ["16653", "rojo new york"],
+        ["16607", "fucsia express"],
+        ["16626", "fucsia aura"],
+        ["16639", "rojo valentín"],
+        ["16654", "vino jazz"],
+        ["16633", "vino luchadora"],
+        ["16610", "fucsia sorprendente"],
+        ["16589", "rojo seductor"],
+        ["16688", "nude urbano"],
+        ["16642", "vino latido"]
+      ]
+    },
+    {
+      "page": 55,
+      "name": "Colorfix Barra Tattoo",
+      "category": "maquillaje",
+      "net": "2 g",
+      "regular": "180",
+      "campaign": "105",
+      "codes": [
+        ["16571", "pimienta caliente"],
+        ["16693", "rojo latino"]
+      ]
+    },
+    {
+      "page": 56,
+      "name": "Colorfix Duo Tattoo",
+      "category": "maquillaje",
+      "regular": "210",
+      "campaign": "89",
+      "extraSources": [57],
+      "pieces": 1,
+      "components": [
+        {
+          "name": "Extremo líquido",
+          "net": "2.6 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Extremo bálsamo/barra",
+          "net": "1.7 g",
+          "quantity": 1
+        }
+      ],
+      "codes": [
+        ["12294", "pimienta caliente"],
+        ["12312", "fucsia sweet"],
+        ["12332", "nude romántico"],
+        ["12342", "rojo gran manzana"],
+        ["12304", "rojo passion"],
+        ["12331", "rojo fiesta"],
+        ["12305", "rosa dream"],
+        ["12308", "vino deliss"],
+        ["12327", "vino imparable"],
+        ["12313", "rojo tentación"],
+        ["12337", "nude miel"]
+      ]
+    },
+    {
+      "page": 57,
+      "name": "Colorfix Duo Tattoo",
+      "category": "maquillaje",
+      "regular": "210",
+      "campaign": "89",
+      "pieces": 1,
+      "components": [
+        {
+          "name": "Extremo líquido",
+          "net": "2.6 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Extremo bálsamo/barra",
+          "net": "1.7 g",
+          "quantity": 1
+        }
+      ],
+      "codes": [
+        ["12295", "rosa chic"],
+        ["12338", "vino broadway"],
+        ["12300", "nude cocoa"],
+        ["12334", "fucsia radiante"],
+        ["12363", "rosa tentación"]
+      ]
+    },
+    {
+      "page": 58,
+      "name": "Colorfix Liquid Tattoo",
+      "category": "maquillaje",
+      "net": "2.6 ml",
+      "additionalContents": ["1.7 g"],
+      "regular": "210",
+      "campaign": "94",
+      "extraSources": [59],
+      "codes": [
+        ["16534", "nude victoria"],
+        ["16459", "rosa sinfonía"],
+        ["16535", "nude versátil"],
+        ["16479", "almendra rosé"],
+        ["16449", "vino ritmo"],
+        ["16509", "nude canela"],
+        ["16439", "pimienta caliente"],
+        ["16446", "rojo greeicy"],
+        ["16435", "rojo melodía"],
+        ["16482", "rosa encantadora"],
+        ["16458", "fucsia sweet"],
+        ["16537", "coral esperanza"],
+        ["16536", "nude conquista"],
+        ["16434", "rojo vintage"],
+        ["16457", "rosa musique"],
+        ["16454", "vino ilusión"]
+      ]
+    },
+    {
+      "page": 60,
+      "name": "Hidracolor Matte PRO",
+      "category": "maquillaje",
+      "codes": [
+        ["03506", "rojo vintage"],
+        ["03574", "rosa berry"],
+        ["03509", "rojo carmín"],
+        ["03559", "rojo rubí"],
+        ["03517", "pimienta caliente"],
+        ["03540", "almendra rosé"],
+        ["03568", "nude latte"],
+        ["09884", "nude chic"],
+        ["03572", "rosa geranio"],
+        ["03586", "rojo cereza"],
+        ["03573", "fucsia dulzura"],
+        ["03503", "rojo ambición"],
+        ["09845", "rosa fresa"],
+        ["03533", "vino misterio"],
+        ["03521", "rojo vibrante"]
+      ]
+    }
+  ]
+}

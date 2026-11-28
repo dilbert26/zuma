@@ -1,0 +1,267 @@
+{
+  "brand": "cyzone",
+  "reviews": {
+    "25": "Continuación Taste 24, cinco aromas; nombres visibles, ampliar página girada para códigos y no asignar fotografías de franja a artículos separados.",
+    "26": "Publicidad Ultra Curl Lash; detalles en 27, modelo no es fotografía principal de producto.",
+    "27": "Ultra Curl Lash 8 g 07515 por 76 y set máscara+delineador 35047 por 150, no precio de máscara individual.",
+    "28": "Magnetic Lash 06651 8 g por 102; Max Volume Lash dos tonos 8 g por 76.",
+    "29": "Magnetic Lash edición limitada 15882 8 g, uno 95, dos total 145.",
+    "30": "Ejemplos de Intense Eyeliner; códigos 06156 y 10681 continúan en 31.",
+    "31": "Delineador black 1 ml y mocha brown 0,8 ml, ambos 69; no fusionar sus contenidos.",
+    "32": "Gel Eyeliner diez tonos: encabezado uno 100 contradice precio individual impreso 102; conservar ambos y revisión. Cejas Precision Brow Duo 0,06 g y Oh My Brow 4 ml tienen precios propios.",
+    "33": "Morrales Thayra/Zayra por 329, material tipo cuero, 26 x 16 x 7 cm, no incluye cosméticos.",
+    "34": "Primer 25 g, corrector cuatro tonos 4 g y Multi Stick seis tonos 4 g; precios 175/94/129 respectivamente.",
+    "35": "Base Matte Finish 27 g once tonos a 112; polvo Perfect Matte 8 g siete tonos a 121, códigos propios.",
+    "36": "Melty cuatro tonos fotografiados; contenido y precio se precisan en página siguiente."
+  },
+  "items": [
+    {
+      "page": 27,
+      "code": "07515",
+      "name": "Studio Look Ultra Curl Lash",
+      "category": "maquillaje",
+      "net": "8 g",
+      "regular": "170",
+      "campaign": "76",
+      "extraSources": [26]
+    },
+    {
+      "page": 27,
+      "code": "35047",
+      "name": "Set Ultra Curl Lash con delineador gel",
+      "category": "sets",
+      "kind": "set",
+      "regular": "340",
+      "campaign": "150",
+      "pieces": 2,
+      "components": [
+        {
+          "name": "Máscara Ultra Curl Lash",
+          "net": "8 g",
+          "quantity": 1
+        },
+        {
+          "name": "Delineador gel",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 28,
+      "code": "06651",
+      "name": "Studio Look Magnetic Lash",
+      "category": "maquillaje",
+      "variant": "Black",
+      "net": "8 g",
+      "regular": "170",
+      "campaign": "102"
+    },
+    {
+      "page": 29,
+      "code": "15882",
+      "name": "Studio Look Magnetic Lash edición limitada",
+      "category": "maquillaje",
+      "variant": "Black",
+      "net": "8 g",
+      "regular": "170",
+      "campaign": "95",
+      "priceOffers": [
+        {
+          "kind": "quantity",
+          "basis": "bundle_total",
+          "minimumQuantity": 2,
+          "campaign": "145",
+          "conditions": "Dos Magnetic Lash edición limitada por 145."
+        }
+      ]
+    },
+    {
+      "page": 31,
+      "code": "06156",
+      "name": "Studio Look Intense Eyeliner",
+      "category": "maquillaje",
+      "variant": "Black",
+      "net": "1 ml",
+      "regular": "170",
+      "campaign": "69",
+      "extraSources": [30]
+    },
+    {
+      "page": 31,
+      "code": "10681",
+      "name": "Studio Look Intense Eyeliner",
+      "category": "maquillaje",
+      "variant": "Mocha brown",
+      "net": "0.8 ml",
+      "regular": "170",
+      "campaign": "69",
+      "extraSources": [30]
+    },
+    {
+      "page": 34,
+      "code": "20033",
+      "name": "Studio Look primer facial vitamina C y ácido hialurónico",
+      "category": "maquillaje",
+      "net": "25 g",
+      "regular": "390",
+      "campaign": "175"
+    }
+  ],
+  "groups": [
+    {
+      "page": 28,
+      "name": "Studio Look Max Volume Lash",
+      "category": "maquillaje",
+      "net": "8 g",
+      "regular": "170",
+      "campaign": "76",
+      "codes": [
+        ["13398", "Burgundy"],
+        ["17948", "Black"]
+      ]
+    },
+    {
+      "page": 32,
+      "name": "Studio Look Gel Eyeliner",
+      "category": "maquillaje",
+      "net": "1.2 g",
+      "regular": "170",
+      "campaign": "102",
+      "pendingReason": "Encabezado 1x100 contradice precio individual 102; verificar condición antes de aprobar precio.",
+      "priceOffers": [
+        {
+          "kind": "individual",
+          "basis": "per_item",
+          "campaign": "100",
+          "conditions": "Encabezado 1x100; contradicción con ficha 102."
+        },
+        {
+          "kind": "quantity",
+          "basis": "bundle_total",
+          "minimumQuantity": 2,
+          "campaign": "150",
+          "conditions": "Dos delineadores gel por 150, cualquier combinación."
+        }
+      ],
+      "codes": [
+        ["06752", "Black cat mate"],
+        ["06600", "Rose metal"],
+        ["06603", "Golden metal"],
+        ["06601", "Green oasis"],
+        ["06753", "Brown sugar"],
+        ["06598", "Violet sky"],
+        ["06754", "Night blue"],
+        ["06596", "White snow"],
+        ["06755", "Silver space"],
+        ["06597", "Wine metal"]
+      ]
+    },
+    {
+      "page": 32,
+      "name": "Studio Look Precision Brow Duo",
+      "category": "maquillaje",
+      "net": "0.06 g",
+      "regular": "240",
+      "campaign": "119",
+      "codes": [
+        ["15403", "Soft brown"],
+        ["15404", "Brown"],
+        ["15405", "Soft black"]
+      ]
+    },
+    {
+      "page": 32,
+      "name": "Studio Look Oh My Brow",
+      "category": "maquillaje",
+      "net": "4 ml",
+      "regular": "240",
+      "campaign": "155",
+      "codes": [
+        ["04684", "Medium brown"],
+        ["04640", "Dark brown"],
+        ["04689", "Burgundy"]
+      ]
+    },
+    {
+      "page": 33,
+      "category": "accesorios",
+      "regular": "570",
+      "campaign": "329",
+      "dimensionsText": "26 x 16 x 7 cm",
+      "material": "Material tipo cuero, según catálogo",
+      "conditions": "Válido hasta agotar existencias. No incluye productos.",
+      "namedCodes": [
+        ["35108", "Morral Thayra negro"],
+        ["35109", "Morral Zayra marrón"]
+      ]
+    },
+    {
+      "page": 34,
+      "name": "Studio Look corrector facial alta cobertura",
+      "category": "maquillaje",
+      "net": "4 g",
+      "regular": "210",
+      "campaign": "94",
+      "codes": [
+        ["15080", "Claro"],
+        ["15082", "Medio claro"],
+        ["19861", "Medio"],
+        ["17202", "Moreno"]
+      ]
+    },
+    {
+      "page": 34,
+      "name": "Studio Look Multi Stick",
+      "category": "maquillaje",
+      "net": "4 g",
+      "regular": "290",
+      "campaign": "129",
+      "codes": [
+        ["06888", "Gold highlighter"],
+        ["10609", "Pearl highlighter"],
+        ["06896", "Tan bronze"],
+        ["06894", "Soft bronze"],
+        ["06895", "Petal blush"],
+        ["06897", "Sunset blush"]
+      ]
+    },
+    {
+      "page": 35,
+      "name": "Studio Look Base Matte Finish FPS 20",
+      "category": "maquillaje",
+      "net": "27 g",
+      "regular": "250",
+      "campaign": "112",
+      "codes": [
+        ["06522", "110c claro"],
+        ["06523", "140c claro"],
+        ["06524", "170n claro"],
+        ["06525", "180t medio claro"],
+        ["06526", "200c medio claro"],
+        ["06527", "210t medio claro"],
+        ["06529", "260n medio claro"],
+        ["06530", "270c medio claro"],
+        ["06533", "320c medio"],
+        ["06534", "350n medio"],
+        ["06535", "380t medio"]
+      ]
+    },
+    {
+      "page": 35,
+      "name": "Studio Look Perfect Matte polvos compactos",
+      "category": "maquillaje",
+      "net": "8 g",
+      "regular": "270",
+      "campaign": "121",
+      "codes": [
+        ["10344", "110c"],
+        ["10352", "200c"],
+        ["10351", "170n"],
+        ["10353", "260n"],
+        ["10355", "270c"],
+        ["10356", "320c"],
+        ["10357", "380t"]
+      ]
+    }
+  ]
+}

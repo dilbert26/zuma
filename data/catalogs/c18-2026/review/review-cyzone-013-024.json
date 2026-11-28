@@ -1,0 +1,241 @@
+{
+  "brand": "cyzone",
+  "reviews": {
+    "13": "Y25 01433 50 ml 139, individual.",
+    "14": "Illusion individual 209 y set 35023 por 220; labial 6 ml sin código ni precio individual visible, tono rose nude del envase no extrapolable a toda línea.",
+    "15": "Prints/Adventure 30 ml: uno 125, dos total 205; no asignar 102,50 como precio individual vigente.",
+    "16": "In Love 21140 50 ml, regular 300; oferta común 149 continúa en 17.",
+    "17": "In Love Passion 09119 50 ml, 149; oferta compartida con 16.",
+    "18": "Crystal Star 50 ml, Y25 Flora 50 ml y Dancing Sunset 90 ml, cada uno 209.",
+    "19": "For Us y Blue&Blue For Her 90 ml por 209; In Love Potion 50 ml por 195.",
+    "20": "Miss Sexy colonias 200 ml por 86; cremas no llevan ese precio, sus 72 aparecen en 21.",
+    "21": "Miss Sexy colonia y crema; desde 72 no se asigna a colonia. Códigos de las tres cremas en 20/21.",
+    "22": "Seis Fruity Pop 200 ml 135 cada uno, códigos en tapas.",
+    "23": "Body&Hair Perfume Mist dos aromas 150 ml por 139; 37/72 del diseño no son contenido ni códigos.",
+    "24": "Ampliación girada comprobada:10808Cool10807Warm10805Candy10806Pop10809Velvet200ml109cadauno; envases solapados no son fotos principales aisladas."
+  },
+  "items": [
+    {
+      "page": 13,
+      "code": "01433",
+      "name": "Y25",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de parfum",
+      "regular": "340",
+      "campaign": "139"
+    },
+    {
+      "page": 14,
+      "code": "07606",
+      "name": "Illusion",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de parfum",
+      "regular": "340",
+      "campaign": "209"
+    },
+    {
+      "page": 14,
+      "code": "35023",
+      "name": "Set Illusion con labial y bolsa",
+      "category": "sets",
+      "kind": "set",
+      "regular": "510",
+      "campaign": "220",
+      "pieces": 3,
+      "components": [
+        {
+          "name": "Illusion Eau de parfum",
+          "net": "50 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Labial líquido Studio Look mate rose nude",
+          "net": "6 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "code": "21140",
+      "name": "In Love",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de parfum",
+      "regular": "300",
+      "campaign": "149",
+      "extraSources": [17]
+    },
+    {
+      "page": 17,
+      "code": "09119",
+      "name": "In Love Passion",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de parfum",
+      "regular": "300",
+      "campaign": "149"
+    },
+    {
+      "page": 18,
+      "code": "08650",
+      "name": "Crystal Star",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de parfum",
+      "regular": "340",
+      "campaign": "209"
+    },
+    {
+      "page": 18,
+      "code": "11382",
+      "name": "Y25 Flora",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de parfum",
+      "regular": "340",
+      "campaign": "209"
+    },
+    {
+      "page": 18,
+      "code": "02916",
+      "name": "Dancing Sunset",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Eau de parfum",
+      "regular": "340",
+      "campaign": "209"
+    },
+    {
+      "page": 19,
+      "code": "09148",
+      "name": "For Us Blue&Blue",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Eau de toilette",
+      "regular": "340",
+      "campaign": "209"
+    },
+    {
+      "page": 19,
+      "code": "07507",
+      "name": "Blue&Blue For Her",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Eau de parfum",
+      "regular": "340",
+      "campaign": "209"
+    },
+    {
+      "page": 19,
+      "code": "13254",
+      "name": "In Love Potion",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de parfum",
+      "regular": "300",
+      "campaign": "195"
+    }
+  ],
+  "groups": [
+    {
+      "page": 15,
+      "category": "perfumes",
+      "net": "30 ml",
+      "presentation": "Eau de parfum",
+      "regular": "230",
+      "campaign": "125",
+      "namedCodes": [
+        ["12854", "Prints Adventure"],
+        ["02935", "Prints"]
+      ],
+      "priceOffers": [
+        {
+          "kind": "quantity",
+          "basis": "bundle_total",
+          "minimumQuantity": 2,
+          "campaign": "205",
+          "conditions": "Cualquier combinación de Prints y Prints Adventure, dos por 205."
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "category": "perfumes",
+      "net": "200 ml",
+      "presentation": "Colonia refrescante con brillo",
+      "regular": "240",
+      "campaign": "86",
+      "namedCodes": [
+        ["20448", "Miss Sexy Provocative"],
+        ["21039", "Miss Sexy Radiant"],
+        ["20447", "Miss Sexy"]
+      ],
+      "extraSources": [21]
+    },
+    {
+      "page": 21,
+      "name": "Crema perfumada corporal Miss Sexy",
+      "category": "cuidado-corporal",
+      "net": "130 ml",
+      "regular": "180",
+      "campaign": "72",
+      "extraSources": [20],
+      "codes": [
+        ["07663", "Provocative"],
+        ["08889", "Radiant"],
+        ["07642", "Original"]
+      ]
+    },
+    {
+      "page": 22,
+      "name": "Fruity Pop colonia refrescante",
+      "category": "perfumes",
+      "net": "200 ml",
+      "regular": "240",
+      "campaign": "135",
+      "codes": [
+        ["00252", "Uva Kiss"],
+        ["00262", "Berry Cocktail"],
+        ["00263", "Mora Potion"],
+        ["00251", "Pera In Love"],
+        ["00248", "Sandía Shake"],
+        ["00261", "Maracuyá Passion"]
+      ]
+    },
+    {
+      "page": 23,
+      "name": "Body&Hair Perfume Mist",
+      "category": "perfumes",
+      "net": "150 ml",
+      "regular": "280",
+      "campaign": "139",
+      "codes": [
+        ["10881", "Creamy Caramel"],
+        ["10800", "Cotton Candy"]
+      ]
+    },
+    {
+      "page": 24,
+      "name": "Taste colonia refrescante",
+      "category": "perfumes",
+      "net": "200 ml",
+      "regular": "220",
+      "campaign": "109",
+      "extraSources": [25],
+      "codes": [
+        ["10808", "Cool"],
+        ["10807", "Warm"],
+        ["10805", "Candy"],
+        ["10806", "Pop"],
+        ["10809", "Velvet"]
+      ]
+    }
+  ]
+}

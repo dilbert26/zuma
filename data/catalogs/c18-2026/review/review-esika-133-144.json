@@ -1,0 +1,300 @@
+{
+  "brand": "esika",
+  "reviews": {
+    "133": "Multicare roll-on 50 ml, precio 59; no reutilizar el contenido 50 g del otro grupo de roll-on.",
+    "134": "Dos colonias y dos shampoos Agú de 1 L; precios 299 y 249 por tipo.",
+    "135": "Agú relajante: polvo 450 g, loción 450 ml, colonia 1 L y shampoo 1 L; no homogeneizar unidades.",
+    "136": "Spumatak 300 ml, Paragelix 80 g y dos colonias 120 ml; miniaturas decorativas no se consideran productos incluidos.",
+    "137": "Mini Chics cuatro códigos y presentaciones diferentes; no tratar estrellitas como componentes con stock.",
+    "138": "Publicidad Leyenda Absolute; oferta en página 139.",
+    "139": "Leyenda 100 ml, mini 10 ml y set con ambas presentaciones; no sumar contenido del set.",
+    "140": "Publicidad Pulso Absolute; oferta en página 141.",
+    "141": "Pulso Absolute 100 ml, código y precio 279 verificables; el envase está cortado en la fotografía grande.",
+    "142": "Seduction Absolute 100 ml y Magnat Exclusive 90 ml, precio 369 cada uno.",
+    "143": "Set Magnat 35118 con precio 385 legible. El precio individual del Magnat queda recortado como Bs36… incluso en el raster original: no completar el dígito ni importar ese precio.",
+    "144": "Publicidad D'orsay Grand; producto en página 145."
+  },
+  "items": [
+    {
+      "page": 134,
+      "code": "06413",
+      "name": "Agú colonia naranja y hierbas aromáticas",
+      "category": "perfumes",
+      "net": "1 L",
+      "regular": "600",
+      "campaign": "299"
+    },
+    {
+      "page": 134,
+      "code": "06411",
+      "name": "Agú colonia flores de manzanilla",
+      "category": "perfumes",
+      "net": "1 L",
+      "regular": "600",
+      "campaign": "299"
+    },
+    {
+      "page": 134,
+      "code": "08912",
+      "name": "Agú shampoo extracto de manzanilla y algodón",
+      "category": "cuidado-capilar",
+      "net": "1 L",
+      "regular": "420",
+      "campaign": "249"
+    },
+    {
+      "page": 134,
+      "code": "06426",
+      "name": "Agú shampoo extracto miel y avena",
+      "category": "cuidado-capilar",
+      "net": "1 L",
+      "regular": "420",
+      "campaign": "249"
+    },
+    {
+      "page": 135,
+      "code": "06427",
+      "name": "Agú polvo para bebés lavanda y jazmín",
+      "category": "cuidado-corporal",
+      "net": "450 g",
+      "regular": "400",
+      "campaign": "259"
+    },
+    {
+      "page": 135,
+      "code": "06429",
+      "name": "Agú loción corporal lavanda y jazmín",
+      "category": "cuidado-corporal",
+      "net": "450 ml",
+      "regular": "330",
+      "campaign": "219"
+    },
+    {
+      "page": 135,
+      "code": "06412",
+      "name": "Agú colonia lavanda y jazmín",
+      "category": "perfumes",
+      "net": "1 L",
+      "regular": "600",
+      "campaign": "299"
+    },
+    {
+      "page": 135,
+      "code": "06425",
+      "name": "Agú shampoo extracto lavanda y jazmín",
+      "category": "cuidado-capilar",
+      "net": "1 L",
+      "regular": "420",
+      "campaign": "249"
+    },
+    {
+      "page": 136,
+      "code": "02102",
+      "name": "Comando Force Spumatak shampoo 2 en 1",
+      "category": "cuidado-capilar",
+      "net": "300 ml",
+      "regular": "260",
+      "campaign": "129"
+    },
+    {
+      "page": 136,
+      "code": "15151",
+      "name": "Comando Force Paragelix gel para cabello",
+      "category": "cuidado-capilar",
+      "net": "80 g",
+      "regular": "260",
+      "campaign": "129"
+    },
+    {
+      "page": 136,
+      "code": "02060",
+      "name": "Comando Force Aromax colonia",
+      "category": "perfumes",
+      "net": "120 ml",
+      "regular": "270",
+      "campaign": "135"
+    },
+    {
+      "page": 136,
+      "code": "08350",
+      "name": "Comando Force Xplash colonia",
+      "category": "perfumes",
+      "net": "120 ml",
+      "regular": "270",
+      "campaign": "135"
+    },
+    {
+      "page": 137,
+      "code": "02914",
+      "name": "Mini Chics Lisa Cool shampoo 2 en 1",
+      "category": "cuidado-capilar",
+      "net": "300 ml",
+      "regular": "260",
+      "campaign": "129"
+    },
+    {
+      "page": 137,
+      "code": "02913",
+      "name": "Mini Chics Tina Dance desenredante",
+      "category": "cuidado-capilar",
+      "net": "200 ml",
+      "regular": "260",
+      "campaign": "129"
+    },
+    {
+      "page": 137,
+      "code": "00662",
+      "name": "Mini Chics Kelly Tech colonia",
+      "category": "perfumes",
+      "net": "120 ml",
+      "regular": "270",
+      "campaign": "135"
+    },
+    {
+      "page": 137,
+      "code": "00878",
+      "name": "Mini Chics Rubi Divine colonia",
+      "category": "perfumes",
+      "net": "120 ml",
+      "regular": "270",
+      "campaign": "135"
+    },
+    {
+      "page": 139,
+      "code": "09368",
+      "name": "Leyenda Absolute",
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Parfum",
+      "regular": "620",
+      "campaign": "369"
+    },
+    {
+      "page": 139,
+      "code": "09387",
+      "name": "Leyenda Absolute",
+      "category": "perfumes",
+      "net": "10 ml",
+      "presentation": "Parfum",
+      "regular": "210",
+      "campaign": "145"
+    },
+    {
+      "page": 139,
+      "code": "35120",
+      "name": "Set Leyenda Absolute",
+      "category": "sets",
+      "kind": "set",
+      "regular": "920",
+      "campaign": "399",
+      "pieces": 4,
+      "components": [
+        {
+          "name": "Leyenda Absolute Parfum",
+          "net": "100 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Leyenda Absolute Parfum mini",
+          "net": "10 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Desodorante roll-on",
+          "net": "50 g",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 141,
+      "code": "09827",
+      "name": "Pulso Absolute",
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Parfum",
+      "regular": "620",
+      "campaign": "279"
+    },
+    {
+      "page": 142,
+      "code": "13054",
+      "name": "Seduction Absolute",
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Parfum",
+      "regular": "620",
+      "campaign": "369"
+    },
+    {
+      "page": 142,
+      "code": "19813",
+      "name": "Magnat Exclusive",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Parfum",
+      "regular": "620",
+      "campaign": "369"
+    },
+    {
+      "page": 143,
+      "code": "07208",
+      "name": "Magnat",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Parfum",
+      "regular": "620",
+      "priceKind": "not_shown",
+      "notes": "Precio individual recortado en origen; no completar Bs36… por inferencia."
+    },
+    {
+      "page": 143,
+      "code": "35118",
+      "name": "Set Magnat",
+      "category": "sets",
+      "kind": "set",
+      "regular": "710",
+      "campaign": "385",
+      "pieces": 3,
+      "components": [
+        {
+          "name": "Magnat Parfum",
+          "net": "90 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Desodorante roll-on",
+          "net": "50 g",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "page": 133,
+      "name": "Multicare roll-on",
+      "category": "cuidado-corporal",
+      "net": "50 ml",
+      "regular": "120",
+      "campaign": "59",
+      "codes": [
+        ["07740", "D'orsay"],
+        ["07756", "Magnat Select"],
+        ["07765", "Salvaje"],
+        ["07739", "Cardigan"],
+        ["07786", "You"],
+        ["10877", "Dual Protect"],
+        ["10889", "Aclarant Protect"]
+      ]
+    }
+  ]
+}

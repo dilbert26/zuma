@@ -1,0 +1,236 @@
+{
+  "brand": "esika",
+  "reviews": {
+    "109": "Tres sets etarios 120 g + 28 ml; el suero antiedad 07520 se ofrece también individualmente.",
+    "110": "Hidra Nutritiva 25+ de 200 g, distinta de la crema 120 g del set.",
+    "111": "Hidra Reafirmante 40+ de 200 g, precio 139.",
+    "112": "Publicidad antiedad; sin nuevo código u oferta.",
+    "113": "Hidra Reparadora 55+ de 200 g, no fusionar con presentación 120 g del set.",
+    "114": "Publicidad Supreme 8 en 1 sin oferta adicional.",
+    "115": "Supreme: suero 27 ml y crema 50 g con precios diferentes; desde 149 no se aplica a ambos.",
+    "116": "Bifásico 125 ml, limpiadora 120 g y contorno 15 g; mantener unidades diferentes.",
+    "117": "Protectores de 40 y 80 ml; no convertir FPS ni duración publicitaria en garantía técnica independiente.",
+    "118": "Vital y Alviento de 1 L; códigos y variantes reales, no 1 ml ni litro por unidad de stock.",
+    "119": "Oferta común 225 por envase para shampoos de página 118; Alviento Repara y Protege visibles.",
+    "120": "Óleo reparador Ésens Pro 60 ml, precio 189."
+  },
+  "items": [
+    {
+      "page": 109,
+      "code": "21198",
+      "name": "Set Triple Acción Max 25+",
+      "category": "sets",
+      "kind": "set",
+      "regular": "500",
+      "campaign": "228",
+      "pieces": 2,
+      "components": [
+        {
+          "name": "Crema facial multibeneficios 25+",
+          "net": "120 g",
+          "quantity": 1
+        },
+        {
+          "name": "Suero facial",
+          "net": "28 ml",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 109,
+      "code": "21200",
+      "name": "Set Triple Acción Max 40+",
+      "category": "sets",
+      "kind": "set",
+      "regular": "500",
+      "campaign": "228",
+      "pieces": 2,
+      "components": [
+        {
+          "name": "Crema facial multibeneficios 40+",
+          "net": "120 g",
+          "quantity": 1
+        },
+        {
+          "name": "Suero facial",
+          "net": "28 ml",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 109,
+      "code": "21202",
+      "name": "Set Triple Acción Max 55+",
+      "category": "sets",
+      "kind": "set",
+      "regular": "500",
+      "campaign": "228",
+      "pieces": 2,
+      "components": [
+        {
+          "name": "Crema facial multibeneficios 55+",
+          "net": "120 g",
+          "quantity": 1
+        },
+        {
+          "name": "Suero facial",
+          "net": "28 ml",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 109,
+      "code": "07520",
+      "name": "Triple Acción Max Suero Antiedad",
+      "category": "cuidado-facial",
+      "net": "28 ml",
+      "regular": "270",
+      "campaign": "185"
+    },
+    {
+      "page": 110,
+      "code": "21199",
+      "name": "Triple Acción Max Hidra Nutritiva 25+",
+      "category": "cuidado-facial",
+      "net": "200 g",
+      "regular": "310",
+      "campaign": "139"
+    },
+    {
+      "page": 111,
+      "code": "21201",
+      "name": "Triple Acción Max Hidra Reafirmante 40+",
+      "category": "cuidado-facial",
+      "net": "200 g",
+      "regular": "310",
+      "campaign": "139"
+    },
+    {
+      "page": 113,
+      "code": "21203",
+      "name": "Triple Acción Max Hidra Reparadora 55+",
+      "category": "cuidado-facial",
+      "net": "200 g",
+      "regular": "310",
+      "campaign": "139"
+    },
+    {
+      "page": 115,
+      "code": "06830",
+      "name": "Supreme Suero 8 en 1",
+      "category": "cuidado-facial",
+      "net": "27 ml",
+      "regular": "300",
+      "campaign": "149"
+    },
+    {
+      "page": 115,
+      "code": "21213",
+      "name": "Supreme Crema 8 en 1",
+      "category": "cuidado-facial",
+      "net": "50 g",
+      "regular": "330",
+      "campaign": "165"
+    },
+    {
+      "page": 116,
+      "code": "10404",
+      "name": "Triple Acción Max Desmaquillador Bifásico",
+      "category": "cuidado-facial",
+      "net": "125 ml",
+      "regular": "220",
+      "campaign": "135"
+    },
+    {
+      "page": 116,
+      "code": "09569",
+      "name": "Triple Acción Max Limpiador multiacción",
+      "category": "cuidado-facial",
+      "net": "120 g",
+      "regular": "220",
+      "campaign": "135"
+    },
+    {
+      "page": 116,
+      "code": "01688",
+      "name": "Triple Acción Max Contorno Ojos",
+      "category": "cuidado-facial",
+      "net": "15 g",
+      "regular": "250",
+      "campaign": "169"
+    },
+    {
+      "page": 117,
+      "code": "21238",
+      "name": "Triple Acción Max Protector solar antiedad FPS 100",
+      "category": "cuidado-facial",
+      "net": "40 ml",
+      "regular": "270",
+      "campaign": "135"
+    },
+    {
+      "page": 117,
+      "code": "12148",
+      "name": "Perfect Block Protector solar corporal FPS 50",
+      "category": "cuidado-corporal",
+      "net": "80 ml",
+      "regular": "290",
+      "campaign": "145"
+    },
+    {
+      "page": 118,
+      "code": "19952",
+      "name": "Vital 2 en 1 shampoo y acondicionador",
+      "category": "cuidado-capilar",
+      "net": "1 L",
+      "regular": "450",
+      "campaign": "225",
+      "extraSources": [119]
+    },
+    {
+      "page": 118,
+      "code": "20421",
+      "name": "Alviento 3 en 1",
+      "category": "cuidado-capilar",
+      "variant": "Fortalece",
+      "net": "1 L",
+      "regular": "450",
+      "campaign": "225",
+      "extraSources": [119]
+    },
+    {
+      "page": 118,
+      "code": "20261",
+      "name": "Alviento 3 en 1",
+      "category": "cuidado-capilar",
+      "variant": "Repara",
+      "net": "1 L",
+      "regular": "450",
+      "campaign": "225",
+      "extraSources": [119]
+    },
+    {
+      "page": 118,
+      "code": "20224",
+      "name": "Alviento 3 en 1",
+      "category": "cuidado-capilar",
+      "variant": "Protege",
+      "net": "1 L",
+      "regular": "450",
+      "campaign": "225",
+      "extraSources": [119]
+    },
+    {
+      "page": 120,
+      "code": "07734",
+      "name": "Óleo Ésens Pro Reparador",
+      "category": "cuidado-capilar",
+      "net": "60 ml",
+      "regular": "320",
+      "campaign": "189"
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "brand": "esika",
+  "reviews": {
+    "97": "Set Heartline y set Gems Of The Day x6; desde 184 no se generaliza al collar.",
+    "98": "Doce variantes mensuales con código propio; set collar y aretes completo, no colgante vendido solo.",
+    "99": "Set Lucky Seven: siete pares, un precio de set; no siete fotografías idénticas para productos distintos.",
+    "100": "Pulsera, collar y reloj masculinos con precios y medidas diferentes.",
+    "101": "Signature Tag, Signature Cross y Last Hour son tres artículos separados.",
+    "102": "Garden Fairy: set collar/aretes y set de cuatro pares, códigos distintos.",
+    "103": "Set Salty Dream y pulsera Salty Dreams; joyas contextuales no se incluyen por defecto.",
+    "104": "Pulsera, set y mochila. La pulsera declara 16 cm de diámetro: conservar texto literal y revisar plausibilidad, no convertirlo silenciosamente a perímetro.",
+    "105": "Brush Of Magic x5: cinco pares, precio 219.",
+    "106": "Publicidad facial sin producto codificado ni oferta adicional.",
+    "107": "Suero 28 ml, crema 120 g y set con ambos: cantidades separadas, sin contenido total ficticio.",
+    "108": "Dos sueros 28 ml con códigos diferentes, precio 135 cada uno."
+  },
+  "items": [
+    {
+      "page": 97,
+      "code": "35247",
+      "name": "Set collar y aretes Heartline",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "380",
+      "campaign": "221",
+      "pieces": 3,
+      "dimensionsText": "Collar de 42 a 49 cm",
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 97,
+      "code": "35246",
+      "name": "Set de aretes x6 Gems Of The Day",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "310",
+      "campaign": "184",
+      "pieces": 12,
+      "dimensionsText": "Aretes más grandes de 1.1 cm",
+      "components": [
+        {
+          "name": "Par de aretes",
+          "quantity": 6
+        }
+      ]
+    },
+    {
+      "page": 99,
+      "code": "35260",
+      "name": "Set de aretes x7 Lucky Seven",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "500",
+      "campaign": "243",
+      "pieces": 14,
+      "components": [
+        {
+          "name": "Par de aretes",
+          "quantity": 7
+        }
+      ]
+    },
+    {
+      "page": 100,
+      "code": "35271",
+      "name": "Pulsera Strength In Silver",
+      "category": "joyeria",
+      "regular": "580",
+      "campaign": "339",
+      "dimensionsText": "De 22 cm"
+    },
+    {
+      "page": 100,
+      "code": "35270",
+      "name": "Collar Strength In Silver",
+      "category": "joyeria",
+      "regular": "580",
+      "campaign": "369",
+      "dimensionsText": "De 60 cm"
+    },
+    {
+      "page": 100,
+      "code": "35236",
+      "name": "Reloj Alpine Touch",
+      "category": "accesorios",
+      "regular": "890",
+      "campaign": "575",
+      "dimensionsText": "Reloj de 4.3 cm; correa de 26 cm",
+      "material": "Metal y silicona según catálogo"
+    },
+    {
+      "page": 101,
+      "code": "35229",
+      "name": "Pulsera Signature Tag",
+      "category": "joyeria",
+      "regular": "630",
+      "campaign": "369",
+      "dimensionsText": "Pulsera de 22 cm; placa de 4 cm"
+    },
+    {
+      "page": 101,
+      "code": "35228",
+      "name": "Collar Signature Cross",
+      "category": "joyeria",
+      "regular": "870",
+      "campaign": "516",
+      "dimensionsText": "Collar de 60 cm; dije de 3.6 cm"
+    },
+    {
+      "page": 101,
+      "code": "35235",
+      "name": "Reloj Last Hour",
+      "category": "accesorios",
+      "regular": "1260",
+      "campaign": "739",
+      "dimensionsText": "Reloj de 4.6 cm; correa de 19.3 cm",
+      "material": "Metal según catálogo"
+    },
+    {
+      "page": 102,
+      "code": "35180",
+      "name": "Set aretes y collar Garden Fairy",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "460",
+      "campaign": "219",
+      "pieces": 3,
+      "dimensionsText": "Collar de 42 a 49 cm; aretes de 2.2 cm",
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 102,
+      "code": "35181",
+      "name": "Set de aretes x4 Garden Fairy",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "400",
+      "campaign": "189",
+      "pieces": 8,
+      "dimensionsText": "Aretes más largos de 2.5 cm",
+      "components": [
+        {
+          "name": "Par de aretes",
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "page": 103,
+      "code": "35266",
+      "name": "Set collar y aretes Salty Dream",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "460",
+      "campaign": "219",
+      "pieces": 3,
+      "dimensionsText": "Collar de 40 cm",
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 103,
+      "code": "35276",
+      "name": "Pulsera Salty Dreams",
+      "category": "joyeria",
+      "regular": "380",
+      "campaign": "184",
+      "dimensionsText": "De 16 cm"
+    },
+    {
+      "page": 104,
+      "code": "35269",
+      "name": "Pulsera Loverina Ballerina",
+      "category": "joyeria",
+      "regular": "380",
+      "campaign": "243",
+      "dimensionsText": "16 cm de diámetro (declaración literal del catálogo)",
+      "pendingReason": "Dimensión declarada poco plausible; requiere aclaración antes de validación técnica."
+    },
+    {
+      "page": 104,
+      "code": "35268",
+      "name": "Set collar y aretes Loverina Ballerina",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "460",
+      "campaign": "295",
+      "pieces": 3,
+      "dimensionsText": "Collar de 40 cm",
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 104,
+      "code": "35205",
+      "name": "Mochila Pink Treasure",
+      "category": "accesorios",
+      "regular": "720",
+      "campaign": "465",
+      "dimensionsText": "22.5 × 12 × 27 cm; orden de ejes no especificado",
+      "material": "Tipo charol según catálogo"
+    },
+    {
+      "page": 105,
+      "code": "35265",
+      "name": "Set de aretes x5 Brush Of Magic",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "460",
+      "campaign": "219",
+      "pieces": 10,
+      "components": [
+        {
+          "name": "Par de aretes",
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "page": 107,
+      "code": "21397",
+      "name": "Triple Acción Max Suero Aclarant",
+      "category": "cuidado-facial",
+      "net": "28 ml",
+      "regular": "270",
+      "campaign": "185"
+    },
+    {
+      "page": 107,
+      "code": "21488",
+      "name": "Triple Acción Max Crema Aclarant",
+      "category": "cuidado-facial",
+      "net": "120 g",
+      "regular": "230",
+      "campaign": "149"
+    },
+    {
+      "page": 107,
+      "code": "35128",
+      "name": "Set Aclarant",
+      "category": "sets",
+      "kind": "set",
+      "regular": "500",
+      "campaign": "252",
+      "pieces": 2,
+      "components": [
+        {
+          "name": "Suero facial antimanchas",
+          "net": "28 ml",
+          "code": "21397",
+          "quantity": 1
+        },
+        {
+          "name": "Crema facial",
+          "net": "120 g",
+          "code": "21488",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 108,
+      "code": "07521",
+      "name": "Triple Acción Max Suero Vitamina C",
+      "category": "cuidado-facial",
+      "net": "28 ml",
+      "regular": "270",
+      "campaign": "135"
+    },
+    {
+      "page": 108,
+      "code": "06582",
+      "name": "Triple Acción Max Suero Hydra Max",
+      "category": "cuidado-facial",
+      "net": "28 ml",
+      "regular": "270",
+      "campaign": "135"
+    },
+    {
+      "page": 98,
+      "name": "Set collar y aretes Cuarzo a elegir",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "530",
+      "campaign": "339",
+      "pieces": 3,
+      "dimensionsText": "Collar de 42 a 49 cm; piedra de 1.5 cm",
+      "components": [
+        {
+          "name": "Collar con piedra",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ],
+      "code": "35254",
+      "variant": "Julio",
+      "pendingReason": "La denominación de piedra paraJulio no se pudo leer inequívocamente; no completar por conocimiento externo."
+    }
+  ],
+  "groups": [
+    {
+      "page": 98,
+      "name": "Set collar y aretes Cuarzo a elegir",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "530",
+      "campaign": "339",
+      "pieces": 3,
+      "dimensionsText": "Collar de 42 a 49 cm; piedra de 1.5 cm",
+      "components": [
+        {
+          "name": "Collar con piedra",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ],
+      "codes": [
+        ["35248", "Enero - Jaspe"],
+        ["35249", "Febrero - Amatista"],
+        ["35250", "Marzo - Ágata azul"],
+        ["35251", "Abril - Jade blanco"],
+        ["35252", "Mayo - Serpentina verde"],
+        ["35253", "Junio - Ónix"],
+        ["35255", "Agosto - Aventurina"],
+        ["35256", "Septiembre - Lapislázuli"],
+        ["35257", "Octubre - Cuarzo rosa"],
+        ["35258", "Noviembre - Citrino"],
+        ["35259", "Diciembre - Amazonita"]
+      ]
+    }
+  ]
+}

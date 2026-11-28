@@ -1,0 +1,299 @@
+{
+  "brand": "cyzone",
+  "reviews": {
+    "73": "Mini billetera Haru35040 206 y Mika35063 374; estuche removible del morral no vender aparte.",
+    "74": "Portatodos Fili35099 y Lillis35105 275,12,5x20x4,5cm; no incluye productos.",
+    "75": "Numeración impresa63: Atenea35062 355 y Mariafer35053 459, no confundir PDF75 con impresa75.",
+    "76": "Sweetie35102 set neceseres325 sin cosméticos; Prime Look35092 ocho brochas más organizador299.",
+    "77": "Maletines Kiva35090/Sivy35089 429,48x28x20cm, poliéster.",
+    "78": "Charly35057 299 y Michael35083 520, billetera/mochila distintas.",
+    "79": "Lonchera Sweety35091 290 y mochila Theva35088 520, contenido no incluido.",
+    "80": "Skin First set35010 limpiadora+sérum+hidratante280, datos en81; anuncio no valida afirmaciones clínicas.",
+    "81": "Página girada: limpiadora100g19400 125; sérum19ml07528 149; hidratante50g19950 179. No convertir50g a50ml.",
+    "82": "Bye Bye Granitos cuatro artículos distintos100g/100g/15g/50g,99/99/95/139.",
+    "83": "Sérum corrector20436 y anti-imperfecciones01086 ambos19ml109, sin equivalencia por compartir formato.",
+    "84": "Eye Detox20438 15g: dos por159, no inferir precio individual79,50; lleva2paga1 requiere dos códigos."
+  },
+  "items": [
+    {
+      "page": 73,
+      "code": "35040",
+      "name": "Mini billetera Haru",
+      "category": "accesorios",
+      "material": "Material tipo cuero",
+      "dimensionsText": "12 x 8.5 x 2.5 cm",
+      "regular": "330",
+      "campaign": "206"
+    },
+    {
+      "page": 73,
+      "code": "35063",
+      "name": "Morral Mika",
+      "category": "accesorios",
+      "material": "Material tipo cuero",
+      "dimensionsText": "24.8 x 17.8 x 8.3 cm",
+      "regular": "630",
+      "campaign": "374"
+    },
+    {
+      "page": 75,
+      "code": "35062",
+      "name": "Morral Atenea",
+      "category": "accesorios",
+      "variant": "Negro",
+      "material": "Material tipo cuero",
+      "dimensionsText": "26 x 15.5 x 7.4 cm",
+      "regular": "570",
+      "campaign": "355"
+    },
+    {
+      "page": 75,
+      "code": "35053",
+      "name": "Bolso Mariafer",
+      "category": "accesorios",
+      "variant": "Negro",
+      "material": "Tela poliéster",
+      "dimensionsText": "38.5 x 27.5 x 13 cm",
+      "regular": "750",
+      "campaign": "459"
+    },
+    {
+      "page": 76,
+      "code": "35102",
+      "name": "Set de neceseres Sweetie",
+      "category": "accesorios",
+      "kind": "set",
+      "pieces": 3,
+      "material": "Material tipo cuero",
+      "dimensionsText": "21.5 x 15.5 x 15.5 cm",
+      "regular": "500",
+      "campaign": "325",
+      "components": [
+        {
+          "name": "Neceser",
+          "quantity": 3
+        }
+      ],
+      "conditions": "No incluye cosméticos, fotografía muestra tres neceseres."
+    },
+    {
+      "page": 76,
+      "code": "35092",
+      "name": "Set de brochas Prime Look con organizador",
+      "category": "accesorios",
+      "kind": "set",
+      "pieces": 9,
+      "material": "Plástico, color guinda",
+      "dimensionsText": "Organizador16 cm; brochas entre14 y16 cm",
+      "regular": "460",
+      "campaign": "299",
+      "components": [
+        {
+          "name": "Brocha",
+          "quantity": 8
+        },
+        {
+          "name": "Organizador",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 78,
+      "code": "35057",
+      "name": "Billetera Charly",
+      "category": "accesorios",
+      "variant": "Marrón",
+      "material": "Material tipo cuero",
+      "dimensionsText": "11 x 9 x 2 cm",
+      "regular": "480",
+      "campaign": "299"
+    },
+    {
+      "page": 78,
+      "code": "35083",
+      "name": "Mochila Michael",
+      "category": "accesorios",
+      "variant": "Negro",
+      "material": "Tela poliéster",
+      "dimensionsText": "31 x 46 x 16 cm",
+      "regular": "800",
+      "campaign": "520"
+    },
+    {
+      "page": 79,
+      "code": "35091",
+      "name": "Lonchera Sweety",
+      "category": "accesorios",
+      "variant": "Rosado",
+      "material": "Tela poliéster",
+      "dimensionsText": "23 x 17 x 17 cm",
+      "regular": "450",
+      "campaign": "290"
+    },
+    {
+      "page": 79,
+      "code": "35088",
+      "name": "Mochila Theva",
+      "category": "accesorios",
+      "variant": "Negro",
+      "material": "Tela poliéster",
+      "dimensionsText": "32 x 48.7 x 20.7 cm",
+      "regular": "800",
+      "campaign": "520"
+    },
+    {
+      "page": 80,
+      "code": "35010",
+      "name": "Set Skin First Hello Age Prevent",
+      "category": "sets",
+      "kind": "set",
+      "regular": "710",
+      "campaign": "280",
+      "pieces": 3,
+      "extraSources": [81],
+      "components": [
+        {
+          "name": "Limpiadora facial en gel",
+          "net": "100 g",
+          "quantity": 1
+        },
+        {
+          "name": "Sérum facial hidratante",
+          "net": "19 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Hidratante facial en crema",
+          "net": "50 g",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 81,
+      "code": "19400",
+      "name": "Skin First Hello Age Prevent limpiadora facial en gel",
+      "category": "cuidado-facial",
+      "net": "100 g",
+      "regular": "210",
+      "campaign": "125"
+    },
+    {
+      "page": 81,
+      "code": "07528",
+      "name": "Skin First sérum facial hidratante",
+      "category": "cuidado-facial",
+      "net": "19 ml",
+      "regular": "220",
+      "campaign": "149"
+    },
+    {
+      "page": 81,
+      "code": "19950",
+      "name": "Skin First Hello Age Prevent hidratante facial en crema",
+      "category": "cuidado-facial",
+      "net": "50 g",
+      "regular": "280",
+      "campaign": "179"
+    },
+    {
+      "page": 82,
+      "code": "18447",
+      "name": "Skin First Bye Bye Granitos limpiadora facial en gel",
+      "category": "cuidado-facial",
+      "net": "100 g",
+      "regular": "200",
+      "campaign": "99"
+    },
+    {
+      "page": 82,
+      "code": "08663",
+      "name": "Skin First Bye Bye Granitos exfoliante facial en crema",
+      "category": "cuidado-facial",
+      "net": "100 g",
+      "regular": "200",
+      "campaign": "99"
+    },
+    {
+      "page": 82,
+      "code": "14768",
+      "name": "Skin First Bye Bye Granitos tratamiento focalizado",
+      "category": "cuidado-facial",
+      "net": "15 g",
+      "regular": "190",
+      "campaign": "95"
+    },
+    {
+      "page": 82,
+      "code": "06197",
+      "name": "Skin First Bye Bye Granitos hidratante facial en gel",
+      "category": "cuidado-facial",
+      "net": "50 g",
+      "regular": "280",
+      "campaign": "139"
+    },
+    {
+      "page": 83,
+      "code": "20436",
+      "name": "Skin First sérum facial corrector",
+      "category": "cuidado-facial",
+      "net": "19 ml",
+      "regular": "220",
+      "campaign": "109"
+    },
+    {
+      "page": 83,
+      "code": "01086",
+      "name": "Skin First sérum facial anti-imperfecciones",
+      "category": "cuidado-facial",
+      "net": "19 ml",
+      "regular": "220",
+      "campaign": "109"
+    },
+    {
+      "page": 84,
+      "code": "20438",
+      "name": "Skin First Eye Detox",
+      "category": "cuidado-facial",
+      "net": "15 g",
+      "regular": "210",
+      "priceKind": "quantity",
+      "priceOffers": [
+        {
+          "kind": "quantity",
+          "basis": "bundle_total",
+          "minimumQuantity": 2,
+          "campaign": "159",
+          "conditions": "Lleva2 paga1; digitar dos veces el código20438, precio159 por dos."
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "page": 74,
+      "category": "accesorios",
+      "material": "Tela poliéster",
+      "dimensionsText": "12.5 x 20 x 4.5 cm",
+      "regular": "480",
+      "campaign": "275",
+      "namedCodes": [
+        ["35099", "Portatodo Fili rosado"],
+        ["35105", "Portatodo Lillis negro"]
+      ]
+    },
+    {
+      "page": 77,
+      "category": "accesorios",
+      "material": "Tela poliéster",
+      "dimensionsText": "48 x 28 x 20 cm",
+      "regular": "720",
+      "campaign": "429",
+      "namedCodes": [
+        ["35090", "Maletín Kiva negro"],
+        ["35089", "Maletín Sivy rosado"]
+      ]
+    }
+  ]
+}

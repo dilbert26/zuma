@@ -1,0 +1,22 @@
+{
+  "campaign": "2026-18",
+  "country": "BO",
+  "rightsConfirmedByOwner": true,
+  "documents": [
+    {
+      "brand": "esika",
+      "file": "esika_202618.pdf",
+      "sha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd"
+    },
+    {
+      "brand": "cyzone",
+      "file": "cyzone_202618.pdf",
+      "sha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5"
+    },
+    {
+      "brand": "lbel",
+      "file": "lbel_202618.pdf",
+      "sha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78"
+    }
+  ]
+}

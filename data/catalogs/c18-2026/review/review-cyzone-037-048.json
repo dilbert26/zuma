@@ -1,0 +1,278 @@
+{
+  "brand": "cyzone",
+  "reviews": {
+    "37": "Melty Balm 8 g, regular145 oferta65; cuatro tonos vistos en36.",
+    "38": "Tres tonos destacados del labial líquido; oferta en39, no son set comercial.",
+    "39": "Studio Look líquido mate 6 ml 65 cada uno; códigos se amplían en40/41, regalo de tres tonos no equivale a precio conjunto.",
+    "40": "Quince tonos mate fotografiados incluida mocca14138, no fusionar por acabado.",
+    "41": "Tonos mate y cuatro glitter; todos6ml65, glitter nombres específicos.",
+    "42": "Mate Lip Liner0,28g54 y Glowy Stain3,6ml98; códigos propios para cada tono.",
+    "43": "Supermate2g65; Volume Up Gloss4,5ml72; no aplicar mismo precio ni unidad.",
+    "44": "Mate Velvet Lips4g65 y Glow Lip Oil6g72, aunque aceite no convertir g a ml.",
+    "45": "Juicy Lips2,6g72; cuatro tonos, click no retráctil como descripción catálogo.",
+    "46": "Xtra Cream Matte4g55, catorce tonos; números de código conservan ceros.",
+    "47": "Creamy Lip Balm3g49, seis tonos; rosas difieren por código.",
+    "48": "Hydra Bomb4g47 siete tonos e Hydrakiss4,5ml55 nueve tonos; no mezclar peso y volumen."
+  },
+  "groups": [
+    {
+      "page": 37,
+      "name": "Studio Look Melty Balm",
+      "category": "maquillaje",
+      "net": "8 g",
+      "regular": "145",
+      "campaign": "65",
+      "extraSources": [36],
+      "codes": [
+        ["13061", "Cherry on top"],
+        ["13062", "Grape bubbles"],
+        ["13063", "Cookie frappe"],
+        ["13067", "Berry sparkly"]
+      ]
+    },
+    {
+      "page": 39,
+      "name": "Studio Look labial líquido mate",
+      "category": "maquillaje",
+      "net": "6 ml",
+      "regular": "160",
+      "campaign": "65",
+      "extraSources": [38, 40, 41],
+      "codes": [
+        ["09419", "Deep red"],
+        ["20912", "Nude Tulum"],
+        ["15430", "Redwood"],
+        ["14138", "Mocca"],
+        ["09438", "Ruby red"],
+        ["00616", "Latte"],
+        ["15427", "Soft berry"],
+        ["09439", "Pink nude"],
+        ["05326", "Red joy"],
+        ["09434", "Burgundy"],
+        ["15428", "Blossom nude"],
+        ["05343", "Wine cheers"],
+        ["09440", "Teddy"],
+        ["09427", "Raspberry"],
+        ["14144", "Capuccino"],
+        ["17331", "Summer peach"],
+        ["21108", "Rose cupid"],
+        ["10985", "Berry punch"],
+        ["21110", "Red star"],
+        ["10982", "Ultimate wine"],
+        ["21109", "Peach kiss"],
+        ["09441", "Dusty rose"],
+        ["09422", "Rose nude"],
+        ["00632", "Sangría"],
+        ["11112", "Rosemary"],
+        ["17337", "Wild rose"],
+        ["09426", "Terracotta"]
+      ]
+    },
+    {
+      "page": 41,
+      "name": "Studio Look labial líquido mate glitter",
+      "category": "maquillaje",
+      "net": "6 ml",
+      "regular": "160",
+      "campaign": "65",
+      "codes": [
+        ["07378", "Red carpet"],
+        ["07381", "Nude glam"],
+        ["07380", "Pink crush"],
+        ["07379", "Wine celebrity"]
+      ]
+    },
+    {
+      "page": 42,
+      "name": "Studio Look Mate Lip Liner",
+      "category": "maquillaje",
+      "net": "0.28 g",
+      "regular": "120",
+      "campaign": "54",
+      "codes": [
+        ["09001", "Ruby red"],
+        ["08648", "Pink nude"],
+        ["09004", "Sangría"],
+        ["08649", "Rose nude"],
+        ["09011", "Burgundy"],
+        ["08998", "Deep red"]
+      ]
+    },
+    {
+      "page": 42,
+      "name": "Studio Look Glowy Stain",
+      "category": "maquillaje",
+      "net": "3.6 ml",
+      "regular": "160",
+      "campaign": "98",
+      "codes": [
+        ["12932", "Strawberry shake"],
+        ["12935", "Caramel latte"],
+        ["12938", "Grape juice"],
+        ["12925", "Rose spritz"],
+        ["12936", "Pink lemonade"],
+        ["12927", "Hot chocolate"]
+      ]
+    },
+    {
+      "page": 43,
+      "name": "Studio Look Supermate Lips",
+      "category": "maquillaje",
+      "net": "2 g",
+      "regular": "145",
+      "campaign": "65",
+      "codes": [
+        ["20170", "Deep red"],
+        ["20175", "Burn nude"],
+        ["20171", "Royal red"],
+        ["20179", "Real nude"],
+        ["20174", "Petal rose"],
+        ["20176", "Vivid red"],
+        ["20177", "Sangría"],
+        ["08167", "Watermelon"],
+        ["20178", "Hot pink"],
+        ["08238", "Honey nude"],
+        ["20172", "Dusty mauve"],
+        ["08233", "Cherry wine"],
+        ["20173", "Malibu"]
+      ]
+    },
+    {
+      "page": 43,
+      "name": "Studio Look Volume Up Gloss",
+      "category": "maquillaje",
+      "net": "4.5 ml",
+      "regular": "160",
+      "campaign": "72",
+      "codes": [
+        ["02908", "Chili red"],
+        ["02912", "Spicy latte"],
+        ["02898", "Hot cherry"],
+        ["02901", "Rose pepper"]
+      ]
+    },
+    {
+      "page": 44,
+      "name": "Studio Look Mate Velvet Lips",
+      "category": "maquillaje",
+      "net": "4 g",
+      "regular": "145",
+      "campaign": "65",
+      "codes": [
+        ["01355", "Soft tulip"],
+        ["01313", "Deep red"],
+        ["01333", "Petal rose"],
+        ["01321", "Grape mousse"],
+        ["01337", "Pink cloud"],
+        ["01353", "Latte foam"],
+        ["01338", "Terra powder"],
+        ["01316", "Red carpet"]
+      ]
+    },
+    {
+      "page": 44,
+      "name": "Studio Look Glow Lip Oil",
+      "category": "maquillaje",
+      "net": "6 g",
+      "regular": "160",
+      "campaign": "72",
+      "codes": [
+        ["12585", "Peach ginger"],
+        ["12582", "Deep honey"],
+        ["12589", "Pink frost"],
+        ["12591", "Cherry nectar"]
+      ]
+    },
+    {
+      "page": 45,
+      "name": "Studio Look Juicy Lips",
+      "category": "maquillaje",
+      "net": "2.6 g",
+      "regular": "160",
+      "campaign": "72",
+      "codes": [
+        ["12382", "Juicy red"],
+        ["12376", "Juicy glaze"],
+        ["12377", "Juicy toast"],
+        ["12378", "Juicy rose"]
+      ]
+    },
+    {
+      "page": 46,
+      "name": "Cyplay Xtra Cream Matte",
+      "category": "maquillaje",
+      "net": "4 g",
+      "regular": "125",
+      "campaign": "55",
+      "codes": [
+        ["05141", "Blood matte"],
+        ["04902", "Magenta matte"],
+        ["04954", "Cocoa matte"],
+        ["04755", "Fucsia matte"],
+        ["04952", "Dusty rose matte"],
+        ["04815", "Burgundy matte"],
+        ["05229", "Nude sand matte"],
+        ["05218", "Apple matte"],
+        ["04789", "Chocolate matte"],
+        ["04751", "Malva matte"],
+        ["05342", "Deep red matte"],
+        ["05247", "Chic rose matte"],
+        ["04753", "Rose pink matte"],
+        ["04901", "Terracotta matte"],
+        ["05344", "Sunset matte"]
+      ]
+    },
+    {
+      "page": 47,
+      "name": "Cyplay Creamy Lip Balm FPS12",
+      "category": "maquillaje",
+      "net": "3 g",
+      "regular": "115",
+      "campaign": "49",
+      "codes": [
+        ["18015", "Pink creamy"],
+        ["18018", "Coral creamy"],
+        ["18007", "Nude creamy"],
+        ["06252", "Cherry creamy"],
+        ["18002", "Fuchsia creamy"],
+        ["06234", "Berry creamy"]
+      ]
+    },
+    {
+      "page": 48,
+      "name": "Cyplay Hydra Bomb FPS15",
+      "category": "maquillaje",
+      "net": "4 g",
+      "regular": "110",
+      "campaign": "47",
+      "codes": [
+        ["20459", "Rose nude"],
+        ["20469", "Red wine"],
+        ["20466", "Watermelon"],
+        ["20458", "Marsala"],
+        ["20464", "Rose"],
+        ["20462", "Salmon"],
+        ["20460", "Grape"]
+      ]
+    },
+    {
+      "page": 48,
+      "name": "Cyplay Hydrakiss",
+      "category": "maquillaje",
+      "net": "4.5 ml",
+      "regular": "125",
+      "campaign": "55",
+      "codes": [
+        ["10364", "Bubblegum"],
+        ["10623", "Coconut"],
+        ["10362", "Punch"],
+        ["10624", "Tangerine"],
+        ["10359", "Raspberry"],
+        ["10358", "Cherry"],
+        ["10361", "Plum"],
+        ["10365", "Almond"],
+        ["10360", "Merlot"]
+      ]
+    }
+  ]
+}

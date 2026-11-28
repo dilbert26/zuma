@@ -1,0 +1,271 @@
+{
+  "brand": "esika",
+  "reviews": {
+    "145": "D'orsay Grand 90 ml, set con colonia Men Active 200 ml y bolsa separada; no sumar 290 ml.",
+    "146": "Eternally For Him 100 ml y Alpha 75 ml, ambos 315; códigos separados.",
+    "147": "Instinct 75 ml, precio 216; conservar anuncio como anuncio, no como validación de duración.",
+    "148": "Salvaje individual 90 ml y set de colonia/roll-on/bolsa; precio 289 no equivale a 299 del set.",
+    "149": "Set Salvaje opción 3 con talco 140 g; precio 319, no desde 299 del encabezado.",
+    "150": "Publicidad Cardigan sin nuevo código ni precio.",
+    "151": "Cardigan con roll-on incluido, código de campaña 35114; bolsa 35282 se cobra aparte.",
+    "152": "Dos colonias Men; códigos y precio se precisan en página 153. Franja legal no es oferta.",
+    "153": "Cinco colonias Men 200 ml, precio 129 por unidad.",
+    "154": "Separador publicitario de regalos; sin producto codificado vendible.",
+    "155": "Tres Kalos 100 ml, precio individual 259 y oferta de dos por 459; bolsa 9 separada.",
+    "156": "Publicidad Kalos Sport sin oferta adicional.",
+    "157": "Kalos Sport 100 ml, código 07845, precio 215.",
+    "158": "Kromo Black 90 ml y Oud Elixir 100 ml, precios 279 y 234; no mezclar presentaciones.",
+    "159": "Fotografías de Kromo Black y Oud Elixir; datos están en página 158.",
+    "160": "Página impresa 148: Magnat Elite y Select 90 ml, precio 249 cada uno; completar referencia de introducción."
+  },
+  "items": [
+    {
+      "page": 145,
+      "code": "08557",
+      "name": "D'orsay Grand",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Parfum",
+      "regular": "620",
+      "campaign": "369"
+    },
+    {
+      "page": 145,
+      "code": "35165",
+      "name": "Set D'orsay Grand",
+      "category": "sets",
+      "kind": "set",
+      "regular": "900",
+      "campaign": "389",
+      "pieces": 3,
+      "components": [
+        {
+          "name": "D'orsay Grand Parfum",
+          "net": "90 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Ésika Men Active",
+          "net": "200 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 146,
+      "code": "06996",
+      "name": "Eternally For Him",
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Parfum",
+      "regular": "520",
+      "campaign": "315"
+    },
+    {
+      "page": 146,
+      "code": "08253",
+      "name": "Alpha",
+      "category": "perfumes",
+      "net": "75 ml",
+      "presentation": "Parfum",
+      "regular": "520",
+      "campaign": "315"
+    },
+    {
+      "page": 147,
+      "code": "09952",
+      "name": "Instinct",
+      "category": "perfumes",
+      "net": "75 ml",
+      "presentation": "Eau de parfum",
+      "regular": "480",
+      "campaign": "216"
+    },
+    {
+      "page": 148,
+      "code": "02957",
+      "name": "Salvaje",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Cologne",
+      "regular": "480",
+      "campaign": "289"
+    },
+    {
+      "page": 148,
+      "code": "35123",
+      "name": "Set Salvaje opción 2",
+      "category": "sets",
+      "kind": "set",
+      "regular": "570",
+      "campaign": "299",
+      "pieces": 3,
+      "components": [
+        {
+          "name": "Salvaje Cologne",
+          "net": "90 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Desodorante roll-on",
+          "net": "50 g",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 149,
+      "code": "35124",
+      "name": "Set Salvaje opción 3",
+      "category": "sets",
+      "kind": "set",
+      "regular": "840",
+      "campaign": "319",
+      "pieces": 4,
+      "components": [
+        {
+          "name": "Salvaje Cologne",
+          "net": "90 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Desodorante roll-on",
+          "net": "50 g",
+          "quantity": 1
+        },
+        {
+          "name": "Talco perfumado",
+          "net": "140 g",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 151,
+      "code": "35114",
+      "name": "Cardigan con desodorante incluido",
+      "category": "sets",
+      "kind": "set",
+      "campaign": "259",
+      "conditions": "Incluye desodorante roll-on 50 g por la compra de Cardigan 90 ml; bolsa se vende aparte. Valorizados individuales 520 y 80, no precio regular conjunto explícito.",
+      "pieces": 2,
+      "components": [
+        {
+          "name": "Cardigan Eau de toilette",
+          "net": "90 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Desodorante roll-on",
+          "net": "50 g",
+          "quantity": 1,
+          "gift": true
+        }
+      ]
+    },
+    {
+      "page": 157,
+      "code": "07845",
+      "name": "Kalos Sport",
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Eau de parfum",
+      "regular": "520",
+      "campaign": "215"
+    },
+    {
+      "page": 158,
+      "code": "06338",
+      "name": "Kromo Black",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Parfum",
+      "regular": "620",
+      "campaign": "279",
+      "extraSources": [159]
+    },
+    {
+      "page": 158,
+      "code": "08944",
+      "name": "Oud Elixir",
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Parfum",
+      "regular": "520",
+      "campaign": "234",
+      "extraSources": [159]
+    },
+    {
+      "page": 160,
+      "code": "21512",
+      "name": "Magnat Elite",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Parfum",
+      "regular": "620",
+      "campaign": "249"
+    },
+    {
+      "page": 160,
+      "code": "07689",
+      "name": "Magnat Select",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Parfum",
+      "regular": "620",
+      "campaign": "249",
+      "extraSources": [3]
+    }
+  ],
+  "groups": [
+    {
+      "page": 153,
+      "name": "Ésika Men colonia refrescante",
+      "category": "perfumes",
+      "net": "200 ml",
+      "regular": "260",
+      "campaign": "129",
+      "extraSources": [152],
+      "codes": [
+        ["02638", "Extreme"],
+        ["08215", "Explore"],
+        ["02624", "Active"],
+        ["08906", "Power"],
+        ["08245", "Cool Ice"]
+      ]
+    },
+    {
+      "page": 155,
+      "category": "perfumes",
+      "net": "100 ml",
+      "regular": "520",
+      "campaign": "259",
+      "priceOffers": [
+        {
+          "kind": "quantity",
+          "basis": "bundle_total",
+          "minimumQuantity": 2,
+          "campaign": "459",
+          "conditions": "Dos fragancias por 459; cualquier combinación entre las tres fragancias Kalos de esta oferta. No activar precio por unidad calculado."
+        }
+      ],
+      "namedCodes": [
+        ["09330", "Kalos Champion", "Eau de parfum"],
+        ["19631", "Kalos Action", "Eau de toilette"],
+        ["21502", "Kalos Max", "Eau de toilette"]
+      ]
+    }
+  ]
+}

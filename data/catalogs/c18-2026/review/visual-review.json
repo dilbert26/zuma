@@ -1,0 +1,538 @@
+{
+  "rightsConfirmedByOwner": true,
+  "reviews": {
+    "esika": {
+      "1": "Publicidad de portada; sin códigos ni oferta individual.",
+      "2": "Publicidad institucional; sin artículos identificados por código.",
+      "3": "Seis referencias verificadas; completar medidas desde páginas remitidas, sin inferirlas.",
+      "4": "Publicidad Vibranza; la oferta y código están en página 5.",
+      "5": "Oferta facturada como set con loción incluida; bolsa vendible separadamente.",
+      "6": "Publicidad Vibranza Addiction; ofertas identificadas en página 7.",
+      "7": "Dos individuales y un set con código propio; no asignar el precio del set a componentes.",
+      "8": "Perfume individual y set; crema de manos 75 g, no sumar con 45 ml.",
+      "9": "Perfume y crema corporal con códigos y precios independientes; fotos superpuestas.",
+      "10": "City Love: código, 50 ml y ambos precios comprobados directamente; fotografía aislable.",
+      "11": "Publicidad Dream Glow; oferta identificada posteriormente en página 13.",
+      "12": "Publicidad sin código ni precio individual.",
+      "13": "Dream Glow perfume 45 ml y crema 130 ml separados; el 130 ml de la introducción no corresponde al perfume.",
+      "14": "Set Dream Glow Maquillaje de cuatro componentes; no precio individual de máscara en esta oferta.",
+      "15": "Set de dos fragancias con bolsas; Magnat no tiene precio promocional individual visible aquí.",
+      "16": "Dream 45 ml; Aura Lila identificado en página contigua. No aplicar desde a todos.",
+      "17": "Aura Lila y Emerald 45 ml con precio individual explícito; desde del encabezado no se generaliza.",
+      "18": "Seis tonos con códigos distintos de Colorfix Barra Metallic; precio y peso en página 19.",
+      "19": "Colorfix Barra Metallic 2 g, precio general 105 y valorizado 180; fotos incompletas/contexto no usadas como principal.",
+      "20": "Publicidad de Impredecible; oferta en página 21.",
+      "21": "Impredecible individual 235, oferta de dos por 389 y bolsa separada; regla por cantidad pendiente.",
+      "22": "Expression Spirit con crema incluida y código de campaña; bolsa se vende separadamente.",
+      "23": "Expression Magic y Sens individuales de 50 ml con códigos distintos.",
+      "24": "Expression individual y set de cuatro componentes con código propio."
+    },
+    "cyzone": {},
+    "lbel": {}
+  },
+  "items": [
+    {
+      "brand": "esika",
+      "page": 3,
+      "code": "07340",
+      "name": "Mega Tubing Extensions",
+      "category": "maquillaje",
+      "variant": "negro",
+      "campaign": "85"
+    },
+    {
+      "brand": "esika",
+      "page": 3,
+      "code": "35240",
+      "name": "Aretes Pearl Spell",
+      "category": "joyeria",
+      "saleUnit": "pair",
+      "regular": "530",
+      "campaign": "295",
+      "material": "Baño de oro de 24k, cristales y perlas Finart según catálogo; sin verificación material independiente"
+    },
+    {
+      "brand": "esika",
+      "page": 3,
+      "code": "09801",
+      "name": "Dream Glow",
+      "category": "perfumes",
+      "net": "45 ml",
+      "presentation": "Eau de parfum",
+      "campaign": "235",
+      "extraSources": [13, 15],
+      "notes": "Contenido 45 ml confirmado en páginas 13 y 15; no asignar los 130 ml de crema al perfume."
+    },
+    {
+      "brand": "esika",
+      "page": 3,
+      "code": "04320",
+      "name": "Addiction Matte",
+      "category": "maquillaje",
+      "variant": "pimienta caliente",
+      "campaign": "98"
+    },
+    {
+      "brand": "esika",
+      "page": 3,
+      "code": "04530",
+      "name": "Addiction Matte",
+      "category": "maquillaje",
+      "variant": "rosa irresistible",
+      "campaign": "98"
+    },
+    {
+      "brand": "esika",
+      "page": 3,
+      "code": "07689",
+      "name": "Magnat Select",
+      "category": "perfumes",
+      "campaign": "249"
+    },
+    {
+      "brand": "esika",
+      "page": 5,
+      "code": "35117",
+      "name": "Set Vibranza con loción perfumada corporal",
+      "category": "sets",
+      "kind": "set",
+      "campaign": "265",
+      "conditions": "Por la compra de la fragancia Vibranza 45 ml incluye loción 130 ml; se factura como set. Valorizado del perfume Bs 530 y loción Bs 210 no se convierten en precio regular del set.",
+      "components": [
+        {
+          "name": "Vibranza Parfum",
+          "net": "45 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Loción perfumada corporal Vibranza",
+          "net": "130 ml",
+          "quantity": 1,
+          "gift": true
+        }
+      ]
+    },
+    {
+      "brand": "esika",
+      "page": 5,
+      "code": "35282",
+      "name": "Bolsa Ésika",
+      "category": "accesorios",
+      "campaign": "9",
+      "dimensionsText": "9×18×20 cm (orden de ejes no especificado)"
+    },
+    {
+      "brand": "esika",
+      "page": 7,
+      "code": "17642",
+      "name": "Vibranza Addiction",
+      "category": "perfumes",
+      "net": "45 ml",
+      "presentation": "Parfum",
+      "regular": "530",
+      "campaign": "315"
+    },
+    {
+      "brand": "esika",
+      "page": 7,
+      "code": "05033",
+      "name": "Loción perfumada Vibranza Addiction",
+      "category": "cuidado-corporal",
+      "net": "130 ml",
+      "regular": "210",
+      "campaign": "105"
+    },
+    {
+      "brand": "esika",
+      "page": 7,
+      "code": "35126",
+      "name": "Set Vibranza Addiction",
+      "category": "sets",
+      "kind": "set",
+      "regular": "750",
+      "campaign": "335",
+      "components": [
+        {
+          "name": "Vibranza Addiction Parfum",
+          "net": "45 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Loción perfumada corporal",
+          "net": "130 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "brand": "esika",
+      "page": 8,
+      "code": "35116",
+      "name": "Set Vibranza Blanc",
+      "category": "sets",
+      "kind": "set",
+      "regular": "730",
+      "campaign": "329",
+      "components": [
+        {
+          "name": "Vibranza Blanc Parfum",
+          "net": "45 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Crema para manos",
+          "net": "75 g",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "brand": "esika",
+      "page": 8,
+      "code": "07001",
+      "name": "Vibranza Blanc",
+      "category": "perfumes",
+      "net": "45 ml",
+      "presentation": "Parfum",
+      "regular": "530",
+      "campaign": "315"
+    },
+    {
+      "brand": "esika",
+      "page": 9,
+      "code": "09414",
+      "name": "Vibranza Provocative",
+      "category": "perfumes",
+      "net": "45 ml",
+      "presentation": "Parfum",
+      "regular": "530",
+      "campaign": "238"
+    },
+    {
+      "brand": "esika",
+      "page": 9,
+      "code": "09494",
+      "name": "Crema perfumada corporal Vibranza Provocative",
+      "category": "cuidado-corporal",
+      "net": "130 ml",
+      "regular": "210",
+      "campaign": "94"
+    },
+    {
+      "brand": "esika",
+      "page": 10,
+      "code": "21133",
+      "name": "City Love",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de parfum",
+      "regular": "470",
+      "campaign": "235",
+      "crop": [215, 280, 435, 650]
+    },
+    {
+      "brand": "esika",
+      "page": 13,
+      "code": "13818",
+      "name": "Crema corporal perfumada Dream Glow",
+      "category": "cuidado-corporal",
+      "net": "130 ml",
+      "regular": "210",
+      "campaign": "105"
+    },
+    {
+      "brand": "esika",
+      "page": 14,
+      "code": "35168",
+      "name": "Set Dream Glow Maquillaje",
+      "category": "sets",
+      "kind": "set",
+      "regular": "880",
+      "campaign": "385",
+      "components": [
+        {
+          "name": "Dream Glow Eau de parfum",
+          "net": "45 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Crema perfumada Dream Glow",
+          "net": "130 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Mega Full Size negro",
+          "net": "8 g",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "brand": "esika",
+      "page": 15,
+      "code": "35119",
+      "name": "Set Magnat y Dream Glow",
+      "category": "sets",
+      "kind": "set",
+      "regular": "1100",
+      "campaign": "395",
+      "components": [
+        {
+          "name": "Magnat Parfum",
+          "net": "90 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Dream Glow Eau de parfum",
+          "net": "45 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 2
+        }
+      ],
+      "conditions": "Los dos incluyen bolsa; diseño referencial."
+    },
+    {
+      "brand": "esika",
+      "page": 15,
+      "code": "07208",
+      "name": "Magnat",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Parfum",
+      "regular": "620",
+      "priceKind": "not_shown",
+      "notes": "En esta página no hay precio promocional individual; 395 corresponde al set."
+    },
+    {
+      "brand": "esika",
+      "page": 16,
+      "code": "19648",
+      "name": "Dream",
+      "category": "perfumes",
+      "net": "45 ml",
+      "presentation": "Eau de parfum",
+      "regular": "470",
+      "campaign": "235",
+      "crop": [195, 440, 335, 445]
+    },
+    {
+      "brand": "esika",
+      "page": 17,
+      "code": "01533",
+      "name": "Aura Lila",
+      "category": "perfumes",
+      "net": "45 ml",
+      "presentation": "Parfum",
+      "regular": "530",
+      "campaign": "265"
+    },
+    {
+      "brand": "esika",
+      "page": 17,
+      "code": "10177",
+      "name": "Aura Emerald",
+      "category": "perfumes",
+      "net": "45 ml",
+      "presentation": "Parfum",
+      "regular": "530",
+      "campaign": "265",
+      "crop": [420, 380, 405, 570]
+    },
+    {
+      "brand": "esika",
+      "page": 18,
+      "code": "14576",
+      "name": "Colorfix Barra Metallic",
+      "category": "maquillaje",
+      "variant": "berry metallic",
+      "net": "2 g",
+      "regular": "180",
+      "campaign": "105",
+      "extraSources": [19]
+    },
+    {
+      "brand": "esika",
+      "page": 18,
+      "code": "14573",
+      "name": "Colorfix Barra Metallic",
+      "category": "maquillaje",
+      "variant": "granate metallic",
+      "net": "2 g",
+      "regular": "180",
+      "campaign": "105",
+      "extraSources": [19]
+    },
+    {
+      "brand": "esika",
+      "page": 18,
+      "code": "14677",
+      "name": "Colorfix Barra Metallic",
+      "category": "maquillaje",
+      "variant": "malva metallic",
+      "net": "2 g",
+      "regular": "180",
+      "campaign": "105",
+      "extraSources": [19]
+    },
+    {
+      "brand": "esika",
+      "page": 18,
+      "code": "14684",
+      "name": "Colorfix Barra Metallic",
+      "category": "maquillaje",
+      "variant": "salmón metallic",
+      "net": "2 g",
+      "regular": "180",
+      "campaign": "105",
+      "extraSources": [19]
+    },
+    {
+      "brand": "esika",
+      "page": 18,
+      "code": "14682",
+      "name": "Colorfix Barra Metallic",
+      "category": "maquillaje",
+      "variant": "fucsia metallic",
+      "net": "2 g",
+      "regular": "180",
+      "campaign": "105",
+      "extraSources": [19]
+    },
+    {
+      "brand": "esika",
+      "page": 18,
+      "code": "14572",
+      "name": "Colorfix Barra Metallic",
+      "category": "maquillaje",
+      "variant": "rojo metallic",
+      "net": "2 g",
+      "regular": "180",
+      "campaign": "105",
+      "extraSources": [19]
+    },
+    {
+      "brand": "esika",
+      "page": 21,
+      "code": "08290",
+      "name": "Impredecible",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de parfum",
+      "regular": "470",
+      "campaign": "235",
+      "priceOffers": [
+        {
+          "kind": "quantity",
+          "campaign": "389",
+          "conditions": "Lleva 2 a 389; para pedir 2 productos iguales marca su código 2 veces. No convertir a descuento individual.",
+          "basis": "bundle_total",
+          "minimumQuantity": 2
+        }
+      ]
+    },
+    {
+      "brand": "esika",
+      "page": 22,
+      "code": "35166",
+      "name": "Expression Spirit con crema perfumada",
+      "category": "sets",
+      "kind": "set",
+      "campaign": "209",
+      "conditions": "Por la compra de Expression Spirit 50 ml incluye crema perfumada 130 ml; valorizado del perfume 420 y crema 210, sin precio regular conjunto explícito.",
+      "components": [
+        {
+          "name": "Expression Spirit Eau de parfum",
+          "net": "50 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Crema perfumada corporal",
+          "net": "130 ml",
+          "quantity": 1,
+          "gift": true
+        }
+      ]
+    },
+    {
+      "brand": "esika",
+      "page": 23,
+      "code": "21128",
+      "name": "Expression Magic",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de parfum",
+      "regular": "420",
+      "campaign": "259",
+      "crop": [70, 230, 230, 650]
+    },
+    {
+      "brand": "esika",
+      "page": 23,
+      "code": "12607",
+      "name": "Expression Sens",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de parfum",
+      "regular": "420",
+      "campaign": "259",
+      "crop": [285, 235, 235, 650]
+    },
+    {
+      "brand": "esika",
+      "page": 24,
+      "code": "08264",
+      "name": "Expression",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de parfum",
+      "regular": "420",
+      "campaign": "259"
+    },
+    {
+      "brand": "esika",
+      "page": 24,
+      "code": "35112",
+      "name": "Set Expression",
+      "category": "sets",
+      "kind": "set",
+      "regular": "720",
+      "campaign": "279",
+      "components": [
+        {
+          "name": "Expression Eau de parfum",
+          "net": "50 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Loción corporal",
+          "net": "130 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Desodorante roll-on",
+          "net": "50 g",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}

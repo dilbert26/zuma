@@ -1,0 +1,173 @@
+[
+  {
+    "brand": "esika",
+    "code": "21133",
+    "page": 10,
+    "crop": [200, 225, 470, 710],
+    "approved": true
+  },
+  {
+    "brand": "esika",
+    "code": "19701",
+    "page": 124,
+    "crop": [350, 220, 320, 800],
+    "approved": true
+  },
+  {
+    "brand": "esika",
+    "code": "35240",
+    "page": 90,
+    "crop": [355, 535, 210, 210],
+    "approved": false,
+    "rejection": "El recorte incluye partes de otros artículos o no permite aislar todos los bordes; requiere otra fotografía."
+  },
+  {
+    "brand": "esika",
+    "code": "35279",
+    "page": 89,
+    "crop": [70, 170, 220, 425],
+    "approved": true
+  },
+  {
+    "brand": "esika",
+    "code": "03588",
+    "page": 51,
+    "crop": [250, 250, 105, 500],
+    "approved": true
+  },
+  {
+    "brand": "esika",
+    "code": "21453",
+    "page": 127,
+    "crop": [350, 170, 305, 830],
+    "approved": true
+  },
+  {
+    "brand": "cyzone",
+    "code": "01433",
+    "page": 13,
+    "crop": [120, 160, 480, 840],
+    "approved": true
+  },
+  {
+    "brand": "cyzone",
+    "code": "09551",
+    "page": 100,
+    "crop": [485, 280, 350, 770],
+    "approved": true
+  },
+  {
+    "brand": "cyzone",
+    "code": "35056",
+    "page": 67,
+    "crop": [175, 45, 470, 515],
+    "approved": false,
+    "rejection": "El recorte incluye partes de otros artículos o no permite aislar todos los bordes; requiere otra fotografía."
+  },
+  {
+    "brand": "cyzone",
+    "code": "20015",
+    "page": 86,
+    "crop": [435, 325, 180, 720],
+    "approved": true
+  },
+  {
+    "brand": "cyzone",
+    "code": "35098",
+    "page": 56,
+    "crop": [80, 90, 720, 540],
+    "approved": true
+  },
+  {
+    "brand": "cyzone",
+    "code": "07515",
+    "page": 27,
+    "crop": [40, 0, 365, 1000],
+    "approved": false,
+    "rejection": "El frasco está cortado en el original; no reconstruir."
+  },
+  {
+    "brand": "lbel",
+    "code": "09538",
+    "page": 25,
+    "crop": [90, 225, 565, 690],
+    "approved": true
+  },
+  {
+    "brand": "lbel",
+    "code": "14840",
+    "page": 33,
+    "crop": [220, 310, 270, 610],
+    "approved": true
+  },
+  {
+    "brand": "lbel",
+    "code": "08664",
+    "page": 39,
+    "crop": [200, 485, 470, 440],
+    "approved": true
+  },
+  {
+    "brand": "lbel",
+    "code": "06629",
+    "page": 65,
+    "crop": [350, 440, 350, 615],
+    "approved": true
+  },
+  {
+    "brand": "lbel",
+    "code": "08192",
+    "page": 76,
+    "crop": [300, 150, 205, 870],
+    "approved": true
+  },
+  {
+    "brand": "lbel",
+    "code": "06196",
+    "page": 64,
+    "crop": [30, 410, 265, 375],
+    "approved": true
+  },
+  {
+    "brand": "lbel",
+    "code": "06628",
+    "page": 64,
+    "crop": [345, 335, 90, 450],
+    "approved": true
+  },
+  {
+    "brand": "lbel",
+    "code": "06627",
+    "page": 64,
+    "crop": [630, 335, 90, 450],
+    "approved": true
+  },
+  {
+    "brand": "esika",
+    "code": "35281",
+    "page": 89,
+    "crop": [325, 55, 265, 300],
+    "approved": true
+  },
+  {
+    "brand": "esika",
+    "code": "35193",
+    "page": 89,
+    "crop": [705, 70, 120, 405],
+    "approved": true
+  },
+  {
+    "brand": "esika",
+    "code": "35280",
+    "page": 89,
+    "crop": [450, 630, 255, 340],
+    "approved": true
+  },
+  {
+    "brand": "esika",
+    "code": "35203",
+    "page": 89,
+    "crop": [65, 650, 320, 290],
+    "approved": true
+  }
+]

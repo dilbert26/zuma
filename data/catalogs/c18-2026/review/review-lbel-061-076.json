@@ -1,0 +1,289 @@
+{
+  "brand": "lbel",
+  "reviews": {
+    "61": "Monumental03773 9g159, set35353 276 con desmaquillador125ml yBalm2g. Essential10419 regular250 aquí y240en46, conservar ambas referencias.",
+    "62": "Publicidad de suero pestañas sin código, detalles63; no usar ojo como foto principal.",
+    "63": "EffetParfait01702 tratamientoAM/PM6ml119, uso dos momentos no dos envases.",
+    "64": "BrowKit06196 estuche4,4g265 individual; máscaras06628/06627 9g159cadauna.",
+    "65": "HyperExtensions06629 9g119.",
+    "66": "ForeverBarra ocho tonos destacados; códigos adicionales67, mismo formato2g87.",
+    "67": "ForeverBarra2g87; códigos deenvases y muestras se agregan, no labiales2unidades por foto.",
+    "68": "ForeverDual tonosNudeNaturel13830 yRoséParfait13829, detalles69.",
+    "69": "ForeverDual5g107, dos funciones enunenvase; no sumar5g por cadaextremo. Tabla18tonos adicionales.",
+    "70": "ForeverLíquido5,2g uno143/dos106cadauno; 14tonos, no usar2ml por serlíquido.",
+    "71": "InfiniBarra2g dos154total, no precio individual77. Mantener precio regular conjunto480 como condición, no porunidad. Ampliación: código02117FuchsiaExtrême; otros envases superpuestos sin código legible no se reconstruyen.",
+    "72": "Balm seis tonos, precios y2g en73.",
+    "73": "ProHialuronBalm2g79, seis códigos, no7/8g de otraslíneas.",
+    "74": "TreatmentSerum tres tonos con código; otros tres75. Producto8g no2g delBalm.",
+    "75": "TreatmentSerum8g76 seis tonos; envases sobrepuestos impidenfoto principal inequívoca de todos.",
+    "76": "Mithyka08192 50ml239; distinto deElixir/L'Encant/Royal aunque comparten familia."
+  },
+  "items": [
+    {
+      "page": 61,
+      "code": "03773",
+      "name": "Monumental Lashes",
+      "category": "maquillaje",
+      "variant": "Noir",
+      "net": "9 g",
+      "regular": "265",
+      "campaign": "159"
+    },
+    {
+      "page": 61,
+      "code": "10419",
+      "name": "Essential desmaquillador bifásico",
+      "category": "cuidado-facial",
+      "net": "125 ml",
+      "regular": "250",
+      "campaign": "145"
+    },
+    {
+      "page": 61,
+      "code": "35353",
+      "name": "Set Monumental",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 3,
+      "regular": "665",
+      "campaign": "276",
+      "components": [
+        {
+          "name": "Máscara MonumentalLashesNoir",
+          "net": "9 g",
+          "quantity": 1
+        },
+        {
+          "name": "Essentialdesmaquillador",
+          "net": "125 ml",
+          "quantity": 1
+        },
+        {
+          "name": "ProHialuronBalmRoséUniversal",
+          "net": "2 g",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 63,
+      "code": "01702",
+      "name": "Effet Parfait tratamiento especializado para pestañas AM/PM",
+      "category": "maquillaje",
+      "net": "6 ml",
+      "regular": "265",
+      "campaign": "119",
+      "extraSources": [62]
+    },
+    {
+      "page": 64,
+      "code": "06196",
+      "name": "Brow Kit Intense estuche multifuncional cejas y ojos",
+      "category": "maquillaje",
+      "net": "4.4 g",
+      "regular": "530",
+      "campaign": "265",
+      "notes": "Un estuche de cuatro funciones, no cuatro SKU ni descuento de componentes."
+    },
+    {
+      "page": 65,
+      "code": "06629",
+      "name": "Hyper Extensions",
+      "category": "maquillaje",
+      "variant": "Noir",
+      "net": "9 g",
+      "regular": "265",
+      "campaign": "119"
+    },
+    {
+      "page": 76,
+      "code": "08192",
+      "name": "Mithyka",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de parfum",
+      "regular": "600",
+      "campaign": "239"
+    }
+  ],
+  "groups": [
+    {
+      "page": 64,
+      "category": "maquillaje",
+      "net": "9 g",
+      "variant": "Noir",
+      "regular": "265",
+      "campaign": "159",
+      "namedCodes": [
+        ["06628", "Supreme Volume"],
+        ["06627", "Super Extreme Long"]
+      ]
+    },
+    {
+      "page": 67,
+      "name": "Forever Barra mate",
+      "category": "maquillaje",
+      "net": "2 g",
+      "regular": "220",
+      "campaign": "87",
+      "extraSources": [66],
+      "codes": [
+        ["16129", "Nude Iconic"],
+        ["16069", "Nude Bloom"],
+        ["16022", "Rosé Enchanté"],
+        ["16019", "Fuchsia Passion"],
+        ["15979", "Rouge Amour"],
+        ["15976", "Cashmere"],
+        ["15967", "Dark Sangría"],
+        ["16264", "Rouge Bisou"],
+        ["16068", "Rouge Iconic"],
+        ["16020", "Fuchsia Iconic"],
+        ["15977", "Rouge"],
+        ["15969", "Rouge Passion"],
+        ["15980", "Wine"],
+        ["16018", "Scarlet Forever"],
+        ["16016", "Nude Velvet"],
+        ["16004", "Berry"],
+        ["15981", "Blush"],
+        ["16014", "Rosé Addict"],
+        ["15975", "Rouge Magnetic"],
+        ["16131", "Nude Peach"],
+        ["16216", "Rosé Elegance"]
+      ]
+    },
+    {
+      "page": 69,
+      "name": "Forever Dual",
+      "category": "maquillaje",
+      "net": "5 g",
+      "regular": "240",
+      "campaign": "107",
+      "extraSources": [68],
+      "notes": "Un labial con dos acabados;5g corresponde a presentación comercial, no sumar por extremos.",
+      "codes": [
+        ["13830", "Nude Naturel"],
+        ["13829", "Rosé Parfait"],
+        ["14226", "Rouge Petal"],
+        ["14224", "Vin Mystère"],
+        ["14302", "Nude Belle"],
+        ["14233", "Rouge Amour"],
+        ["13828", "Vin Nuit"],
+        ["14248", "Rose Nude"],
+        ["14297", "Fucsia Illusion"],
+        ["13827", "Rouge Couture"],
+        ["14249", "Rosé Bouquet"],
+        ["13826", "Rouge Mezcal"],
+        ["14235", "Bella Rosé"],
+        ["14288", "Rouge Magnifique"],
+        ["14245", "Rosé Nuit"],
+        ["14287", "Rose Flamant"],
+        ["14274", "Rose Mexicano"],
+        ["14227", "Rouge Chic"],
+        ["14262", "Vin Viollet"],
+        ["14251", "Nectar Forever"]
+      ]
+    },
+    {
+      "page": 70,
+      "name": "Forever Líquido mate",
+      "category": "maquillaje",
+      "net": "5.2 g",
+      "regular": "240",
+      "campaign": "143",
+      "priceOffers": [
+        {
+          "kind": "quantity",
+          "basis": "per_item_when_quantity",
+          "minimumQuantity": 2,
+          "campaign": "106",
+          "conditions": "Solicitar2tonosForeverLíquido, cualquier combinación106cadauno."
+        }
+      ],
+      "codes": [
+        ["13176", "Fuchsia"],
+        ["13195", "Rouge Forever"],
+        ["14477", "Blush Royale"],
+        ["14976", "Vin Sensuelle"],
+        ["13222", "Nude Champagne"],
+        ["13220", "Nude Affection"],
+        ["13201", "Intense"],
+        ["14974", "Rouge Icon"],
+        ["13173", "Glam"],
+        ["14478", "Rosé Imperial"],
+        ["14941", "Adore"],
+        ["14485", "Vin Radiant"],
+        ["13006", "Brun"],
+        ["13189", "Passion Forever"]
+      ]
+    },
+    {
+      "page": 71,
+      "name": "Infini Barra",
+      "category": "maquillaje",
+      "net": "2 g",
+      "priceKind": "quantity",
+      "priceOffers": [
+        {
+          "kind": "quantity",
+          "basis": "bundle_total",
+          "minimumQuantity": 2,
+          "campaign": "154",
+          "conditions": "Pide2paga1, cualquier combinación154total;480 regular indicado para dos, no porunidad."
+        }
+      ],
+      "codes": [
+        ["02090", "Rose Luxe"],
+        ["02085", "Infini Rose"],
+        ["02130", "Nude Peach"],
+        ["02083", "Pink Rose"],
+        ["02086", "Pink Macarroon"],
+        ["02113", "Rouge Muse"],
+        ["02109", "Rouge Rubí"],
+        ["02163", "Red Wine"],
+        ["02105", "Rouge"],
+        ["02166", "Coral Scarlat"],
+        ["02133", "Rosa Beige"],
+        ["02128", "Fuchsia Mimosa"],
+        ["02160", "Cherry Wine"],
+        ["02081", "Pink Champagne"],
+        ["02161", "Dark Sangría"],
+        ["02104", "Rouge Passion"],
+        ["02117", "Fuchsia Extrême"]
+      ]
+    },
+    {
+      "page": 73,
+      "name": "Solutions Pro-Hialuron Balm FPS20",
+      "category": "maquillaje",
+      "net": "2 g",
+      "regular": "160",
+      "campaign": "79",
+      "extraSources": [72],
+      "codes": [
+        ["04536", "Berry Universal"],
+        ["04535", "Coral Universal"],
+        ["09891", "Cherry Glaze"],
+        ["10322", "Rosé Crème"],
+        ["04534", "Nude Universal"],
+        ["04537", "Rosé Universal"]
+      ]
+    },
+    {
+      "page": 75,
+      "name": "Solutions Pro-Hialuron Treatment Serum",
+      "category": "maquillaje",
+      "net": "8 g",
+      "regular": "170",
+      "campaign": "76",
+      "extraSources": [74],
+      "codes": [
+        ["10480", "Coral Peach"],
+        ["10449", "Nude Vanille"],
+        ["10451", "Rosé Honey"],
+        ["10452", "Rosé Crème"],
+        ["10467", "Berry Sugar"],
+        ["10465", "Cherry Glaze"]
+      ]
+    }
+  ]
+}

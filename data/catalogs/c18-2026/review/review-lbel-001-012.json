@@ -1,0 +1,257 @@
+{
+  "brand": "lbel",
+  "reviews": {
+    "1": "Portada Chérie e Infini Absolu; datos posteriores, no códigos nuevos.",
+    "2": "Publicidad sin artículos codificados nuevos.",
+    "3": "Chérie50ml08143 319 con regular640; set35358 349 incluye InfiniAbsolu7gArenaNude y bolsa. Regular de Chérie difiere en4/5, conservar ambas fuentes.",
+    "4": "SetChérie2 35359 349 con crema130ml y bolsa; crema08147 individual215. Chérie08143 mismo50ml regular670 distinto de640 en3.",
+    "5": "Dúo35311 499: BleuIntense100ml yChérie50ml, no agregar150ml. Bleu14011individual429, Chérie319.",
+    "6": "CelebrateCollection tonos InfiniAbsolu; números de tono son códigos, fotografías de labios no principales. Lista ampliable con7.",
+    "7": "InfiniAbsolu7g105, cuatro tonos destacados y gama de6; g no ml aunque líquido.",
+    "8": "Publicidad de regalos sin códigos ni precios nuevos.",
+    "9": "Miss09765, Elegance07538 yFleur19782 50ml uno349/dos249cadauno; dos no total249.",
+    "10": "Desde319 no aplica a FleurDivine01285 que vale385; BleuFemme08943 yCapri01920 319.",
+    "11": "MonL'Bel35351 40ml429 incluye crema130ml y bolsa; regular680 del perfume no regular de conjunto.",
+    "12": "Publicidad de fragancia, sin artículo codificado adicional."
+  },
+  "items": [
+    {
+      "page": 3,
+      "code": "08143",
+      "name": "Chérie",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Parfum",
+      "regular": "640",
+      "campaign": "319",
+      "extraSources": [1]
+    },
+    {
+      "page": 4,
+      "code": "08143",
+      "name": "Chérie",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Parfum",
+      "regular": "670",
+      "campaign": "319",
+      "extraSources": [5]
+    },
+    {
+      "page": 3,
+      "code": "35358",
+      "name": "Set Chérie1",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 3,
+      "regular": "900",
+      "campaign": "349",
+      "components": [
+        {
+          "name": "Chérie Parfum",
+          "net": "50 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Labial Infini Absolu Arena Nude",
+          "net": "7 g",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa grande",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "code": "35359",
+      "name": "Set Chérie2",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 3,
+      "regular": "960",
+      "campaign": "349",
+      "components": [
+        {
+          "name": "Chérie Parfum",
+          "net": "50 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Crema Chérie",
+          "net": "130 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa grande",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "code": "35411",
+      "name": "Bolsa grande L'Bel",
+      "category": "accesorios",
+      "dimensionsText": "20 x 18 x 9 cm",
+      "material": "Papel",
+      "campaign": "9",
+      "conditions": "Diseño puede variar; capacidad máxima1kg no es contenido ni peso de producto.",
+      "extraSources": [5]
+    },
+    {
+      "page": 4,
+      "code": "08147",
+      "name": "Chérie crema perfumada corporal",
+      "category": "cuidado-corporal",
+      "net": "130 ml",
+      "regular": "310",
+      "campaign": "215"
+    },
+    {
+      "page": 5,
+      "code": "14011",
+      "name": "Bleu Intense",
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Parfum",
+      "regular": "720",
+      "campaign": "429"
+    },
+    {
+      "page": 5,
+      "code": "35311",
+      "name": "Dúo Bleu Intense y Chérie",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 2,
+      "regular": "1360",
+      "campaign": "499",
+      "components": [
+        {
+          "name": "Bleu Intense Parfum",
+          "net": "100 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Chérie Parfum",
+          "net": "50 ml",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "code": "01285",
+      "name": "Fleur Divine",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Parfum",
+      "regular": "640",
+      "campaign": "385"
+    },
+    {
+      "page": 10,
+      "code": "08943",
+      "name": "Bleu Femme",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Parfum",
+      "regular": "640",
+      "campaign": "319"
+    },
+    {
+      "page": 10,
+      "code": "01920",
+      "name": "Bleu Femme Capri",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Parfum",
+      "regular": "640",
+      "campaign": "319"
+    },
+    {
+      "page": 11,
+      "code": "35351",
+      "name": "Mon L'Bel con crema y bolsa incluidas",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 3,
+      "campaign": "429",
+      "conditions": "Por compra de MonL'Bel40ml incluye crema130ml y bolsa; 680 regular del perfume y320 valorizado de regalos, no precio regular conjunto.",
+      "components": [
+        {
+          "name": "Mon L'Bel Parfum",
+          "net": "40 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Crema Mon L'Bel",
+          "net": "130 ml",
+          "quantity": 1,
+          "gift": true
+        },
+        {
+          "name": "Bolsa grande",
+          "quantity": 1,
+          "gift": true
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "page": 7,
+      "name": "Infini Absolu labial líquido mate sérum",
+      "category": "maquillaje",
+      "net": "7 g",
+      "regular": "250",
+      "campaign": "105",
+      "extraSources": [6],
+      "codes": [
+        ["13855", "Vin Exuberant"],
+        ["13856", "Tulip Rosé"],
+        ["13859", "Rouge Excitant"],
+        ["13906", "Carmine"],
+        ["13857", "Terracota Soft"],
+        ["13853", "Vin Joy"],
+        ["13858", "Rouge Velours"],
+        ["13862", "Rosé Elegance"],
+        ["13867", "Rose & Vanilla"],
+        ["13852", "Rouge Chérie"],
+        ["13868", "Petal Chic"],
+        ["13851", "Rose Glam"],
+        ["13843", "Red Divine"],
+        ["13981", "Rose Mexicano"],
+        ["13869", "Red Sensuelle"],
+        ["13874", "Red Burnt"],
+        ["13870", "Pink Delight"],
+        ["13849", "Nude Lumière"],
+        ["13881", "Nude Jolie"]
+      ]
+    },
+    {
+      "page": 9,
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Parfum",
+      "regular": "640",
+      "campaign": "349",
+      "priceOffers": [
+        {
+          "kind": "quantity",
+          "basis": "per_item_when_quantity",
+          "minimumQuantity": 2,
+          "campaign": "249",
+          "conditions": "Cualquier combinación entre Miss L'Bel, Miss Elegance y Fleur, solicitar2; 249 cada uno."
+        }
+      ],
+      "namedCodes": [
+        ["09765", "Miss L'Bel"],
+        ["07538", "Miss L'Bel Elegance"],
+        ["19782", "Fleur L'Bel"]
+      ]
+    }
+  ]
+}

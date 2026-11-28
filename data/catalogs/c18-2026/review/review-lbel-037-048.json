@@ -1,0 +1,327 @@
+{
+  "brand": "lbel",
+  "reviews": {
+    "37": "SpécialisteAM18475/PM20352 30ml415, set35316 519 dos frascos.",
+    "38": "Publicidad ConcentréTotal15 sin código, continúa39; no certificar rejuvenecimiento.",
+    "39": "ConcentréTotal15 08664 50g395, no50ml.",
+    "40": "ConcentréCell30+02699 y45+02747 PM50g465; ilustracionesAM/protector solo componentes descritos41.",
+    "41": "Concentré60+PM02753 yAM02763 50g465; sets35344/35343/35345 529 incluyenAM50g,PM50g,Défense30ml.",
+    "42": "LumiAge suero06213 repetido35; Ojos07753 ficha15g contradice set35364 que dice15ml. Señalar set pendiente por unidad; antiedad09096 30ml435.",
+    "43": "Nocturne35362 30ml335 incluyeOjosPM15ml, regular670 pertenece crema individual.",
+    "44": "SetDéfenseExpert35369 399 con protector80ml,suero90ml,labial10g; individuales10398 255 y08395 265.",
+    "45": "DéfenseTotal30ml tres variantes169, dos119cadauna. SPF50 no contenido.",
+    "46": "Essentialbifásico10419 125ml uno145,dos109cadauno; foto dos frascos no setconSKU.",
+    "47": "BodyExpert250ml tres variantes155; códigos11267/11265/11266, no clínica independiente.",
+    "48": "Publicidad cuidado capilar sin oferta codificada, datos49."
+  },
+  "items": [
+    {
+      "page": 37,
+      "code": "18475",
+      "name": "Spécialiste antimanchas AM FPS30",
+      "category": "cuidado-facial",
+      "net": "30 ml",
+      "regular": "650",
+      "campaign": "415"
+    },
+    {
+      "page": 37,
+      "code": "20352",
+      "name": "Spécialiste antimanchas PM",
+      "category": "cuidado-facial",
+      "net": "30 ml",
+      "regular": "650",
+      "campaign": "415"
+    },
+    {
+      "page": 37,
+      "code": "35316",
+      "name": "Set Spécialiste antimanchas AM y PM",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 2,
+      "regular": "1300",
+      "campaign": "519",
+      "components": [
+        {
+          "name": "Loción AM",
+          "net": "30 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Crema PM",
+          "net": "30 ml",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 39,
+      "code": "08664",
+      "name": "Concentré Total15",
+      "category": "cuidado-facial",
+      "net": "50 g",
+      "regular": "1000",
+      "campaign": "395",
+      "extraSources": [38]
+    },
+    {
+      "page": 40,
+      "code": "02699",
+      "name": "Concentré Cell+30+ PM",
+      "category": "cuidado-facial",
+      "net": "50 g",
+      "regular": "720",
+      "campaign": "465"
+    },
+    {
+      "page": 40,
+      "code": "02747",
+      "name": "Concentré Cell+45+ PM",
+      "category": "cuidado-facial",
+      "net": "50 g",
+      "regular": "720",
+      "campaign": "465"
+    },
+    {
+      "page": 41,
+      "code": "02753",
+      "name": "Concentré Cell+60+ PM",
+      "category": "cuidado-facial",
+      "net": "50 g",
+      "regular": "720",
+      "campaign": "465"
+    },
+    {
+      "page": 41,
+      "code": "02763",
+      "name": "Concentré Cell+AM",
+      "category": "cuidado-facial",
+      "net": "50 g",
+      "regular": "720",
+      "campaign": "465"
+    },
+    {
+      "page": 42,
+      "code": "06213",
+      "name": "Lumi-Age suero AM",
+      "category": "cuidado-facial",
+      "net": "27 ml",
+      "regular": "480",
+      "campaign": "189"
+    },
+    {
+      "page": 42,
+      "code": "07753",
+      "name": "Lumi-Age ojos AM",
+      "category": "cuidado-facial",
+      "net": "15 g",
+      "regular": "600",
+      "campaign": "375",
+      "notes": "Ficha indica15g y0.52oz, encabezado del set dice15ml. No convertir ni dar por resuelta discrepancia."
+    },
+    {
+      "page": 42,
+      "code": "09096",
+      "name": "Lumi-Age antiedad AM FPS30",
+      "category": "cuidado-facial",
+      "net": "30 ml",
+      "regular": "670",
+      "campaign": "435"
+    },
+    {
+      "page": 42,
+      "code": "35364",
+      "name": "Set Lumi-Age",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 2,
+      "regular": "1270",
+      "campaign": "499",
+      "pendingReason": "ComponenteOjos en set15ml contradice ficha individual15g; requiere confirmación comercial de unidad.",
+      "components": [
+        {
+          "name": "Lumi-Age ojos AM",
+          "net": "15 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Lumi-Age antiedad AM",
+          "net": "30 ml",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 43,
+      "code": "35362",
+      "name": "Nocturne antiedad PM con ojos incluidos",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 2,
+      "campaign": "335",
+      "conditions": "Por compra de Nocturne antiedad30ml incluye ojosPM15ml;670 regular de crema no regular del conjunto.",
+      "components": [
+        {
+          "name": "Nocturne antiedad PM",
+          "net": "30 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Nocturne ojos PM",
+          "net": "15 ml",
+          "quantity": 1,
+          "gift": true
+        }
+      ]
+    },
+    {
+      "page": 44,
+      "code": "10398",
+      "name": "Défense protector solar rostro y cuerpo FPS50",
+      "category": "cuidado-corporal",
+      "net": "80 ml",
+      "regular": "430",
+      "campaign": "255"
+    },
+    {
+      "page": 44,
+      "code": "08395",
+      "name": "Experté suero capilar anticaída",
+      "category": "cuidado-capilar",
+      "net": "90 ml",
+      "regular": "420",
+      "campaign": "265"
+    },
+    {
+      "page": 44,
+      "code": "35369",
+      "name": "Set Défense Expert",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 3,
+      "regular": "1010",
+      "campaign": "399",
+      "components": [
+        {
+          "name": "Défense Expert",
+          "net": "80 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Experté suero anticaída",
+          "net": "90 ml",
+          "quantity": 1
+        },
+        {
+          "name": "LipTreatment NudeVanille",
+          "net": "10 g",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 45,
+      "code": "10192",
+      "name": "Défense Total antiedad FPS50",
+      "category": "cuidado-facial",
+      "net": "30 ml",
+      "regular": "310",
+      "campaign": "169",
+      "priceOffers": [
+        {
+          "kind": "quantity",
+          "basis": "per_item_when_quantity",
+          "minimumQuantity": 2,
+          "campaign": "119",
+          "conditions": "Solicitar2 protectoresDéfense, cualquier combinación,119cadauno."
+        }
+      ]
+    },
+    {
+      "page": 46,
+      "code": "10419",
+      "name": "Essential desmaquillador bifásico",
+      "category": "cuidado-facial",
+      "net": "125 ml",
+      "regular": "240",
+      "campaign": "145",
+      "priceOffers": [
+        {
+          "kind": "quantity",
+          "basis": "per_item_when_quantity",
+          "minimumQuantity": 2,
+          "campaign": "109",
+          "conditions": "Solicitar2unidades109cadauna."
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "page": 41,
+      "name": "Set Concentré Cell+",
+      "category": "sets",
+      "kind": "set",
+      "pieces": 3,
+      "regular": "1750",
+      "campaign": "529",
+      "codes": [
+        ["35344", "Edad30+"],
+        ["35343", "Edad45+"],
+        ["35345", "Edad60+"]
+      ],
+      "components": [
+        {
+          "name": "ConcentréCell+AM",
+          "net": "50 g",
+          "quantity": 1
+        },
+        {
+          "name": "ConcentréCell+PM edad seleccionada",
+          "net": "50 g",
+          "quantity": 1
+        },
+        {
+          "name": "DéfenseTotalAntiedad",
+          "net": "30 ml",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 45,
+      "name": "Défense Total antimanchas FPS50",
+      "category": "cuidado-facial",
+      "net": "30 ml",
+      "regular": "310",
+      "campaign": "169",
+      "codes": [
+        ["10298", "Naturelle"],
+        ["10320", "Medio"]
+      ],
+      "priceOffers": [
+        {
+          "kind": "quantity",
+          "basis": "per_item_when_quantity",
+          "minimumQuantity": 2,
+          "campaign": "119",
+          "conditions": "Solicitar2protectoresDéfense, cualquier combinación119cadauno."
+        }
+      ]
+    },
+    {
+      "page": 47,
+      "name": "Body Expert sérum corporal",
+      "category": "cuidado-corporal",
+      "net": "250 ml",
+      "regular": "310",
+      "campaign": "155",
+      "codes": [
+        ["11267", "Firmeza y reparación, frutal dulce"],
+        ["11265", "Antiedad y nutrición, frutal fresco"],
+        ["11266", "Luminosidad y antimanchas, cítrico"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "brand": "cyzone",
+  "reviews": {
+    "1": "Portada Sweet Black y Nitro; datos comerciales en 2 y 3, sin oferta adicional.",
+    "2": "Set 35004 separado de perfume y crema individuales; bolsas fucsia/negra 9 cada una.",
+    "3": "Set dúo 35000 por 325, no precio por perfume; individuales 14647 y 10989.",
+    "4": "Oferta incluye crema por compra de Sweet Black Intense; código de oferta 35006, no asignar precio a crema sola.",
+    "5": "Edición limitada Sweet Black con crema incluida; código 35017, conjunto 149.",
+    "6": "Sweet Black Seduction con máscara incluida, código 35035; máscara sin código individual visible.",
+    "7": "Sweet Black Iconic con máscara incluida, código 35033; no deducir su precio individual.",
+    "8": "Oferta Mystic Star continúa en 9; página girada, no usar desde ni porcentaje como precio individual.",
+    "9": "Mystic Star 50 ml con bolsa, máscara y crema 130 ml por 280; código de oferta 35014. Valores regulares individuales no equivalen a precio regular conjunto declarado.",
+    "10": "Dancing Night y Soul individuales 209, sets 35031 y 35016 por 240/230; crema sin código propio visible.",
+    "11": "Girlink 00536 50 ml, 149; porcentaje cortado, no reconstruir.",
+    "12": "Pink Crush probador spray 07837, 2 ml, 10; no confundir con frasco grande publicitario."
+  },
+  "items": [
+    {
+      "page": 2,
+      "code": "35004",
+      "name": "Set Sweet Black",
+      "category": "sets",
+      "kind": "set",
+      "regular": "490",
+      "campaign": "225",
+      "pieces": 3,
+      "components": [
+        {
+          "name": "Sweet Black Eau de parfum",
+          "net": "50 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Crema perfumada corporal Sweet Black",
+          "net": "130 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "code": "14647",
+      "name": "Sweet Black",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de parfum",
+      "regular": "300",
+      "campaign": "195",
+      "extraSources": [1, 3]
+    },
+    {
+      "page": 2,
+      "code": "07632",
+      "name": "Crema perfumada corporal Sweet Black",
+      "category": "cuidado-corporal",
+      "net": "130 ml",
+      "regular": "180",
+      "campaign": "119"
+    },
+    {
+      "page": 3,
+      "code": "10989",
+      "name": "Nitro",
+      "category": "perfumes",
+      "net": "100 ml",
+      "presentation": "Eau de toilette",
+      "regular": "400",
+      "campaign": "245",
+      "extraSources": [1]
+    },
+    {
+      "page": 3,
+      "code": "35000",
+      "name": "Set Dúo Wow Sweet Black y Nitro",
+      "category": "sets",
+      "kind": "set",
+      "regular": "710",
+      "campaign": "325",
+      "pieces": 3,
+      "components": [
+        {
+          "name": "Sweet Black Eau de parfum",
+          "net": "50 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Nitro Eau de toilette",
+          "net": "100 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "code": "35006",
+      "name": "Sweet Black Intense con crema incluida",
+      "category": "sets",
+      "kind": "set",
+      "campaign": "149",
+      "conditions": "Por la compra del perfume 50 ml incluye crema 130 ml. Precio regular 300 corresponde al perfume, no al conjunto.",
+      "pieces": 2,
+      "components": [
+        {
+          "name": "Sweet Black Intense Eau de parfum",
+          "net": "50 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Crema Sweet Black Intense",
+          "net": "130 ml",
+          "quantity": 1,
+          "gift": true
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "code": "35017",
+      "name": "Sweet Black edición limitada con crema incluida",
+      "category": "sets",
+      "kind": "set",
+      "campaign": "149",
+      "pieces": 2,
+      "conditions": "Crema Sweet Black incluida por compra de perfume edición limitada; no trasladar precio regular de perfume al conjunto.",
+      "components": [
+        {
+          "name": "Sweet Black edición limitada Eau de parfum",
+          "net": "50 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Crema Sweet Black",
+          "net": "130 ml",
+          "quantity": 1,
+          "gift": true
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "code": "35035",
+      "name": "Sweet Black Seduction con máscara incluida",
+      "category": "sets",
+      "kind": "set",
+      "campaign": "149",
+      "pieces": 2,
+      "conditions": "Por la compra del perfume incluye máscara Magnetic Lash; sin precio individual de la máscara en esta oferta.",
+      "components": [
+        {
+          "name": "Sweet Black Seduction Eau de parfum",
+          "net": "50 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Máscara Magnetic Lash",
+          "quantity": 1,
+          "gift": true
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "code": "35033",
+      "name": "Sweet Black Iconic con máscara incluida",
+      "category": "sets",
+      "kind": "set",
+      "campaign": "149",
+      "pieces": 2,
+      "conditions": "Por la compra del perfume incluye máscara Magnetic Lash.",
+      "components": [
+        {
+          "name": "Sweet Black Iconic Eau de parfum",
+          "net": "50 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Máscara Magnetic Lash",
+          "quantity": 1,
+          "gift": true
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "code": "35014",
+      "name": "Mystic Star con bolsa, máscara y crema incluidas",
+      "category": "sets",
+      "kind": "set",
+      "campaign": "280",
+      "pieces": 4,
+      "extraSources": [8],
+      "conditions": "Por la compra de Mystic Star incluye bolsa, máscara y crema; valores regulares individuales 340, 170 y 180, no sumar como regular del set sin declaración.",
+      "components": [
+        {
+          "name": "Mystic Star Eau de parfum",
+          "net": "50 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Máscara Studio Look Magnetic Lash",
+          "quantity": 1,
+          "gift": true
+        },
+        {
+          "name": "Crema Mystic Star",
+          "net": "130 ml",
+          "quantity": 1,
+          "gift": true
+        },
+        {
+          "name": "Bolsa grande fucsia de papel",
+          "quantity": 1,
+          "gift": true
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "code": "35031",
+      "name": "Set Dancing Night",
+      "category": "sets",
+      "kind": "set",
+      "regular": "530",
+      "campaign": "240",
+      "pieces": 3,
+      "components": [
+        {
+          "name": "Dancing Night Eau de parfum con glitter edición limitada",
+          "net": "90 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Crema Dancing Night",
+          "net": "130 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "code": "35016",
+      "name": "Set Dancing Soul",
+      "category": "sets",
+      "kind": "set",
+      "regular": "520",
+      "campaign": "230",
+      "pieces": 3,
+      "components": [
+        {
+          "name": "Dancing Soul Eau de parfum",
+          "net": "90 ml",
+          "quantity": 1
+        },
+        {
+          "name": "Crema perfumada",
+          "quantity": 1
+        },
+        {
+          "name": "Bolsa",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "code": "11755",
+      "name": "Dancing Night edición limitada con glitter",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Eau de parfum",
+      "regular": "340",
+      "campaign": "209"
+    },
+    {
+      "page": 10,
+      "code": "21065",
+      "name": "Dancing Soul",
+      "category": "perfumes",
+      "net": "90 ml",
+      "presentation": "Eau de parfum",
+      "regular": "340",
+      "campaign": "209"
+    },
+    {
+      "page": 11,
+      "code": "00536",
+      "name": "Girlink",
+      "category": "perfumes",
+      "net": "50 ml",
+      "presentation": "Eau de parfum",
+      "regular": "300",
+      "campaign": "149"
+    },
+    {
+      "page": 12,
+      "code": "07837",
+      "name": "Pink Crush probador con spray",
+      "category": "perfumes",
+      "net": "2 ml",
+      "presentation": "Eau de parfum",
+      "campaign": "10"
+    }
+  ],
+  "groups": [
+    {
+      "page": 2,
+      "name": "Bolsa grande de papel Cyzone",
+      "category": "accesorios",
+      "dimensionsText": "20 x 18 x 9 cm",
+      "material": "Bolsa y asas en papel",
+      "campaign": "9",
+      "codes": [
+        ["35076", "Fucsia"],
+        ["35072", "Negra"]
+      ]
+    }
+  ]
+}

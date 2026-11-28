@@ -1,0 +1,422 @@
+{
+  "brand": "esika",
+  "reviews": {
+    "85": "Tres sets de siete/cinco/cinco pares; desde 243 no es precio de todos.",
+    "86": "Joyero vendido solo, no con las joyas de contexto; dos pares de aretes independientes.",
+    "87": "Love Glow y Brilliance, más Blue Muse por talla; números impresos difieren del índice físico PDF.",
+    "88": "Publicidad de Radiant Petals; sin oferta adicional distinta de página 89.",
+    "89": "Cinco modelos de pendientes/aretes por par con códigos y dimensiones independientes.",
+    "90": "Página impresa 78: aquí está Pearl Spell remitido desde página 3. Set, aretes, collar y pulsera son cuatro artículos distintos.",
+    "91": "Publicidad Pearl Spell, sin nuevos códigos ni precios.",
+    "92": "Weekly Diva, Clean Look y Shining Gems: conjuntos de pares, no precio por cada par.",
+    "93": "Set Golden Trébol Glam y pulsera Lucky Wishes; precios 339 y 317.",
+    "94": "Cuatro artículos Red Bloom; set y pendientes no se confunden; dimensiones cm.",
+    "95": "Golden Attitude x5 equivale a cinco pares en la imagen; medida máxima de los aretes 2.9 cm.",
+    "96": "Pearl Spell 35240 repetido y reloj Midnight in New York 35212; consolidar sin duplicar fotos."
+  },
+  "items": [
+    {
+      "page": 85,
+      "code": "35226",
+      "name": "Set de aretes x7 Everyday Cute",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "460",
+      "campaign": "295",
+      "pieces": 14,
+      "components": [
+        {
+          "name": "Par de aretes",
+          "quantity": 7
+        }
+      ]
+    },
+    {
+      "page": 85,
+      "code": "35264",
+      "name": "Set de aretes x5 Silver Chic",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "440",
+      "campaign": "279",
+      "pieces": 10,
+      "components": [
+        {
+          "name": "Par de aretes",
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "page": 85,
+      "code": "35227",
+      "name": "Set de aretes x5 Sparkling Dreams",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "400",
+      "campaign": "249",
+      "pieces": 10,
+      "components": [
+        {
+          "name": "Par de aretes",
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "page": 86,
+      "code": "35294",
+      "name": "Joyero Velvet Treasure",
+      "category": "accesorios",
+      "regular": "370",
+      "campaign": "148",
+      "dimensionsText": "22 × 14 cm; ejes no especificados",
+      "material": "Gamuza según catálogo",
+      "notes": "Joyero con tiras de enganche; las joyas de contexto no se consideran incluidas."
+    },
+    {
+      "page": 86,
+      "code": "35278",
+      "name": "Aretes Christmas Glow",
+      "category": "joyeria",
+      "saleUnit": "pair",
+      "regular": "440",
+      "campaign": "265"
+    },
+    {
+      "page": 86,
+      "code": "35277",
+      "name": "Aretes Sweet Bow Shine",
+      "category": "joyeria",
+      "saleUnit": "pair",
+      "regular": "440",
+      "campaign": "265"
+    },
+    {
+      "page": 87,
+      "code": "35295",
+      "name": "Set collar y aretes Love Glow",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "900",
+      "campaign": "443",
+      "pieces": 3,
+      "dimensionsText": "Collar de 42 a 49 cm",
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 87,
+      "code": "35296",
+      "name": "Set collar y aretes Brilliance",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "1020",
+      "campaign": "413",
+      "pieces": 3,
+      "dimensionsText": "Collar de 42 a 49 cm",
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 89,
+      "code": "35279",
+      "name": "Pendientes Luxe Crystal",
+      "category": "joyeria",
+      "saleUnit": "pair",
+      "regular": "440",
+      "campaign": "265",
+      "dimensionsText": "De 5.3 cm"
+    },
+    {
+      "page": 89,
+      "code": "35281",
+      "name": "Pendientes Radiant Petals",
+      "category": "joyeria",
+      "saleUnit": "pair",
+      "regular": "440",
+      "campaign": "265",
+      "dimensionsText": "De 3.5 cm"
+    },
+    {
+      "page": 89,
+      "code": "35193",
+      "name": "Pendientes Power Wings",
+      "category": "joyeria",
+      "saleUnit": "pair",
+      "regular": "440",
+      "campaign": "265",
+      "dimensionsText": "De 6 cm"
+    },
+    {
+      "page": 89,
+      "code": "35280",
+      "name": "Pendientes Silver Celebration",
+      "category": "joyeria",
+      "saleUnit": "pair",
+      "regular": "440",
+      "campaign": "265",
+      "dimensionsText": "De 4.4 cm"
+    },
+    {
+      "page": 89,
+      "code": "35203",
+      "name": "Aretes Sky Stones",
+      "category": "joyeria",
+      "saleUnit": "pair",
+      "regular": "440",
+      "campaign": "265",
+      "dimensionsText": "De 3.9 cm"
+    },
+    {
+      "page": 90,
+      "code": "35237",
+      "name": "Set collar y aretes Pearl Spell",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "680",
+      "campaign": "369",
+      "pieces": 3,
+      "dimensionsText": "Collar de 42 a 49 cm",
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ],
+      "notes": "No confundir con los aretes de lazo 35240 vendidos separadamente."
+    },
+    {
+      "page": 90,
+      "code": "35240",
+      "name": "Aretes Pearl Spell",
+      "category": "joyeria",
+      "saleUnit": "pair",
+      "regular": "530",
+      "campaign": "295",
+      "dimensionsText": "De 2.5 cm",
+      "extraSources": [3, 96]
+    },
+    {
+      "page": 90,
+      "code": "35238",
+      "name": "Collar Pearl Spell",
+      "category": "joyeria",
+      "regular": "560",
+      "campaign": "339",
+      "dimensionsText": "De 42 a 49 cm"
+    },
+    {
+      "page": 90,
+      "code": "35239",
+      "name": "Pulsera Pearl Spell",
+      "category": "joyeria",
+      "regular": "530",
+      "campaign": "339",
+      "dimensionsText": "Elástica de 6 cm; no se infiere diámetro o perímetro"
+    },
+    {
+      "page": 92,
+      "code": "35220",
+      "name": "Set de aretes x7 Weekly Diva",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "500",
+      "campaign": "317",
+      "pieces": 14,
+      "components": [
+        {
+          "name": "Par de aretes",
+          "quantity": 7
+        }
+      ]
+    },
+    {
+      "page": 92,
+      "code": "35215",
+      "name": "Set de aretes x6 Clean Look",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "440",
+      "campaign": "295",
+      "pieces": 12,
+      "components": [
+        {
+          "name": "Par de aretes",
+          "quantity": 6
+        }
+      ]
+    },
+    {
+      "page": 92,
+      "code": "35216",
+      "name": "Set de aretes x7 Shining Gems",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "500",
+      "campaign": "317",
+      "pieces": 14,
+      "components": [
+        {
+          "name": "Par de aretes",
+          "quantity": 7
+        }
+      ]
+    },
+    {
+      "page": 93,
+      "code": "35245",
+      "name": "Set collar y aretes Golden Trébol Glam",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "530",
+      "campaign": "339",
+      "pieces": 3,
+      "dimensionsText": "Collar de 42 a 49 cm",
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 93,
+      "code": "35183",
+      "name": "Pulsera Lucky Wishes",
+      "category": "joyeria",
+      "regular": "530",
+      "campaign": "317",
+      "dimensionsText": "De 17 a 21 cm"
+    },
+    {
+      "page": 94,
+      "code": "35274",
+      "name": "Aretes Red Bloom",
+      "category": "joyeria",
+      "saleUnit": "pair",
+      "regular": "440",
+      "campaign": "265",
+      "dimensionsText": "De 3 cm"
+    },
+    {
+      "page": 94,
+      "code": "35272",
+      "name": "Set collar y aretes Red Bloom",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "530",
+      "campaign": "339",
+      "pieces": 3,
+      "dimensionsText": "Collar de 42 a 49 cm",
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 94,
+      "code": "35275",
+      "name": "Pendientes Red Bloom",
+      "category": "joyeria",
+      "saleUnit": "pair",
+      "regular": "440",
+      "campaign": "265",
+      "dimensionsText": "De 2.3 cm"
+    },
+    {
+      "page": 94,
+      "code": "35273",
+      "name": "Pulsera Red Bloom",
+      "category": "joyeria",
+      "regular": "530",
+      "campaign": "317",
+      "dimensionsText": "De 17 a 21 cm; dije de 1 cm",
+      "material": "Cordón de cuero según catálogo"
+    },
+    {
+      "page": 95,
+      "code": "35244",
+      "name": "Set de aretes x5 Golden Attitude",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "560",
+      "campaign": "279",
+      "pieces": 10,
+      "dimensionsText": "Aretes más grandes de 2.9 cm",
+      "components": [
+        {
+          "name": "Par de aretes",
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "page": 96,
+      "code": "35212",
+      "name": "Reloj Midnight In New York",
+      "category": "accesorios",
+      "regular": "890",
+      "campaign": "568",
+      "dimensionsText": "Reloj de 3.6 cm; correa de 24 cm",
+      "material": "Metal y silicona según catálogo"
+    }
+  ],
+  "groups": [
+    {
+      "page": 87,
+      "name": "Set anillo y aretes Blue Muse",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "450",
+      "campaign": "295",
+      "pieces": 3,
+      "components": [
+        {
+          "name": "Anillo",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ],
+      "codes": [
+        ["35297", "Talla 6"],
+        ["35298", "Talla 7"],
+        ["35299", "Talla 8"],
+        ["35300", "Talla 9"]
+      ]
+    }
+  ]
+}

@@ -99,3 +99,7 @@ secrets.local
 secrets.local.*
 *.secret
 *.secrets
+
+# Catálogos comerciales: originales, OCR, recortes e informes locales de revisión.
+/tmp/pdfs/
+/output/catalog-import/

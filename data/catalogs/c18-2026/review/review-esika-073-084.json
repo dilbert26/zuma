@@ -1,0 +1,429 @@
+{
+  "brand": "esika",
+  "reviews": {
+    "73": "Seis tonos Color Stick PRO 7 g, precio 159; rubor en barra con brocha no es dos artículos independientes.",
+    "74": "Publicidad Finart Swarovski; sin códigos ni oferta identificable en esta página.",
+    "75": "Set Clau Silver x7: fotografía muestra siete pares (14 aretes), no siete productos con precios individuales.",
+    "76": "Dos sets collar y par de aretes; 42–49 cm es longitud de collar, no contenido neto.",
+    "77": "Sets Silver Pearls y Silver Waves con distintos precios; desde 319 no se generaliza al segundo.",
+    "78": "Página física78 no corresponde a referencia impresa78 de introducción: esa oferta PearlSpell se encuentra en PDF90. No atribuir incoherencia por numeraciones distintas.",
+    "79": "Dos sets, seis y cinco pares respectivamente; no inferir propiedades hipoalergénicas verificadas por un anuncio.",
+    "80": "Set de tres pares, set de collar con aretes y pulsera independiente; embalaje referencial no se vende aparte aquí.",
+    "81": "Dos sets y dos modelos de anillos con cuatro tallas cada uno; talla no es volumen ni longitud en cm.",
+    "82": "Tres relojes por unidad; diámetro y longitud de correa se conservan por separado en texto dimensional.",
+    "83": "Four Looks: un reloj con correas/biseles intercambiables, no cuatro relojes por 524.",
+    "84": "Tres sets infantiles de collar y aretes; no inventar longitud del Pink Bunny."
+  },
+  "items": [
+    {
+      "page": 75,
+      "code": "35182",
+      "name": "Set de aretes x7 Clau Silver",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "500",
+      "campaign": "317",
+      "pieces": 14,
+      "components": [
+        {
+          "name": "Par de aretes",
+          "quantity": 7
+        }
+      ],
+      "material": "Cristales de vidrio facetado y perlas Finart acrílicas según catálogo"
+    },
+    {
+      "page": 76,
+      "code": "35217",
+      "name": "Set collar y aretes Lucky Green Silver",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "500",
+      "campaign": "319",
+      "pieces": 3,
+      "dimensionsText": "Collar de 42 a 49 cm",
+      "material": "Doble baño de plata según catálogo",
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 76,
+      "code": "35214",
+      "name": "Set collar y aretes Golden Wings",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "500",
+      "campaign": "339",
+      "pieces": 3,
+      "dimensionsText": "Collar de 42 a 49 cm",
+      "material": "Baño de oro de 24k según catálogo",
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 77,
+      "code": "35242",
+      "name": "Set collar y aretes Silver Pearls",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "500",
+      "campaign": "319",
+      "pieces": 3,
+      "material": "Doble baño de plata y perlas Finart acrílicas según catálogo",
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 77,
+      "code": "35241",
+      "name": "Set collar y aretes Silver Waves",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "610",
+      "campaign": "389",
+      "pieces": 3,
+      "material": "Doble baño de plata y perlas Finart acrílicas según catálogo",
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 78,
+      "code": "35263",
+      "name": "Aretes Twin Glam",
+      "category": "joyeria",
+      "saleUnit": "pair",
+      "regular": "400",
+      "campaign": "259",
+      "dimensionsText": "De 3.4 cm"
+    },
+    {
+      "page": 78,
+      "code": "35262",
+      "name": "Aretes Amor Doré",
+      "category": "joyeria",
+      "saleUnit": "pair",
+      "regular": "440",
+      "campaign": "265",
+      "dimensionsText": "De 3 cm"
+    },
+    {
+      "page": 78,
+      "code": "35223",
+      "name": "Aretes Silver Tears",
+      "category": "joyeria",
+      "saleUnit": "pair",
+      "regular": "400",
+      "campaign": "259",
+      "dimensionsText": "De 5 cm"
+    },
+    {
+      "page": 78,
+      "code": "35222",
+      "name": "Aretes Golden Spiral",
+      "category": "joyeria",
+      "saleUnit": "pair",
+      "regular": "440",
+      "campaign": "265",
+      "dimensionsText": "De 3.9 cm"
+    },
+    {
+      "page": 79,
+      "code": "35218",
+      "name": "Set de aretes x6 Little Shine",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "400",
+      "campaign": "219",
+      "pieces": 12,
+      "components": [
+        {
+          "name": "Par de aretes",
+          "quantity": 6
+        }
+      ]
+    },
+    {
+      "page": 79,
+      "code": "35243",
+      "name": "Set de aretes x5 Eternal Silver",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "440",
+      "campaign": "279",
+      "pieces": 10,
+      "components": [
+        {
+          "name": "Par de aretes",
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "page": 80,
+      "code": "35261",
+      "name": "Set de aretes x3 Dual Spark",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "430",
+      "campaign": "269",
+      "pieces": 6,
+      "components": [
+        {
+          "name": "Par de aretes",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "page": 80,
+      "code": "35234",
+      "name": "Set collar y aretes Golden Sea",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "680",
+      "campaign": "435",
+      "pieces": 3,
+      "dimensionsText": "Collar de 42 a 49 cm",
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 80,
+      "code": "35172",
+      "name": "Pulsera Star Ocean",
+      "category": "joyeria",
+      "regular": "530",
+      "campaign": "319",
+      "dimensionsText": "De 17 a 21 cm"
+    },
+    {
+      "page": 81,
+      "code": "35221",
+      "name": "Set collar y aretes Splash of Hearts",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "530",
+      "campaign": "339",
+      "pieces": 3,
+      "dimensionsText": "Collar de 42 a 49 cm",
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 81,
+      "code": "35219",
+      "name": "Set collar y aretes Poppy Bloom",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "530",
+      "campaign": "339",
+      "pieces": 3,
+      "dimensionsText": "Collar de 42 a 49 cm",
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 82,
+      "code": "35202",
+      "name": "Reloj Digital Time",
+      "category": "accesorios",
+      "regular": "890",
+      "campaign": "435",
+      "dimensionsText": "Reloj de 4.5 cm; correa de 26 cm",
+      "material": "Correa de silicona según catálogo"
+    },
+    {
+      "page": 82,
+      "code": "35179",
+      "name": "Reloj Dark Hours",
+      "category": "accesorios",
+      "regular": "900",
+      "campaign": "443",
+      "dimensionsText": "Reloj de 4.5 cm; correa de 26 cm",
+      "material": "Correa de cuero según catálogo"
+    },
+    {
+      "page": 82,
+      "code": "35213",
+      "name": "Reloj Active Diva",
+      "category": "accesorios",
+      "regular": "890",
+      "campaign": "435",
+      "dimensionsText": "Reloj de 3.4 cm; correa de 24 cm",
+      "material": "Metal y correa de silicona según catálogo"
+    },
+    {
+      "page": 83,
+      "code": "35194",
+      "name": "Reloj Four Looks",
+      "category": "accesorios",
+      "regular": "1060",
+      "campaign": "524",
+      "dimensionsText": "Reloj de 3.4 cm; correas de 24 cm",
+      "material": "Metal según catálogo",
+      "notes": "Un reloj con correas y biseles intercambiables. No crear cuatro relojes ni cuatro SKU."
+    },
+    {
+      "page": 84,
+      "code": "35225",
+      "name": "Set collar y aretes Coquette",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "460",
+      "campaign": "295",
+      "pieces": 3,
+      "dimensionsText": "Collar de 40 cm",
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 84,
+      "code": "35224",
+      "name": "Set collar y aretes Coquette Silver",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "380",
+      "campaign": "243",
+      "pieces": 3,
+      "dimensionsText": "Collar de 40 cm",
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "page": 84,
+      "code": "35267",
+      "name": "Set collar y aretes Pink Bunny",
+      "category": "joyeria",
+      "kind": "set",
+      "regular": "380",
+      "campaign": "243",
+      "pieces": 3,
+      "components": [
+        {
+          "name": "Collar",
+          "quantity": 1
+        },
+        {
+          "name": "Par de aretes",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "page": 73,
+      "name": "Color Stick PRO",
+      "category": "maquillaje",
+      "net": "7 g",
+      "regular": "390",
+      "campaign": "159",
+      "codes": [
+        ["17911", "rosa única"],
+        ["17910", "coral actitud"],
+        ["17912", "rosa apasionada"],
+        ["08414", "berry místico"],
+        ["08413", "rosa ideal"],
+        ["08415", "canela encanto"]
+      ]
+    },
+    {
+      "page": 81,
+      "name": "Anillo Colored Stones",
+      "category": "joyeria",
+      "regular": "400",
+      "campaign": "249",
+      "codes": [
+        ["35198", "Talla 6"],
+        ["35199", "Talla 7"],
+        ["35200", "Talla 8"],
+        ["35201", "Talla 9"]
+      ]
+    },
+    {
+      "page": 81,
+      "name": "Anillo Splash of Hearts",
+      "category": "joyeria",
+      "regular": "400",
+      "campaign": "249",
+      "codes": [
+        ["35230", "Talla 6"],
+        ["35231", "Talla 7"],
+        ["35232", "Talla 8"],
+        ["35233", "Talla 9"]
+      ]
+    }
+  ]
+}

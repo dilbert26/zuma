@@ -1,0 +1,264 @@
+{
+  "brand": "esika",
+  "reviews": {
+    "61": "Hidracolor Matte PRO líquido 6 ml, precio 79; completar tabla de página 60, sin asumir gramos.",
+    "62": "Addiction Matte PRO: tonos con códigos propios, 4 g y precios en página 63.",
+    "63": "Addiction 98 individual, 72 c/u al llevar 2; promoción por cantidad histórica sin activar.",
+    "64": "Seis aromas/tonos Hidraserum Glow PRO; no usar labios de modelo como principal.",
+    "65": "Hidraserum 8 g, 72, regular 160; son gramos, no ml.",
+    "66": "Seis tonos Hidrabalm PRO, precio y 3 g en página 67.",
+    "67": "Hidrabalm 3 g, 72, regular 145; ninguna existencia inferida.",
+    "68": "Hidragel 2 g; nueve códigos; 98 individual o 69 c/u llevando 2.",
+    "69": "Esmaltes Full Color PRO 8 ml; 19 códigos/tonos, precio común 99.",
+    "70": "Seis correctores 5 ml y veinte bases Matte 27 g; tamaños y precios separados.",
+    "71": "Siete polvos 10 g y doce bases 29 ml; desde 135 no se asigna a estos artículos de 169.",
+    "72": "Cuatro variantes Perlas Bronze PRO 19 g, precio común 169."
+  },
+  "amendFamilies": [
+    {
+      "name": "Hidracolor Matte PRO",
+      "net": "6 ml",
+      "regular": "190",
+      "campaign": "79",
+      "extraSources": [61]
+    }
+  ],
+  "groups": [
+    {
+      "page": 61,
+      "name": "Hidracolor Matte PRO",
+      "category": "maquillaje",
+      "net": "6 ml",
+      "regular": "190",
+      "campaign": "79",
+      "codes": [
+        ["03537", "vino cerezo"],
+        ["03571", "rosa magnolia"],
+        ["09844", "rosa dulce"],
+        ["09881", "rosa imparable"],
+        ["09883", "vino pop"]
+      ]
+    },
+    {
+      "page": 62,
+      "name": "Addiction Matte",
+      "category": "maquillaje",
+      "net": "4 g",
+      "regular": "160",
+      "campaign": "98",
+      "extraSources": [63],
+      "priceOffers": [
+        {
+          "kind": "quantity",
+          "basis": "per_item_when_quantity",
+          "minimumQuantity": 2,
+          "campaign": "72",
+          "conditions": "72 cada uno al llevar 2; combinar tonos Addiction Matte; no es precio individual incondicional."
+        }
+      ],
+      "codes": [
+        ["04336", "rojo infalible"],
+        ["04385", "fucsia fabulosa"],
+        ["04419", "rosa petal"],
+        ["04530", "rosa irresistible"],
+        ["04528", "nude festivo"],
+        ["04501", "rojo ilusión"],
+        ["04330", "vino mistery"],
+        ["04418", "rojo leyenda"],
+        ["04525", "vino adictivo"],
+        ["04320", "pimienta caliente"],
+        ["04352", "marrón inspiración"]
+      ]
+    },
+    {
+      "page": 64,
+      "name": "Hidraserum Glow PRO",
+      "category": "maquillaje",
+      "net": "8 g",
+      "regular": "160",
+      "campaign": "72",
+      "extraSources": [65],
+      "codes": [
+        ["11005", "sandía mojito"],
+        ["11006", "berry sangría"],
+        ["11015", "rosé spritz"],
+        ["11020", "citrus margarita"],
+        ["11017", "canela latte"],
+        ["11010", "cherry martini"]
+      ]
+    },
+    {
+      "page": 66,
+      "name": "Hidrabalm PRO",
+      "category": "maquillaje",
+      "net": "3 g",
+      "regular": "145",
+      "campaign": "72",
+      "extraSources": [67],
+      "codes": [
+        ["08840", "rosa smoothie"],
+        ["08857", "marrón mocca"],
+        ["08835", "rojo cherry"],
+        ["08839", "fucsia chicle"],
+        ["08838", "vino berry"],
+        ["08855", "nude durazno"]
+      ]
+    },
+    {
+      "page": 68,
+      "name": "Hidragel PRO",
+      "category": "maquillaje",
+      "net": "2 g",
+      "regular": "160",
+      "campaign": "98",
+      "priceOffers": [
+        {
+          "kind": "quantity",
+          "basis": "per_item_when_quantity",
+          "minimumQuantity": 2,
+          "campaign": "69",
+          "conditions": "69 cada uno al llevar 2; cualquier combinación entre tonos Hidragel."
+        }
+      ],
+      "codes": [
+        ["07029", "pimienta caliente"],
+        ["07033", "rojo poderoso"],
+        ["07120", "nude único"],
+        ["07085", "rosa asombrosa"],
+        ["07044", "granate divino"],
+        ["07135", "fucsia express"],
+        ["07038", "vino chic"],
+        ["07051", "rosa soñadora"],
+        ["07132", "nude mocca"]
+      ]
+    },
+    {
+      "page": 69,
+      "name": "Full Color PRO",
+      "category": "maquillaje",
+      "net": "8 ml",
+      "regular": "225",
+      "campaign": "99",
+      "codes": [
+        ["12914", "nude tierra"],
+        ["12922", "nude gold"],
+        ["04465", "rosa seda"],
+        ["04380", "rosa sweet"],
+        ["04140", "rosa romance"],
+        ["04457", "rojo sensual"],
+        ["04512", "berry optimista"],
+        ["04087", "vino valiente"],
+        ["12911", "verde esperanza"],
+        ["02926", "azul encanto"],
+        ["02295", "azul fortaleza"],
+        ["04514", "morado profundo"],
+        ["12923", "blanco perla"],
+        ["04497", "rosa divina"],
+        ["04656", "caramel tenaz"],
+        ["12919", "marrón chocolate"],
+        ["12904", "rojo pasión"],
+        ["04511", "sangre latina"],
+        ["12921", "lila aura"]
+      ]
+    },
+    {
+      "page": 70,
+      "name": "Hidra Perfection PRO",
+      "category": "maquillaje",
+      "net": "5 ml",
+      "regular": "270",
+      "campaign": "135",
+      "codes": [
+        ["21207", "claro 1"],
+        ["21208", "claro 2"],
+        ["21209", "medio claro 1"],
+        ["21210", "medio claro 2"],
+        ["21211", "medio"],
+        ["21212", "moreno"]
+      ]
+    },
+    {
+      "page": 70,
+      "name": "Base Matte PRO",
+      "category": "maquillaje",
+      "net": "27 g",
+      "regular": "330",
+      "campaign": "165",
+      "codes": [
+        ["13084", "110-C"],
+        ["13085", "130-C"],
+        ["13086", "140-C"],
+        ["13089", "150-C"],
+        ["13098", "170-N"],
+        ["13100", "180-F"],
+        ["13103", "200-C"],
+        ["13109", "210-F"],
+        ["13111", "220-C"],
+        ["13122", "230-N"],
+        ["13127", "260-N"],
+        ["13133", "270-C"],
+        ["13135", "280-F"],
+        ["13136", "310-C"],
+        ["13137", "320-C"],
+        ["13138", "350-N"],
+        ["13139", "380-F"],
+        ["13140", "410-N"],
+        ["13141", "430-N"],
+        ["13142", "450-C"]
+      ]
+    },
+    {
+      "page": 71,
+      "name": "Colorfix Polvos 32H",
+      "category": "maquillaje",
+      "net": "10 g",
+      "regular": "340",
+      "campaign": "169",
+      "codes": [
+        ["06775", "110-C"],
+        ["06776", "180-F"],
+        ["06779", "200-C"],
+        ["06780", "220-C"],
+        ["06781", "270-C"],
+        ["06784", "310-C"],
+        ["06785", "420-C"]
+      ]
+    },
+    {
+      "page": 71,
+      "name": "Colorfix Base larga duración 36H",
+      "category": "maquillaje",
+      "net": "29 ml",
+      "regular": "340",
+      "campaign": "169",
+      "codes": [
+        ["08719", "110-C"],
+        ["08721", "140-C"],
+        ["08722", "170-N"],
+        ["08723", "200-C"],
+        ["08724", "210-F"],
+        ["08725", "230-N"],
+        ["08727", "260-N"],
+        ["08728", "270-C"],
+        ["08729", "310-C"],
+        ["08730", "320-C"],
+        ["08731", "350-N"],
+        ["08733", "410-N"]
+      ]
+    },
+    {
+      "page": 72,
+      "name": "Perlas Bronze PRO",
+      "category": "maquillaje",
+      "net": "19 g",
+      "regular": "400",
+      "campaign": "169",
+      "codes": [
+        ["19885", "perlas nude"],
+        ["19883", "perlas de sol"],
+        ["19884", "perlas doradas"],
+        ["19886", "perlas coral"]
+      ]
+    }
+  ]
+}

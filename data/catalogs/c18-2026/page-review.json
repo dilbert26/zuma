@@ -1,0 +1,2690 @@
+[
+  {
+    "brand": "esika",
+    "page": 1,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "a86454ab14f184abc3b66a3a5b280609d999afa2208dd8d0a26bb4941b588a50",
+    "visualReview": true,
+    "notes": "Publicidad de portada; sin códigos ni oferta individual."
+  },
+  {
+    "brand": "esika",
+    "page": 2,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "69d182ba37117f2da7b89bc4256e72044bc0a4f778c2e563d4d2c93957863c2a",
+    "visualReview": true,
+    "notes": "Publicidad institucional; sin artículos identificados por código."
+  },
+  {
+    "brand": "esika",
+    "page": 3,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "b856adc69b12fb7df502e1364859ec513b06e65a2f0e86920d3055f1a172a302",
+    "visualReview": true,
+    "notes": "Seis referencias verificadas; completar medidas desde páginas remitidas, sin inferirlas."
+  },
+  {
+    "brand": "esika",
+    "page": 4,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "e5cf18be0270af17f009344b65db15832040d98eb96ef5226f5327795375aacd",
+    "visualReview": true,
+    "notes": "Publicidad Vibranza; la oferta y código están en página 5."
+  },
+  {
+    "brand": "esika",
+    "page": 5,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "97444e455fca72903475f73f25509e84e361978ac1fdcc73b83f13dfba600971",
+    "visualReview": true,
+    "notes": "Oferta facturada como set con loción incluida; bolsa vendible separadamente."
+  },
+  {
+    "brand": "esika",
+    "page": 6,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "3ff2176d8c60e50cb0137cbdaebf99371e6d6220988d638e1f626205a49166d5",
+    "visualReview": true,
+    "notes": "Publicidad Vibranza Addiction; ofertas identificadas en página 7."
+  },
+  {
+    "brand": "esika",
+    "page": 7,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "abc3e32b5ffd3f48065c7019814eb140c7e210cdaa002f98e2938e4460a2839b",
+    "visualReview": true,
+    "notes": "Dos individuales y un set con código propio; no asignar el precio del set a componentes."
+  },
+  {
+    "brand": "esika",
+    "page": 8,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "3745128fe5d8b18d0b5455caef99c6b743135b7f15754d838bfcec3320b2b926",
+    "visualReview": true,
+    "notes": "Perfume individual y set; crema de manos 75 g, no sumar con 45 ml."
+  },
+  {
+    "brand": "esika",
+    "page": 9,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "cf50ad346fa04df127bac57cbdecd59fc73513a16fafb97e971cb55b6dedba84",
+    "visualReview": true,
+    "notes": "Perfume y crema corporal con códigos y precios independientes; fotos superpuestas."
+  },
+  {
+    "brand": "esika",
+    "page": 10,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "6eb348e25f0670f55a04fa51550a70b159fc35e4ee61cdbcb9d27cf97d8e4fb6",
+    "visualReview": true,
+    "notes": "City Love: código, 50 ml y ambos precios comprobados directamente; fotografía aislable."
+  },
+  {
+    "brand": "esika",
+    "page": 11,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "86693f1c249779e68ecf961a6735b6a5183029406067b96af036e585399f4579",
+    "visualReview": true,
+    "notes": "Publicidad Dream Glow; oferta identificada posteriormente en página 13."
+  },
+  {
+    "brand": "esika",
+    "page": 12,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "751f59e60a03c047ab8a7462d2dcd0b57be6301244e0118da6f48740bab13746",
+    "visualReview": true,
+    "notes": "Publicidad sin código ni precio individual."
+  },
+  {
+    "brand": "esika",
+    "page": 13,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "6c3135bff98f73244e4b5fa7dee314a83d99b13025d515c241ba644f33ce80f2",
+    "visualReview": true,
+    "notes": "Dream Glow perfume 45 ml y crema 130 ml separados; el 130 ml de la introducción no corresponde al perfume."
+  },
+  {
+    "brand": "esika",
+    "page": 14,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "14d2e08ca99b70b3a037b97bc4803409d486afc03a027605212677d2eca8af93",
+    "visualReview": true,
+    "notes": "Set Dream Glow Maquillaje de cuatro componentes; no precio individual de máscara en esta oferta."
+  },
+  {
+    "brand": "esika",
+    "page": 15,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "f314892ffd3ce5ee69b7d60105949d5edb4da5f1e90a26fd1dc7d00b30080457",
+    "visualReview": true,
+    "notes": "Set de dos fragancias con bolsas; Magnat no tiene precio promocional individual visible aquí."
+  },
+  {
+    "brand": "esika",
+    "page": 16,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "d62de2d18a0b3ca3df5a01d7645da3ca9f0e0cf24b5116466aa312223e968725",
+    "visualReview": true,
+    "notes": "Dream 45 ml; Aura Lila identificado en página contigua. No aplicar desde a todos."
+  },
+  {
+    "brand": "esika",
+    "page": 17,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "488c76b1525ce163801f64749d3009501ef68a892d85f660c569cb2ec075e3ad",
+    "visualReview": true,
+    "notes": "Aura Lila y Emerald 45 ml con precio individual explícito; desde del encabezado no se generaliza."
+  },
+  {
+    "brand": "esika",
+    "page": 18,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "5975b456dd7bc0fcdc782d3825f3c91a7ce03465ba0c393958f46f5bab47df60",
+    "visualReview": true,
+    "notes": "Seis tonos con códigos distintos de Colorfix Barra Metallic; precio y peso en página 19."
+  },
+  {
+    "brand": "esika",
+    "page": 19,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "5d65aae913947c801c30f3383a655f75faa597fcb63f086b1e285ba1d72e4c1d",
+    "visualReview": true,
+    "notes": "Colorfix Barra Metallic 2 g, precio general 105 y valorizado 180; fotos incompletas/contexto no usadas como principal."
+  },
+  {
+    "brand": "esika",
+    "page": 20,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "0d882226e05aeff4b734d3712143b345c4abc481a5f9f60bd9189c1ad5e6b11c",
+    "visualReview": true,
+    "notes": "Publicidad de Impredecible; oferta en página 21."
+  },
+  {
+    "brand": "esika",
+    "page": 21,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "f4c93392c25b7a8e76293da5425f1f2775853ff4cbaeeb0d2e0d15ef1fc60056",
+    "visualReview": true,
+    "notes": "Impredecible individual 235, oferta de dos por 389 y bolsa separada; regla por cantidad pendiente."
+  },
+  {
+    "brand": "esika",
+    "page": 22,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "f9ea5078a8b29be4ac6f9657b3a04eb561085e88aa95dc860b3b60de833f0f4a",
+    "visualReview": true,
+    "notes": "Expression Spirit con crema incluida y código de campaña; bolsa se vende separadamente."
+  },
+  {
+    "brand": "esika",
+    "page": 23,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "5da78e5f8319e3682a7812263204dc7805ed97cbb00872636712e98280e1972a",
+    "visualReview": true,
+    "notes": "Expression Magic y Sens individuales de 50 ml con códigos distintos."
+  },
+  {
+    "brand": "esika",
+    "page": 24,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "2a01a85e7af00b7645b8b57f14113e22af897ddc73539a63bf338bd0c4e01663",
+    "visualReview": true,
+    "notes": "Expression individual y set de cuatro componentes con código propio."
+  },
+  {
+    "brand": "esika",
+    "page": 25,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "99d2411b26cc2c7e7ba64871fb82379729a3d70b7333171d8a79a62717ffa425",
+    "visualReview": true,
+    "notes": "Set Expression opción 3 con cinco componentes; no aplicar el desde 279 al set de 309."
+  },
+  {
+    "brand": "esika",
+    "page": 26,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "6773090bea722048d53bdbd45fe5ec3c0ae0d5b357c13c45d2b296ee1b0ff33f",
+    "visualReview": true,
+    "notes": "Vanilla Hombre 75 ml y Vanilla Scent 50 ml, precios 216 y 189 respectivamente."
+  },
+  {
+    "brand": "esika",
+    "page": 27,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "980100aa0832a9407a629263c681472706a9dc9c7f4a50abc68b0842adb91e6a",
+    "visualReview": true,
+    "notes": "Fotografía de las dos fragancias de página 26; desde 189 no corresponde a ambas."
+  },
+  {
+    "brand": "esika",
+    "page": 28,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "17901f5ecb0d313b933f0026303d328792b717c9046db8c217dd035dbfd62f0c",
+    "visualReview": true,
+    "notes": "Grazzia código 05088 y 50 ml; el precio común se especifica en página 29."
+  },
+  {
+    "brand": "esika",
+    "page": 29,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "88a6cc1c7753780dbb8303da61921db548dc4a6d9f538f81d239a6eb420acc1f",
+    "visualReview": true,
+    "notes": "Grazzia Viva 10826 y precio 165 para ambas Grazzia."
+  },
+  {
+    "brand": "esika",
+    "page": 30,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "605b79d588b7a5b7c310c14d685a33d25977e0873318ee9dfe8eabda1018faa2",
+    "visualReview": true,
+    "notes": "You Live y You Good Vibes 90 ml, dos códigos y precios individuales."
+  },
+  {
+    "brand": "esika",
+    "page": 31,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "15606957cbf974b253f54723ffa470d3f62c16a6b669ef701ba401b2a844f538",
+    "visualReview": true,
+    "notes": "You 90 ml, código 16257; no confundir con el You de 50 ml del set siguiente."
+  },
+  {
+    "brand": "esika",
+    "page": 32,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "a8d3192fe937f3abf2f43a16b62b6b67597705a4af380e34f4854588db3fc421",
+    "visualReview": true,
+    "notes": "Página girada: colonia Colors in Nature 200 ml, precio común 105; siete códigos en página 33."
+  },
+  {
+    "brand": "esika",
+    "page": 33,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "26489c9704346e37408a502cee0d2a3dfa5ccfe79f208c0aadd0ad9e9bf2db04",
+    "visualReview": true,
+    "notes": "Siete aromas identificados en texto girado; códigos separados, sin fusionar aromas."
+  },
+  {
+    "brand": "esika",
+    "page": 34,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "a8d6a8fc9452d995a304c2a225664c657001868b78f052a768acfde3e157034f",
+    "visualReview": true,
+    "notes": "Set 35301 condicionado a compra de otro producto Ésika; promoción no activada automáticamente."
+  },
+  {
+    "brand": "esika",
+    "page": 35,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "23bd96edd727f0d889e09fc9f9dfaf8b94b879518d489d41cc7b786d98ac1568",
+    "visualReview": true,
+    "notes": "Fotografía del set de página 34, sin nuevos artículos individualmente codificados."
+  },
+  {
+    "brand": "esika",
+    "page": 36,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "42774d8249c825a48b9f3da70b6c341b23a8c4e54e4c81c36105188ea967b8e8",
+    "visualReview": true,
+    "notes": "Cinco máscaras con códigos y precios; las medidas no se infieren a partir del tipo de producto."
+  },
+  {
+    "brand": "esika",
+    "page": 37,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "7a2b018e567ea81ef5aa1442d2930ac84e1f19393d2ef61e0f6a78780c9b7a35",
+    "visualReview": true,
+    "notes": "Primer negro 11405, 8 g; las promesas de crecimiento no se registran como hechos técnicos comprobados."
+  },
+  {
+    "brand": "esika",
+    "page": 38,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "a6e315e38d3df79c3992ad694530b0ddcc21e262919d24b03bf53791e018563d",
+    "visualReview": true,
+    "notes": "Publicidad de máscara Mega Full Size; referencia comercial en página 39."
+  },
+  {
+    "brand": "esika",
+    "page": 39,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "bff52fd5386a72faa0ee907bbca3467fea4e32a56d0c572030affc32c51e42f0",
+    "visualReview": true,
+    "notes": "Cuatro variantes 8 g y códigos distintos, incluido fácil retirado; precio 76."
+  },
+  {
+    "brand": "esika",
+    "page": 40,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "0fd10ba39c50aa07225e338f6ea9cb73a86a7e8f4b9886d43b9398d68cb0c810",
+    "visualReview": true,
+    "notes": "Publicidad Mega Full Volume 4D; códigos y oferta en página 41."
+  },
+  {
+    "brand": "esika",
+    "page": 41,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "768e8ce8ec9c936940184cafcf48b59513c9c13a6d846982a24dc9c109ca64f8",
+    "visualReview": true,
+    "notes": "Tres tonos de máscara 8 g; nuevo burgundy conserva código 15471."
+  },
+  {
+    "brand": "esika",
+    "page": 42,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "ae9b36fcb8ca3767cf7822cabb339251772f30ce95a5627fe73c65998e9b63d2",
+    "visualReview": true,
+    "notes": "Publicidad Mega Tubing; oferta y códigos en página 43."
+  },
+  {
+    "brand": "esika",
+    "page": 43,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "d7321437166a599b65980b4cbd89ef94eb95f301bd3c9cb1327832c0ca4e75c1",
+    "visualReview": true,
+    "notes": "Mega Tubing 8 g, tres tonos; negro 07340 coincide con páginas 3 y 36."
+  },
+  {
+    "brand": "esika",
+    "page": 44,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "7d0fc77035020e13ce02cc38ca636e344cff527c7d5b4626f82bf9e5e47df567",
+    "visualReview": true,
+    "notes": "Publicidad Power Lash; código 11002, precio y peso en página 45."
+  },
+  {
+    "brand": "esika",
+    "page": 45,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "6628de544382d57c023292059d032550230e365069278a6622ee18084a6e39b7",
+    "visualReview": true,
+    "notes": "Power Lash 11002, 8 g, negro, 85; foto grande cortada por borde de página, no usar principal incompleta."
+  },
+  {
+    "brand": "esika",
+    "page": 46,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "d8588764ccb4b80ff93a9026693efa53b48f74511df977b9161d5edfb3eb6372",
+    "visualReview": true,
+    "notes": "Resumen de tipos de delineador; dos tonos retráctiles identificados y precios de otros tipos remiten a páginas 48–50."
+  },
+  {
+    "brand": "esika",
+    "page": 47,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "974b286f4e08f4d14f158f766b7201c0d4294e6719e041bbfd4c92525c48fd70",
+    "visualReview": true,
+    "notes": "Retráctil PRO 0.30 g; cinco tonos contando mocha de página 46, precio 69."
+  },
+  {
+    "brand": "esika",
+    "page": 48,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "33f4ed9e783b00e963e51e7a14e4d24ebc365afcd598a6b4ba0b023296b2ec37",
+    "visualReview": true,
+    "notes": "Seis tonos de lápiz gel 1.2 g y tres de cejas 1.1 g; no confundir fotos de ojos con fotos principales del envase."
+  },
+  {
+    "brand": "esika",
+    "page": 49,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "24336988f32a7dbf37f2811188a12e779e5d2ea418f02463c2c75bc3439dab78",
+    "visualReview": true,
+    "notes": "Lápices labios/ojos 1.1 g: nueve ojos y siete labios; 75 individual, 62 cada uno llevando 2. No generalizar a lápices de cejas."
+  },
+  {
+    "brand": "esika",
+    "page": 50,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "db58d4de0d3291dd9f406213a99ca5074989920e89ca61fed6dabcfc309ba9b7",
+    "visualReview": true,
+    "notes": "Diez tonos pincel y diez plumón; códigos de cinco dígitos con ceros iniciales conservados."
+  },
+  {
+    "brand": "esika",
+    "page": 51,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "5fab564e12c02150a23e9d00fbf766c4ae888687c4c3cba55011c355bf50e3b4",
+    "visualReview": true,
+    "notes": "Ambos delineadores líquidos 3 ml; precio 74, regular 180; precio DCTO tachado 109 no se usa como precio vigente."
+  },
+  {
+    "brand": "esika",
+    "page": 52,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "acd6fb273e7404969cfe0317a7c639434150b4ffce92293034d3a930bc8f4b43",
+    "visualReview": true,
+    "notes": "Plumón Tattoo negro 1 ml y tonos marrón/terracota 0.8 ml: contenidos diferentes."
+  },
+  {
+    "brand": "esika",
+    "page": 53,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "60d0a53ed5dd58291c676751e03af9c0c2ac403e6db273e8adfdd01e501dc834",
+    "visualReview": true,
+    "notes": "Estuche integrado 4 en 1 de 4.7 g y seis paletas Eye PRO de 8.2 g; 4 funciones no implica kit de 4 productos."
+  },
+  {
+    "brand": "esika",
+    "page": 54,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "26e4ecf5bca090955eb69a199d77889936b278396770c6b6f9475863a0aea3ea",
+    "visualReview": true,
+    "notes": "Tabla de tonos Barra Tattoo; completar dos códigos de página 55. El texto 19 tonos no sustituye el conteo de códigos visibles."
+  },
+  {
+    "brand": "esika",
+    "page": 55,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "807a1f60c2f598f8994e1e74b5497600280a042d391e6812fdb9b77952664825",
+    "visualReview": true,
+    "notes": "Barra Tattoo 2 g, 105; dos tonos adicionales identificados por código."
+  },
+  {
+    "brand": "esika",
+    "page": 56,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "ec0dd4258e94d0cef9862827fa232b21c272cc43adef1fb228582105e37c7536",
+    "visualReview": true,
+    "notes": "Duo Tattoo: tonos y códigos, contenido mixto precisado en página 57; no sumar ml y g."
+  },
+  {
+    "brand": "esika",
+    "page": 57,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "c1354042d4d9710f8a630ca2a73055a7d1a5830ef8a1a7c35d85d13ea454e722",
+    "visualReview": true,
+    "notes": "Duo Tattoo de dos extremos: 2.6 ml y 1.7 g; 89, regular 210, sin convertir el precio DCTO 125 en precio regular."
+  },
+  {
+    "brand": "esika",
+    "page": 58,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "1e7d1a21937c6d06193cef860f5117a0aa6ef7215a5ec9e1479ae971ddb478ee",
+    "visualReview": true,
+    "notes": "Liquid Tattoo: tabla de 16 tonos/códigos; no confundir con Duo Tattoo."
+  },
+  {
+    "brand": "esika",
+    "page": 59,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "1729dbfd3484c57375e8626efee9c01fd7a86955a957c9e2516abec6246dc616",
+    "visualReview": true,
+    "notes": "Liquid Tattoo, declaración impresa 2.6 ml y 1.7 g; se conservan ambas sin conversión automática. Precio 94."
+  },
+  {
+    "brand": "esika",
+    "page": 60,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "857401a9ca9256cfb9c367f0a3e50ed92028691d5df14348a53cfd0157ebde30",
+    "visualReview": true,
+    "notes": "Hidracolor Matte PRO: 14 tonos, falta completar contenido y precio desde página contigua."
+  },
+  {
+    "brand": "esika",
+    "page": 61,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "270f682de7f6a75a8883c35a0d7bd5a0627a8484f203b8c978dbf1e9d9631313",
+    "visualReview": true,
+    "notes": "Hidracolor Matte PRO líquido 6 ml, precio 79; completar tabla de página 60, sin asumir gramos."
+  },
+  {
+    "brand": "esika",
+    "page": 62,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "2bc55a5a425b2a966f1524b5fc9479d80c06b1d1710760c367315c2572eee8c1",
+    "visualReview": true,
+    "notes": "Addiction Matte PRO: tonos con códigos propios, 4 g y precios en página 63."
+  },
+  {
+    "brand": "esika",
+    "page": 63,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "76c45f46b0f17aed5a0425ce33396d54fb9bcec8b705f4e74768dc960e90f763",
+    "visualReview": true,
+    "notes": "Addiction 98 individual, 72 c/u al llevar 2; promoción por cantidad histórica sin activar."
+  },
+  {
+    "brand": "esika",
+    "page": 64,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "73f9ed33a9c213791373f2420c86880292a4fbce83b0fd1f02b7a5c64004417e",
+    "visualReview": true,
+    "notes": "Seis aromas/tonos Hidraserum Glow PRO; no usar labios de modelo como principal."
+  },
+  {
+    "brand": "esika",
+    "page": 65,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "31029505c944b163d831c4731deb5a9e25460646d9254c268d7f3b637d3ccc46",
+    "visualReview": true,
+    "notes": "Hidraserum 8 g, 72, regular 160; son gramos, no ml."
+  },
+  {
+    "brand": "esika",
+    "page": 66,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "e340aeb3f4d084255ab8b0a5287c65ce242a81f104d22a87d63e5215d2fad053",
+    "visualReview": true,
+    "notes": "Seis tonos Hidrabalm PRO, precio y 3 g en página 67."
+  },
+  {
+    "brand": "esika",
+    "page": 67,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "b56065034a6b3549aad47c0d395c274171a92a37f12489ffd654a211b64f6ee4",
+    "visualReview": true,
+    "notes": "Hidrabalm 3 g, 72, regular 145; ninguna existencia inferida."
+  },
+  {
+    "brand": "esika",
+    "page": 68,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "d06ddfb15cb1abed1ff453c96d4429614a1291a04df4746ffcbae4a2164af94a",
+    "visualReview": true,
+    "notes": "Hidragel 2 g; nueve códigos; 98 individual o 69 c/u llevando 2."
+  },
+  {
+    "brand": "esika",
+    "page": 69,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "3188dd38d7cb06e73f44b27ed73254c100a1d7aacf8a99723af6137248b24276",
+    "visualReview": true,
+    "notes": "Esmaltes Full Color PRO 8 ml; 19 códigos/tonos, precio común 99."
+  },
+  {
+    "brand": "esika",
+    "page": 70,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "64bbadde00215cada438863e6b5b59c4e08204814435fb811653cee86d942dc2",
+    "visualReview": true,
+    "notes": "Seis correctores 5 ml y veinte bases Matte 27 g; tamaños y precios separados."
+  },
+  {
+    "brand": "esika",
+    "page": 71,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "006b1dd3c414b68ce3220662afcfe7d86d2f6c8b01320903712cff5b39e5557f",
+    "visualReview": true,
+    "notes": "Siete polvos 10 g y doce bases 29 ml; desde 135 no se asigna a estos artículos de 169."
+  },
+  {
+    "brand": "esika",
+    "page": 72,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "7d8d2a84d6c360b024095c3218f58e7bc5c8e5f0a0dc92eb826365216bef066c",
+    "visualReview": true,
+    "notes": "Cuatro variantes Perlas Bronze PRO 19 g, precio común 169."
+  },
+  {
+    "brand": "esika",
+    "page": 73,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "2ebd6601f9a83ddc612c6421727988087f8d70a7d211f535501bf446d79afd37",
+    "visualReview": true,
+    "notes": "Seis tonos Color Stick PRO 7 g, precio 159; rubor en barra con brocha no es dos artículos independientes."
+  },
+  {
+    "brand": "esika",
+    "page": 74,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "16ca2f07cec3261e6c8841107e46c448350202e63af46dd1bcc4ccd040185112",
+    "visualReview": true,
+    "notes": "Publicidad Finart Swarovski; sin códigos ni oferta identificable en esta página."
+  },
+  {
+    "brand": "esika",
+    "page": 75,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "cccde199fd45ef32876e4360c49690d65aad0fa35d459b189871a80135a85b32",
+    "visualReview": true,
+    "notes": "Set Clau Silver x7: fotografía muestra siete pares (14 aretes), no siete productos con precios individuales."
+  },
+  {
+    "brand": "esika",
+    "page": 76,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "e63a7d5209824a0d1bf3b4750051b731c733ab44f3c09b592689a1c2e40bcdbd",
+    "visualReview": true,
+    "notes": "Dos sets collar y par de aretes; 42–49 cm es longitud de collar, no contenido neto."
+  },
+  {
+    "brand": "esika",
+    "page": 77,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "adf61ac6da5cc0a074e9b58df87dda177624d10e543dcf2db88f4cc81e518035",
+    "visualReview": true,
+    "notes": "Sets Silver Pearls y Silver Waves con distintos precios; desde 319 no se generaliza al segundo."
+  },
+  {
+    "brand": "esika",
+    "page": 78,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "fd8a331688b25e7957771d058b14851aea3e80de910ca200ded6d97128853b36",
+    "visualReview": true,
+    "notes": "Página física78 no corresponde a referencia impresa78 de introducción: esa oferta PearlSpell se encuentra en PDF90. No atribuir incoherencia por numeraciones distintas."
+  },
+  {
+    "brand": "esika",
+    "page": 79,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "39f3a10b60d16fcaa13987859e511bc668b5788a564157425d0943bf4686ebb6",
+    "visualReview": true,
+    "notes": "Dos sets, seis y cinco pares respectivamente; no inferir propiedades hipoalergénicas verificadas por un anuncio."
+  },
+  {
+    "brand": "esika",
+    "page": 80,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "c4635cc04d9a2b81e1fb28ac9f081b2cb19749f6487dbced6a10cf330247541f",
+    "visualReview": true,
+    "notes": "Set de tres pares, set de collar con aretes y pulsera independiente; embalaje referencial no se vende aparte aquí."
+  },
+  {
+    "brand": "esika",
+    "page": 81,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "38e544d87b131b397eba74a9143d2222342a926962c1094d22291479d060f347",
+    "visualReview": true,
+    "notes": "Dos sets y dos modelos de anillos con cuatro tallas cada uno; talla no es volumen ni longitud en cm."
+  },
+  {
+    "brand": "esika",
+    "page": 82,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "9a63c9492ae6e4732d348c8211b364c483b5d28b36c8acd9f639f6bc761e8fe7",
+    "visualReview": true,
+    "notes": "Tres relojes por unidad; diámetro y longitud de correa se conservan por separado en texto dimensional."
+  },
+  {
+    "brand": "esika",
+    "page": 83,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "568c8f444d32d660c9f31130b0ec792a5ef37715b400df08c1133d3f1c615ce5",
+    "visualReview": true,
+    "notes": "Four Looks: un reloj con correas/biseles intercambiables, no cuatro relojes por 524."
+  },
+  {
+    "brand": "esika",
+    "page": 84,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "47389ffbffab4cf0b89d11f1f7b59934ee861d2f698b81db4c836929f9da1ee5",
+    "visualReview": true,
+    "notes": "Tres sets infantiles de collar y aretes; no inventar longitud del Pink Bunny."
+  },
+  {
+    "brand": "esika",
+    "page": 85,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "a60c9e7c6f5db5fc419044fc5bb9d88617fe6a7b00b3be93005a4b5a0476e357",
+    "visualReview": true,
+    "notes": "Tres sets de siete/cinco/cinco pares; desde 243 no es precio de todos."
+  },
+  {
+    "brand": "esika",
+    "page": 86,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "9d3e5a8dfbcc005fd2d78ab97f3f4e32fa36162ae7aca71a0f4fe18bfb48f7b8",
+    "visualReview": true,
+    "notes": "Joyero vendido solo, no con las joyas de contexto; dos pares de aretes independientes."
+  },
+  {
+    "brand": "esika",
+    "page": 87,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "92605569a3c5d1a50d1c25218400196714fcf730be8de39372ad165aaf7a4875",
+    "visualReview": true,
+    "notes": "Love Glow y Brilliance, más Blue Muse por talla; números impresos difieren del índice físico PDF."
+  },
+  {
+    "brand": "esika",
+    "page": 88,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "ec030e9806a10131629d3db29c537d05302ee6231b688509c8a8e3cbabab2107",
+    "visualReview": true,
+    "notes": "Publicidad de Radiant Petals; sin oferta adicional distinta de página 89."
+  },
+  {
+    "brand": "esika",
+    "page": 89,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "ad907e3e9c17cf1706eac47d07ad494f6c3fa6125bb4a7155b0af538ad82164f",
+    "visualReview": true,
+    "notes": "Cinco modelos de pendientes/aretes por par con códigos y dimensiones independientes."
+  },
+  {
+    "brand": "esika",
+    "page": 90,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "2457f5c91baf320a4486de1dfda8d2d95836c370718b7bf9a7ac8ec82c58a425",
+    "visualReview": true,
+    "notes": "Página impresa 78: aquí está Pearl Spell remitido desde página 3. Set, aretes, collar y pulsera son cuatro artículos distintos."
+  },
+  {
+    "brand": "esika",
+    "page": 91,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "4d1957a4cda9504302d549ae28056f397d5bbb1b9400603e62735ad3413e0bf2",
+    "visualReview": true,
+    "notes": "Publicidad Pearl Spell, sin nuevos códigos ni precios."
+  },
+  {
+    "brand": "esika",
+    "page": 92,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "450ff8440ea40dd85eecd4c719658e4f35395e7ebdad20efdca416db4074296c",
+    "visualReview": true,
+    "notes": "Weekly Diva, Clean Look y Shining Gems: conjuntos de pares, no precio por cada par."
+  },
+  {
+    "brand": "esika",
+    "page": 93,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "23de9ae87546de628044388c0eb2fa801e99a39c872f3e1f0fa9e7c5effa0d32",
+    "visualReview": true,
+    "notes": "Set Golden Trébol Glam y pulsera Lucky Wishes; precios 339 y 317."
+  },
+  {
+    "brand": "esika",
+    "page": 94,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "b4e276ca8b8e4b6be6269e195605402ed287c0b1c5769a16e4d7ee580dbcd9ad",
+    "visualReview": true,
+    "notes": "Cuatro artículos Red Bloom; set y pendientes no se confunden; dimensiones cm."
+  },
+  {
+    "brand": "esika",
+    "page": 95,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "3841ab73ddea5de0ba13953bf4404acdd6c43ad433686cde52ce7a297df2e96c",
+    "visualReview": true,
+    "notes": "Golden Attitude x5 equivale a cinco pares en la imagen; medida máxima de los aretes 2.9 cm."
+  },
+  {
+    "brand": "esika",
+    "page": 96,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "15e60bdc3c63ed636bd4ec1d48a957926dc59f6084f2f44c207bc7dcb80bf71f",
+    "visualReview": true,
+    "notes": "Pearl Spell 35240 repetido y reloj Midnight in New York 35212; consolidar sin duplicar fotos."
+  },
+  {
+    "brand": "esika",
+    "page": 97,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "0008248e14c61c60c21b908c0c9df90ba7ce81a9c18707e4e73358c85e3f925f",
+    "visualReview": true,
+    "notes": "Set Heartline y set Gems Of The Day x6; desde 184 no se generaliza al collar."
+  },
+  {
+    "brand": "esika",
+    "page": 98,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "4edca3e212112a4acadfc87fc1231e68d01a85d3d7587728337eff26262a3e3b",
+    "visualReview": true,
+    "notes": "Doce variantes mensuales con código propio; set collar y aretes completo, no colgante vendido solo."
+  },
+  {
+    "brand": "esika",
+    "page": 99,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "94022ee8e58875362bb1cfe8e9e65164b3e5bc430247832ceef2bbbe53d9985a",
+    "visualReview": true,
+    "notes": "Set Lucky Seven: siete pares, un precio de set; no siete fotografías idénticas para productos distintos."
+  },
+  {
+    "brand": "esika",
+    "page": 100,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "045a1982d7a781ef04021ea7e4e174217df9a87defec09f2fddf8d4ba9fedfd5",
+    "visualReview": true,
+    "notes": "Pulsera, collar y reloj masculinos con precios y medidas diferentes."
+  },
+  {
+    "brand": "esika",
+    "page": 101,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "5939a75330779ca458e5b939668d9286b215a343293703636661bd3ff31c56ee",
+    "visualReview": true,
+    "notes": "Signature Tag, Signature Cross y Last Hour son tres artículos separados."
+  },
+  {
+    "brand": "esika",
+    "page": 102,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "c2bb3625c9e167a881244fee1bec3c6ae82b3dfa233aa14623a17d938de547c3",
+    "visualReview": true,
+    "notes": "Garden Fairy: set collar/aretes y set de cuatro pares, códigos distintos."
+  },
+  {
+    "brand": "esika",
+    "page": 103,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "dfe72e0d5b3633e7cf3e040fca028d622a9e482edd9c0d7fa21894faa1ed930f",
+    "visualReview": true,
+    "notes": "Set Salty Dream y pulsera Salty Dreams; joyas contextuales no se incluyen por defecto."
+  },
+  {
+    "brand": "esika",
+    "page": 104,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "810fdaa7a7f103902d635d4404f730b35262db441a1064c2bf35d776058cc5de",
+    "visualReview": true,
+    "notes": "Pulsera, set y mochila. La pulsera declara 16 cm de diámetro: conservar texto literal y revisar plausibilidad, no convertirlo silenciosamente a perímetro."
+  },
+  {
+    "brand": "esika",
+    "page": 105,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "c2e76fbe25aed67334ebed11474fd4341b975a92ba277158d607031591a53282",
+    "visualReview": true,
+    "notes": "Brush Of Magic x5: cinco pares, precio 219."
+  },
+  {
+    "brand": "esika",
+    "page": 106,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "b13b0b8886cda4ac3ea0677fda00fd0ead03f1b654bb74d4d0b1cf47307f7032",
+    "visualReview": true,
+    "notes": "Publicidad facial sin producto codificado ni oferta adicional."
+  },
+  {
+    "brand": "esika",
+    "page": 107,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "b69b581d328b64b4ab77e18176520e2342d02c23c3102a076a633ea9242d9fb2",
+    "visualReview": true,
+    "notes": "Suero 28 ml, crema 120 g y set con ambos: cantidades separadas, sin contenido total ficticio."
+  },
+  {
+    "brand": "esika",
+    "page": 108,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "e29dad03a6e02698fcdffefc3836964ed9264f127f8c5434d26fea4aa32d8d79",
+    "visualReview": true,
+    "notes": "Dos sueros 28 ml con códigos diferentes, precio 135 cada uno."
+  },
+  {
+    "brand": "esika",
+    "page": 109,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "1bf49595bb9ec695907f93b7e549d8a043f76c5d9339bf2588e4d90a88e9b593",
+    "visualReview": true,
+    "notes": "Tres sets etarios 120 g + 28 ml; el suero antiedad 07520 se ofrece también individualmente."
+  },
+  {
+    "brand": "esika",
+    "page": 110,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "904b17891aca5f3c235f7d37d3eb1399fb729fd5325f4e4bde3b1ff9e5e7582f",
+    "visualReview": true,
+    "notes": "Hidra Nutritiva 25+ de 200 g, distinta de la crema 120 g del set."
+  },
+  {
+    "brand": "esika",
+    "page": 111,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "1c843d0458bc7afda61eed6fee4c7c60d0c5a3e159baaedde1839b6cbaaeaade",
+    "visualReview": true,
+    "notes": "Hidra Reafirmante 40+ de 200 g, precio 139."
+  },
+  {
+    "brand": "esika",
+    "page": 112,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "db552de2f263c1fd76b68911d9ea9dd2517b2739fcf0d5ae764bb53044a46b24",
+    "visualReview": true,
+    "notes": "Publicidad antiedad; sin nuevo código u oferta."
+  },
+  {
+    "brand": "esika",
+    "page": 113,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "5d9320b159c376b92e4ac9d43d0d43b9f7d915c0b566f3c45404fbea9d224929",
+    "visualReview": true,
+    "notes": "Hidra Reparadora 55+ de 200 g, no fusionar con presentación 120 g del set."
+  },
+  {
+    "brand": "esika",
+    "page": 114,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "3ca4d10fd9d07c596e22fafd685e84fb51f67ffc9d5bb1f0db6aed8736ea89db",
+    "visualReview": true,
+    "notes": "Publicidad Supreme 8 en 1 sin oferta adicional."
+  },
+  {
+    "brand": "esika",
+    "page": 115,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "0a201a7d3204e52780a6e9ae6738ad7d2f347967dc248d5c79ec6fc365f7bc9f",
+    "visualReview": true,
+    "notes": "Supreme: suero 27 ml y crema 50 g con precios diferentes; desde 149 no se aplica a ambos."
+  },
+  {
+    "brand": "esika",
+    "page": 116,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "005741099ae543574f28eea530d5fd6aa547ebf8657027bc5e29f4480d5b52e4",
+    "visualReview": true,
+    "notes": "Bifásico 125 ml, limpiadora 120 g y contorno 15 g; mantener unidades diferentes."
+  },
+  {
+    "brand": "esika",
+    "page": 117,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "9589769d32b9140b8f85a0d3655bc3003d2c10c5113ad650da5ee84e714ae460",
+    "visualReview": true,
+    "notes": "Protectores de 40 y 80 ml; no convertir FPS ni duración publicitaria en garantía técnica independiente."
+  },
+  {
+    "brand": "esika",
+    "page": 118,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "57331a226bdcf32ea9b3104e132e42832b4f11156ea1f4ef4137fc7c78d633f3",
+    "visualReview": true,
+    "notes": "Vital y Alviento de 1 L; códigos y variantes reales, no 1 ml ni litro por unidad de stock."
+  },
+  {
+    "brand": "esika",
+    "page": 119,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "20a814794b51a6ed95237fe26aa1f4045d47a772b884912ae027cd8b232cd7bf",
+    "visualReview": true,
+    "notes": "Oferta común 225 por envase para shampoos de página 118; Alviento Repara y Protege visibles."
+  },
+  {
+    "brand": "esika",
+    "page": 120,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "fd10aa2865ba6fe9f908da4a977b50fae822c2d0bc1140622c0e175e702a4d6c",
+    "visualReview": true,
+    "notes": "Óleo reparador Ésens Pro 60 ml, precio 189."
+  },
+  {
+    "brand": "esika",
+    "page": 121,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "505b7aeac7f4eac12d3834c4a16f54e5206ff27fb471cb131ecaafd222b61f73",
+    "visualReview": true,
+    "notes": "Nueve cremas/lociones: manos en gramos, corporales 130 ml; precios 159, 109, 95 y 105 según grupo."
+  },
+  {
+    "brand": "esika",
+    "page": 122,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "4fd6482dac60621d7e130fea48a6250b667540639c8572c4bddb961fa1943079",
+    "visualReview": true,
+    "notes": "Dos Bodyglow 210 ml, precio por unidad 105; no inferir tono de piel como variante de inventario adicional."
+  },
+  {
+    "brand": "esika",
+    "page": 123,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "80aaba5303ab114c3f57d284674dd4eec3bf67c5fb69a6fc03e8afe734771a10",
+    "visualReview": true,
+    "notes": "Freshing 750 ml, no 75 ml; código 15225."
+  },
+  {
+    "brand": "esika",
+    "page": 124,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "9dbd6d4f3b2ba59280a4191cff76e98edc57c9739fc38fd5b6168a08f8b572e4",
+    "visualReview": true,
+    "notes": "Natural Care vainilla y jazmín 1 L; mismo grupo de precio de página 125."
+  },
+  {
+    "brand": "esika",
+    "page": 125,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "b88b46718fe98f390173bf1d87df35a8f28dafb6dd58daee39d445aa81e939c9",
+    "visualReview": true,
+    "notes": "Tres variantes Natural Care 1 L a 175; referencias se mantienen separadas."
+  },
+  {
+    "brand": "esika",
+    "page": 126,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "77060accfe971312ec75d9985d08cea259905d886b9b8f3f5f0133c5c1132471",
+    "visualReview": true,
+    "notes": "Multicrem Nutrients 180 ml y 1 L, códigos 00047 y 21454; precios diferentes y ceros iniciales conservados."
+  },
+  {
+    "brand": "esika",
+    "page": 127,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "1f6d8d60fcd2178257afc69412b7171f7e4ce0d501770e9c7017592f0c312221",
+    "visualReview": true,
+    "notes": "Triple Acción Max loción corporal 1 L, precio 319; desde 145 no se le asigna."
+  },
+  {
+    "brand": "esika",
+    "page": 128,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "bbb3b4d124e24357706a379e35cd1513fb20e16c3867b760abe94867a53deb96",
+    "visualReview": true,
+    "notes": "Tres talcos perfumados 140 g; no inferir ml a partir del envase."
+  },
+  {
+    "brand": "esika",
+    "page": 129,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "56db657ada95b66f4124e875f59e1325ecc7bbab7e6a85a11cc0ae151c7d1bdc",
+    "visualReview": true,
+    "notes": "Talco Xtreme de 230 y 120 g, códigos y precios separados."
+  },
+  {
+    "brand": "esika",
+    "page": 130,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "0aa42dfd5668c697f5026351b1148f688b96933911b69ad90edf488b43ac83cd",
+    "visualReview": true,
+    "notes": "Publicidad de protección de talco sin código ni oferta adicional."
+  },
+  {
+    "brand": "esika",
+    "page": 131,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "09adeb6f6d506b20b5abeb3a34f6d9d266c73edaf6f06aeeead4ed274a498032",
+    "visualReview": true,
+    "notes": "Multicare talco 500 g y 230 g; desde 119 no se usa para ambos."
+  },
+  {
+    "brand": "esika",
+    "page": 132,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "a79aee9427f6630774ab401e733ad744ef99420a720f316ff5683f3a74cbba36",
+    "visualReview": true,
+    "notes": "Siete roll-on 50 g y dos Total Sec 50 ml; los dos tipos conservan unidades distintas, precio 39 c/u."
+  },
+  {
+    "brand": "esika",
+    "page": 133,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "400fa78ec628e4642cfd3c21f7a07052fefa7a93c40a85929b913d238c8ba3e6",
+    "visualReview": true,
+    "notes": "Multicare roll-on 50 ml, precio 59; no reutilizar el contenido 50 g del otro grupo de roll-on."
+  },
+  {
+    "brand": "esika",
+    "page": 134,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "aadd58a665dbf928194a68d5325bfe35d8135ad04a9590070b27d70567602476",
+    "visualReview": true,
+    "notes": "Dos colonias y dos shampoos Agú de 1 L; precios 299 y 249 por tipo."
+  },
+  {
+    "brand": "esika",
+    "page": 135,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "5f21d42dfaff7a844214571b1a6d23b52319d3277c1d6b00250ba6c3b522df8d",
+    "visualReview": true,
+    "notes": "Agú relajante: polvo 450 g, loción 450 ml, colonia 1 L y shampoo 1 L; no homogeneizar unidades."
+  },
+  {
+    "brand": "esika",
+    "page": 136,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "f374eab558c3a87aa63f45f7e529565c7404520874f69e624340d9c2a5218cd6",
+    "visualReview": true,
+    "notes": "Spumatak 300 ml, Paragelix 80 g y dos colonias 120 ml; miniaturas decorativas no se consideran productos incluidos."
+  },
+  {
+    "brand": "esika",
+    "page": 137,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "3713bb0b2b5801b4055d7d659a4511f17150db58cc50a3f9e285a39238867b6b",
+    "visualReview": true,
+    "notes": "Mini Chics cuatro códigos y presentaciones diferentes; no tratar estrellitas como componentes con stock."
+  },
+  {
+    "brand": "esika",
+    "page": 138,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "0ed9cb80f39c6fb2465f04aeec9df1f42f3f194b375452f2158adda0ff257583",
+    "visualReview": true,
+    "notes": "Publicidad Leyenda Absolute; oferta en página 139."
+  },
+  {
+    "brand": "esika",
+    "page": 139,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "6afd111dea15106ad5d533a74536b6387e3b9a57621eb24b4cb7393c721a1b64",
+    "visualReview": true,
+    "notes": "Leyenda 100 ml, mini 10 ml y set con ambas presentaciones; no sumar contenido del set."
+  },
+  {
+    "brand": "esika",
+    "page": 140,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "3fb8b9a775b43904abe1b15f1b266e3e7ccdd4d4b33472e5619df6d9fc07d578",
+    "visualReview": true,
+    "notes": "Publicidad Pulso Absolute; oferta en página 141."
+  },
+  {
+    "brand": "esika",
+    "page": 141,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "c4166bfd016e683f5017332e409ab01b9f4424313400948c8233cabc000b68b8",
+    "visualReview": true,
+    "notes": "Pulso Absolute 100 ml, código y precio 279 verificables; el envase está cortado en la fotografía grande."
+  },
+  {
+    "brand": "esika",
+    "page": 142,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "2fea264734d6ac14ccc94c971761d495ce22879a9479e38645c67e8416c03bec",
+    "visualReview": true,
+    "notes": "Seduction Absolute 100 ml y Magnat Exclusive 90 ml, precio 369 cada uno."
+  },
+  {
+    "brand": "esika",
+    "page": 143,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "c4d2f479ce178e28fa6df99ebd3aea56b7f03e7ff22e03db73a41bbed8db8ba3",
+    "visualReview": true,
+    "notes": "Set Magnat 35118 con precio 385 legible. El precio individual del Magnat queda recortado como Bs36… incluso en el raster original: no completar el dígito ni importar ese precio."
+  },
+  {
+    "brand": "esika",
+    "page": 144,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "d4606750c567be42ded2575c91e1160b056aa1175d531ccf36867e634f5a7282",
+    "visualReview": true,
+    "notes": "Publicidad D'orsay Grand; producto en página 145."
+  },
+  {
+    "brand": "esika",
+    "page": 145,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "ec5436019ec721fed352a193e0798c4459b7d41a960c6a347c514ae3cda83557",
+    "visualReview": true,
+    "notes": "D'orsay Grand 90 ml, set con colonia Men Active 200 ml y bolsa separada; no sumar 290 ml."
+  },
+  {
+    "brand": "esika",
+    "page": 146,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "a1bab0a783d51d004cac6b9ac707d8ab1f4f23d56b6dbd7f4c8e46fdb7fa77bb",
+    "visualReview": true,
+    "notes": "Eternally For Him 100 ml y Alpha 75 ml, ambos 315; códigos separados."
+  },
+  {
+    "brand": "esika",
+    "page": 147,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "d65d5ab703e499a64f155d204d6d31d6dad6f2f16be79e0733216957ddb57f72",
+    "visualReview": true,
+    "notes": "Instinct 75 ml, precio 216; conservar anuncio como anuncio, no como validación de duración."
+  },
+  {
+    "brand": "esika",
+    "page": 148,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "bb79c1f0722b1377f7b34824b4a84ffb862d110dd2b250c31ead8af914b46bb8",
+    "visualReview": true,
+    "notes": "Salvaje individual 90 ml y set de colonia/roll-on/bolsa; precio 289 no equivale a 299 del set."
+  },
+  {
+    "brand": "esika",
+    "page": 149,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "9ac7e3558c97ae518e161ed66fe50dd9fd79ecede1c2d25bc5448b763849e283",
+    "visualReview": true,
+    "notes": "Set Salvaje opción 3 con talco 140 g; precio 319, no desde 299 del encabezado."
+  },
+  {
+    "brand": "esika",
+    "page": 150,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "be065f5e027c781ce639e8254a34116195b5218a5b59eecd25e8f3a0b86d2dc7",
+    "visualReview": true,
+    "notes": "Publicidad Cardigan sin nuevo código ni precio."
+  },
+  {
+    "brand": "esika",
+    "page": 151,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "7d25b763fd6f781752559b35499c2dcbd21e1a7bb747a8953240649c34185d5c",
+    "visualReview": true,
+    "notes": "Cardigan con roll-on incluido, código de campaña 35114; bolsa 35282 se cobra aparte."
+  },
+  {
+    "brand": "esika",
+    "page": 152,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "ba59cb5518a9fa3df5d6eb75126047c71485e30bb733ce9f6ca0c3e596992aaf",
+    "visualReview": true,
+    "notes": "Dos colonias Men; códigos y precio se precisan en página 153. Franja legal no es oferta."
+  },
+  {
+    "brand": "esika",
+    "page": 153,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "d740632463e9cc8cfa06d99d115035bfa7f5b0318717f556b29fd20f7d084965",
+    "visualReview": true,
+    "notes": "Cinco colonias Men 200 ml, precio 129 por unidad."
+  },
+  {
+    "brand": "esika",
+    "page": 154,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "7f7349caa2b1a3ddf885a59e872b1b6f3984d2f1163c6af6aa4c81ceb9f46ecb",
+    "visualReview": true,
+    "notes": "Separador publicitario de regalos; sin producto codificado vendible."
+  },
+  {
+    "brand": "esika",
+    "page": 155,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "6493c7800c55874f56e2e503db42df2e05dabaab4b57bf2919686699c7e04159",
+    "visualReview": true,
+    "notes": "Tres Kalos 100 ml, precio individual 259 y oferta de dos por 459; bolsa 9 separada."
+  },
+  {
+    "brand": "esika",
+    "page": 156,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "4d16384b7792a6cb9a4a0494d4c3cacf8b8c7c4052634b71fd186e297937f913",
+    "visualReview": true,
+    "notes": "Publicidad Kalos Sport sin oferta adicional."
+  },
+  {
+    "brand": "esika",
+    "page": 157,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "5f550910b12d4e85420b0e763dcd8a7a49a53af7b5875f3c278641cf6792c869",
+    "visualReview": true,
+    "notes": "Kalos Sport 100 ml, código 07845, precio 215."
+  },
+  {
+    "brand": "esika",
+    "page": 158,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "60f677e72e28aa1cc6f00244f442e55f960bd6b63be5d0abc45ed7389e84925c",
+    "visualReview": true,
+    "notes": "Kromo Black 90 ml y Oud Elixir 100 ml, precios 279 y 234; no mezclar presentaciones."
+  },
+  {
+    "brand": "esika",
+    "page": 159,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "f90996120d0b519a82cd61a4155bb1f3afd228385afc829f36145b1b5bd9a72c",
+    "visualReview": true,
+    "notes": "Fotografías de Kromo Black y Oud Elixir; datos están en página 158."
+  },
+  {
+    "brand": "esika",
+    "page": 160,
+    "documentSha256": "92e670824d224daa4a8e2e609a7c4cab59e18e73aafdf41c0c895bb7bc96dfdd",
+    "originalSha256": "336243355e59ec6947417290e4fb74caa70b9d04b96de6011184e9c2e954275e",
+    "visualReview": true,
+    "notes": "Página impresa 148: Magnat Elite y Select 90 ml, precio 249 cada uno; completar referencia de introducción."
+  },
+  {
+    "brand": "cyzone",
+    "page": 1,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "181dbb17c5eee90e88ec4fed0c2c81a5efbba41079e91450c117cea3aaa1123d",
+    "visualReview": true,
+    "notes": "Portada Sweet Black y Nitro; datos comerciales en 2 y 3, sin oferta adicional."
+  },
+  {
+    "brand": "cyzone",
+    "page": 2,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "b7d29760ebb450f39ce2d6e304fbe362bb2b55514437f198f00693978164c123",
+    "visualReview": true,
+    "notes": "Set 35004 separado de perfume y crema individuales; bolsas fucsia/negra 9 cada una."
+  },
+  {
+    "brand": "cyzone",
+    "page": 3,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "de29131f9076f58e244281f2ff2e253d4f2c1f8840d468492bee1f26541bda9d",
+    "visualReview": true,
+    "notes": "Set dúo 35000 por 325, no precio por perfume; individuales 14647 y 10989."
+  },
+  {
+    "brand": "cyzone",
+    "page": 4,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "a0104e6616ccc9f399ae278ae530989c9b8dbe7f96977b8da1471c4aff480f66",
+    "visualReview": true,
+    "notes": "Oferta incluye crema por compra de Sweet Black Intense; código de oferta 35006, no asignar precio a crema sola."
+  },
+  {
+    "brand": "cyzone",
+    "page": 5,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "2e77794bc199d88f257295d0adb1c0e4900ec40b63d10322c9d0bf0f9ab234e3",
+    "visualReview": true,
+    "notes": "Edición limitada Sweet Black con crema incluida; código 35017, conjunto 149."
+  },
+  {
+    "brand": "cyzone",
+    "page": 6,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "04c6399e3201a4a857b8b3d4f8cba1da47b4e3a2e4ec16df7d5212f59c7b82d7",
+    "visualReview": true,
+    "notes": "Sweet Black Seduction con máscara incluida, código 35035; máscara sin código individual visible."
+  },
+  {
+    "brand": "cyzone",
+    "page": 7,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "898f1c2b6b4db18b745bdac8b71c5e6549ba8be72be0a4b6184dfaade3589c14",
+    "visualReview": true,
+    "notes": "Sweet Black Iconic con máscara incluida, código 35033; no deducir su precio individual."
+  },
+  {
+    "brand": "cyzone",
+    "page": 8,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "2a2380421f8e894975fd088f5b068bfb84accd4e9c955c3889fb01281cd5baea",
+    "visualReview": true,
+    "notes": "Oferta Mystic Star continúa en 9; página girada, no usar desde ni porcentaje como precio individual."
+  },
+  {
+    "brand": "cyzone",
+    "page": 9,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "696833c4aa60965fbaa92cdd60e56367ee6abf0f0b183c2e4c39a9afdd6b7b12",
+    "visualReview": true,
+    "notes": "Mystic Star 50 ml con bolsa, máscara y crema 130 ml por 280; código de oferta 35014. Valores regulares individuales no equivalen a precio regular conjunto declarado."
+  },
+  {
+    "brand": "cyzone",
+    "page": 10,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "bffcdeb2ac8442992d490168e5ab81cdbfc9acf351c57a5fecea7e54ed0ce301",
+    "visualReview": true,
+    "notes": "Dancing Night y Soul individuales 209, sets 35031 y 35016 por 240/230; crema sin código propio visible."
+  },
+  {
+    "brand": "cyzone",
+    "page": 11,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "3f472774571212f8ed69b937c431518fd4d3566333427769ea0794365aef7598",
+    "visualReview": true,
+    "notes": "Girlink 00536 50 ml, 149; porcentaje cortado, no reconstruir."
+  },
+  {
+    "brand": "cyzone",
+    "page": 12,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "33064c1002bb507c5f23f92dfbbe0832b8a77258ed8d57ac8ca81e31fe0c0d0e",
+    "visualReview": true,
+    "notes": "Pink Crush probador spray 07837, 2 ml, 10; no confundir con frasco grande publicitario."
+  },
+  {
+    "brand": "cyzone",
+    "page": 13,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "e2fc5e632a67c2560543d5282e0f3c994c897c1253dcb87bb221c6295ab30128",
+    "visualReview": true,
+    "notes": "Y25 01433 50 ml 139, individual."
+  },
+  {
+    "brand": "cyzone",
+    "page": 14,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "062669e0c4f84f315454f67508b40d7d10003983d2d0ec532c2a0856ba4995be",
+    "visualReview": true,
+    "notes": "Illusion individual 209 y set 35023 por 220; labial 6 ml sin código ni precio individual visible, tono rose nude del envase no extrapolable a toda línea."
+  },
+  {
+    "brand": "cyzone",
+    "page": 15,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "3c049098757a0cdb9cb7484de64082bc4bf6ff997c261be876fdfdf8d69dd1a6",
+    "visualReview": true,
+    "notes": "Prints/Adventure 30 ml: uno 125, dos total 205; no asignar 102,50 como precio individual vigente."
+  },
+  {
+    "brand": "cyzone",
+    "page": 16,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "6f7e92a8e788fec23222df046642eb7fd1191cfb1d9f0a5e207fcbbca755dc16",
+    "visualReview": true,
+    "notes": "In Love 21140 50 ml, regular 300; oferta común 149 continúa en 17."
+  },
+  {
+    "brand": "cyzone",
+    "page": 17,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "0161eede3a108c432ef978b02405bb8f7bcb0631d4068693ee99b61c9cc774b0",
+    "visualReview": true,
+    "notes": "In Love Passion 09119 50 ml, 149; oferta compartida con 16."
+  },
+  {
+    "brand": "cyzone",
+    "page": 18,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "1b9decab41d61f06b869c73818626e7994eb0a58c06af81b61860dd1d7ab5056",
+    "visualReview": true,
+    "notes": "Crystal Star 50 ml, Y25 Flora 50 ml y Dancing Sunset 90 ml, cada uno 209."
+  },
+  {
+    "brand": "cyzone",
+    "page": 19,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "2386e3a9039e75fc605c045a7d9400ad5fbfeab32102682c0e7fd25c992b25e1",
+    "visualReview": true,
+    "notes": "For Us y Blue&Blue For Her 90 ml por 209; In Love Potion 50 ml por 195."
+  },
+  {
+    "brand": "cyzone",
+    "page": 20,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "ae069c7f020ee72b22f013d5e8989a802b609025ebfd4fc917b94b018656d28b",
+    "visualReview": true,
+    "notes": "Miss Sexy colonias 200 ml por 86; cremas no llevan ese precio, sus 72 aparecen en 21."
+  },
+  {
+    "brand": "cyzone",
+    "page": 21,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "4d3d435dfbd27dee2f8e69bdef3ac81cef82fa4e174c065f19d386537a3aa349",
+    "visualReview": true,
+    "notes": "Miss Sexy colonia y crema; desde 72 no se asigna a colonia. Códigos de las tres cremas en 20/21."
+  },
+  {
+    "brand": "cyzone",
+    "page": 22,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "859cc4023207fd47f1e25f45afca450d1e26c21f168abff80dbb8387c01d0ac9",
+    "visualReview": true,
+    "notes": "Seis Fruity Pop 200 ml 135 cada uno, códigos en tapas."
+  },
+  {
+    "brand": "cyzone",
+    "page": 23,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "cfd2e276935d8629179e35e648efcd1ae0ae6eb39381ce2d6301c6f8de443c9e",
+    "visualReview": true,
+    "notes": "Body&Hair Perfume Mist dos aromas 150 ml por 139; 37/72 del diseño no son contenido ni códigos."
+  },
+  {
+    "brand": "cyzone",
+    "page": 24,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "4779c1660f55ab9faa2fe7cf267282681b55960b9885ef936b7f375768de5e2a",
+    "visualReview": true,
+    "notes": "Ampliación girada comprobada:10808Cool10807Warm10805Candy10806Pop10809Velvet200ml109cadauno; envases solapados no son fotos principales aisladas."
+  },
+  {
+    "brand": "cyzone",
+    "page": 25,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "6131a9dd32a8e8ed789c979deaf86c7a57acc774d07eff32334289cbd7936a4d",
+    "visualReview": true,
+    "notes": "Continuación Taste 24, cinco aromas; nombres visibles, ampliar página girada para códigos y no asignar fotografías de franja a artículos separados."
+  },
+  {
+    "brand": "cyzone",
+    "page": 26,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "d7d292eb16d3dc43dd597e7cf10ae2a9f3f23752020fbcef67d582552a5c8cb7",
+    "visualReview": true,
+    "notes": "Publicidad Ultra Curl Lash; detalles en 27, modelo no es fotografía principal de producto."
+  },
+  {
+    "brand": "cyzone",
+    "page": 27,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "d03956bfddb5270499086a8bee92517fb26a65d7a09b8451876797d37e53a92c",
+    "visualReview": true,
+    "notes": "Ultra Curl Lash 8 g 07515 por 76 y set máscara+delineador 35047 por 150, no precio de máscara individual."
+  },
+  {
+    "brand": "cyzone",
+    "page": 28,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "c276ef210f1918394effa245001e0136a80328c635fd1579b8fe2447537b3910",
+    "visualReview": true,
+    "notes": "Magnetic Lash 06651 8 g por 102; Max Volume Lash dos tonos 8 g por 76."
+  },
+  {
+    "brand": "cyzone",
+    "page": 29,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "f6115a06025dd8452ed5dd4ada1e5816ab0873db0a7a974e5e9baaf2a77870e1",
+    "visualReview": true,
+    "notes": "Magnetic Lash edición limitada 15882 8 g, uno 95, dos total 145."
+  },
+  {
+    "brand": "cyzone",
+    "page": 30,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "9bc157264fa219a4cef044524bfa24b8f6f1f62a38c0112a2fcadfc03b4f6c9e",
+    "visualReview": true,
+    "notes": "Ejemplos de Intense Eyeliner; códigos 06156 y 10681 continúan en 31."
+  },
+  {
+    "brand": "cyzone",
+    "page": 31,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "7f657982894f2a07c56909a7b57b8601a9229b7f7d94f99173bc2f3a715814ec",
+    "visualReview": true,
+    "notes": "Delineador black 1 ml y mocha brown 0,8 ml, ambos 69; no fusionar sus contenidos."
+  },
+  {
+    "brand": "cyzone",
+    "page": 32,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "c605a8bc6fad3022367eb06d9a4681da31b6a59a3a09a2404662613d516ed196",
+    "visualReview": true,
+    "notes": "Gel Eyeliner diez tonos: encabezado uno 100 contradice precio individual impreso 102; conservar ambos y revisión. Cejas Precision Brow Duo 0,06 g y Oh My Brow 4 ml tienen precios propios."
+  },
+  {
+    "brand": "cyzone",
+    "page": 33,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "f3c59595b9411721939b825efe832a7d5cb6300e870f018c9276109c4d50a7d5",
+    "visualReview": true,
+    "notes": "Morrales Thayra/Zayra por 329, material tipo cuero, 26 x 16 x 7 cm, no incluye cosméticos."
+  },
+  {
+    "brand": "cyzone",
+    "page": 34,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "b7d46c420663d613b269043a05edb31e8b1aa072726f0abddfab7a577e7484a6",
+    "visualReview": true,
+    "notes": "Primer 25 g, corrector cuatro tonos 4 g y Multi Stick seis tonos 4 g; precios 175/94/129 respectivamente."
+  },
+  {
+    "brand": "cyzone",
+    "page": 35,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "190620d93eb517460e4dd7d7e3f039fc8271c40afa3e97765ce93974ded0510f",
+    "visualReview": true,
+    "notes": "Base Matte Finish 27 g once tonos a 112; polvo Perfect Matte 8 g siete tonos a 121, códigos propios."
+  },
+  {
+    "brand": "cyzone",
+    "page": 36,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "071782bb37151c1a7636a6a1ab8291e0938883273c18eaceb5d11e463f4d73a7",
+    "visualReview": true,
+    "notes": "Melty cuatro tonos fotografiados; contenido y precio se precisan en página siguiente."
+  },
+  {
+    "brand": "cyzone",
+    "page": 37,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "670298eb7baff3e21cfc9c8ef36ce0398c92e718210d35bfd055a22faeb3e6cc",
+    "visualReview": true,
+    "notes": "Melty Balm 8 g, regular145 oferta65; cuatro tonos vistos en36."
+  },
+  {
+    "brand": "cyzone",
+    "page": 38,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "7cd77dbad6a848d1df0262a87b78037fb6d8c30f5e5527e8b18c9c9bd995b72e",
+    "visualReview": true,
+    "notes": "Tres tonos destacados del labial líquido; oferta en39, no son set comercial."
+  },
+  {
+    "brand": "cyzone",
+    "page": 39,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "0619a30e64244c817c11cf736954319c9471824ab198cd3cc5d849d08463bbaf",
+    "visualReview": true,
+    "notes": "Studio Look líquido mate 6 ml 65 cada uno; códigos se amplían en40/41, regalo de tres tonos no equivale a precio conjunto."
+  },
+  {
+    "brand": "cyzone",
+    "page": 40,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "b8d5f40bd53e3dd956ce9966faf1e0c944746769bd6ae11aacf82ccd50424aa4",
+    "visualReview": true,
+    "notes": "Quince tonos mate fotografiados incluida mocca14138, no fusionar por acabado."
+  },
+  {
+    "brand": "cyzone",
+    "page": 41,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "254f59ac78b9c4c62064b712a9eff17453bf489f7c166cff728004f51faa04c8",
+    "visualReview": true,
+    "notes": "Tonos mate y cuatro glitter; todos6ml65, glitter nombres específicos."
+  },
+  {
+    "brand": "cyzone",
+    "page": 42,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "96623a5bd1ef345e4996dcf0e4e2c332ce515af14005347e507f4a438aff5554",
+    "visualReview": true,
+    "notes": "Mate Lip Liner0,28g54 y Glowy Stain3,6ml98; códigos propios para cada tono."
+  },
+  {
+    "brand": "cyzone",
+    "page": 43,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "24b90601f3dc307313c303fa055689270888fe792cb0f9b62b121de1f225553c",
+    "visualReview": true,
+    "notes": "Supermate2g65; Volume Up Gloss4,5ml72; no aplicar mismo precio ni unidad."
+  },
+  {
+    "brand": "cyzone",
+    "page": 44,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "6e72e594f3df934873585310601e1669d153bc4fa5ffdd5abf6831cc2f5f56e9",
+    "visualReview": true,
+    "notes": "Mate Velvet Lips4g65 y Glow Lip Oil6g72, aunque aceite no convertir g a ml."
+  },
+  {
+    "brand": "cyzone",
+    "page": 45,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "131370e77bb55362b58820a887b5a12834bf4977e412851204ad1502420e5dbf",
+    "visualReview": true,
+    "notes": "Juicy Lips2,6g72; cuatro tonos, click no retráctil como descripción catálogo."
+  },
+  {
+    "brand": "cyzone",
+    "page": 46,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "172416ac70c67b7befd474f16e36277edadfe8bd80ba6e77ff04ab1cf8967d71",
+    "visualReview": true,
+    "notes": "Xtra Cream Matte4g55, catorce tonos; números de código conservan ceros."
+  },
+  {
+    "brand": "cyzone",
+    "page": 47,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "613b20ba2ae24efd70bf9c6a9884b1217bdb38bbf22d84a2bacd5fe994757a96",
+    "visualReview": true,
+    "notes": "Creamy Lip Balm3g49, seis tonos; rosas difieren por código."
+  },
+  {
+    "brand": "cyzone",
+    "page": 48,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "e762d9833b2f39bd35b4d0bd83e2a20224de83aa0d149fb28b9ba3078677e0bf",
+    "visualReview": true,
+    "notes": "Hydra Bomb4g47 siete tonos e Hydrakiss4,5ml55 nueve tonos; no mezclar peso y volumen."
+  },
+  {
+    "brand": "cyzone",
+    "page": 49,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "68c65269d05a8cea8e8f853cf5c41cd00aabb2681bd5feb03951f0997fba2c67",
+    "visualReview": true,
+    "notes": "Ice Cream Gloss4,5ml49: cinco códigos visibles de siete tonos anunciados; los dos no identificados quedan pendientes, no inventarlos."
+  },
+  {
+    "brand": "cyzone",
+    "page": 50,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "4540ab3191087cab31082b741c3fb2706c4c0e9235abd6758f537416e47ec5ed",
+    "visualReview": true,
+    "notes": "Eye Lines1,2g55 seis tonos; Line4Ever colores continúa en51, cada punta lleva código propio."
+  },
+  {
+    "brand": "cyzone",
+    "page": 51,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "f973b267fec6d0650ff66c5a858f5d4720dc0b95e90a3cea26f7a47a94ed076e",
+    "visualReview": true,
+    "notes": "Line4Ever3ml65 pincel/plumón; seis colores por punta, no fusionar las dos versiones."
+  },
+  {
+    "brand": "cyzone",
+    "page": 52,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "61760063514532b550dadb6cb172bc7fccd7230a6160e9b7b501fd85102a90ac",
+    "visualReview": true,
+    "notes": "Mix It Up3g99 cuatro tríos; Twist&Roll0,28g59 diez tonos, no convertir horas de duración en cantidad."
+  },
+  {
+    "brand": "cyzone",
+    "page": 53,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "1db9b8ace567d920121d911afe3a9cab6abcbdc45ac64a92b2e6fa5e6e72f283",
+    "visualReview": true,
+    "notes": "Secret Lash04745 incoloro5,8g75, uso2en1 no equivale a dos envases."
+  },
+  {
+    "brand": "cyzone",
+    "page": 54,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "86267fd1d684a2fa0e288d0fb60a56bf4561169e4dad326de81689c436e07ee0",
+    "visualReview": true,
+    "notes": "Say Cheek tres tonos; datos de contenido y precio en55."
+  },
+  {
+    "brand": "cyzone",
+    "page": 55,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "df11b3fd70e1a7d76d80a63b88ac47972c5f981f6a148ec75658812a1d132f65",
+    "visualReview": true,
+    "notes": "Say Cheek5,2g115, tres códigos; imágenes dos compactos no constituyen set."
+  },
+  {
+    "brand": "cyzone",
+    "page": 56,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "ef6b5ca86372becf45165cb42eeb3cd45a6f16fb25bd04b70a6273eea3d46851",
+    "visualReview": true,
+    "notes": "Estuche Holly Chic35098 veinte pares, cuarenta aretes; dimensiones0,4a1,3cm por pieza."
+  },
+  {
+    "brand": "cyzone",
+    "page": 57,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "6a9502e1d948484bac8b2dae24179eca1815e87205d370dae413689cbb72175f",
+    "visualReview": true,
+    "notes": "Estuche Marine Glow35097 veinte pares, cuarenta piezas, 259; oferta común incluye Holly Chic."
+  },
+  {
+    "brand": "cyzone",
+    "page": 58,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "5f50975d63a68009cae0a60ccffa1dc6f6c6a065dc279c881bdaa2e71ae27b7c",
+    "visualReview": true,
+    "notes": "Mini bolsos Titti y Lita320, material tipo cuero, medidas20x15,5x8,5cm; colgante incluido no producto separado."
+  },
+  {
+    "brand": "cyzone",
+    "page": 59,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "68b236c585281e40120190f6b299e7a10d685d2d9fdd2334b3855adeb3ff019d",
+    "visualReview": true,
+    "notes": "Bolsos Style/Trendiness399 cada uno; 25x14x9,5cm, tres compartimientos no tres piezas."
+  },
+  {
+    "brand": "cyzone",
+    "page": 60,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "e897ce1baafc9dc03c2c294138f24d8d7bfe09fa2961940c997d21c372bcb501",
+    "visualReview": true,
+    "notes": "Sarela429 con estuche interior, Cyn429 con colgante; dimensiones propias, no asignar medidas entre modelos."
+  },
+  {
+    "brand": "cyzone",
+    "page": 61,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "51906aa2b84586ce052b0b28f68c8244b1d48b47f00970c825c5a52a2bcf6d18",
+    "visualReview": true,
+    "notes": "Monederos Estre35087/Lanci35086, 159, 10,2x9x1,5cm; dinero y documentos son utilería no incluida."
+  },
+  {
+    "brand": "cyzone",
+    "page": 62,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "114560e027262590045a6eb3a1c17f36dbdcb7b8f77d01de15b167f6b18a9de1",
+    "visualReview": true,
+    "notes": "Josefa35054 449 y Mónaco35060 339, medidas independientes."
+  },
+  {
+    "brand": "cyzone",
+    "page": 63,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "5cf5a32620e268eee969e9951b3df2d32746fb7ac422ec2bbf7f8d3e6cd01ea4",
+    "visualReview": true,
+    "notes": "Mochilas Olen35103 y Mare35104 409, poliéster25,5x30x10cm; no incluyen productos."
+  },
+  {
+    "brand": "cyzone",
+    "page": 64,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "7de912c84d1548fc3459766fa4978a56df5fe9d586c873635381587644963460",
+    "visualReview": true,
+    "notes": "Pulsera Magic Garden35101 119 y bolso Dalis35064 339; cuatro dijes integrados no cuatro productos."
+  },
+  {
+    "brand": "cyzone",
+    "page": 65,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "e0c4c977439144f496f2fdae25b82c8abcd02fa58a8fe9ef027534d8bae6e91a",
+    "visualReview": true,
+    "notes": "Monedero Love&Lock35067 219 y mini bolso Arenne35093 320; tamaños distintos."
+  },
+  {
+    "brand": "cyzone",
+    "page": 66,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "fe8463fe500c26e5326a858c87f920d65f052dc60c090b72d870d22d3250bb51",
+    "visualReview": true,
+    "notes": "Pulseras Tropic Touch35100 dos piezas145 y reloj Girl Spark35039 457."
+  },
+  {
+    "brand": "cyzone",
+    "page": 67,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "a5e6813a627b2974a07cc7ca66698f0cd891cc36e4dfc11d699e14a6f11ce083",
+    "visualReview": true,
+    "notes": "Saray35056 320 y Eline35038 339; material tipo cuero, no piel genuina afirmada."
+  },
+  {
+    "brand": "cyzone",
+    "page": 68,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "975b08d247269e118ed8b6f05635ccfcf3f887329e423a232c2a4064088d00a0",
+    "visualReview": true,
+    "notes": "Conjunto Gold Spark35052 collar y par de aretes229; Charming Hearts35070 119. Baño18K es declaración del catálogo, no certificación independiente."
+  },
+  {
+    "brand": "cyzone",
+    "page": 69,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "10e06b4f5f92a1d61a3c009bca98a66a86302af677286e0983237a80149908d3",
+    "visualReview": true,
+    "notes": "Morral Corie35061 355 y portatodo Ninny35096 285 de poliéster."
+  },
+  {
+    "brand": "cyzone",
+    "page": 70,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "09aa1a49893f61b719027ede3b3a01fb38986c697967f2a9ecf9b77ea55e29af",
+    "visualReview": true,
+    "notes": "Charming Pack35059 295 dos neceseres juntos/separables, Cool Stuff35071 295; cosméticos no incluidos."
+  },
+  {
+    "brand": "cyzone",
+    "page": 71,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "7b0e966a39d4653c249c05bb5ea3ef1048d68b7b5337957fc44ceaa20de753fa",
+    "visualReview": true,
+    "notes": "Colory35065 289 y Malela35055 449; dimensiones20x11,5x7,5 y38,5x27,5x13cm."
+  },
+  {
+    "brand": "cyzone",
+    "page": 72,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "ff2a31edb8d8b7c004c78d8ec971a1bf4923a09b10fb5fd97da7323caf32d4a4",
+    "visualReview": true,
+    "notes": "Pierre35058 329 con llavero y Fabian35069 299; RFID es publicidad del catálogo, no comprobación técnica."
+  },
+  {
+    "brand": "cyzone",
+    "page": 73,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "d2c2ece8f04457dfb7765482eaa34934cd7c4d9ffb7408c3c4384f57917cea17",
+    "visualReview": true,
+    "notes": "Mini billetera Haru35040 206 y Mika35063 374; estuche removible del morral no vender aparte."
+  },
+  {
+    "brand": "cyzone",
+    "page": 74,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "785256af1360941656264cef64d7ee27c1a85e593d189a053330dba9232a989b",
+    "visualReview": true,
+    "notes": "Portatodos Fili35099 y Lillis35105 275,12,5x20x4,5cm; no incluye productos."
+  },
+  {
+    "brand": "cyzone",
+    "page": 75,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "48a9e293e9782344c346571595a7ff3bc9ef6b5fc9d89c51cc166399d3dcc054",
+    "visualReview": true,
+    "notes": "Numeración impresa63: Atenea35062 355 y Mariafer35053 459, no confundir PDF75 con impresa75."
+  },
+  {
+    "brand": "cyzone",
+    "page": 76,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "0a36d68cacdadfdaed627fbfb69d5e960f9a30383ea3b32e47bf98eb684e143f",
+    "visualReview": true,
+    "notes": "Sweetie35102 set neceseres325 sin cosméticos; Prime Look35092 ocho brochas más organizador299."
+  },
+  {
+    "brand": "cyzone",
+    "page": 77,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "67b6092347e8f3709dfb10774f1b630a1116fe6f1b7f1074da67b0b54768a9f3",
+    "visualReview": true,
+    "notes": "Maletines Kiva35090/Sivy35089 429,48x28x20cm, poliéster."
+  },
+  {
+    "brand": "cyzone",
+    "page": 78,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "1239f4cd277e563d3633ae08dd1a0189c7af25ae6ec1c665544eccaab583b97c",
+    "visualReview": true,
+    "notes": "Charly35057 299 y Michael35083 520, billetera/mochila distintas."
+  },
+  {
+    "brand": "cyzone",
+    "page": 79,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "8e4b4fdb2b09c1b641d55f0f8f5b3e7de0437aade68e6d573fb39d20d1cfdfe4",
+    "visualReview": true,
+    "notes": "Lonchera Sweety35091 290 y mochila Theva35088 520, contenido no incluido."
+  },
+  {
+    "brand": "cyzone",
+    "page": 80,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "444740def868cd2fd72b639c5b6667080606762b71cd19efb0de1ca6a396e434",
+    "visualReview": true,
+    "notes": "Skin First set35010 limpiadora+sérum+hidratante280, datos en81; anuncio no valida afirmaciones clínicas."
+  },
+  {
+    "brand": "cyzone",
+    "page": 81,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "ead8e1b40dbca39d8ff9401f3c4764cfb1d3e8838f6e09f4e3aecd4498825dd3",
+    "visualReview": true,
+    "notes": "Página girada: limpiadora100g19400 125; sérum19ml07528 149; hidratante50g19950 179. No convertir50g a50ml."
+  },
+  {
+    "brand": "cyzone",
+    "page": 82,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "66b1b8abf82d7bbc8636455418a90a0d4081da619e094a29addc58b131b96424",
+    "visualReview": true,
+    "notes": "Bye Bye Granitos cuatro artículos distintos100g/100g/15g/50g,99/99/95/139."
+  },
+  {
+    "brand": "cyzone",
+    "page": 83,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "3d4e2d37c9c3ed4f2eb73e7c37e3754cd4c9822a4682a17552275bc72c8818b6",
+    "visualReview": true,
+    "notes": "Sérum corrector20436 y anti-imperfecciones01086 ambos19ml109, sin equivalencia por compartir formato."
+  },
+  {
+    "brand": "cyzone",
+    "page": 84,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "fa5094225a5fcf9de9196d744040926ab6e90e3a6db729e60214d7bfb4576bac",
+    "visualReview": true,
+    "notes": "Eye Detox20438 15g: dos por159, no inferir precio individual79,50; lleva2paga1 requiere dos códigos."
+  },
+  {
+    "brand": "cyzone",
+    "page": 85,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "13dad1510395fe78354c20ac8d31a772b75a68ca2b405be79d919ef367c739f0",
+    "visualReview": true,
+    "notes": "Skin First protector facial50ml tres tonos117; FPS50 no es contenido."
+  },
+  {
+    "brand": "cyzone",
+    "page": 86,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "e0b73ccc2a5499a479d94c4f53c253e25c7e06c415caec90188e2fa11f3998bf",
+    "visualReview": true,
+    "notes": "Óleo Shot60ml07735 145 y TermoProtect105ml20015 159; afirmaciones de protección no son pruebas propias."
+  },
+  {
+    "brand": "cyzone",
+    "page": 87,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "4c84853e390f84a4b9ec70c4e1492d95ebd8ab25cb9bd0a8ec0c882b2bd8e589",
+    "visualReview": true,
+    "notes": "Rizos19837 y Liso Power19838 cremas200ml139; título Rizos Chic y etiqueta Rizos Cool discrepan, conservar como Rizos con nota."
+  },
+  {
+    "brand": "cyzone",
+    "page": 88,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "5d6241543561510bf1bbe8b12cf091aa5cfd37b659e2983a94847167f7906a2b",
+    "visualReview": true,
+    "notes": "Tres exfoliantes200g139, dos cremas180ml139 y jabón íntimo150ml225; no convertir g a ml."
+  },
+  {
+    "brand": "cyzone",
+    "page": 89,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "4c4f5d1248e83573638d837c27689590a0630028dc597e2aac5df4f632564497",
+    "visualReview": true,
+    "notes": "Clarity50ml45; siete roll-on50g45; tres Trax103g145. La palabra colonia no autoriza convertir peso a volumen."
+  },
+  {
+    "brand": "cyzone",
+    "page": 90,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "4ac447d2379ef7993da2b53127a031fc67c668b510f7bb815193ec7fe8796af2",
+    "visualReview": true,
+    "notes": "All Black VIP08890 90ml198."
+  },
+  {
+    "brand": "cyzone",
+    "page": 91,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "b6f871e46893cfab41df2662c303b715d955f93a566513e5f45bfe79fd1706cf",
+    "visualReview": true,
+    "notes": "Icon09621 90ml198."
+  },
+  {
+    "brand": "cyzone",
+    "page": 92,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "88de68c8ba627c2cd248f167fd7e89253d3f471e7d378fc40e218ff3c30b0acf",
+    "visualReview": true,
+    "notes": "Forze19699 50ml199, Nitro Ocean20832 90ml269, Nitro Vision05610 100ml245."
+  },
+  {
+    "brand": "cyzone",
+    "page": 93,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "b00080fbd65e74bd848191edd4a9cbcecaf5c462f7e185baff13036ff7081aa6",
+    "visualReview": true,
+    "notes": "Blue&Blue For Him07509 90ml209; New Cool18431 y Limitless07787 75ml169."
+  },
+  {
+    "brand": "cyzone",
+    "page": 94,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "59a47caad5cdb3f8122ba8563e1977c06fe8dcce7285c4609cb44f3d0eb0b015",
+    "visualReview": true,
+    "notes": "Publicidad Nitro Intense, datos en95, sin código adicional."
+  },
+  {
+    "brand": "cyzone",
+    "page": 95,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "dab912bc6771759d1d33f566536279d618c3afd11c20c63261af427b4fd62412",
+    "visualReview": true,
+    "notes": "Nitro Intense con roll-on incluido35003 199; código de oferta, no asignar regular400 del perfume al conjunto."
+  },
+  {
+    "brand": "cyzone",
+    "page": 96,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "95505952f3e09c8e58b2571bd58cbf2c5a433dc7e81225e8fc52fe1c81c30338",
+    "visualReview": true,
+    "notes": "Nitro Night19674 y Air04895 100ml245; sets35009/35002 265 con roll-on y bolsa."
+  },
+  {
+    "brand": "cyzone",
+    "page": 97,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "9629f716ba5ed17e1c45f282004c3d0e724e3c1b9f2f8accf3bb0a98aeb3281b",
+    "visualReview": true,
+    "notes": "Nitro10989 100ml245 ya visto3, set35001 265 separado."
+  },
+  {
+    "brand": "cyzone",
+    "page": 98,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "c6e687eee51069c66571d49a04e5260f00913541cfb546c96ac193c07952cdef",
+    "visualReview": true,
+    "notes": "Contraportada publicitaria Nitro Night; franja legal y redes no productos nuevos."
+  },
+  {
+    "brand": "cyzone",
+    "page": 99,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "7d21ec2357c15472fbe267d31a253ba237b6836fca33867d83ca894ff67ae380",
+    "visualReview": true,
+    "notes": "Nitro Night edición limitada12988 100ml159 condicionado a compra de cualquier producto, excluye otras promociones/muestras/moda sale; no activar como descuento simple."
+  },
+  {
+    "brand": "cyzone",
+    "page": 100,
+    "documentSha256": "7f042045f728f9889b61b7346676c1c16992da50be12a95646b0be7c150dc6a5",
+    "originalSha256": "07cb2c035bde5f1951811c8558354f543ee91482d7f60a6ff83335990f5ede92",
+    "visualReview": true,
+    "notes": "All Black09551 90ml169, individual."
+  },
+  {
+    "brand": "lbel",
+    "page": 1,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "8f3293c71e333c0cf7e92ffb2259615dd067ec91ee64a3ef39012c8a887c9159",
+    "visualReview": true,
+    "notes": "Portada Chérie e Infini Absolu; datos posteriores, no códigos nuevos."
+  },
+  {
+    "brand": "lbel",
+    "page": 2,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "d338345d065b67ceeb2ffcebafc01af7b643e38cae382e14f10b471b564a165a",
+    "visualReview": true,
+    "notes": "Publicidad sin artículos codificados nuevos."
+  },
+  {
+    "brand": "lbel",
+    "page": 3,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "a2e36a69aba2a3d9dfd6d719c9fcabb93d6a19a22166a627d77219f5c6678010",
+    "visualReview": true,
+    "notes": "Chérie50ml08143 319 con regular640; set35358 349 incluye InfiniAbsolu7gArenaNude y bolsa. Regular de Chérie difiere en4/5, conservar ambas fuentes."
+  },
+  {
+    "brand": "lbel",
+    "page": 4,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "46ed4c6a35aad4d7f499b343ee48c51e53951b33d778800a9f40423c8eab31d7",
+    "visualReview": true,
+    "notes": "SetChérie2 35359 349 con crema130ml y bolsa; crema08147 individual215. Chérie08143 mismo50ml regular670 distinto de640 en3."
+  },
+  {
+    "brand": "lbel",
+    "page": 5,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "82334d09355979954d3035bcab3b532e73dd7daff32351b58715c68ac5e359bf",
+    "visualReview": true,
+    "notes": "Dúo35311 499: BleuIntense100ml yChérie50ml, no agregar150ml. Bleu14011individual429, Chérie319."
+  },
+  {
+    "brand": "lbel",
+    "page": 6,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "7ab0f2b5692ae3c818f065bb0d6d6dd193ac020e5df4248d90e6a84b1086c7c3",
+    "visualReview": true,
+    "notes": "CelebrateCollection tonos InfiniAbsolu; números de tono son códigos, fotografías de labios no principales. Lista ampliable con7."
+  },
+  {
+    "brand": "lbel",
+    "page": 7,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "3bf411c2641221817e2bf581a52383c469f91fc70a00e23e710b0678191dfecf",
+    "visualReview": true,
+    "notes": "InfiniAbsolu7g105, cuatro tonos destacados y gama de6; g no ml aunque líquido."
+  },
+  {
+    "brand": "lbel",
+    "page": 8,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "915ee26cde4689faa126778acc04432bd73effeed62b170e78208f90c235d613",
+    "visualReview": true,
+    "notes": "Publicidad de regalos sin códigos ni precios nuevos."
+  },
+  {
+    "brand": "lbel",
+    "page": 9,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "df391aa8fe12b59255a13ecd1460cb4c152017731849cfa583928e83675f89e8",
+    "visualReview": true,
+    "notes": "Miss09765, Elegance07538 yFleur19782 50ml uno349/dos249cadauno; dos no total249."
+  },
+  {
+    "brand": "lbel",
+    "page": 10,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "0007c58fd56f303c05fab55caf901e1f81ea110c21f5d28ce5537415aa855dfd",
+    "visualReview": true,
+    "notes": "Desde319 no aplica a FleurDivine01285 que vale385; BleuFemme08943 yCapri01920 319."
+  },
+  {
+    "brand": "lbel",
+    "page": 11,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "e7ef0d866c2aca0396c1e623857d8e146f56e155e5d47c342b1a28049c585622",
+    "visualReview": true,
+    "notes": "MonL'Bel35351 40ml429 incluye crema130ml y bolsa; regular680 del perfume no regular de conjunto."
+  },
+  {
+    "brand": "lbel",
+    "page": 12,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "1f54e97a812b215fa4e6435ab47b10d26a70f426e570a59b421e34842aff6877",
+    "visualReview": true,
+    "notes": "Publicidad de fragancia, sin artículo codificado adicional."
+  },
+  {
+    "brand": "lbel",
+    "page": 13,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "9f0c267991d0ec674bb6a1645e3ccc1d376cf886ec93fb62fa585dd81d0a21ce",
+    "visualReview": true,
+    "notes": "Rêve Sensuelle01598 50ml305."
+  },
+  {
+    "brand": "lbel",
+    "page": 14,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "604dcf538120b6f71b9326d8efbf6ba65e04fb3df399622ff230b78cb1c97038",
+    "visualReview": true,
+    "notes": "Mithyka L'Encant y Elixir individuales385, cremas215; sets35318 y35308 419, no fusionar códigos de conjunto/frasco."
+  },
+  {
+    "brand": "lbel",
+    "page": 15,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "b5e59d560c9e95d163e391ca9032ec7b81e2f5fe0913eccb685b7e8c99b4fab7",
+    "visualReview": true,
+    "notes": "Mithyka Royal09529 50ml285, nuevo según catálogo."
+  },
+  {
+    "brand": "lbel",
+    "page": 16,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "071524a47b83c9364707fff421960d31713a2647b148f3af597aac70fd0c7b2d",
+    "visualReview": true,
+    "notes": "Liasson04287 50ml429, crema07622 130ml215 y set35307 449."
+  },
+  {
+    "brand": "lbel",
+    "page": 17,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "4affcdf2e79937f53f94277455fa3f49419076e3acf3ad5bb28d2ede06416176",
+    "visualReview": true,
+    "notes": "Satin Violet01273/Nude18433 50ml339cadauno."
+  },
+  {
+    "brand": "lbel",
+    "page": 18,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "33c6d9236a3e143f485dbd229dd56587905ed1e87966a8e0281a86c3fbe22de8",
+    "visualReview": true,
+    "notes": "Publicidad Satin Rouge sin nueva oferta codificada."
+  },
+  {
+    "brand": "lbel",
+    "page": 19,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "0b0f6decb0384c7510e2fc9f5d536785e402fb2852d1567eb80c9e8c4ac481e9",
+    "visualReview": true,
+    "notes": "Satin Rouge35313 50ml339 incluye loción130ml; loción19764 individual215."
+  },
+  {
+    "brand": "lbel",
+    "page": 20,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "809b21a21912a18b30794e9ddb6a175c35ed2122d592f463377e1325c8ae52b7",
+    "visualReview": true,
+    "notes": "Destiné Budapest09583/Florence09584/Marsella09581 200ml139 cada uno, no corresponde aplicar precio de frasco50ml."
+  },
+  {
+    "brand": "lbel",
+    "page": 21,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "eea9ad9a12d2267ea07493dd8e4512123b4c67481ffc4fb68fb6e4a5b8d958e0",
+    "visualReview": true,
+    "notes": "I.D.35305 compra100ml incluye50ml409; no sumar como frasco150ml ni inventar código individual del pequeño."
+  },
+  {
+    "brand": "lbel",
+    "page": 22,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "ba086444bf23acb9f9b36956b4937fa7b5e711fdcf4d597bc294ff5630f7d4f5",
+    "visualReview": true,
+    "notes": "Bleu Night15051 100ml regular720, precio unitario429 en23."
+  },
+  {
+    "brand": "lbel",
+    "page": 23,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "6bbf0ea01ab567c02a3b483eda966569a1c9059a2693ae14cc988c61db11a031",
+    "visualReview": true,
+    "notes": "BleuGlacial00516 100ml, uno429 y dos329cadauno en combinación conNight; no interpretar329 total."
+  },
+  {
+    "brand": "lbel",
+    "page": 24,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "e5f6c3b5b8a02cd31f4fbadcb64258bbcc355f27fdb25a2e7407db2a35606d8d",
+    "visualReview": true,
+    "notes": "Publicidad de regalos sin producto codificado nuevo."
+  },
+  {
+    "brand": "lbel",
+    "page": 25,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "c8710b32fb4703eb40c15b355c4b51fc05085d7d655be19c048999d64e348753",
+    "visualReview": true,
+    "notes": "BleuInfinite09538 100ml309."
+  },
+  {
+    "brand": "lbel",
+    "page": 26,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "9e52f5d2eec3a7eaaf50e2a9dea26e4c25c93f6ff3e41e4481cefb09cbb36126",
+    "visualReview": true,
+    "notes": "Extrême09327 yBleuAcqua00126 100ml429; sets35365 439 y35320 479, desde439 no precio de ambos."
+  },
+  {
+    "brand": "lbel",
+    "page": 27,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "f1bebd50ec312e8d54e629646e5752de4b01f331213b4cf20acd92a638d42599",
+    "visualReview": true,
+    "notes": "BleuIntense14011 100ml429 repetido5; set35310 479 con espuma100ml y bolsa; espuma08163 individual189."
+  },
+  {
+    "brand": "lbel",
+    "page": 28,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "79963a963070a80983e1e296e85f2771feed8cd6879177bf087e2652b43586d4",
+    "visualReview": true,
+    "notes": "Homme03307732 100ml359, EmpireUltimate08623/Empire13502 100ml324."
+  },
+  {
+    "brand": "lbel",
+    "page": 29,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "66957134aceda6b457419ad5a68fbf9a42a5e153724efdeb701af20bc1c37e64",
+    "visualReview": true,
+    "notes": "LivePolo04189 yFrontier01279 100ml324 cada uno."
+  },
+  {
+    "brand": "lbel",
+    "page": 30,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "303146f981c600b7829be065cc32a03a0069aefe680dbb7d676e9ebb682cb7d3",
+    "visualReview": true,
+    "notes": "Publicidad sin código ni precio nuevo."
+  },
+  {
+    "brand": "lbel",
+    "page": 31,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "b6d40f03cf434ed842c859631d3311782379c2946313ef64709c3cebf64f8301",
+    "visualReview": true,
+    "notes": "L'Attraction35322 incluye roll-on50g359; roll-on05384 individual78. No transferir720 regular del perfume al conjunto."
+  },
+  {
+    "brand": "lbel",
+    "page": 32,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "bc21dd3dca87a0d07588857a05eeaed3c4f60d3b87a507db87248f7b2bb5fd09",
+    "visualReview": true,
+    "notes": "Seis sueros ilustrados, desde189 no todos189; códigos y precios33a36. ConcentréTotal figura30ml aquí y30ml34; porcentajes no son contenido."
+  },
+  {
+    "brand": "lbel",
+    "page": 33,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "bc80e63e3c6f8ea0964c023dd3cdf58829c0308db5e9d1e1804d0104cce0cd43",
+    "visualReview": true,
+    "notes": "Concentré reductor14840 27ml189; afirmaciones clínicas se conservan solo como publicidad fuente, no descripción técnica validada."
+  },
+  {
+    "brand": "lbel",
+    "page": 34,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "b1cf4ea96604cd5fe6422991a62731fb483ed25f49ff7e8248f8b9bb672fe38b",
+    "visualReview": true,
+    "notes": "SueroDual09106 30ml279, Antimanchas04395 30ml239, PM05019 27ml239."
+  },
+  {
+    "brand": "lbel",
+    "page": 35,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "892c314e92ff7601df4b9d33930d79a221883c426665b106394616236e5e993a",
+    "visualReview": true,
+    "notes": "Nocturne07551 yLumiAge06213 ambos27ml189; instrucciones de uso distintas, no inferir compatibilidad médica."
+  },
+  {
+    "brand": "lbel",
+    "page": 36,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "b30e5417a9f481ff6c407366ae544aa018d983b0eb737630b4bf5dd2f8215cc1",
+    "visualReview": true,
+    "notes": "Spécialiste09079 27ml239; porcentajes y reducción manchas son afirmaciones del catálogo."
+  },
+  {
+    "brand": "lbel",
+    "page": 37,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "df80f8e241bbb375bbe09154932ea662b864972b6f84e808808b14b296cb55d5",
+    "visualReview": true,
+    "notes": "SpécialisteAM18475/PM20352 30ml415, set35316 519 dos frascos."
+  },
+  {
+    "brand": "lbel",
+    "page": 38,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "60054a9d38e796b77ff601b2464d5e0332bac744fbbbc9da196ef351bb88966d",
+    "visualReview": true,
+    "notes": "Publicidad ConcentréTotal15 sin código, continúa39; no certificar rejuvenecimiento."
+  },
+  {
+    "brand": "lbel",
+    "page": 39,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "3103cc46d886968faa1224434074086ae13cc359aded4b4fe840e87d152349d2",
+    "visualReview": true,
+    "notes": "ConcentréTotal15 08664 50g395, no50ml."
+  },
+  {
+    "brand": "lbel",
+    "page": 40,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "d969e13d29bb34cf45215ef6b6dcf2c33259656478c159fcd280ed8ffb3ded12",
+    "visualReview": true,
+    "notes": "ConcentréCell30+02699 y45+02747 PM50g465; ilustracionesAM/protector solo componentes descritos41."
+  },
+  {
+    "brand": "lbel",
+    "page": 41,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "ff272559230d3388895c5a7c0228c51060298dbd5c8f22030f57fd668e192f6a",
+    "visualReview": true,
+    "notes": "Concentré60+PM02753 yAM02763 50g465; sets35344/35343/35345 529 incluyenAM50g,PM50g,Défense30ml."
+  },
+  {
+    "brand": "lbel",
+    "page": 42,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "95b825e46389912702ae4624686e904185b66b063d29c0541ec5e2b96db3e526",
+    "visualReview": true,
+    "notes": "LumiAge suero06213 repetido35; Ojos07753 ficha15g contradice set35364 que dice15ml. Señalar set pendiente por unidad; antiedad09096 30ml435."
+  },
+  {
+    "brand": "lbel",
+    "page": 43,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "91bf9f0fa2adfd06746c340fa83e7c331803f6f52db046df0ff08092eae07a1c",
+    "visualReview": true,
+    "notes": "Nocturne35362 30ml335 incluyeOjosPM15ml, regular670 pertenece crema individual."
+  },
+  {
+    "brand": "lbel",
+    "page": 44,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "5a8fe6c6f69c678bd7f97386807a0310d11a9fb802b913ae5bfb10fde8e6bd7a",
+    "visualReview": true,
+    "notes": "SetDéfenseExpert35369 399 con protector80ml,suero90ml,labial10g; individuales10398 255 y08395 265."
+  },
+  {
+    "brand": "lbel",
+    "page": 45,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "8e00601a9e80ecf34a5b819d717e432c25a8a611fcf62bfc96e5f229144f0125",
+    "visualReview": true,
+    "notes": "DéfenseTotal30ml tres variantes169, dos119cadauna. SPF50 no contenido."
+  },
+  {
+    "brand": "lbel",
+    "page": 46,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "e173e12a94365b92e8c377c48e8b49ba6e138e60b3b58c15307a8d35fa11b605",
+    "visualReview": true,
+    "notes": "Essentialbifásico10419 125ml uno145,dos109cadauno; foto dos frascos no setconSKU."
+  },
+  {
+    "brand": "lbel",
+    "page": 47,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "310b6bb0cbe4ce8afc9764bda022cba3f00f59bad725a475c281b57ed893a7db",
+    "visualReview": true,
+    "notes": "BodyExpert250ml tres variantes155; códigos11267/11265/11266, no clínica independiente."
+  },
+  {
+    "brand": "lbel",
+    "page": 48,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "cfce3e1c4b813d70327c4b426deecf8877106fadcb66290782aec3c6af0ef81f",
+    "visualReview": true,
+    "notes": "Publicidad cuidado capilar sin oferta codificada, datos49."
+  },
+  {
+    "brand": "lbel",
+    "page": 49,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "0f30c61d488b3cc92372a9cd2329dc4a9d9eb22abb9964d06bba74f69a8819ea",
+    "visualReview": true,
+    "notes": "ExpertéElixir09513 90ml149, envase recortado en borde inferior no fotografía principal íntegra."
+  },
+  {
+    "brand": "lbel",
+    "page": 50,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "347477105a82c0e0b5d37a273f42db8b065b012ead954100a65186fac4978bfe",
+    "visualReview": true,
+    "notes": "Guía equivalencia tonos bases/polvos, sin códigos; no son artículos diferentes por cada rostro."
+  },
+  {
+    "brand": "lbel",
+    "page": 51,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "5a68be2c9eb4fdf79177bb8f6b8dcadcbc4e21106b84379ca91479367ad2901c",
+    "visualReview": true,
+    "notes": "Foreverpolvossueltos8g dos tonos06749/06745 a185."
+  },
+  {
+    "brand": "lbel",
+    "page": 52,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "d5d47521b83ec6c81911526268ea9dfcf6c3946ac70b74641c5a323598dd4408",
+    "visualReview": true,
+    "notes": "TablaBase10684a10693 ypolvosForeverMatte9g siete tonos; relación base con nueva fórmula53 no inequívoca, dejar códigos106xx pendientes."
+  },
+  {
+    "brand": "lbel",
+    "page": 53,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "d6f7fc454f4f209feab62dd394cf7984c7bc77ebb6806e9acd34d8150456b522",
+    "visualReview": true,
+    "notes": "ForeverMattebase27g185; códigos20425a20433 en54 asociados a esta base; distinguir de tabla52."
+  },
+  {
+    "brand": "lbel",
+    "page": 54,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "a7cbbb424fe06fff44b577ce7e43477909557d63667b5e1d8875d7d218cdce2f",
+    "visualReview": true,
+    "notes": "PolvosSolutionsProHialuron10g con seis tonos09676/09686/09708/09710/09711/09712; precio especial185 de encabezado55, no regular520."
+  },
+  {
+    "brand": "lbel",
+    "page": 55,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "ea6d50d026d0776a487f7179964c6e46cb144a8fb19ed99c46f90e94b035476d",
+    "visualReview": true,
+    "notes": "ProHialuronbasesérum30ml185; tabla de bases034xx en56 debe confirmarse inequívocamente antes de vincular familia."
+  },
+  {
+    "brand": "lbel",
+    "page": 56,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "a8da58b536f895823df84b1fc7c1107c5fd74e0dfb3ac36a8853310bb6e8803e",
+    "visualReview": true,
+    "notes": "ProClartépolvo9g sin código dentro imagen; tabla lateral marcadaBase034xx, no asignar esos códigos al polvo9g. Asociación del catálogo ambigua, requiere revisión."
+  },
+  {
+    "brand": "lbel",
+    "page": 57,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "c929693f46043267708761b51c1229a79089c4ef1ece30eebf2f87891ad39e83",
+    "visualReview": true,
+    "notes": "ProNudeSkinbase26ml185; nueve códigos137xx en58."
+  },
+  {
+    "brand": "lbel",
+    "page": 58,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "408edf21339468b13a1259c029666e4afd330084ab56c1ca6bb3abcd3f645af4",
+    "visualReview": true,
+    "notes": "TablaBase137xx yPolvos050xx; base se vincula por secuencia a57; polvo se vincula aDivine59, requiere comprobación de denominación antes deimportación."
+  },
+  {
+    "brand": "lbel",
+    "page": 59,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "59b47fbf9db3c1fceb6a4e80a7931d11c864d5c89ab60a8a3a857c4a9abaf398",
+    "visualReview": true,
+    "notes": "Divinepolvos10g185; tablaPolvos058 continúa en58, siete tonos, no confundir conbase26ml."
+  },
+  {
+    "brand": "lbel",
+    "page": 60,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "a2a55c26d7b62d7fc6ed2b93b4804b9abbeac52d71ac63d8cfb6076ecd1121fb",
+    "visualReview": true,
+    "notes": "Tres delineadores con contenidos distintos1,2g/0,8ml/3ml; dos182 total en cualquier combinación, no precio individual91."
+  },
+  {
+    "brand": "lbel",
+    "page": 61,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "32b245e1bd613984e2ece8f3df0ab98cf469749e17d7c56f637dd56a2dc7c495",
+    "visualReview": true,
+    "notes": "Monumental03773 9g159, set35353 276 con desmaquillador125ml yBalm2g. Essential10419 regular250 aquí y240en46, conservar ambas referencias."
+  },
+  {
+    "brand": "lbel",
+    "page": 62,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "92adb6e9e6cd2908535942c8cf0332b7e60a8ea1f1c8f466def2b86467ff559c",
+    "visualReview": true,
+    "notes": "Publicidad de suero pestañas sin código, detalles63; no usar ojo como foto principal."
+  },
+  {
+    "brand": "lbel",
+    "page": 63,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "8b872feb3b128c989cb711f7b8077ab8e046910e5271be032d75fe13645d57df",
+    "visualReview": true,
+    "notes": "EffetParfait01702 tratamientoAM/PM6ml119, uso dos momentos no dos envases."
+  },
+  {
+    "brand": "lbel",
+    "page": 64,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "2d41be52b5c283d3ec595abc397ab7d9d1d1e385875a8e3217714587beb6f3ea",
+    "visualReview": true,
+    "notes": "BrowKit06196 estuche4,4g265 individual; máscaras06628/06627 9g159cadauna."
+  },
+  {
+    "brand": "lbel",
+    "page": 65,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "01c12f2c49ad4f77e389a8366824d954bf94307e49c542c2f2f8fa5cd7fee7e3",
+    "visualReview": true,
+    "notes": "HyperExtensions06629 9g119."
+  },
+  {
+    "brand": "lbel",
+    "page": 66,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "d481e1a91d187927b01c0e52a1f7bf40b127e513cbae760cbd426581028f127b",
+    "visualReview": true,
+    "notes": "ForeverBarra ocho tonos destacados; códigos adicionales67, mismo formato2g87."
+  },
+  {
+    "brand": "lbel",
+    "page": 67,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "0ddfd624b3eb1b4353a08e7ec7e45370ec54f5965eaa9cadcf75435ed6a459e7",
+    "visualReview": true,
+    "notes": "ForeverBarra2g87; códigos deenvases y muestras se agregan, no labiales2unidades por foto."
+  },
+  {
+    "brand": "lbel",
+    "page": 68,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "56c4473327024ba9bda545c01351bc5e797ef74da86f577f21cd474eccec29ea",
+    "visualReview": true,
+    "notes": "ForeverDual tonosNudeNaturel13830 yRoséParfait13829, detalles69."
+  },
+  {
+    "brand": "lbel",
+    "page": 69,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "5923f9fce9ab249587388422fd87a705ce26afc9d0a9135ce5ec3de846341c62",
+    "visualReview": true,
+    "notes": "ForeverDual5g107, dos funciones enunenvase; no sumar5g por cadaextremo. Tabla18tonos adicionales."
+  },
+  {
+    "brand": "lbel",
+    "page": 70,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "0d6ed5eee85afd1c20ed2e0d278bc507a46e220b6f0f5ea8a59703f791ce8042",
+    "visualReview": true,
+    "notes": "ForeverLíquido5,2g uno143/dos106cadauno; 14tonos, no usar2ml por serlíquido."
+  },
+  {
+    "brand": "lbel",
+    "page": 71,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "8fe07d0ba46c67667aae77f41afcedaeee88e63786c2f9ce1148347c033793bd",
+    "visualReview": true,
+    "notes": "InfiniBarra2g dos154total, no precio individual77. Mantener precio regular conjunto480 como condición, no porunidad. Ampliación: código02117FuchsiaExtrême; otros envases superpuestos sin código legible no se reconstruyen."
+  },
+  {
+    "brand": "lbel",
+    "page": 72,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "430e9a8aca627e33d2f82bbc830cc9e5e194009f4c4112d4c0f47bd9a67e1277",
+    "visualReview": true,
+    "notes": "Balm seis tonos, precios y2g en73."
+  },
+  {
+    "brand": "lbel",
+    "page": 73,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "f0275e448b63c78098c31a2102b708d8aa5d60d9d1f95fa13b0cc95d959715a0",
+    "visualReview": true,
+    "notes": "ProHialuronBalm2g79, seis códigos, no7/8g de otraslíneas."
+  },
+  {
+    "brand": "lbel",
+    "page": 74,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "5ef0732b5f414318beb6a44d1da28e5320c247ab447532f043cd9e7cd719c2fe",
+    "visualReview": true,
+    "notes": "TreatmentSerum tres tonos con código; otros tres75. Producto8g no2g delBalm."
+  },
+  {
+    "brand": "lbel",
+    "page": 75,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "d051ba2be43b6c40bcdd64dde036adb6e2fed023f8a24fcdedb574adb76001e6",
+    "visualReview": true,
+    "notes": "TreatmentSerum8g76 seis tonos; envases sobrepuestos impidenfoto principal inequívoca de todos."
+  },
+  {
+    "brand": "lbel",
+    "page": 76,
+    "documentSha256": "b6383c2b7e0d600c4fc6cf1fbca104cbe2408b00f2084ae000f5214bccd58a78",
+    "originalSha256": "d454c40fef387428d32d3b2c91d8b2076a8ca0f036c640ef5d8c2960c1f41bc3",
+    "visualReview": true,
+    "notes": "Mithyka08192 50ml239; distinto deElixir/L'Encant/Royal aunque comparten familia."
+  }
+]

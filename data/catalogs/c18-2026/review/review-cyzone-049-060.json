@@ -1,0 +1,231 @@
+{
+  "brand": "cyzone",
+  "reviews": {
+    "49": "Ice Cream Gloss4,5ml49: cinco códigos visibles de siete tonos anunciados; los dos no identificados quedan pendientes, no inventarlos.",
+    "50": "Eye Lines1,2g55 seis tonos; Line4Ever colores continúa en51, cada punta lleva código propio.",
+    "51": "Line4Ever3ml65 pincel/plumón; seis colores por punta, no fusionar las dos versiones.",
+    "52": "Mix It Up3g99 cuatro tríos; Twist&Roll0,28g59 diez tonos, no convertir horas de duración en cantidad.",
+    "53": "Secret Lash04745 incoloro5,8g75, uso2en1 no equivale a dos envases.",
+    "54": "Say Cheek tres tonos; datos de contenido y precio en55.",
+    "55": "Say Cheek5,2g115, tres códigos; imágenes dos compactos no constituyen set.",
+    "56": "Estuche Holly Chic35098 veinte pares, cuarenta aretes; dimensiones0,4a1,3cm por pieza.",
+    "57": "Estuche Marine Glow35097 veinte pares, cuarenta piezas, 259; oferta común incluye Holly Chic.",
+    "58": "Mini bolsos Titti y Lita320, material tipo cuero, medidas20x15,5x8,5cm; colgante incluido no producto separado.",
+    "59": "Bolsos Style/Trendiness399 cada uno; 25x14x9,5cm, tres compartimientos no tres piezas.",
+    "60": "Sarela429 con estuche interior, Cyn429 con colgante; dimensiones propias, no asignar medidas entre modelos."
+  },
+  "items": [
+    {
+      "page": 53,
+      "code": "04745",
+      "name": "Cyplay Secret Lash",
+      "category": "maquillaje",
+      "net": "5.8 g",
+      "variant": "Incoloro",
+      "regular": "150",
+      "campaign": "75"
+    },
+    {
+      "page": 56,
+      "code": "35098",
+      "name": "Estuche de aretes Holly Chic x20 pares",
+      "category": "joyeria",
+      "kind": "set",
+      "pieces": 40,
+      "dimensionsText": "Piezas de 0.4 a 1.3 cm aproximadamente",
+      "material": "Metal con perla plástica y resina epóxica, según catálogo",
+      "regular": "830",
+      "campaign": "259",
+      "components": [
+        {
+          "name": "Par de aretes",
+          "quantity": 20
+        }
+      ],
+      "extraSources": [57]
+    },
+    {
+      "page": 57,
+      "code": "35097",
+      "name": "Estuche de aretes Marine Glow x20 pares",
+      "category": "joyeria",
+      "kind": "set",
+      "pieces": 40,
+      "dimensionsText": "Piezas de 0.4 a 1.2 cm aproximadamente",
+      "material": "Metal con perla plástica y resina epóxica, según catálogo",
+      "regular": "830",
+      "campaign": "259",
+      "components": [
+        {
+          "name": "Par de aretes",
+          "quantity": 20
+        }
+      ]
+    },
+    {
+      "page": 60,
+      "code": "35066",
+      "name": "Bolso Sarela",
+      "category": "accesorios",
+      "variant": "Marrón",
+      "dimensionsText": "27.5 x 27.5 x 15 cm",
+      "material": "Material tipo cuero",
+      "regular": "630",
+      "campaign": "429",
+      "notes": "Incluye estuche interior removible, no dos bolsos independientes."
+    },
+    {
+      "page": 60,
+      "code": "35095",
+      "name": "Bolso Cyn",
+      "category": "accesorios",
+      "variant": "Beige",
+      "dimensionsText": "32.5 x 19.5 x 12 cm",
+      "material": "Material tipo cuero",
+      "regular": "710",
+      "campaign": "429",
+      "notes": "Colgante removible incluido."
+    }
+  ],
+  "groups": [
+    {
+      "page": 49,
+      "name": "Cyplay Ice Cream Gloss",
+      "category": "maquillaje",
+      "net": "4.5 ml",
+      "regular": "125",
+      "campaign": "49",
+      "codes": [
+        ["19638", "Vainilla ice"],
+        ["19634", "Caramel ice"],
+        ["19636", "Strawberry ice"],
+        ["19633", "Watermelon ice"],
+        ["19637", "Berry ice"]
+      ]
+    },
+    {
+      "page": 50,
+      "name": "Cyplay Eye Lines",
+      "category": "maquillaje",
+      "net": "1.2 g",
+      "regular": "80",
+      "campaign": "55",
+      "codes": [
+        ["17808", "Silver chic metal"],
+        ["17814", "Purple pop metal"],
+        ["17812", "Pure white matte"],
+        ["17805", "Black jack matte"],
+        ["17806", "Choco brown matte"],
+        ["17813", "Navy lady matte"]
+      ]
+    },
+    {
+      "page": 51,
+      "name": "Cyplay Line4Ever plumón",
+      "category": "maquillaje",
+      "net": "3 ml",
+      "regular": "130",
+      "campaign": "65",
+      "extraSources": [50],
+      "codes": [
+        ["14393", "Iconic blue"],
+        ["14396", "Mango fever"],
+        ["14397", "Lilac love"],
+        ["14389", "Black magic"],
+        ["14399", "White cloud"],
+        ["14392", "Terra love"]
+      ]
+    },
+    {
+      "page": 51,
+      "name": "Cyplay Line4Ever pincel",
+      "category": "maquillaje",
+      "net": "3 ml",
+      "regular": "130",
+      "campaign": "65",
+      "extraSources": [50],
+      "codes": [
+        ["10599", "Iconic blue"],
+        ["10616", "Mango fever"],
+        ["10603", "Lilac love"],
+        ["12625", "Black magic"],
+        ["10601", "White cloud"],
+        ["12634", "Terra love"],
+        ["10613", "Sky blue"]
+      ]
+    },
+    {
+      "page": 52,
+      "name": "Cyplay Mix It Up trío de sombras",
+      "category": "maquillaje",
+      "net": "3 g",
+      "regular": "200",
+      "campaign": "99",
+      "codes": [
+        ["06414", "Peach bloom"],
+        ["06415", "Flash mood"],
+        ["06416", "Rose petal"],
+        ["06419", "Blue mist"]
+      ]
+    },
+    {
+      "page": 52,
+      "name": "Cyplay Twist&Roll",
+      "category": "maquillaje",
+      "net": "0.28 g",
+      "regular": "120",
+      "campaign": "59",
+      "codes": [
+        ["09081", "Black swan matte"],
+        ["09092", "Ocean blue matte"],
+        ["13068", "Lucky green metal"],
+        ["13071", "Lila crush metal"],
+        ["13073", "Hot cherry metal"],
+        ["09082", "Dark choco matte"],
+        ["14863", "Electric sky metal"],
+        ["09085", "Wine lover matte"],
+        ["09069", "Moon dust metal"],
+        ["09088", "Honey drop matte"]
+      ]
+    },
+    {
+      "page": 55,
+      "name": "Cyplay Say Cheek",
+      "category": "maquillaje",
+      "net": "5.2 g",
+      "regular": "280",
+      "campaign": "115",
+      "extraSources": [54],
+      "codes": [
+        ["14881", "Flirty peach"],
+        ["14880", "Coral rush"],
+        ["14879", "Kiss & blush"]
+      ]
+    },
+    {
+      "page": 58,
+      "category": "accesorios",
+      "dimensionsText": "20 x 15.5 x 8.5 cm",
+      "material": "Material tipo cuero",
+      "regular": "520",
+      "campaign": "320",
+      "conditions": "Incluye colgante; no incluye productos; hasta agotar existencias.",
+      "namedCodes": [
+        ["35106", "Mini bolso Titti negro"],
+        ["35107", "Mini bolso Lita rosado"]
+      ]
+    },
+    {
+      "page": 59,
+      "category": "accesorios",
+      "dimensionsText": "25 x 14 x 9.5 cm",
+      "material": "Material tipo cuero",
+      "regular": "620",
+      "campaign": "399",
+      "namedCodes": [
+        ["35085", "Bolso Style beige"],
+        ["35084", "Bolso Trendiness marrón"]
+      ]
+    }
+  ]
+}
