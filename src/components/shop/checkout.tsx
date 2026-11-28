@@ -97,6 +97,7 @@ export function Checkout({
         pago.
       </p>
       <form
+        method="post"
         className="shop-checkout-grid"
         onSubmit={async (event) => {
           event.preventDefault();

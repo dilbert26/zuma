@@ -1,0 +1,735 @@
+{
+  "schemaVersion": 1,
+  "kind": "commercial-release-candidate",
+  "status": "local-only-requires-hosted-acceptance",
+  "baseCommit": "ff8e1a0b3d5f4067b97304280bba3c1f58680272",
+  "nodeVersion": "24.19.0",
+  "buildCommand": "npm run build",
+  "commercialMode": "ZUMA_SHOP_ENABLED=true",
+  "productionDeployed": false,
+  "productionDestinationApproved": false,
+  "sourceFileCount": 180,
+  "runtimeContentSha256": "b5bfad1576ec32920e5139ba49f14dfc6d55f47691d233443961411a27d9cf3d",
+  "files": [
+    {
+      "path": ".vercelignore",
+      "sha256": "7fc082e54f0766fbebec9cdd7958c39ec54d607e8b7f753c329293951a3a84b0"
+    },
+    {
+      "path": "next.config.ts",
+      "sha256": "15330d5d0dd29495aa384315e22ce34ffadee26624fc3ef3d543164bee9f1771"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "7b6e83b972ddb3c000eb13a715a6ec5e343f7849182a4845fa20e1af6bc8f895"
+    },
+    {
+      "path": "package.json",
+      "sha256": "79429f6156187d1fdb588930926bdfd084038781dbfc6b4e62beca2029e93e48"
+    },
+    {
+      "path": "public/demo/bag.svg",
+      "sha256": "056019d2f4cb24c466741c411b7a6631396fb4c5476349703a6cf10d7db4af41"
+    },
+    {
+      "path": "public/demo/lipstick.svg",
+      "sha256": "71a622ef981f72180f1f400c076d169e41adefd5134401e744e6cd224fb81f57"
+    },
+    {
+      "path": "public/demo/perfume.svg",
+      "sha256": "36e3c2c3da428658f65f84543c0498a8f0adafa80e2e34510b43c3ec3027ebb4"
+    },
+    {
+      "path": "public/demo/ritual.svg",
+      "sha256": "7fa4484eb693361559f60da36a63170676026d24cceb8c59baefa240842c52fd"
+    },
+    {
+      "path": "public/demo/serum.svg",
+      "sha256": "bfb7ed9a8b4b4c5641e400d4bfce2004570972a86b335f656318ce37ad454d93"
+    },
+    {
+      "path": "public/file.svg",
+      "sha256": "2b67812c325c199a02536cdbeea0c593a72f707d323b72ee3e08dbab06753bd4"
+    },
+    {
+      "path": "public/globe.svg",
+      "sha256": "b614b9bf183925957661ac851498fe1d8029fd43a62fbfed86f9e2624a57e7cf"
+    },
+    {
+      "path": "public/next.svg",
+      "sha256": "55995dfad6ecb4945a1e856ddca03c5e16aa5bf13fd21b4df6a74ae79357bcfc"
+    },
+    {
+      "path": "public/vercel.svg",
+      "sha256": "f081337b2fee635b455b63275406a3e7f39d6a014e25ad90dab5a67e62a12ac4"
+    },
+    {
+      "path": "public/window.svg",
+      "sha256": "644768c4aaeb4767bce293344eeb0c125fb804a94d801440424072202d85e3a1"
+    },
+    {
+      "path": "src/app/admin/admin.css",
+      "sha256": "fac82c0e90b718a5fb7a6f44eef73abd2f7865ac047697118858e78ff230d807"
+    },
+    {
+      "path": "src/app/admin/clasificaciones/loading.tsx",
+      "sha256": "03fb188e49523724551ead4b83d8af41ffbb28c7ea46f424eb4fdfc67f18aae7"
+    },
+    {
+      "path": "src/app/admin/clasificaciones/page.tsx",
+      "sha256": "b8f17129d67f346d8ba580ce8971d848e3051590a1ac880674d8dddce03e26cb"
+    },
+    {
+      "path": "src/app/admin/clientes/loading.tsx",
+      "sha256": "03fb188e49523724551ead4b83d8af41ffbb28c7ea46f424eb4fdfc67f18aae7"
+    },
+    {
+      "path": "src/app/admin/clientes/page.tsx",
+      "sha256": "e1f01e91b4c86078927fc4c23b0b0a5a5f9b5457054da00a09f0bd42b9ccc1ef"
+    },
+    {
+      "path": "src/app/admin/configuracion/loading.tsx",
+      "sha256": "03fb188e49523724551ead4b83d8af41ffbb28c7ea46f424eb4fdfc67f18aae7"
+    },
+    {
+      "path": "src/app/admin/configuracion/page.tsx",
+      "sha256": "76a2417026fec8c3bfbe824f9f5ecdcb2963c3a20abf93ae522d68cf035a27d0"
+    },
+    {
+      "path": "src/app/admin/error.tsx",
+      "sha256": "8b26693966d8a517a7d36239c5a308b753d20254eb9e6c7a85183274bd750bb7"
+    },
+    {
+      "path": "src/app/admin/inventario/[id]/loading.tsx",
+      "sha256": "5dc38060e3dc95c5abccad6ed3be546b07edc37281569d8b3a4798a584ec8498"
+    },
+    {
+      "path": "src/app/admin/inventario/[id]/page.tsx",
+      "sha256": "113361c2b5f2f233a62eb7fbcae8c7bd0cda1b75652c73dcfe0f0f5a5bb97fec"
+    },
+    {
+      "path": "src/app/admin/inventario/loading.tsx",
+      "sha256": "03fb188e49523724551ead4b83d8af41ffbb28c7ea46f424eb4fdfc67f18aae7"
+    },
+    {
+      "path": "src/app/admin/inventario/page.tsx",
+      "sha256": "b6201cfaf075f2c0c056327929d0a53755c1e7b5c7589be04d978c63f1e85eca"
+    },
+    {
+      "path": "src/app/admin/layout.tsx",
+      "sha256": "8396ae66e8a585321a7cae2aaa80458d522e1e749d7aaaceeff0b5f730f11685"
+    },
+    {
+      "path": "src/app/admin/loading.tsx",
+      "sha256": "57ffdc95373448d4a409015466addbb7eeda294113afb49fbe166d426d88515f"
+    },
+    {
+      "path": "src/app/admin/login/loading.tsx",
+      "sha256": "03fb188e49523724551ead4b83d8af41ffbb28c7ea46f424eb4fdfc67f18aae7"
+    },
+    {
+      "path": "src/app/admin/login/page.tsx",
+      "sha256": "89e640252593f354dec5969d9d0a5792312bff9846e48e98260c65688d824e12"
+    },
+    {
+      "path": "src/app/admin/page.tsx",
+      "sha256": "a1f3818ad3df7dad31c06e9f26649bad0333d4ad0523cb2c12d8c03257b60f41"
+    },
+    {
+      "path": "src/app/admin/pedidos/[id]/loading.tsx",
+      "sha256": "5dc38060e3dc95c5abccad6ed3be546b07edc37281569d8b3a4798a584ec8498"
+    },
+    {
+      "path": "src/app/admin/pedidos/[id]/page.tsx",
+      "sha256": "9e716acf0ee724cd07d1e58d70429004899f53c347ae694950bfbd8dd36f58ef"
+    },
+    {
+      "path": "src/app/admin/pedidos/loading.tsx",
+      "sha256": "03fb188e49523724551ead4b83d8af41ffbb28c7ea46f424eb4fdfc67f18aae7"
+    },
+    {
+      "path": "src/app/admin/pedidos/page.tsx",
+      "sha256": "64fd4981b30fa4cd2bf7d6c4d390f3a901c586c9e276ea457597cd42c6e16c20"
+    },
+    {
+      "path": "src/app/admin/politicas/[id]/loading.tsx",
+      "sha256": "5dc38060e3dc95c5abccad6ed3be546b07edc37281569d8b3a4798a584ec8498"
+    },
+    {
+      "path": "src/app/admin/politicas/[id]/page.tsx",
+      "sha256": "e910d110f23c1d6faa53c4326e2fb5ea9a0d3b7b5b7669a345a6c1ff3bf18bf6"
+    },
+    {
+      "path": "src/app/admin/politicas/loading.tsx",
+      "sha256": "03fb188e49523724551ead4b83d8af41ffbb28c7ea46f424eb4fdfc67f18aae7"
+    },
+    {
+      "path": "src/app/admin/politicas/page.tsx",
+      "sha256": "ed54e3cf624dea35e5c2d65ea9a56e34bf51ab81893e4a6b7db7ad08e39c80e9"
+    },
+    {
+      "path": "src/app/admin/privacidad/loading.tsx",
+      "sha256": "03fb188e49523724551ead4b83d8af41ffbb28c7ea46f424eb4fdfc67f18aae7"
+    },
+    {
+      "path": "src/app/admin/privacidad/page.tsx",
+      "sha256": "952234a4767ab5d7cedfd3e294598374db31609645326a635fc123aaa3fe62a1"
+    },
+    {
+      "path": "src/app/admin/productos/[id]/loading.tsx",
+      "sha256": "5dc38060e3dc95c5abccad6ed3be546b07edc37281569d8b3a4798a584ec8498"
+    },
+    {
+      "path": "src/app/admin/productos/[id]/page.tsx",
+      "sha256": "692d53b8cf963b6525d79586c64eec4b101db6b63899afe0d312535c4ee06d54"
+    },
+    {
+      "path": "src/app/admin/productos/nuevo/loading.tsx",
+      "sha256": "5dc38060e3dc95c5abccad6ed3be546b07edc37281569d8b3a4798a584ec8498"
+    },
+    {
+      "path": "src/app/admin/productos/nuevo/page.tsx",
+      "sha256": "063f4157b66de88a943e74e0a1f71813b3c16789746fc15c359a6930c86e9fcb"
+    },
+    {
+      "path": "src/app/admin/promociones/loading.tsx",
+      "sha256": "03fb188e49523724551ead4b83d8af41ffbb28c7ea46f424eb4fdfc67f18aae7"
+    },
+    {
+      "path": "src/app/admin/promociones/page.tsx",
+      "sha256": "553eb9b8c5f728e0dfedae22eef2dde2c1a4b6acdb2aa394c74b628c4e5bf6f1"
+    },
+    {
+      "path": "src/app/admin/recuperar/loading.tsx",
+      "sha256": "03fb188e49523724551ead4b83d8af41ffbb28c7ea46f424eb4fdfc67f18aae7"
+    },
+    {
+      "path": "src/app/admin/recuperar/page.tsx",
+      "sha256": "171af488bf2122f592d5fae02b849a8635c0699fa3fe41c4cb546427cc94ea2f"
+    },
+    {
+      "path": "src/app/admin/seguridad/loading.tsx",
+      "sha256": "03fb188e49523724551ead4b83d8af41ffbb28c7ea46f424eb4fdfc67f18aae7"
+    },
+    {
+      "path": "src/app/admin/seguridad/page.tsx",
+      "sha256": "a225a1468dee3da9dde739a5847db2748f8f6a1998d94963af7f5bd3745df0a1"
+    },
+    {
+      "path": "src/app/api/admin/catalog/route.ts",
+      "sha256": "c3fa861b9cc323918d0aee77f4490c6143d621ac83c1096e927172b2d7ef51ee"
+    },
+    {
+      "path": "src/app/api/admin/commerce/[action]/route.ts",
+      "sha256": "a36067c12b88b8c252326549918cda7e9f516ac3807eae985488471e81ac6bb9"
+    },
+    {
+      "path": "src/app/api/admin/product-creations/route.ts",
+      "sha256": "ebccccbf04443a7efb668d8a2a3ef8a7c4ded823131a529822c8d8c0e7d9cc7c"
+    },
+    {
+      "path": "src/app/api/admin/products/[id]/photos/route.ts",
+      "sha256": "02606344fd884e493a568a356bf91a35593549b4217362e8a8b8c09ebfa57bf3"
+    },
+    {
+      "path": "src/app/api/auth/[...all]/route.ts",
+      "sha256": "e4dd133ef754479d42bf67d75bf411702dd76e3bf5e0df3ebebed580d94145e8"
+    },
+    {
+      "path": "src/app/api/health/route.ts",
+      "sha256": "e2171a834e0e68ba1ea8fa0f4b66141839a631b266268145b62ffa40d546dcef"
+    },
+    {
+      "path": "src/app/api/shop/[action]/route.ts",
+      "sha256": "8afae08b62a6ff0d5bcba525be0541bcfabe54c10f0125b2e3adf3e7d9b248d2"
+    },
+    {
+      "path": "src/app/carrito/page.tsx",
+      "sha256": "4f84b113cd2d4239bca57f64cc5aebf784d149e35a7024ca7f81487e59fecee0"
+    },
+    {
+      "path": "src/app/catalogo/page.tsx",
+      "sha256": "e46bac716451174f147c1ca28521cc316118932ed71133dc1eec04ed7fd029d5"
+    },
+    {
+      "path": "src/app/checkout/page.tsx",
+      "sha256": "06bb7d77eb5be82cdbda7e2a1a6cf58b2c7a990c78922b489b591fd719705b63"
+    },
+    {
+      "path": "src/app/desarrollo/catalogo/loading.tsx",
+      "sha256": "03fb188e49523724551ead4b83d8af41ffbb28c7ea46f424eb4fdfc67f18aae7"
+    },
+    {
+      "path": "src/app/desarrollo/catalogo/page.tsx",
+      "sha256": "e56cefdc735facf58bf48b8d4327e561f499431a2152961bb24e8f6f4939fd5f"
+    },
+    {
+      "path": "src/app/desarrollo/error.tsx",
+      "sha256": "7531db709827fed01566006ddded406f0761562e29400d78ac5124264dc26992"
+    },
+    {
+      "path": "src/app/desarrollo/layout.tsx",
+      "sha256": "5d005e32a0a8864a64dca23cce59d5c2c6e1c70890c7d95ad64586b0a1d95323"
+    },
+    {
+      "path": "src/app/desarrollo/producto/[slug]/loading.tsx",
+      "sha256": "5dc38060e3dc95c5abccad6ed3be546b07edc37281569d8b3a4798a584ec8498"
+    },
+    {
+      "path": "src/app/desarrollo/producto/[slug]/page.tsx",
+      "sha256": "f0799539112432508d61bfd01a0f0327c04f365294b6d16d6c17e272e5afdc85"
+    },
+    {
+      "path": "src/app/error.tsx",
+      "sha256": "fbbd6c08b370e36d667019fe888317bf173d4ee4235b6b169970cb28df3471f2"
+    },
+    {
+      "path": "src/app/favicon.ico",
+      "sha256": "c28fdd2a4f31e2dc64f653962286da5c82a4cdfc518b242d32812c624e9a19a4"
+    },
+    {
+      "path": "src/app/globals.css",
+      "sha256": "8e046499763775f1f1d1d5a074b6597a8c7e0cc4adb4fcdd2e9484eab616e60d"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "sha256": "19cdba4bba4e2e7bdd43e2c54b59a3b7317d0f626225711cb7784b3b5fed833f"
+    },
+    {
+      "path": "src/app/loading.tsx",
+      "sha256": "ec8d6024ae3c3569e8d3c2524e659619f3a553d9315150074a45f1e4ecec2a20"
+    },
+    {
+      "path": "src/app/not-found.tsx",
+      "sha256": "959c1cbc3a3bb477d982838344b006c8c99ac9a58c199585ad819c49c0957e93"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "sha256": "03cf0974c92f9d707307425d861cecf0a0749810257f72ef845d740a9c72b194"
+    },
+    {
+      "path": "src/app/pedido/page.tsx",
+      "sha256": "d0b205b066dc6df7a5e9e7e6d14947a4d213ad2d18d092a6d0682005eeba2c8a"
+    },
+    {
+      "path": "src/app/politicas/[slug]/page.tsx",
+      "sha256": "d8cc2e4b7e0398d35d38255886c9f87995688c24293d5f89d7f8a775407426b9"
+    },
+    {
+      "path": "src/app/producto/[slug]/page.tsx",
+      "sha256": "9afef424455b6b7200c070b347677b1f4907c8bb86149d2afc727d7d812af099"
+    },
+    {
+      "path": "src/app/robots.ts",
+      "sha256": "d9de5bfa6565c99825878541ed25237f41c9b8fc48d6b319e084df3106f8c6fe"
+    },
+    {
+      "path": "src/app/shop.css",
+      "sha256": "0b70b5cdfaf679db37e717b9e2fabb7345e70c3196b5558c2295d9194aa25e79"
+    },
+    {
+      "path": "src/app/sitemap.ts",
+      "sha256": "7c477d449276551bbae3fd23c5f143bc21c0ca55fba4e9b89cf35bff8ad1ea0e"
+    },
+    {
+      "path": "src/app/solicitud/page.tsx",
+      "sha256": "147f1bbad1e4fc769ccbd5a9030572b24d006dab0732406efb4b1330281411c6"
+    },
+    {
+      "path": "src/components/admin/auth-form.tsx",
+      "sha256": "d305a1511f022d2a6d516abb556f760914165bfefbc9a4ab418f045f0062430a"
+    },
+    {
+      "path": "src/components/admin/commerce-forms.tsx",
+      "sha256": "7ff42db6bcc07709ad44263f1433d1cc135e9d20e31f4a67d08952ffb2497268"
+    },
+    {
+      "path": "src/components/admin/commercial-controls.tsx",
+      "sha256": "28c08a6b91d1e75022e6185836d0b755f18e06625a23ad883ef9e54455d15666"
+    },
+    {
+      "path": "src/components/admin/navigation.tsx",
+      "sha256": "1587e0c5debcdda2f2665b9a956500b92810c50d49868db3dd1fda729119fdcb"
+    },
+    {
+      "path": "src/components/admin/password-recovery.tsx",
+      "sha256": "3b5d463032d42fd47a1998bcee7a66cfbe8776c16ad07b2bd3878f41f544cb74"
+    },
+    {
+      "path": "src/components/admin/pending-product-photos.tsx",
+      "sha256": "5bf2c251e8368ec0dbadecb3a8f6e06a6f1e442eacd9d23e99820b6117d43ff2"
+    },
+    {
+      "path": "src/components/admin/product-form.tsx",
+      "sha256": "4dec8141f66641152b6a41b4a2a4144cb922f5ee2a07c62219dd38fc46ea3c54"
+    },
+    {
+      "path": "src/components/admin/product-photos.tsx",
+      "sha256": "6b4924b170a6b6bc8685dc5bb7ae700dbddcd151115fc18cc664b229038cf8b1"
+    },
+    {
+      "path": "src/components/admin/public-product.tsx",
+      "sha256": "03b64c434a9a00752eeb1a72f96facaa1c7c41eb873317727737896e1b0db5f0"
+    },
+    {
+      "path": "src/components/admin/route-loading.tsx",
+      "sha256": "cade9726fc6e0875476a7a8b1078284ada138ee2f56a75a50195ea351dd06d0b"
+    },
+    {
+      "path": "src/components/admin/taxonomy-form.tsx",
+      "sha256": "1d765a84edb4c9c78fd611663451c2ae30c34d057d2a51289520653419de2d3e"
+    },
+    {
+      "path": "src/components/shop/cart-page.tsx",
+      "sha256": "d1a3fea80c122d29d70bd1600e7139b7b13a6d4bc01e64b7c6f034a424789250"
+    },
+    {
+      "path": "src/components/shop/cart-store.tsx",
+      "sha256": "2152257f51a360464d90b6648837ca79c80a363271400cc54a53eb384dc5b869"
+    },
+    {
+      "path": "src/components/shop/checkout.tsx",
+      "sha256": "2034758320de532a4224424264fb45cc5f4c1691ff8a3a1cd1da12b556a0a138"
+    },
+    {
+      "path": "src/components/shop/frame.tsx",
+      "sha256": "b54f60d417c437a7fc36ce396b1030f9824e078257ae0a00064210b02892b8b4"
+    },
+    {
+      "path": "src/components/shop/header-cart.tsx",
+      "sha256": "8e5395b5f74c0b67182d5992143b5bfe2fe8c05fdcc3b3f3bdc60d3235316680"
+    },
+    {
+      "path": "src/components/shop/pages.tsx",
+      "sha256": "6eccce7d21dc51a21cb767a77035686275abd1f9739b982568c2afda162c557d"
+    },
+    {
+      "path": "src/components/shop/product-buy.tsx",
+      "sha256": "18db7b8a4930f104913d1d09bf89b34ddc8ecba5cce63650a11d168ff4a5d1cb"
+    },
+    {
+      "path": "src/components/shop/product-gallery.tsx",
+      "sha256": "09e119cb4a03bed5c19e774239495ef695872dae06ecd9259c6264017563156a"
+    },
+    {
+      "path": "src/components/shop/receipt.tsx",
+      "sha256": "33dd18e9724ca24e0f80925a740fbf9bc8f9ce0b50d4d486c6b205b3bca5762f"
+    },
+    {
+      "path": "src/components/storefront/catalog-preview.tsx",
+      "sha256": "03a6660722a7b3572fef21dcc6ba47053cd339f027d57e2ce2170dcb8e73c3fb"
+    },
+    {
+      "path": "src/components/storefront/icon.tsx",
+      "sha256": "aed8b44d2a1a017a55bdb0fda39a623856cd0f8bba3a9f76755e96370569103c"
+    },
+    {
+      "path": "src/components/storefront/product-card.tsx",
+      "sha256": "6187197a902765621d1aeab69a5f756dee9dfe2e084c5872510e50af4d7eb3a6"
+    },
+    {
+      "path": "src/components/storefront/site-footer.tsx",
+      "sha256": "2af112523a898bd6e4a10cfa19eba8906f7db7ce33712cac9cb90d594d075992"
+    },
+    {
+      "path": "src/components/storefront/site-header.tsx",
+      "sha256": "b892abce53ccb337de4ddfa02e6cd8d89d17e1ebc889b12488d76d5874bcdacc"
+    },
+    {
+      "path": "src/components/storefront/variant-preview.tsx",
+      "sha256": "f212bb9ed019d7d2b2efa9e4898ee4b3561d66d0eb8a7026e3ad1c438d218271"
+    },
+    {
+      "path": "src/config/commerce-labels.ts",
+      "sha256": "661eaac9f176a61377e1e032a311eadfbc2d014921058fe37d9b3e814d21f42a"
+    },
+    {
+      "path": "src/config/demo-catalog.ts",
+      "sha256": "f30004316c2949399946137b03dcf1143e9dbdd5af2a5189ec5c6dba199b3f7c"
+    },
+    {
+      "path": "src/config/development-database.ts",
+      "sha256": "002b879317642e156208c120c12aafaf549728ea77a399b5189391052c3c2a9a"
+    },
+    {
+      "path": "src/config/development-runtime.ts",
+      "sha256": "442d61fe243afb9b9f0c536dadef3bb9d9ab4df57dd9f9aa939202e27c80d420"
+    },
+    {
+      "path": "src/config/development-schema.ts",
+      "sha256": "e241064850ae4932880844b06204d2aa5b126ba04612da47d102e37de1867e9c"
+    },
+    {
+      "path": "src/config/mail.ts",
+      "sha256": "27b9882d5e0d6042e4159418822f46c104cda39ad6cd0811d8b337719ecad601"
+    },
+    {
+      "path": "src/config/photo-limits.ts",
+      "sha256": "c81cc74c73d8668c9a5cc72ee4544e66ee8c257c6c5adb895fdea11fbcda9234"
+    },
+    {
+      "path": "src/config/product-storage.ts",
+      "sha256": "3cd31196a62aac41fe372ae705e4cfd8053d0500947ec99336cc2d67de5dd9b7"
+    },
+    {
+      "path": "src/config/production-runtime.ts",
+      "sha256": "3f59a10c7c56033d5dfe3bd7e4b5f4ed15e03e5918c396d74580799e4c606844"
+    },
+    {
+      "path": "src/config/shop.ts",
+      "sha256": "3d09b562642e1a229be097307331858a6cb29c2a7626827e262098e4f5d7562a"
+    },
+    {
+      "path": "src/db/migrations/0001_catalog.sql",
+      "sha256": "68e80acf4981335e2b9c062e8670c0afb5f2001a8958ef347895aaa7a8d32feb"
+    },
+    {
+      "path": "src/db/migrations/0002_administration_auth.sql",
+      "sha256": "dac45a51c8eeb37476468db8296623e728acc08f4f1b6b1db8515d13e274b2aa"
+    },
+    {
+      "path": "src/db/migrations/0003_product_photos.sql",
+      "sha256": "2393ccdce8056c221ef1b194ae30f9812d18d67369204c786fe4d1232d2facdc"
+    },
+    {
+      "path": "src/db/migrations/0004_product_creation_operations.sql",
+      "sha256": "a4f9b710584f3c885eb0638ccc8528843eb7e963b791ac93345a9bb03fda05a9"
+    },
+    {
+      "path": "src/db/migrations/0005_commerce.sql",
+      "sha256": "2c790924af03f5e4fc2c0b6c74a30415dbc1e4cc57b0925ec3ee07432b8553a0"
+    },
+    {
+      "path": "src/db/migrations/0006_commercial_controls.sql",
+      "sha256": "92364771ec0fd3ee4a799a23296a47fe5f038214190d5415325f0f73d3539c6c"
+    },
+    {
+      "path": "src/db/migrations/0007_communications.sql",
+      "sha256": "c8c0bc50e1bfb37c015a6b7c696f94413e6ab61b54e363d2f2302558f1463a30"
+    },
+    {
+      "path": "src/lib/admin-command.ts",
+      "sha256": "3c234b06b752641e8205233d04a7de43c99b5816c6bd45dcb544cd9d1d8b420d"
+    },
+    {
+      "path": "src/lib/admin-commerce.ts",
+      "sha256": "fb860a1da7979f971e66a3d44923a0f4e7ab8993d83f3aff6384a1131961b8a8"
+    },
+    {
+      "path": "src/lib/admin-page.ts",
+      "sha256": "797b620a36a79d3b848b8d553543a0dec4a4687f4f0d0d8bd29a5fa44b070dec"
+    },
+    {
+      "path": "src/lib/administration-runtime.ts",
+      "sha256": "a0c9e9c78eb4b5417c06d25ab90824d1fd46bd154ecb77792adf16c83a876d71"
+    },
+    {
+      "path": "src/lib/auth.ts",
+      "sha256": "54b885a8a44f938f7bcec6d6485f9376a8cc56262e289b8f7dc62578147eeebc"
+    },
+    {
+      "path": "src/lib/cart.ts",
+      "sha256": "e424f414e9dc415a559306fe6e443491339a3d8c9e12e15c19e2dbb97bfee1ae"
+    },
+    {
+      "path": "src/lib/communications.ts",
+      "sha256": "52364ed9d4cd858bcc67cfb0c589d26bd64d137e01184645e7358b00e6606567"
+    },
+    {
+      "path": "src/lib/db.ts",
+      "sha256": "7beb6c4bcb41436ab8173e2375045ba37580c0416fdc8c12a47650c49feaf52a"
+    },
+    {
+      "path": "src/lib/development-admin.ts",
+      "sha256": "1b9ff817ce8ba391aeed97d1e24ab22ed23c3ab9232e6a55d0aa72e138dd07c0"
+    },
+    {
+      "path": "src/lib/development-catalog.ts",
+      "sha256": "170992767447f7d5b5a7fcdd566eee7587638a98e1093f23b26e87be32848856"
+    },
+    {
+      "path": "src/lib/development-files.ts",
+      "sha256": "91c64faa64f8077bcfe4d4050b4c7f6dda76e09257647cb215f61a302bbde52b"
+    },
+    {
+      "path": "src/lib/product-creation-client.ts",
+      "sha256": "838deb7b0a043c50a1183c7d0753270e983fc6cf468ba2dd8a6177ac5c9da754"
+    },
+    {
+      "path": "src/lib/product-photo-upload.ts",
+      "sha256": "252576594a30922253914ed7c3b25f0659b054180e15483baabd343100ac06a3"
+    },
+    {
+      "path": "src/lib/product-storage.ts",
+      "sha256": "dda2d36f605c331af48b96b54e3e852fdcfb5efdf20af86ea200261f13830f2d"
+    },
+    {
+      "path": "src/lib/shop.ts",
+      "sha256": "939b21fba59b29c23cd675f7987190892a4a99042571c0532890c2b9b16eff94"
+    },
+    {
+      "path": "src/repositories/administration.ts",
+      "sha256": "487f48f9ef5602462bce62894fd756ff8a312f16ba9ac41e6ac69b4f6e513635"
+    },
+    {
+      "path": "src/repositories/catalog.ts",
+      "sha256": "260252cb56e8669fcf08d62d8134d11de611ce2bbcde9edc974fa361ccb6bbc6"
+    },
+    {
+      "path": "src/repositories/commerce.ts",
+      "sha256": "e3d569c8a8ff49598974bbb12d89ea1c9759efebf3a756379622c1d879430e8d"
+    },
+    {
+      "path": "src/repositories/database.ts",
+      "sha256": "abb764eee7acba4d698fa47986e973a1941259783779e40d709fa739ee779746"
+    },
+    {
+      "path": "src/repositories/notifications.ts",
+      "sha256": "74d3113de288bd7136e6255370eed174217ba2c2d7a90e293c7e39bc8219376f"
+    },
+    {
+      "path": "src/repositories/product-creation.ts",
+      "sha256": "a9f92a06f6a54b1fc19c69abc991163df01a760ffe7ad3c40145c24f38885a25"
+    },
+    {
+      "path": "src/repositories/product-photos.ts",
+      "sha256": "ec092dab10067ee4a911ad28dbe4b0115d0e58400606ec4434cf4a19dd3f577a"
+    },
+    {
+      "path": "src/repositories/promotions.ts",
+      "sha256": "8730341824893a3b8fe153952745792d27ecc9bb7bb6c742b5a9c25306196164"
+    },
+    {
+      "path": "src/repositories/security-events.ts",
+      "sha256": "6a1cb0452d69a6e25933edbab12fb84488ba77df7627bba29c33d1914a3b6233"
+    },
+    {
+      "path": "src/schemas/admin-catalog.ts",
+      "sha256": "f8d380d2fe1899ab13d94a54e55a5c61985d9016ee2ceb5e3447bb29f738367d"
+    },
+    {
+      "path": "src/schemas/auth.ts",
+      "sha256": "b3399c3f2d37902f40c9ef6946d5743d8decd8cf7ecfb4870922a7e8d22b4cda"
+    },
+    {
+      "path": "src/schemas/catalog.ts",
+      "sha256": "a7e70a914679352c37f90b2eef744a687d981e3b6c028bd36e4a06cfa9eac927"
+    },
+    {
+      "path": "src/schemas/commerce.ts",
+      "sha256": "950b48c536f2568057bb64669bed2ef61e4de2aecb130c83d2559bbf149c2da1"
+    },
+    {
+      "path": "src/schemas/mail.ts",
+      "sha256": "ef5c5142268a2ced6a7a21f4ec1692de441fc9b7534cab9bd9ffa92d5465da4d"
+    },
+    {
+      "path": "src/schemas/order-revisions.ts",
+      "sha256": "e5def14b8dad9693f9eaa0d73ba93e948cef5184a5f52e94e2184b42e1000a13"
+    },
+    {
+      "path": "src/schemas/password-recovery.ts",
+      "sha256": "f13738a10d1c5bbc6d30367fdbe57f6d4ee8a74e0fbc4701f1f5566f30c8dab6"
+    },
+    {
+      "path": "src/schemas/product-creation.ts",
+      "sha256": "0b3cc4bc1acd98c3cd7bf1c48fff56907673bce15c2544f1e13cdc35a2d17ee9"
+    },
+    {
+      "path": "src/schemas/product-photos.ts",
+      "sha256": "d360fc846f37fd582779c03e5d484236223e9e9ee07d75db5f36b4f23df9fc1f"
+    },
+    {
+      "path": "src/schemas/promotions.ts",
+      "sha256": "2f4de58d961227e3588c94d2fed41dd1f46bb94de1815100d4a580f58a540902"
+    },
+    {
+      "path": "src/services/administration/catalog.ts",
+      "sha256": "6fa2616201a3fed07d4f873a15ceadab1b7a00b6328dc324ec17df831b47e557"
+    },
+    {
+      "path": "src/services/administration/creation-error.ts",
+      "sha256": "717425ebeb47e360af15074ab8051ff458a96406807b8cd8171aa304561b55f2"
+    },
+    {
+      "path": "src/services/administration/creation-http.ts",
+      "sha256": "b9b388275f134c497ea6013bfb8b765c30b213e083718c85d57516ee8135285b"
+    },
+    {
+      "path": "src/services/administration/photo-content.ts",
+      "sha256": "78441dcb9c950d14f6150e5ab5cc7ffd515cff0a7622d06c0989fcdf351862d7"
+    },
+    {
+      "path": "src/services/administration/photo-http.ts",
+      "sha256": "293ed5c6448abd4006b9ba3985d386b756d3b5c347a30ad3a3e8b7f7b307a4cd"
+    },
+    {
+      "path": "src/services/administration/product-creation.ts",
+      "sha256": "d6d1d81759b52114c5f4d3ecb2353d30e8f8596454aa306e45df8b7c75b8cca2"
+    },
+    {
+      "path": "src/services/administration/product-photos.ts",
+      "sha256": "7ad61a49710bc47b12ee72948688b6c3c58e9d656353ccab1574bfea537e93fa"
+    },
+    {
+      "path": "src/services/administration/transaction.ts",
+      "sha256": "5349c5897c41725c53454597dc5931fb3470e64ceb94466b3dc7b91ce59faaf5"
+    },
+    {
+      "path": "src/services/auth/authorization.ts",
+      "sha256": "c008d12721bd390de585d3980e5abd57c3f00ef7e7b26c9dc41bce45219fafbb"
+    },
+    {
+      "path": "src/services/auth/http.ts",
+      "sha256": "81e8f5d6b90b3a7db9f5eb468e7f1de1ce44847235a72e14846c15bcc4ea1ec9"
+    },
+    {
+      "path": "src/services/auth/provision-administrator.ts",
+      "sha256": "0a563992300bfbad9e9dd77a73bf5698ed3a5ea6157ae441e981c22169410a51"
+    },
+    {
+      "path": "src/services/auth/session-policy.ts",
+      "sha256": "c35e7b0ecf5950380bc051718172f145a25bc3ffa531109bb8cc49ac40545780"
+    },
+    {
+      "path": "src/services/catalog/public-product.ts",
+      "sha256": "c1d85489bc0272f74aa4cba1169d2f378aa7d7e75cfedd7bae3da5f74370a394"
+    },
+    {
+      "path": "src/services/commerce/http.ts",
+      "sha256": "3efe8516641f826ecba6353002e421d61551c13c25858a727158bd656f530593"
+    },
+    {
+      "path": "src/services/notifications/orders.ts",
+      "sha256": "36fbfdf15bbc3ead559ff203fbe1439ff7cec2132f1f1c0d4d8c98d8213dae9b"
+    },
+    {
+      "path": "src/services/notifications/transport.ts",
+      "sha256": "e76478a73f80a4040c4e20e13ff4a48a0a0bec440af6f88c3f785e2efd8d3e02"
+    },
+    {
+      "path": "src/services/pricing/money.ts",
+      "sha256": "43eef62c385f0cc883062a802eef9cf51ff463da628877e8c8d693dd014013c7"
+    },
+    {
+      "path": "src/services/pricing/promotions.ts",
+      "sha256": "7d5c7f5dffb5d56bc0390e65b624394ad4a9c32d95cb751ed40c08613efee258"
+    },
+    {
+      "path": "src/types/administration.ts",
+      "sha256": "a77308d47f7964110ca0f467706f32394cd7ca908d4c354e85ca37cc9faa6cd7"
+    },
+    {
+      "path": "src/types/catalog-admin.ts",
+      "sha256": "fd1aace69e471dd6e00e9c0003f7d03c1189c5283bec692934e8cc15c93cdea5"
+    },
+    {
+      "path": "src/types/catalog.ts",
+      "sha256": "3234657603eca22acaa76421aa089e4585210f179d38b10b5640cd0f482add39"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "b53b3180947a68a9d69521b5185b2081afc33658acfbf91fa154f7456fcf74f6"
+    }
+  ]
+}

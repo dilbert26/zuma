@@ -8,6 +8,7 @@ import { handleProductCreation } from "../../../../services/administration/creat
 import { ProductCreation } from "../../../../services/administration/product-creation";
 import { ProductCreationRepository } from "../../../../repositories/product-creation";
 import { loadProductStorage } from "../../../../lib/product-storage";
+export const maxDuration = 60;
 
 async function handle(request: Request) {
   if (!administrationEnabled()) {

@@ -1,10 +1,16 @@
 "use client";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { updateCart, useCart } from "./cart-store";
 import { formatBolivianos } from "../../services/pricing/money";
 import type { ShopProduct } from "../../schemas/commerce";
+const subscribe = () => () => {};
 export function ProductBuy({ product }: { product: ShopProduct }) {
+  const ready = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
   const [selected, setSelected] = useState(product.variants[0].id),
     [quantity, setQuantity] = useState(1),
     [message, setMessage] = useState("");
@@ -65,7 +71,7 @@ export function ProductBuy({ product }: { product: ShopProduct }) {
       </label>
       <button
         className="button button-wine"
-        disabled={!canBuy}
+        disabled={!ready || !canBuy}
         onClick={() => {
           try {
             const current = cart.find((l) => l.variantId === selected)?.quantity ?? 0;

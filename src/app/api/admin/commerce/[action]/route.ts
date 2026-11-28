@@ -4,6 +4,7 @@ import { requireFreshAdministrator } from "../../../../../services/auth/authoriz
 import { commerceResponse } from "../../../../../services/commerce/http";
 import { PromotionRepository } from "../../../../../repositories/promotions";
 import { z } from "zod";
+export const maxDuration = 60;
 export async function POST(request: Request, { params }: { params: Promise<{ action: string }> }) {
   try {
     const runtime = await commerceRuntime();

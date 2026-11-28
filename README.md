@@ -29,6 +29,7 @@ Betterleaks verifica el índice Git completo con el ejecutable y SHA-256 revisad
 
 - [Flujo comercial y contratos](docs/tienda-comercial.md).
 - [Aceptación como comprador y administrador](docs/aceptacion-comercial.md).
+- [Datos y procedimiento del lanzamiento](docs/lanzamiento-comercial.md).
 - [Correo, recuperación y permisos](docs/comunicaciones-y-recuperacion.md).
 - [Producción, respaldos y recuperación](docs/operacion-produccion.md).
 - [Administración local](docs/admin-desarrollo.md).

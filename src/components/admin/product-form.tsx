@@ -63,6 +63,7 @@ export function ProductForm({
     operationRef = useRef<string | null>(resume?.operationId ?? null);
   return (
     <form
+      method="post"
       className="admin-form"
       onSubmit={async (event) => {
         event.preventDefault();

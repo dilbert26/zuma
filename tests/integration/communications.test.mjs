@@ -7,6 +7,7 @@ import { handleAdministrativeAuth } from "../../src/services/auth/http.ts";
 import { requireAdministrator } from "../../src/services/auth/authorization.ts";
 import { NotificationRepository } from "../../src/repositories/notifications.ts";
 import { OrderNotifications } from "../../src/services/notifications/orders.ts";
+import { withClient } from "../../src/repositories/database.ts";
 import { stepSnapshots } from "../../scripts/db/apply-commerce.mjs";
 
 test(
@@ -30,6 +31,7 @@ test(
       f = await commerceFixture({
         extended: true,
         communications: true,
+        singleConnection: true,
         beforeCommunications: async (query) => {
           snapshotNamespace = (
             await query(
@@ -73,9 +75,11 @@ test(
         onPasswordReset: async ({ user }) => {
           assert.equal(
             (
-              await f.adminQuery(
-                "SELECT count(*)::int AS count FROM zuma.admin_auth_session WHERE user_id=$1",
-                [user.id],
+              await withClient(f.pool, (client) =>
+                client.query(
+                  "SELECT count(*)::int AS count FROM zuma.admin_auth_session WHERE user_id=$1",
+                  [user.id],
+                ),
               )
             ).rows[0].count,
             0,

@@ -39,6 +39,13 @@ test("Producción: configuración explícita separada, runtime limitado y TLS ob
   assert.equal(JSON.parse(value.marker).purpose, "zuma-production");
   assert.equal(JSON.parse(value.marker).contractVersion, 7);
   assert.equal(value.poolConfig.connectionString, undefined);
+  assert.equal(value.poolConfig.max, 1);
+  assert.equal(value.poolConfig.query_timeout, 20000);
+  assert.equal(value.poolConfig.connectionTimeoutMillis, 10000);
+  assert.equal(
+    value.poolConfig.options,
+    "-c search_path=zuma -c statement_timeout=15000 -c lock_timeout=3000 -c idle_in_transaction_session_timeout=30000",
+  );
 });
 test("Producción: ausencia de configuración no recurre a desarrollo o DATABASE_URL", () => {
   assert.equal(

@@ -66,7 +66,14 @@ export async function commerceFixture({
   communications = false,
   sendResetPassword,
   onPasswordReset,
+  origin = "http://127.0.0.1:39471",
+  singleConnection = false,
 } = {}) {
+  const address = new URL(origin);
+  assert.equal(address.origin, origin);
+  assert.equal(address.protocol, "http:");
+  assert.equal(address.hostname, "127.0.0.1");
+  assert(Number(address.port) >= 1024);
   if (
     commerceIntegrationSkip ||
     process.env.VERCEL ||
@@ -215,8 +222,9 @@ export async function commerceFixture({
     }
     pool = new pg.Pool({
       ...runtimeConfig,
-      options: `-c search_path=${namespace}`,
-      max: 5,
+      options: `-c search_path=${namespace}${singleConnection ? " -c statement_timeout=15000 -c lock_timeout=3000 -c idle_in_transaction_session_timeout=30000" : ""}`,
+      max: singleConnection ? 1 : 5,
+      ...(singleConnection ? { query_timeout: 20000 } : {}),
       application_name: "zuma_commerce_acceptance_runtime",
     });
     pool.on("error", () => {});
@@ -258,15 +266,14 @@ export async function commerceFixture({
     );
     await admin.query(map("INSERT INTO zuma.admin_identity(user_id) VALUES($1)"), [id]);
     const signingKey = randomBytes(48).toString("base64url");
-    const origin = "http://127.0.0.1:39471",
-      authentication = betterAuth(
-        buildAdministrativeAuthOptions(
-          { origin, signingKey },
-          pool,
-          true,
-          communications && sendResetPassword ? { sendResetPassword, onPasswordReset } : undefined,
-        ),
-      );
+    const authentication = betterAuth(
+      buildAdministrativeAuthOptions(
+        { origin, signingKey },
+        pool,
+        true,
+        communications && sendResetPassword ? { sendResetPassword, onPasswordReset } : undefined,
+      ),
+    );
     const access = (headers) => ({
       readSession: () =>
         authentication.api.getSession({ headers, query: { disableCookieCache: true } }),
@@ -335,6 +342,9 @@ export async function commerceFixture({
       pool: mappedPool,
       adminQuery: (sql, v) => admin.query(map(sql), v),
       rawRuntime: pool,
+      auth: authentication,
+      origin,
+      syntheticLogin: () => ({ email, password }),
       namespace,
       access,
       login,

@@ -69,6 +69,7 @@ export function InventoryManager({ rows }: { rows: InventoryRow[] }) {
           de las unidades reservadas.
         </p>
         <form
+          method="post"
           className="admin-form"
           onSubmit={(event) => {
             event.preventDefault();
@@ -234,6 +235,7 @@ export function OrderControls({
       <section className="admin-card">
         <h2>Atender solicitud</h2>
         <form
+          method="post"
           className="admin-form"
           onSubmit={(event) => {
             event.preventDefault();
@@ -293,6 +295,7 @@ export function OrderControls({
           </p>
         )}
         <form
+          method="post"
           className="admin-form"
           onSubmit={(event) => {
             event.preventDefault();
@@ -344,6 +347,7 @@ export function BusinessConfiguration({ initial }: { initial: ShopConfiguration 
   const command = useCommand();
   return (
     <form
+      method="post"
       className="admin-form admin-card"
       key={JSON.stringify(initial)}
       onSubmit={(event) => {
@@ -433,6 +437,7 @@ export function DeliveryForm({ method }: { method?: DeliveryMethod }) {
     id = useRef<string | null>(method?.id ?? null);
   return (
     <form
+      method="post"
       className="admin-form admin-card"
       onSubmit={(event) => {
         event.preventDefault();
@@ -501,6 +506,7 @@ export function PaymentMethodForm({ method }: { method?: PaymentMethod }) {
     id = useRef<string | null>(method?.id ?? null);
   return (
     <form
+      method="post"
       className="admin-form admin-card"
       onSubmit={(event) => {
         event.preventDefault();
@@ -583,6 +589,7 @@ export function PolicyEditor({
     [content, setContent] = useState(policy?.draft ?? "");
   return (
     <form
+      method="post"
       className="admin-form admin-card"
       onSubmit={(event) => {
         event.preventDefault();

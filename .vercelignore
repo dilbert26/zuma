@@ -1,5 +1,8 @@
-# La vista previa es demostrativa y no necesita credenciales ni certificados.
+# Los secretos y las herramientas privadas no forman parte del despliegue.
 .env*
+.secrets/
+scripts/admin/
+scripts/db/
 *.env
 *.env.*
 certs/

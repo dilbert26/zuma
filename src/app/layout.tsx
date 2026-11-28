@@ -7,6 +7,7 @@ import "./globals.css";
 import "./shop.css";
 import { shopEnabled, publicShopOrigin } from "../config/shop";
 import { ShopHeader, ShopFooter } from "../components/shop/frame";
+export const maxDuration = 60;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

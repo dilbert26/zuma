@@ -2,6 +2,7 @@ import { shopRuntime } from "../../../../lib/shop";
 import { assertSameOrigin, readAdminJson, safeJson } from "../../../../services/auth/http";
 import { commerceResponse, rateSubject } from "../../../../services/commerce/http";
 import { receiptRequestSchema } from "../../../../schemas/commerce";
+export const maxDuration = 60;
 export async function POST(request: Request, { params }: { params: Promise<{ action: string }> }) {
   try {
     const { action } = await params;

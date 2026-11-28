@@ -231,6 +231,7 @@ export function Receipt() {
             conservación.
           </p>
           <form
+            method="post"
             className="shop-form"
             onSubmit={(e) => {
               e.preventDefault();

@@ -62,6 +62,7 @@ function RecoveryForm() {
   }
   return (
     <form
+      method="post"
       className="admin-form"
       onSubmit={async (e) => {
         e.preventDefault();

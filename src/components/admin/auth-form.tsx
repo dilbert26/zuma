@@ -1,18 +1,25 @@
 "use client";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { administratorLoginSchema } from "../../schemas/auth";
+const subscribe = () => () => {};
 
 export function LoginForm() {
   const router = useRouter();
+  const ready = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
   return (
     <form
+      method="post"
       className="admin-form"
       onSubmit={async (event) => {
         event.preventDefault();
-        if (pending) {
+        if (!ready || pending) {
           return;
         }
         const form = event.currentTarget;
@@ -52,7 +59,14 @@ export function LoginForm() {
     >
       <label>
         Correo administrativo
-        <input name="email" type="email" autoComplete="username" required maxLength={254} />
+        <input
+          name="email"
+          type="email"
+          autoComplete="username"
+          required
+          maxLength={254}
+          disabled={!ready || pending}
+        />
       </label>
       <label>
         Contraseña
@@ -63,13 +77,14 @@ export function LoginForm() {
           required
           minLength={15}
           maxLength={128}
+          disabled={!ready || pending}
         />
       </label>
       <p role="status" aria-live="polite">
         {message}
       </p>
-      <button disabled={pending} className="admin-button">
-        {pending ? "Verificando…" : "Entrar a Zuma Admin"}
+      <button disabled={!ready || pending} className="admin-button">
+        {!ready ? "Preparando acceso…" : pending ? "Verificando…" : "Entrar a Zuma Admin"}
       </button>
       <p className="admin-muted">
         Sin registro público. Sesión de hasta ocho horas. No guardamos tu contraseña en el

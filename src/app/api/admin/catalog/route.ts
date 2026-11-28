@@ -16,6 +16,7 @@ import {
 } from "../../../../services/administration/catalog";
 import { AdministrationAccessError } from "../../../../services/auth/authorization";
 import { RepositoryError } from "../../../../repositories/database";
+export const maxDuration = 60;
 
 export async function POST(request: Request) {
   if (!administrationEnabled()) {

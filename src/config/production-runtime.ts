@@ -89,10 +89,12 @@ export function loadProductionRuntimeConfiguration(
       user,
       password,
       ssl: { ca, rejectUnauthorized: true },
-      options: "-c search_path=zuma",
-      max: 3,
+      options:
+        "-c search_path=zuma -c statement_timeout=15000 -c lock_timeout=3000 -c idle_in_transaction_session_timeout=30000",
+      max: 1,
       idleTimeoutMillis: 10000,
       connectionTimeoutMillis: 10000,
+      query_timeout: 20000,
     };
     const marker = JSON.stringify({
       ...JSON.parse(DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER),

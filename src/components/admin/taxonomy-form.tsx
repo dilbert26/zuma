@@ -7,6 +7,7 @@ export function TaxonomyForm({ kind, item }: { kind: "brands" | "categories"; it
   const [pending, setPending] = useState(false);
   return (
     <form
+      method="post"
       className="admin-form"
       onSubmit={async (event) => {
         event.preventDefault();

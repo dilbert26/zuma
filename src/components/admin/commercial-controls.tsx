@@ -58,6 +58,7 @@ export function PromotionEditor({
   };
   return (
     <form
+      method="post"
       className="admin-form admin-card"
       onSubmit={(e) => {
         e.preventDefault();
@@ -233,6 +234,7 @@ export function OrderRevisionEditor({ order }: { order: AdministrativeOrder }) {
         inventario.
       </p>
       <form
+        method="post"
         className="admin-form"
         onSubmit={(e) => {
           e.preventDefault();
@@ -277,6 +279,7 @@ export function OrderRevisionEditor({ order }: { order: AdministrativeOrder }) {
       </form>
       {order.revision && !order.revision.acceptedAt && (
         <form
+          method="post"
           className="admin-form"
           onSubmit={(e) => {
             e.preventDefault();
@@ -312,6 +315,7 @@ export function PrivacyResolution({ id }: { id: string }) {
     operation = useRef<string | null>(null);
   return (
     <form
+      method="post"
       className="admin-form"
       onSubmit={(e) => {
         e.preventDefault();
@@ -350,6 +354,7 @@ export function AdministrativePrivacyRecording({ orderId }: { orderId: string })
         atienden desde Privacidad.
       </p>
       <form
+        method="post"
         className="admin-form"
         onSubmit={(e) => {
           e.preventDefault();

@@ -253,6 +253,8 @@ test("Next HTTP: login local sin registro, con contraseña privada y sin datos i
   assert.ok(html.includes('type="password"') && html.includes('autoComplete="current-password"'));
   assert.ok(!html.includes("ZUMA_DEV_RUNTIME_URL") && !html.includes("acquisitionCostCents"));
   assert.ok(html.includes("Sin registro público"));
+  assert.match(html, /<form[^>]*method="post"/);
+  assert.match(html, /<input[^>]*type="password"[^>]*disabled=""/);
 });
 test("Next HTTP: páginas administrativas sin sesión no entregan formularios ni costos", async () => {
   for (const route of [
