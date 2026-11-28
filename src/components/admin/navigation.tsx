@@ -19,6 +19,7 @@ export function AdminNavigation() {
         <Link href="/admin/configuracion">Configuración</Link>
         <Link href="/admin/politicas">Políticas</Link>
         <Link href="/admin/privacidad">Privacidad</Link>
+        <Link href="/admin/seguridad">Seguridad</Link>
         <Link
           href={process.env.ZUMA_SHOP_ENABLED === "true" ? "/catalogo" : "/desarrollo/catalogo"}
           target="_blank"

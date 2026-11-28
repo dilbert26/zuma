@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zuma
 
-## Getting Started
+Tienda y administración modular con Next.js 16, React 19, TypeScript, PostgreSQL,
+Better Auth y fotografías en Supabase Storage. Moneda BOB; solicitudes como invitada
+registradas antes de WhatsApp y pagos manuales verificados por el administrador.
 
-First, run the development server:
+## Desarrollo
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Requiere Node.js 24.19.0 y configuración privada revisada. No instala PostgreSQL local.
+El único destino de desarrollo admitido es zuma-development.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- `npm run dev`: demostración independiente, sin pedidos.
+- `npm run dev:admin`: administrador local con conexión runtime limitada.
+- `npm run dev:shop`: tienda y administrador locales, con contrato comercial.
+- `npm run build`: compilación de producción, sin migraciones.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+El origen procede de la configuración privada. No iniciar dos instancias Next en
+la misma carpeta de compilación. Nunca introducir secretos en comandos, chat o Git.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Verificación
 
-## Learn More
+Ejecutar `npm run test:unit`, `npm run test:preview`, `npm run test:admin:http`,
+`npm run check` y `npm run build`. Las integraciones remotas requieren autorización
+expresa: usan esquemas efímeros y datos sintéticos, sin la cuenta del propietario.
+El correo permanece simulado hasta configurar y verificar realmente un proveedor.
+Betterleaks verifica el índice Git completo con el ejecutable y SHA-256 revisados.
 
-To learn more about Next.js, take a look at the following resources:
+## Documentación
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [Flujo comercial y contratos](docs/tienda-comercial.md).
+- [Aceptación como comprador y administrador](docs/aceptacion-comercial.md).
+- [Correo, recuperación y permisos](docs/comunicaciones-y-recuperacion.md).
+- [Producción, respaldos y recuperación](docs/operacion-produccion.md).
+- [Administración local](docs/admin-desarrollo.md).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+El checkout nace deshabilitado hasta configurar entrega, pago y cinco políticas
+publicadas expresamente. No hay datos bancarios, contactos o textos legales ficticios
+presentados como reales. Importes, reservas, pagos y cupos se verifican en el servidor.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Publicación y proveedores requieren autorización final. Un build o pruebas no
+acreditan preparación para vender: faltan las verificaciones externas del destino,
+correo, cuotas, respaldos/restauración y aceptación del propietario.

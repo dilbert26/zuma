@@ -65,7 +65,11 @@ async function main() {
     }
     const configuration = await readAdminEnvironment(root);
     const { values: options } = parseArgs({
-      options: { shop: { type: "boolean", default: false }, origin: { type: "string" } },
+      options: {
+        shop: { type: "boolean", default: false },
+        mail: { type: "boolean", default: false },
+        origin: { type: "string" },
+      },
       strict: true,
       allowPositionals: false,
     });
@@ -78,7 +82,7 @@ async function main() {
     const environment = { ...process.env };
     for (const key of Object.keys(environment)) {
       if (
-        /^(?:DATABASE_URL|PG|ZUMA_DEV_|ZUMA_ADMIN_|ZUMA_PRODUCTION_|ZUMA_ENVIRONMENT|ZUMA_SEARCH_INDEXING|ZUMA_SHOP_|BETTER_AUTH_|NEXT_PUBLIC_.*(?:SECRET|DATABASE)|NODE_OPTIONS)/i.test(
+        /^(?:DATABASE_URL|PG|ZUMA_DEV_|ZUMA_ADMIN_|ZUMA_PRODUCTION_|ZUMA_MAIL_|ZUMA_ENVIRONMENT|ZUMA_SEARCH_INDEXING|ZUMA_SHOP_|BETTER_AUTH_|NEXT_PUBLIC_.*(?:SECRET|DATABASE)|NODE_OPTIONS)/i.test(
           key,
         )
       ) {
@@ -89,6 +93,7 @@ async function main() {
       ZUMA_ADMIN_ENABLED: "true",
       ZUMA_ENVIRONMENT: "development",
       ZUMA_SHOP_ENABLED: options.shop ? "true" : "false",
+      ZUMA_MAIL_ENABLED: options.mail ? "true" : "false",
       NODE_ENV: "development",
       NEXT_TELEMETRY_DISABLED: "1",
       NODE_OPTIONS: `--import=${pathToFileURL(path.join(root, "scripts/admin/development-bootstrap.mjs")).href}`,

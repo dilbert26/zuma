@@ -11,7 +11,21 @@ export async function POST(request: Request, context: { params: Promise<{ all: s
     return safeJson({ error: "No disponible" }, 404);
   }
   const operation = (await context.params).all.join("/");
-  if (!["sign-in/email", "sign-out", "revoke-all"].includes(operation)) {
+  if (
+    ["request-password-reset", "reset-password"].includes(operation) &&
+    process.env.ZUMA_MAIL_ENABLED !== "true"
+  ) {
+    return safeJson({ error: "No disponible" }, 404);
+  }
+  if (
+    ![
+      "sign-in/email",
+      "sign-out",
+      "revoke-all",
+      "request-password-reset",
+      "reset-password",
+    ].includes(operation)
+  ) {
     return safeJson({ error: "No disponible" }, 404);
   }
   try {
@@ -20,6 +34,10 @@ export async function POST(request: Request, context: { params: Promise<{ all: s
       origin: runtime.origin,
       handler: (input) => runtime.auth.handler(input),
       access: (headers) => administrationAccess(runtime, headers),
+      recoveryEnabled: runtime.recoveryEnabled,
+      recordSecurity: runtime.securityEvents
+        ? (kind, userId, email) => runtime.securityEvents!.record(kind, userId, email)
+        : undefined,
       revoke: (sessionId, userId, all) =>
         withClient(runtime.pool, async (client) => {
           await client.query(

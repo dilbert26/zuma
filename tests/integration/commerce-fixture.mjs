@@ -19,11 +19,13 @@ import {
   DEVELOPMENT_CREATION_SCHEMA_MARKER,
   DEVELOPMENT_COMMERCE_SCHEMA_MARKER,
   DEVELOPMENT_CONTROLS_SCHEMA_MARKER,
+  DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER,
 } from "../../src/config/development-schema.ts";
 import { readAdministratorBinding } from "../../src/repositories/administration.ts";
 import { withClient } from "../../src/repositories/database.ts";
 import { handleAdministrativeAuth } from "../../src/services/auth/http.ts";
 import { installDestinationGuard } from "./destination-guard.mjs";
+import { SecurityEvents } from "../../src/repositories/security-events.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 export const commerceIntegrationSkip =
@@ -59,6 +61,11 @@ export async function commerceFixture({
   extended = false,
   onDatabaseError = () => {},
   beforeControls,
+  beforeCommunications,
+  afterCommunications,
+  communications = false,
+  sendResetPassword,
+  onPasswordReset,
 } = {}) {
   if (
     commerceIntegrationSkip ||
@@ -120,6 +127,7 @@ export async function commerceFixture({
         DEVELOPMENT_CREATION_SCHEMA_MARKER,
         DEVELOPMENT_COMMERCE_SCHEMA_MARKER,
         DEVELOPMENT_CONTROLS_SCHEMA_MARKER,
+        DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER,
       ].includes(r.marker),
     );
   }
@@ -153,9 +161,14 @@ export async function commerceFixture({
       DEVELOPMENT_CREATION_SCHEMA_MARKER,
       DEVELOPMENT_COMMERCE_SCHEMA_MARKER,
       ...(extended ? [DEVELOPMENT_CONTROLS_SCHEMA_MARKER] : []),
+      ...(communications ? [DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER] : []),
     ];
     const hashes = JSON.parse(
-      extended ? DEVELOPMENT_CONTROLS_SCHEMA_MARKER : DEVELOPMENT_COMMERCE_SCHEMA_MARKER,
+      communications
+        ? DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER
+        : extended
+          ? DEVELOPMENT_CONTROLS_SCHEMA_MARKER
+          : DEVELOPMENT_COMMERCE_SCHEMA_MARKER,
     ).migrations;
     await admin.query("BEGIN");
     try {
@@ -165,10 +178,17 @@ export async function commerceFixture({
         if (name === "0006_commercial_controls.sql" && beforeControls) {
           await beforeControls((sql, values) => admin.query(map(sql), values));
         }
+        if (name === "0007_communications.sql" && beforeCommunications) {
+          await beforeCommunications((sql, values) => admin.query(map(sql), values));
+        }
         const sql = map(source.replace(/^BEGIN;\r?\n/m, "").replace(/^COMMIT;\s*$/m, ""))
           .replace(/\bSCHEMA zuma\b/g, "SCHEMA " + namespace)
-          .replace(/'zuma'/g, "'" + namespace + "'");
+          .replace(/'zuma'/g, "'" + namespace + "'")
+          .replace(/search_path=pg_catalog,zuma/g, "search_path=pg_catalog," + namespace);
         await admin.query(sql);
+        if (name === "0007_communications.sql" && afterCommunications) {
+          await afterCommunications((sql, values) => admin.query(map(sql), values));
+        }
         if (index === 0) {
           created = true;
         }
@@ -237,12 +257,14 @@ export async function commerceFixture({
       [randomUUID(), id, encoded],
     );
     await admin.query(map("INSERT INTO zuma.admin_identity(user_id) VALUES($1)"), [id]);
+    const signingKey = randomBytes(48).toString("base64url");
     const origin = "http://127.0.0.1:39471",
       authentication = betterAuth(
         buildAdministrativeAuthOptions(
-          { origin, signingKey: randomBytes(48).toString("base64url") },
+          { origin, signingKey },
           pool,
           true,
+          communications && sendResetPassword ? { sendResetPassword, onPasswordReset } : undefined,
         ),
       );
     const access = (headers) => ({
@@ -250,10 +272,15 @@ export async function commerceFixture({
         authentication.api.getSession({ headers, query: { disableCookieCache: true } }),
       readBinding: (userId) => withClient(mappedPool, (c) => readAdministratorBinding(c, userId)),
     });
+    const securityEvents = communications ? new SecurityEvents(mappedPool, signingKey) : null;
     const dependencies = {
       origin,
       handler: (r) => authentication.handler(r),
       access,
+      recoveryEnabled: !!(communications && sendResetPassword),
+      recordSecurity: securityEvents
+        ? (kind, userId, email) => securityEvents.record(kind, userId, email)
+        : undefined,
       revoke: (sessionId, userId, all) =>
         withClient(mappedPool, async (c) => {
           await c.query(
@@ -288,12 +315,14 @@ export async function commerceFixture({
         },
         body: JSON.stringify(body),
       });
-    async function login() {
-      const response = await handleAdministrativeAuth(
+    const signIn = (password) =>
+      handleAdministrativeAuth(
         request("sign-in/email", { email, password }),
         "sign-in/email",
         dependencies,
       );
+    async function login() {
+      const response = await signIn(password);
       assert.equal(response.status, 200, "synthetic_login_failed");
       const cookie = response.headers
         .getSetCookie()
@@ -309,6 +338,15 @@ export async function commerceFixture({
       namespace,
       access,
       login,
+      signIn,
+      signInOriginal: () => signIn(password),
+      requestReset: () =>
+        handleAdministrativeAuth(
+          request("request-password-reset", { email }),
+          "request-password-reset",
+          dependencies,
+        ),
+      securityEvents,
       dependencies,
       request,
       adminId: id,
@@ -327,7 +365,13 @@ export async function commerceFixture({
         assert((await fingerprint()) === before, "original_catalog_or_identity_changed");
       },
       async close(retain = false) {
-        await close(retain);
+        let verified = false;
+        try {
+          verified = (await fingerprint()) === before;
+        } finally {
+          await close(retain);
+        }
+        assert(verified, "original_state_not_verified");
       },
       async verifyRemoved() {
         const check = new pg.Client({

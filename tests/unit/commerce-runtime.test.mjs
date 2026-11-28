@@ -37,7 +37,7 @@ test("Producción: configuración explícita separada, runtime limitado y TLS ob
   assert.equal(value.poolConfig.user, "zuma_app");
   assert.equal(value.poolConfig.ssl.rejectUnauthorized, true);
   assert.equal(JSON.parse(value.marker).purpose, "zuma-production");
-  assert.equal(JSON.parse(value.marker).contractVersion, 6);
+  assert.equal(JSON.parse(value.marker).contractVersion, 7);
   assert.equal(value.poolConfig.connectionString, undefined);
 });
 test("Producción: ausencia de configuración no recurre a desarrollo o DATABASE_URL", () => {

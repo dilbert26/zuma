@@ -12,13 +12,13 @@ export const controlTables = {
   privacy_requests:
     "id,operation_id,order_id,kind,request,resolution,resolved_at,administrator_id,created_at",
 };
-const definitions = {
+export const controlsDefinitions = {
   ...commerceTables,
   shop_orders: commerceTables.shop_orders + ",current_revision_id",
   shop_order_lines: commerceTables.shop_order_lines + ",promotion_snapshot,discount_cents",
   ...controlTables,
 };
-const updates = {
+export const controlsMutableColumns = {
   ...mutableColumns,
   shop_orders: mutableColumns.shop_orders + ",current_revision_id",
   promotions:
@@ -44,8 +44,13 @@ export function verifyControlsSource(source, marker) {
   assert(!/^\s*(?:DROP|TRUNCATE|DELETE|INSERT|UPDATE)\b/im.test(source.replace(/^--.*$/gm, "")));
   return source.replace(/^BEGIN;\r?\n/m, "").replace(/^COMMIT;\s*$/m, "");
 }
-export async function verifyControlsStructure(query) {
-  const result = await verifyCommerceStructure(query, definitions, updates, 29);
+export async function verifyControlsStructure(
+  query,
+  definitions = controlsDefinitions,
+  updates = controlsMutableColumns,
+  foreignKeys = 29,
+) {
+  const result = await verifyCommerceStructure(query, definitions, updates, foreignKeys);
   const row = (
     await query(
       "SELECT pg_get_constraintdef(oid) AS definition FROM pg_constraint WHERE conrelid='zuma.shop_order_lines'::regclass AND conname='shop_order_lines_pricing_check' AND convalidated",

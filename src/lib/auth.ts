@@ -56,8 +56,13 @@ export function buildAdministrativeAuthOptions(
   authentication: { origin: string; signingKey: string },
   database: Pool,
   development: boolean,
+  recovery?: Pick<
+    NonNullable<BetterAuthOptions["emailAndPassword"]>,
+    "sendResetPassword" | "onPasswordReset"
+  >,
 ): BetterAuthOptions {
   const origin = new URL(authentication.origin).origin;
+  const { sendResetPassword, onPasswordReset } = recovery ?? {};
   const secure = origin.startsWith("https:");
   if (!development && (!secure || authentication.origin !== origin)) {
     throw new DevelopmentConfigurationError();
@@ -76,6 +81,13 @@ export function buildAdministrativeAuthOptions(
       maxPasswordLength: 128,
       autoSignIn: false,
       revokeSessionsOnPasswordReset: true,
+      ...(recovery
+        ? {
+            sendResetPassword,
+            onPasswordReset,
+            resetPasswordTokenExpiresIn: 900,
+          }
+        : {}),
     },
     user: {
       modelName: "admin_auth_user",
@@ -134,7 +146,11 @@ export function buildAdministrativeAuthOptions(
       fields: { lastRequest: "last_request" },
       window: 60,
       max: 30,
-      customRules: { "/sign-in/email": { window: 60, max: 5 } },
+      customRules: {
+        "/sign-in/email": { window: 60, max: 5 },
+        "/request-password-reset": { window: 900, max: 3 },
+        "/reset-password": { window: 900, max: 5 },
+      },
     },
     advanced: {
       cookiePrefix: development ? "zuma-admin-development" : "zuma-admin",
@@ -146,8 +162,7 @@ export function buildAdministrativeAuthOptions(
     },
     disabledPaths: [
       "/sign-up/email",
-      "/request-password-reset",
-      "/reset-password",
+      ...(!recovery ? ["/request-password-reset", "/reset-password"] : []),
       "/change-password",
       "/change-email",
       "/delete-user",
@@ -159,6 +174,9 @@ export function buildAdministrativeAuthOptions(
       "/send-verification-email",
     ],
     logger: { disabled: true },
+    // Better Call imprime por defecto errores no controlados aun con logger.disabled.
+    // Los propagamos al límite HTTP propio, que conserva códigos y redacta diagnósticos.
+    onAPIError: { throw: true },
     telemetry: { enabled: false },
   };
 }

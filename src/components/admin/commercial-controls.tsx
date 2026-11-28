@@ -387,3 +387,56 @@ export function AdministrativePrivacyRecording({ orderId }: { orderId: string })
     </details>
   );
 }
+export function NotificationRetry({ orderId, enabled }: { orderId: string; enabled: boolean }) {
+  const [busy, setBusy] = useState(false),
+    [message, setMessage] = useState(""),
+    lock = useRef(false);
+  return (
+    <div className="admin-card">
+      <h2>Aviso por correo</h2>
+      <p>
+        El pedido se registra aunque el correo falle. Aceptación por el proveedor no demuestra
+        entrega final en la bandeja de entrada.
+      </p>
+      <button
+        className="admin-button"
+        disabled={!enabled || busy}
+        onClick={async () => {
+          if (lock.current) {
+            return;
+          }
+          lock.current = true;
+          setBusy(true);
+          try {
+            const result = await adminPost("notification-retry", { orderId });
+            setMessage(
+              (
+                {
+                  accepted: "El proveedor aceptó el aviso. No se confirma su entrega final",
+                  busy: "Hay un intento en curso; espera y consulta nuevamente",
+                  expired:
+                    "Se agotó la ventana segura de reintentos. Revisa el proveedor antes de coordinar otro aviso",
+                  failed: "No se confirmó el envío; el pedido sigue registrado",
+                  uncertain:
+                    "El resultado no se pudo confirmar. No generes otro aviso sin revisar su estado",
+                  unavailable: "Proveedor no configurado",
+                } as Record<string, string>
+              )[result.outcome] ?? "No se confirmó el resultado",
+            );
+          } catch {
+            setMessage("No se pudo comprobar el aviso. El pedido permanece registrado");
+          } finally {
+            lock.current = false;
+            setBusy(false);
+          }
+        }}
+      >
+        {busy ? "Comprobando…" : "Comprobar o reintentar aviso"}
+      </button>
+      {!enabled && (
+        <p>Correo desactivado: falta configurar y verificar un proveedor y remitente.</p>
+      )}
+      <p role="status">{message}</p>
+    </div>
+  );
+}

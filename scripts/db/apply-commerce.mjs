@@ -10,6 +10,7 @@ import {
   DEVELOPMENT_CREATION_SCHEMA_MARKER,
   DEVELOPMENT_COMMERCE_SCHEMA_MARKER,
   DEVELOPMENT_CONTROLS_SCHEMA_MARKER,
+  DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER,
 } from "../../src/config/development-schema.ts";
 import {
   commerceTables,
@@ -21,6 +22,12 @@ import {
   verifyControlsSource,
   verifyControlsStructure,
 } from "./commercial-controls-contract.mjs";
+import {
+  communicationTables,
+  verifyCommunicationsSource,
+  verifyCommunicationsStructure,
+  verifyCommunicationAuthPrivileges,
+} from "./communications-contract.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const schemaQuery =
@@ -107,6 +114,35 @@ async function snapshots(client, tables, controls = false) {
   }
   return output;
 }
+export async function stepSnapshots(client, tables, controls, communications) {
+  const result = await snapshots(client, tables, controls);
+  if (!communications) {
+    return result;
+  }
+  const added = [
+    "lease_id",
+    "lease_until",
+    "first_attempt_at",
+    "message",
+    "provider_id",
+    "retry_expired",
+  ];
+  result.notification_outbox.data = (
+    await client.query(
+      "SELECT count(*)::int AS count,encode(sha256(convert_to(coalesce(string_agg((to_jsonb(t)-$1::text[])::text,E'\n' ORDER BY (to_jsonb(t)-$1::text[])::text),''),'UTF8')),'hex') AS fingerprint FROM zuma.notification_outbox t",
+      [added],
+    )
+  ).rows[0];
+  result.notification_outbox.columns = result.notification_outbox.columns.filter(
+    (c) => !added.includes(c.column_name),
+  );
+  result.notification_outbox.constraints = result.notification_outbox.constraints.filter(
+    (c) => !["notification_outbox_message_check", "notification_lease_pair"].includes(c.conname),
+  );
+  // El permiso de verification es el único ACL de tabla cambiado y se valida íntegramente.
+  result.admin_auth_verification.acl = [];
+  return result;
+}
 async function verifyRuntime(client) {
   const row = (
     await client.query(
@@ -121,9 +157,17 @@ async function verifyRuntime(client) {
 }
 async function activity(client) {
   const result = await client.query(
-    "SELECT count(*)::int AS count FROM pg_stat_activity WHERE datname=current_database() AND pid<>pg_backend_pid() AND usename IN ('postgres','zuma_app') AND (state IS DISTINCT FROM 'idle' OR xact_start IS NOT NULL)",
+    "SELECT count(*)::int AS count FROM pg_stat_activity s WHERE datname=current_database() AND pid<>pg_backend_pid() AND usename IN ('postgres','zuma_app') AND (state IS DISTINCT FROM 'idle' OR xact_start IS NOT NULL OR EXISTS(SELECT 1 FROM pg_locks l WHERE l.pid=s.pid AND l.locktype='advisory' AND l.granted))",
   );
   assert.equal(result.rows[0].count, 0, "Actividad incompatible: no se finalizan sesiones ajenas");
+  assert.equal(
+    (
+      await client.query(
+        "SELECT count(*)::int AS count FROM zuma.product_creation_operations WHERE transfer_expires_at>clock_timestamp()",
+      )
+    ).rows[0].count,
+    0,
+  );
 }
 /** --apply requiere autorización específica del propietario. Sin argumentos: solo lectura. */
 async function main() {
@@ -136,18 +180,33 @@ async function main() {
     phase = "configuration";
   const args = process.argv.slice(2),
     controls = args.includes("--controls"),
+    communications = args.includes("--communications"),
     apply = args.includes("--apply");
-  const expectedMarker = controls
-    ? DEVELOPMENT_COMMERCE_SCHEMA_MARKER
-    : DEVELOPMENT_CREATION_SCHEMA_MARKER;
-  const targetMarker = controls
+  const step = communications ? 7 : controls ? 6 : 5;
+  const expectedMarker = communications
     ? DEVELOPMENT_CONTROLS_SCHEMA_MARKER
-    : DEVELOPMENT_COMMERCE_SCHEMA_MARKER;
-  const newTables = controls ? controlTables : commerceTables,
-    verify = controls ? verifyControlsStructure : verifyCommerceStructure;
+    : controls
+      ? DEVELOPMENT_COMMERCE_SCHEMA_MARKER
+      : DEVELOPMENT_CREATION_SCHEMA_MARKER;
+  const targetMarker = communications
+    ? DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER
+    : controls
+      ? DEVELOPMENT_CONTROLS_SCHEMA_MARKER
+      : DEVELOPMENT_COMMERCE_SCHEMA_MARKER;
+  const newTables = communications
+      ? communicationTables
+      : controls
+        ? controlTables
+        : commerceTables,
+    verify = communications
+      ? verifyCommunicationsStructure
+      : controls
+        ? verifyControlsStructure
+        : verifyCommerceStructure;
   if (
     new Set(args).size !== args.length ||
-    args.some((a) => !["--apply", "--controls"].includes(a))
+    (controls && communications) ||
+    args.some((a) => !["--apply", "--controls", "--communications"].includes(a))
   ) {
     console.log(JSON.stringify({ code: 2, phase, reason: "arguments_invalid" }));
     process.exitCode = 2;
@@ -156,12 +215,19 @@ async function main() {
   try {
     const source = await readDevelopmentFile(
       root,
-      "src/db/migrations/" + (controls ? "0006_commercial_controls.sql" : "0005_commerce.sql"),
+      "src/db/migrations/" +
+        (communications
+          ? "0007_communications.sql"
+          : controls
+            ? "0006_commercial_controls.sql"
+            : "0005_commerce.sql"),
       65536,
     );
-    const body = controls
-      ? verifyControlsSource(source, targetMarker)
-      : verifyCommerceSource(source, targetMarker);
+    const body = communications
+      ? verifyCommunicationsSource(source, targetMarker)
+      : controls
+        ? verifyControlsSource(source, targetMarker)
+        : verifyCommerceSource(source, targetMarker);
     for (const [name, hash] of Object.entries(JSON.parse(expectedMarker).migrations)) {
       assert.equal(
         createHash("sha256")
@@ -181,10 +247,22 @@ async function main() {
         "SELECT tablename FROM pg_tables WHERE schemaname='zuma' ORDER BY tablename",
       )
     ).rows.map((r) => r.tablename);
-    assert.equal(beforeTables.length, controls ? 26 : 13);
+    assert.equal(beforeTables.length, communications ? 32 : controls ? 26 : 13);
     assert(beforeTables.every((t) => !Object.hasOwn(newTables, t)));
     if (controls) {
       await verifyCommerceStructure(client.query.bind(client));
+    }
+    if (communications) {
+      await verifyControlsStructure(client.query.bind(client));
+      await verifyCommunicationAuthPrivileges(client.query.bind(client), false);
+      assert.equal(
+        (
+          await client.query(
+            "SELECT to_regprocedure('zuma.record_password_change()') IS NULL AS absent",
+          )
+        ).rows[0].absent,
+        true,
+      );
     }
     await client.query("ROLLBACK");
     begun = false;
@@ -197,7 +275,7 @@ async function main() {
           code: 0,
           mode: "read_only",
           projectRef: "emdbwbiybqbotwdtlula",
-          contract: controls ? 5 : 4,
+          contract: step - 1,
           existingTables: beforeTables.length,
           sourceVerified: true,
           tlsBoth: "TLSv1.3",
@@ -212,23 +290,20 @@ async function main() {
     await client.query("BEGIN");
     begun = true;
     assert.equal(
-      (
-        await client.query("SELECT pg_try_advisory_xact_lock(928431,$1) AS locked", [
-          controls ? 6 : 5,
-        ])
-      ).rows[0].locked,
+      (await client.query("SELECT pg_try_advisory_xact_lock(928431,$1) AS locked", [step])).rows[0]
+        .locked,
       true,
     );
     await destination(client, config, expectedMarker);
     await client.query(
       "LOCK TABLE " + beforeTables.map((t) => "zuma." + t).join(",") + " IN SHARE MODE",
     );
-    const before = await snapshots(client, beforeTables, controls);
+    const before = await stepSnapshots(client, beforeTables, controls, communications);
     await client.query(body);
     phase = "structure";
     const verified = await verify(client.query.bind(client));
     await verifyRuntime(client);
-    assert.deepEqual(await snapshots(client, beforeTables, controls), before);
+    assert.deepEqual(await stepSnapshots(client, beforeTables, controls, communications), before);
     if (controls) {
       assert.equal(
         (
@@ -242,6 +317,16 @@ async function main() {
         (
           await client.query(
             "SELECT count(*)::int AS count FROM zuma.shop_order_lines WHERE promotion_snapshot IS NOT NULL OR discount_cents<>0",
+          )
+        ).rows[0].count,
+        0,
+      );
+    }
+    if (communications) {
+      assert.equal(
+        (
+          await client.query(
+            "SELECT count(*)::int AS count FROM zuma.notification_outbox WHERE lease_id IS NOT NULL OR lease_until IS NOT NULL OR first_attempt_at IS NOT NULL OR message IS NOT NULL OR provider_id IS NOT NULL OR retry_expired",
           )
         ).rows[0].count,
         0,
@@ -276,7 +361,7 @@ async function main() {
     await destination(client, config, targetMarker);
     await verify(client.query.bind(client));
     await verifyRuntime(client);
-    assert.deepEqual(await snapshots(client, beforeTables, controls), before);
+    assert.deepEqual(await stepSnapshots(client, beforeTables, controls, communications), before);
     await client.query("ROLLBACK");
     begun = false;
     await client.end();
@@ -287,7 +372,7 @@ async function main() {
         projectRef: "emdbwbiybqbotwdtlula",
         commitAttempted,
         commitConfirmed,
-        contract: controls ? 6 : 5,
+        contract: step,
         verified,
         previousDataAndStructuresIntact: true,
         newTablesEmpty: true,

@@ -20,6 +20,7 @@ import {
   assertDevelopmentRuntimeIdentity,
   DevelopmentConfigurationError,
 } from "../config/development-database.ts";
+import { withCommunications } from "./communications.ts";
 export { administrationAccess };
 export function administrationEnabled(environment = process.env) {
   return productionAdministrationEnabled(environment) || developmentAdminEnabled(environment);
@@ -88,11 +89,17 @@ export async function getAdministrationRuntime() {
       stream,
     );
   });
-  return {
-    ...runtime,
-    photosEnabled: true,
-    creationEnabled: true,
-    commerceEnabled: true,
-    controlsEnabled: true,
-  };
+  return withCommunications(
+    {
+      ...runtime,
+      photosEnabled: true,
+      creationEnabled: true,
+      commerceEnabled: true,
+      controlsEnabled: true,
+      communicationsEnabled: true,
+    },
+    configuration.authentication.signingKey,
+    false,
+    true,
+  );
 }

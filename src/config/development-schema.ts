@@ -51,3 +51,12 @@ export const DEVELOPMENT_CONTROLS_SCHEMA_MARKER = JSON.stringify({
       "92364771ec0fd3ee4a799a23296a47fe5f038214190d5415325f0f73d3539c6c",
   },
 });
+
+export const DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER = JSON.stringify({
+  ...JSON.parse(DEVELOPMENT_CONTROLS_SCHEMA_MARKER),
+  contractVersion: 7,
+  migrations: {
+    ...JSON.parse(DEVELOPMENT_CONTROLS_SCHEMA_MARKER).migrations,
+    "0007_communications.sql": "c8c0bc50e1bfb37c015a6b7c696f94413e6ab61b54e363d2f2302558f1463a30",
+  },
+});

@@ -6,6 +6,7 @@ import { OrderControls } from "../../../../components/admin/commerce-forms";
 import {
   OrderRevisionEditor,
   AdministrativePrivacyRecording,
+  NotificationRetry,
 } from "../../../../components/admin/commercial-controls";
 import { adminCommerceContext } from "../../../../lib/admin-commerce";
 import { CommerceError } from "../../../../repositories/commerce";
@@ -63,13 +64,16 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
         <p className="admin-notice">
           Correo al administrador:{" "}
           {notification?.state === "sent"
-            ? "entrega registrada"
+            ? "aceptado por el proveedor; entrega final no confirmada"
             : notification?.lastError === "provider_missing"
               ? "no enviado; falta configurar e integrar un proveedor de correo"
               : "no se ha confirmado su entrega"}
           . La solicitud permanece registrada en el panel.
         </p>
         <OrderControls order={order} methods={methods.payment} />
+        {runtime.communicationsEnabled && (
+          <NotificationRetry orderId={order.id} enabled={!!runtime.notifications} />
+        )}
         {runtime.controlsEnabled && <OrderRevisionEditor order={order} />}
         {runtime.controlsEnabled && <AdministrativePrivacyRecording orderId={order.id} />}
         {!!revisions.length && (

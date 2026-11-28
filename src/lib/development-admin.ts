@@ -14,12 +14,14 @@ import {
   DEVELOPMENT_CREATION_SCHEMA_MARKER,
   DEVELOPMENT_COMMERCE_SCHEMA_MARKER,
   DEVELOPMENT_CONTROLS_SCHEMA_MARKER,
+  DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER,
 } from "../config/development-schema.ts";
 import { CatalogRepository } from "../repositories/catalog.ts";
 import { readAdministratorBinding } from "../repositories/administration.ts";
 import { withClient } from "../repositories/database.ts";
 import type { AdministrationAccess } from "../types/administration.ts";
 import { readDevelopmentFile } from "./development-files.ts";
+import { withCommunications, type CommunicationCapabilities } from "./communications.ts";
 
 export function developmentAdminEnabled(environment = process.env): boolean {
   return (
@@ -48,12 +50,14 @@ const state = globalThis as typeof globalThis & { zumaDevelopmentRuntime?: Promi
 
 /** Se ejecuta antes de cada operación, nunca durante la compilación ni en Vercel. */
 export async function getDevelopmentAdmin(): Promise<
-  Runtime & {
-    photosEnabled: boolean;
-    creationEnabled: boolean;
-    commerceEnabled: boolean;
-    controlsEnabled: boolean;
-  }
+  Runtime &
+    CommunicationCapabilities & {
+      photosEnabled: boolean;
+      creationEnabled: boolean;
+      commerceEnabled: boolean;
+      controlsEnabled: boolean;
+      communicationsEnabled: boolean;
+    }
 > {
   if (!developmentAdminEnabled()) {
     throw new DevelopmentConfigurationError();
@@ -82,6 +86,7 @@ export async function getDevelopmentAdmin(): Promise<
   let creationEnabled = false;
   let commerceEnabled = false;
   let controlsEnabled = false;
+  let communicationsEnabled = false;
   await withClient(runtime.pool, async (client) => {
     const result = await client.query(`SELECT current_database() AS database,current_user AS role,
       current_schema() AS schema,r.rolsuper AS superuser,r.rolcreatedb AS "createDatabase",
@@ -101,6 +106,7 @@ export async function getDevelopmentAdmin(): Promise<
         DEVELOPMENT_CREATION_SCHEMA_MARKER,
         DEVELOPMENT_COMMERCE_SCHEMA_MARKER,
         DEVELOPMENT_CONTROLS_SCHEMA_MARKER,
+        DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER,
       ].includes(row.marker) ||
       row.owner !== "postgres" ||
       row.ssl !== true ||
@@ -120,19 +126,26 @@ export async function getDevelopmentAdmin(): Promise<
       },
       stream,
     );
-    controlsEnabled = row.marker === DEVELOPMENT_CONTROLS_SCHEMA_MARKER;
+    communicationsEnabled = row.marker === DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER;
+    controlsEnabled = row.marker === DEVELOPMENT_CONTROLS_SCHEMA_MARKER || communicationsEnabled;
     commerceEnabled = row.marker === DEVELOPMENT_COMMERCE_SCHEMA_MARKER || controlsEnabled;
     creationEnabled = row.marker === DEVELOPMENT_CREATION_SCHEMA_MARKER || commerceEnabled;
     photosEnabled = row.marker === DEVELOPMENT_PHOTO_SCHEMA_MARKER || creationEnabled;
   });
-  return {
-    ...runtime,
-    photosEnabled,
-    creationEnabled,
-    commerceEnabled,
-    controlsEnabled,
-    catalog: new CatalogRepository(runtime.pool, undefined, photosEnabled),
-  };
+  return withCommunications(
+    {
+      ...runtime,
+      photosEnabled,
+      creationEnabled,
+      commerceEnabled,
+      controlsEnabled,
+      communicationsEnabled,
+      catalog: new CatalogRepository(runtime.pool, undefined, photosEnabled),
+    },
+    process.env.ZUMA_DEV_AUTH_SECRET ?? "",
+    true,
+    communicationsEnabled,
+  );
 }
 
 export function administrationAccess(runtime: Runtime, headers: Headers): AdministrationAccess {

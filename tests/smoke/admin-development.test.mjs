@@ -18,6 +18,7 @@ const commerceRoutes = [
   "/admin/clientes",
   "/admin/promociones",
   "/admin/privacidad",
+  "/admin/seguridad",
   "/admin/configuracion",
   "/admin/politicas",
   "/admin/politicas/10000000-0000-4000-8000-000000000001",
@@ -308,6 +309,8 @@ test("Next HTTP: operaciones comerciales fallan cerradas sin configuración ni c
     "/api/admin/commerce/order-revision",
     "/api/admin/commerce/revision-acceptance",
     "/api/admin/commerce/privacy-resolution",
+    "/api/admin/commerce/privacy-recording",
+    "/api/admin/commerce/notification-retry",
   ]) {
     const response = await http(base + route, {
       method: "POST",
@@ -326,6 +329,14 @@ test("Next HTTP: demostración pública conserva sus muestras independientes", a
   const html = await response.text();
   assert.equal(response.status, 200);
   assert.ok(html.includes("Rosa de seda") && html.includes("Colección de demostración"));
+});
+test("Next HTTP: recuperación sin proveedor permanece cerrada y no ofrece campos privados", async () => {
+  const response = await http(base + "/admin/recuperar"),
+    html = await response.text();
+  assert.equal(response.status, 200);
+  assert.ok(html.includes("recuperación por correo no está disponible"));
+  assert.ok(!html.includes('name="password"') && !html.includes('name="email"'));
+  assert.equal(response.headers.getSetCookie().length, 0);
 });
 
 test("Next HTTP: Origin numérico legítimo llega a validación del formulario, sin motor ni sesiones", async () => {

@@ -2,6 +2,8 @@ import "server-only";
 import { administratorLoginSchema, authenticationSessionSchema } from "../../schemas/auth.ts";
 import { requireAdministrator, requireFreshAdministrator } from "./authorization.ts";
 import type { AdministrationAccess } from "../../types/administration.ts";
+import { recoveryRequestSchema, recoveryResetSchema } from "../../schemas/password-recovery.ts";
+import type { SecurityEventKind } from "../../repositories/security-events.ts";
 
 export class AdminHttpError extends Error {
   readonly status: number;
@@ -89,6 +91,8 @@ export interface AuthHttpDependencies {
   access(headers: Headers): AdministrationAccess;
   revoke(sessionId: string, userId: string, all: boolean): Promise<void>;
   sessionExists(sessionId: string, userId: string, all: boolean): Promise<boolean>;
+  recoveryEnabled?: boolean;
+  recordSecurity?(kind: SecurityEventKind, userId?: string, email?: string): Promise<void>;
 }
 
 function copyCookies(source: Response, target: Response) {
@@ -106,13 +110,72 @@ export async function handleAdministrativeAuth(
 ): Promise<Response> {
   if (
     request.method !== "POST" ||
-    !["sign-in/email", "sign-out", "revoke-all"].includes(operation)
+    ![
+      "sign-in/email",
+      "sign-out",
+      "revoke-all",
+      ...(dependencies.recoveryEnabled ? ["request-password-reset", "reset-password"] : []),
+    ].includes(operation)
   ) {
     return safeJson({ error: "Ruta no disponible" }, 404);
   }
   try {
     assertSameOrigin(request, dependencies.origin);
     const body = await readAdminJson(request, 4096);
+    if (operation === "request-password-reset" || operation === "reset-password") {
+      const parsed = (
+        operation === "request-password-reset" ? recoveryRequestSchema : recoveryResetSchema
+      ).safeParse(body);
+      if (!parsed.success) {
+        return safeJson(
+          { error: "Revisa el correo, el enlace y la contraseña (15 a 128 caracteres)" },
+          400,
+        );
+      }
+      const requested = operation === "request-password-reset";
+      const acknowledgement = () =>
+        safeJson({
+          success: true,
+          message: "Si el correo corresponde a la cuenta autorizada, recibirás un enlace privado",
+        });
+      let result: Response;
+      try {
+        result = await dependencies.handler(
+          new Request(`${dependencies.origin}/api/auth/${operation}`, {
+            method: "POST",
+            headers: { "content-type": "application/json", origin: dependencies.origin },
+            body: JSON.stringify(parsed.data),
+          }),
+        );
+      } catch (error) {
+        // Un fallo del proveedor para una cuenta conocida tampoco revela su existencia.
+        if (requested) {
+          return acknowledgement();
+        }
+        throw error;
+      }
+      if (requested && result.status !== 429) {
+        return acknowledgement();
+      }
+      if (!result.ok) {
+        return safeJson(
+          {
+            error:
+              result.status === 429
+                ? "Demasiados intentos. Espera antes de volver a intentar"
+                : "No se confirmó la recuperación. El enlace puede haber vencido o ya no ser válido",
+          },
+          result.status === 429 ? 429 : result.status >= 500 ? 503 : 400,
+        );
+      }
+      return safeJson({
+        success: true,
+        message:
+          operation === "request-password-reset"
+            ? "Si el correo corresponde a la cuenta autorizada, recibirás un enlace privado"
+            : "Contraseña actualizada; las sesiones anteriores se revocaron. Inicia sesión nuevamente",
+      });
+    }
     if (operation === "sign-in/email") {
       const parsed = administratorLoginSchema.safeParse(body);
       if (!parsed.success) {
@@ -126,6 +189,9 @@ export async function handleAdministrativeAuth(
         }),
       );
       if (!result.ok) {
+        if (result.status !== 429) {
+          await dependencies.recordSecurity?.("login_failure", undefined, parsed.data.email);
+        }
         return safeJson(
           {
             error:
@@ -149,11 +215,17 @@ export async function handleAdministrativeAuth(
       );
       try {
         await requireAdministrator(dependencies.access(headers));
+        await dependencies.recordSecurity?.(
+          "login_success",
+          candidate.session.userId,
+          parsed.data.email,
+        );
       } catch {
         await dependencies.revoke(candidate.session.id, candidate.user.id, false);
         if (await dependencies.sessionExists(candidate.session.id, candidate.user.id, false)) {
           throw new AdminHttpError(503);
         }
+        await dependencies.recordSecurity?.("login_failure", undefined, parsed.data.email);
         throw new AdminHttpError(403);
       }
       // El token de la respuesta original nunca se envía como JSON al navegador.
@@ -189,6 +261,12 @@ export async function handleAdministrativeAuth(
     );
     if (!result.ok) {
       throw new AdminHttpError(503);
+    }
+    if (session.success) {
+      await dependencies.recordSecurity?.(
+        all ? "revocation" : "logout",
+        session.data.session.userId,
+      );
     }
     return copyCookies(result, safeJson({ success: true, revoked: true }));
   } catch (error) {

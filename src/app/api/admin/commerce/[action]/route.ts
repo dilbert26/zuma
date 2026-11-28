@@ -3,6 +3,7 @@ import { assertSameOrigin, readAdminJson, safeJson } from "../../../../../servic
 import { requireFreshAdministrator } from "../../../../../services/auth/authorization";
 import { commerceResponse } from "../../../../../services/commerce/http";
 import { PromotionRepository } from "../../../../../repositories/promotions";
+import { z } from "zod";
 export async function POST(request: Request, { params }: { params: Promise<{ action: string }> }) {
   try {
     const runtime = await commerceRuntime();
@@ -14,7 +15,14 @@ export async function POST(request: Request, { params }: { params: Promise<{ act
     if (action === "operation-status") {
       return safeJson(await runtime.commerce.operationStatus(access, value));
     }
-    if (action === "promotion" && runtime.controlsEnabled) {
+    if (action === "notification-retry") {
+      const input = z.strictObject({ orderId: z.uuid() }).parse(value);
+      return safeJson({
+        outcome: runtime.notifications
+          ? await runtime.notifications.notify(input.orderId)
+          : "unavailable",
+      });
+    } else if (action === "promotion" && runtime.controlsEnabled) {
       await new PromotionRepository(runtime.pool).save(access, value);
     } else if (action === "order-revision") {
       return safeJson(await runtime.commerce.reviseOrder(access, value));

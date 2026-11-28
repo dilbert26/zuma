@@ -35,7 +35,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ act
       return safeJson(await runtime.commerce.quote(value));
     }
     if (action === "checkout") {
-      return safeJson(await runtime.commerce.checkout(value), 201);
+      const receipt = await runtime.commerce.checkout(value);
+      await runtime.notifications?.notify(receipt.id);
+      return safeJson(receipt, 201);
     }
     if (action === "accept-revision") {
       return safeJson(await runtime.commerce.customerAcceptRevision(value));
