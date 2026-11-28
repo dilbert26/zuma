@@ -11,6 +11,7 @@ export function AdminNavigation() {
       </Link>
       <nav aria-label="Administración">
         <Link href="/admin">Productos</Link>
+        <Link href="/admin/importados">Revisar importados</Link>
         <Link href="/admin/clasificaciones">Marcas y categorías</Link>
         <Link href="/admin/inventario">Inventario</Link>
         <Link href="/admin/pedidos">Solicitudes</Link>

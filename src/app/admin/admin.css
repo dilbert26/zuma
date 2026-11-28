@@ -356,3 +356,72 @@ body:has([data-admin]) > .header-fallback {
   margin: 0;
   min-inline-size: 0;
 }
+.admin-import-card {
+  padding: 24px;
+  border: 1px solid #ead6dc;
+  border-radius: 16px;
+  background: #fffdfa;
+}
+.admin-import-heading {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.admin-import-heading img {
+  object-fit: contain;
+  border-radius: 10px;
+  background: #faf6f0;
+  flex-shrink: 0;
+}
+.admin-import-card details {
+  margin-block: 16px;
+}
+.admin-import-card summary {
+  cursor: pointer;
+  color: #71354b;
+}
+.admin-import-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+.admin-import-facts dt {
+  color: #765e65;
+  font-size: 0.85rem;
+}
+.admin-import-facts dd {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+.admin-import-excel {
+  margin-block: 24px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #f7edea;
+}
+.admin-import-scroll {
+  overflow-x: auto;
+  max-height: 480px;
+  overflow-y: auto;
+  margin-block: 12px;
+}
+.admin-import-scroll th,
+.admin-import-scroll td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #ead6dc;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .admin-import-card {
+    padding: 16px;
+  }
+  .admin-import-heading {
+    gap: 12px;
+    align-items: start;
+  }
+  .admin-import-heading img {
+    width: 80px;
+    height: 100px;
+  }
+}

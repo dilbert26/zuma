@@ -66,7 +66,7 @@ export async function POST(request: Request) {
               : error.code === "conflict"
                 ? "El código o enlace ya existe"
                 : error.code === "publication_invalid"
-                  ? "No se puede publicar: revisa fotografía, variantes, marca y categoría activas"
+                  ? "No se puede guardar o publicar: los importados requieren revisión comercial en Revisar importados; comprueba también fotografía, variantes, marca y categoría activas"
                   : "No se pudo guardar. Revisa las referencias y vuelve a cargar antes de reintentar",
         },
         409,

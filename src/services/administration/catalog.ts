@@ -17,6 +17,7 @@ import { requireAdministrator, requireFreshAdministrator } from "../auth/authori
 import type { AdministrationAccess } from "../../types/administration.ts";
 import { isDevelopmentStorageReference } from "../../schemas/product-photos.ts";
 import { assertNoPendingCreation } from "../../repositories/administration.ts";
+import { assertImportedProductEditable } from "../../repositories/catalog-approval.ts";
 
 /** Solo después de autorización. Nunca usar esta proyección privada en rutas públicas. */
 export function administrativeProductForm(
@@ -69,6 +70,7 @@ export async function saveAdministrativeProduct(
       if (!existing) {
         throw new RepositoryError("not_found");
       }
+      await assertImportedProductEditable(client, input.id);
       // La galería guarda las fotografías por separado. Conservar siempre la
       // principal actual, también HTTPS anterior o null tras una eliminación.
       // No restaurar ni sobrescribir imágenes con una copia antigua del navegador.

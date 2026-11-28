@@ -1,0 +1,755 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER } from "../../src/config/development-schema.ts";
+import { readFile } from "node:fs/promises";
+import { NextRequest } from "next/server.js";
+import {
+  catalogApprovalSchema,
+  catalogApprovalBatchSchema,
+} from "../../src/schemas/catalog-approval.ts";
+import { reviewRecord, filterReviewRows } from "../../src/services/catalog/commercial-review.ts";
+import { digest } from "../../src/services/catalog/import-manifest.ts";
+import {
+  CatalogApprovalRepository,
+  validateApproval,
+  assertImportedProductEditable,
+} from "../../src/repositories/catalog-approval.ts";
+import { handleCatalogApproval } from "../../src/services/administration/catalog-review-http.ts";
+import {
+  approvalSheetRows,
+  parseApprovalSheet,
+  encodeApprovalCsv,
+  decodeApprovalCsv,
+} from "../../src/services/catalog/approval-sheet.ts";
+
+const id = randomUUID(),
+  productId = randomUUID(),
+  variantId = randomUUID(),
+  categoryId = randomUUID(),
+  brandId = randomUUID(),
+  photoId = randomUUID();
+const hash = "a".repeat(64),
+  image = "https://images.example.invalid/synthetic.webp";
+function item() {
+  return {
+    brand: "esika",
+    code: "00001",
+    name: "Artículo sintético",
+    category: "perfumes",
+    description: "Prueba sin datos comerciales",
+    specifications: {
+      kind: "individual",
+      saleUnit: "unit",
+      netContent: { value: "50", unit: "ml" },
+      additionalDeclaredContents: [],
+      pieces: null,
+      dimensions: null,
+      presentation: "50 ml",
+      variant: null,
+      family: null,
+      subcategory: null,
+      material: null,
+      components: [],
+    },
+    prices: [
+      {
+        currency: "BOB",
+        regularCents: "9900",
+        campaignCents: "7700",
+        kind: "individual",
+        basis: "per_item",
+        minimumQuantity: null,
+        conditions: null,
+        campaign: "2026-18",
+        page: 1,
+        documentSha256: hash,
+      },
+    ],
+    sources: [
+      { document: "esika_202618.pdf", documentSha256: hash, page: 1, originalSha256: hash },
+    ],
+    confidence: "high",
+    review: {
+      state: "verified",
+      method: "visual-original-and-ocr",
+      notes: "Ficha sintética de pruebas",
+    },
+    photo: null,
+  };
+}
+function record() {
+  const evidence = item();
+  return {
+    source_id: id,
+    product_id: productId,
+    request_sha256: digest(evidence),
+    brand: "esika",
+    commercial_code: "00001",
+    evidence,
+    specifications: evidence.specifications,
+    name: evidence.name,
+    status: "draft",
+    category: "Perfumes",
+    brand_id: brandId,
+    category_id: categoryId,
+    brand_active: true,
+    category_active: true,
+    primary_image_url: image,
+    photo: { id: photoId, url: image, sha256: hash, width: 250, height: 300 },
+    variants: [],
+    approval: null,
+  };
+}
+function decision(raw = record()) {
+  return {
+    operationId: randomUUID(),
+    sourceId: id,
+    commercialCode: raw.commercial_code,
+    brand: raw.brand,
+    revision: reviewRecord(raw).revision,
+    variant: {
+      sku: "SYNTHETIC-00001",
+      label: "50 ml",
+      acquisitionCostCents: "3000",
+      regularPriceCents: "6000",
+      availabilityMode: "stock",
+      isActive: true,
+    },
+    stock: 2,
+    identityConfirmed: true,
+    photoApproved: true,
+    activateTaxonomies: false,
+    publish: false,
+  };
+}
+function access({ denied = false, fresh = true, actor = "synthetic-admin" } = {}) {
+  const now = new Date();
+  return {
+    now: () => now,
+    readSession: async () =>
+      denied
+        ? null
+        : {
+            user: { id: actor },
+            session: {
+              id: "synthetic-session",
+              userId: actor,
+              createdAt: new Date(+now - (fresh ? 1000 : 3600000)),
+              expiresAt: new Date(+now + 60000),
+            },
+          },
+    readBinding: async () => ({ userId: actor, enabled: true }),
+  };
+}
+function fixture({
+  enabled = true,
+  failAudit = false,
+  unauthorized = false,
+  wrongTarget = false,
+  commitUncertain = false,
+  initial = record(),
+} = {}) {
+  let row = structuredClone(initial),
+    snapshot,
+    variants = 0,
+    movements = 0,
+    commits = 0,
+    rollbacks = 0,
+    closed = 0;
+  const calls = [];
+  const client = {
+    async query(sql, values = []) {
+      calls.push({ sql, values });
+      if (sql === "BEGIN") {
+        snapshot = structuredClone({ row, variants, movements });
+      }
+      if (sql === "ROLLBACK") {
+        ({ row, variants, movements } = snapshot);
+        rollbacks++;
+      }
+      if (sql === "COMMIT") {
+        if (commitUncertain) {
+          throw new Error("synthetic commit uncertainty");
+        }
+        commits++;
+        return { command: "COMMIT", rows: [] };
+      }
+      if (sql.startsWith("SELECT current_database()")) {
+        return {
+          rows: [
+            {
+              database: "postgres",
+              role: "zuma_app",
+              marker: {
+                ...JSON.parse(DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER),
+                projectRef: wrongTarget ? "wrong-project" : "emdbwbiybqbotwdtlula",
+              },
+              extension: enabled ? "zuma:catalog-approvals:v1:emdbwbiybqbotwdtlula" : null,
+              ssl: true,
+              version: "TLSv1.3",
+            },
+          ],
+        };
+      }
+      if (sql.includes("FOR SHARE OF s")) {
+        return { rows: unauthorized ? [] : [{ allowed: true }] };
+      }
+      if (sql.startsWith("SELECT product_id FROM zuma.catalog_source_items")) {
+        return { rows: [{ product_id: productId }] };
+      }
+      if (sql.startsWith("SELECT s.id AS source_id")) {
+        return { rows: [structuredClone(row)] };
+      }
+      if (sql.startsWith("SELECT id, brand_id")) {
+        return {
+          rows: [
+            {
+              id: productId,
+              brandId,
+              categoryId,
+              name: row.name,
+              slug: "articulo-sintetico",
+              description: "",
+              status: row.status,
+              isFeatured: false,
+              primaryImage: row.primary_image_url
+                ? { url: row.primary_image_url, alt: "Muestra" }
+                : null,
+            },
+          ],
+        };
+      }
+      if (sql.startsWith("SELECT count(*)")) {
+        return { rows: [{ count: variants }] };
+      }
+      if (sql.startsWith("INSERT INTO zuma.product_variants")) {
+        variants++;
+        const variant = {
+          id: variantId,
+          productId,
+          sku: values[2],
+          label: values[3],
+          acquisitionCostCents: values[4],
+          regularPriceCents: values[5],
+          availabilityMode: values[6],
+          isActive: values[7],
+        };
+        row.variants.push(variant);
+        return { rows: [variant] };
+      }
+      if (sql.startsWith("INSERT INTO zuma.inventory_movements")) {
+        movements++;
+      }
+      if (sql.startsWith("INSERT INTO zuma.catalog_commercial_approvals")) {
+        row.approval = {
+          operation_id: values[1],
+          request_sha256: values[2],
+          administrator_id: values[4],
+          variant_id: values[5],
+        };
+      }
+      if (sql.startsWith("UPDATE zuma.products SET status='published'")) {
+        row.status = "published";
+      }
+      if (sql.startsWith("INSERT INTO zuma.admin_audit_events") && failAudit) {
+        throw new Error("synthetic audit error");
+      }
+      return { rows: [], rowCount: 1, command: sql };
+    },
+    release() {
+      closed++;
+    },
+  };
+  return {
+    pool: { connect: async () => client },
+    client,
+    calls,
+    state: () => ({ row, variants, movements, commits, rollbacks, closed }),
+  };
+}
+test("revisión conserva evidencia, ceros iniciales, atributos y precios históricos separados", () => {
+  const raw = record(),
+    row = reviewRecord(raw);
+  assert.equal(row.code, "00001");
+  assert.equal(row.historicalPrices[0].campaignCents, "7700");
+  assert.equal(row.specifications.netContent.unit, "ml");
+  assert.equal(row.approved, false);
+  assert.equal("acquisitionCostCents" in row, false);
+  assert.match(row.proposedSku, /00001/);
+  raw.evidence.name = "Nombre alterado";
+  assert.throws(() => reviewRecord(raw));
+});
+test("no suma contenidos de sets y conserva los componentes y unidades", () => {
+  const raw = record();
+  raw.evidence.specifications = {
+    ...raw.specifications,
+    kind: "kit",
+    saleUnit: "kit",
+    netContent: null,
+    components: [
+      {
+        name: "Perfume",
+        code: "00002",
+        quantity: 1,
+        netContent: { value: "50", unit: "ml" },
+        gift: false,
+      },
+      {
+        name: "Crema",
+        code: "00003",
+        quantity: 1,
+        netContent: { value: "130", unit: "g" },
+        gift: false,
+      },
+    ],
+  };
+  raw.specifications = raw.evidence.specifications;
+  raw.request_sha256 = digest(raw.evidence);
+  const row = reviewRecord(raw);
+  assert.equal(row.specifications.netContent, null);
+  assert.equal(row.specifications.components.length, 2);
+  assert(row.warnings.some((w) => w.includes("componentes")));
+});
+for (const unit of ["ml", "L", "g", "kg"]) {
+  test(`contenido ${unit} no se convierte ni se supone`, () => {
+    const raw = record();
+    raw.evidence.specifications.netContent.unit = unit;
+    raw.specifications = raw.evidence.specifications;
+    raw.request_sha256 = digest(raw.evidence);
+    assert.equal(reviewRecord(raw).specifications.netContent.unit, unit);
+  });
+}
+test("códigos y unidades con incidencias conocidas bloquean la aprobación", () => {
+  for (const [brand, code] of [
+    ["esika", "10889"],
+    ["lbel", "20352"],
+    ["lbel", "07753"],
+  ]) {
+    const raw = record();
+    raw.brand = brand;
+    raw.commercial_code = code;
+    raw.evidence.brand = brand;
+    raw.evidence.code = code;
+    raw.evidence.sources[0].document = `${brand}_202618.pdf`;
+    raw.request_sha256 = digest(raw.evidence);
+    assert(reviewRecord(raw).issues.length);
+    assert.throws(
+      () => validateApproval(raw, decision(raw)),
+      (e) => e.reason === "issues",
+    );
+  }
+});
+test("filtros combinan marca, código, categoría, foto y estado; no requieren conversión", () => {
+  const row = reviewRecord(record());
+  assert.equal(
+    filterReviewRows([row], {
+      brand: "esika",
+      q: "00001",
+      category: "Perfumes",
+      photo: "verified",
+      state: "pending",
+    }).length,
+    1,
+  );
+  assert.equal(filterReviewRows([row], { brand: "cyzone" }).length, 0);
+  assert.equal(filterReviewRows([row], { photo: "missing" }).length, 0);
+});
+test("foto pequeña se señala; URL ajena a la principal no cuenta como verificada", () => {
+  const raw = record();
+  raw.photo.width = 80;
+  assert(reviewRecord(raw).warnings.some((w) => w.includes("pequeña")));
+  raw.primary_image_url = "https://images.example.invalid/other.webp";
+  assert.equal(reviewRecord(raw).photo, null);
+});
+test("aprobar no acepta importes ausentes, cero de venta, stock negativo ni confirmaciones implícitas", () => {
+  for (const patch of [
+    { stock: -1 },
+    { identityConfirmed: false },
+    { variant: { ...decision().variant, regularPriceCents: "0" } },
+    { variant: { ...decision().variant, acquisitionCostCents: "" } },
+    { variant: { ...decision().variant, regularPriceCents: "1.25" } },
+  ]) {
+    assert.equal(catalogApprovalSchema.safeParse({ ...decision(), ...patch }).success, false);
+  }
+  assert.equal(
+    catalogApprovalSchema.safeParse({
+      ...decision(),
+      stock: 0,
+      variant: { ...decision().variant, acquisitionCostCents: "0" },
+    }).success,
+    true,
+  );
+});
+test("publicar requiere disponibilidad y foto explícita; encargo no inventa stock", () => {
+  for (const patch of [
+    { publish: true, photoApproved: false },
+    { publish: true, stock: 0 },
+    { stock: 1, variant: { ...decision().variant, availabilityMode: "on_request" } },
+  ]) {
+    assert.equal(catalogApprovalSchema.safeParse({ ...decision(), ...patch }).success, false);
+  }
+  assert.equal(
+    catalogApprovalSchema.safeParse({
+      ...decision(),
+      stock: 0,
+      publish: true,
+      variant: { ...decision().variant, availabilityMode: "on_request" },
+    }).success,
+    true,
+  );
+});
+test("lotes no duplican fichas u operaciones ni superan 25 filas", () => {
+  assert.equal(
+    catalogApprovalBatchSchema.safeParse({ rows: [decision(), decision()] }).success,
+    false,
+  );
+  assert.equal(
+    catalogApprovalBatchSchema.safeParse({ rows: Array.from({ length: 26 }, decision) }).success,
+    false,
+  );
+});
+test("revisión no altera los importes usando precios históricos ni activa taxonomías", async () => {
+  const f = fixture({ enabled: false }),
+    store = new CatalogApprovalRepository(f.pool),
+    input = decision();
+  const preview = await store.preview(access(), { rows: [input] });
+  assert.equal(preview.rows[0].regularPriceCents, "6000");
+  assert.equal(preview.approvalEnabled, false);
+  assert.equal(
+    f.calls.some((c) => /^(?:INSERT|UPDATE)/.test(c.sql)),
+    false,
+  );
+});
+test("convertir crea una variante, saldo y movimiento auditado en una sola transacción", async () => {
+  const f = fixture(),
+    store = new CatalogApprovalRepository(f.pool);
+  const result = await store.approve(access(), { rows: [decision()] });
+  assert.equal(result.rows[0].state, "approved");
+  assert.equal(f.state().variants, 1);
+  assert.equal(f.state().movements, 1);
+  assert.equal(f.state().commits, 1);
+  assert.equal(f.state().row.status, "draft");
+  assert.equal(
+    f.calls.some((c) => c.sql.includes("INSERT INTO zuma.products")),
+    false,
+  );
+  assert.equal(
+    f.calls.some((c) => c.sql.includes("UPDATE zuma.catalog_source_items")),
+    false,
+  );
+});
+test("reintento exacto reutiliza aprobación sin duplicar variante ni stock", async () => {
+  const f = fixture(),
+    store = new CatalogApprovalRepository(f.pool),
+    input = decision();
+  await store.approve(access(), { rows: [input] });
+  assert.equal((await store.approve(access(), { rows: [input] })).rows[0].state, "reused");
+  assert.equal(f.state().variants, 1);
+  assert.equal(f.state().movements, 1);
+});
+test("otro administrador, otro precio u otra operación no reutilizan una aprobación", async () => {
+  const f = fixture(),
+    store = new CatalogApprovalRepository(f.pool),
+    input = decision();
+  await store.approve(access(), { rows: [input] });
+  for (const [actor, patch] of [
+    [access({ actor: "other-admin" }), {}],
+    [access(), { stock: 3 }],
+    [access(), { operationId: randomUUID() }],
+  ]) {
+    assert.equal(
+      (await store.approve(actor, { rows: [{ ...input, ...patch }] })).rows[0].reason,
+      "already_approved",
+    );
+  }
+  assert.equal(f.state().variants, 1);
+});
+test("revisión desactualizada, código sustituido o fotografía ausente no escriben", async () => {
+  for (const patch of [
+    { revision: "b".repeat(64) },
+    { commercialCode: "00002" },
+    { brand: "cyzone" },
+  ]) {
+    const f = fixture(),
+      store = new CatalogApprovalRepository(f.pool);
+    const result = await store.approve(access(), { rows: [{ ...decision(), ...patch }] });
+    assert.equal(result.rows[0].state, "rejected");
+    assert.equal(f.state().variants, 0);
+    assert.equal(f.state().rollbacks, 1);
+  }
+  const raw = record();
+  raw.photo = null;
+  const input = decision(raw);
+  assert.throws(
+    () => validateApproval(raw, input),
+    (e) => e.reason === "photo",
+  );
+});
+test("borrador sin foto es válido con decisión explícita; publicar exige taxonomías activas", () => {
+  const raw = record();
+  raw.photo = null;
+  raw.primary_image_url = null;
+  const d = { ...decision(raw), photoApproved: false };
+  assert.doesNotThrow(() => validateApproval(raw, d));
+  raw.brand_active = false;
+  raw.photo = record().photo;
+  raw.primary_image_url = image;
+  assert.throws(
+    () => validateApproval(raw, { ...decision(raw), publish: true }),
+    (e) => e.reason === "taxonomy",
+  );
+  assert.doesNotThrow(() =>
+    validateApproval(raw, { ...decision(raw), publish: true, activateTaxonomies: true }),
+  );
+});
+test("sesión ausente, revocada o antigua impide convertir; sin extensión y destino ajeno se bloquea", async () => {
+  const f = fixture(),
+    store = new CatalogApprovalRepository(f.pool);
+  await assert.rejects(() => store.approve(access({ denied: true }), { rows: [decision()] }));
+  await assert.rejects(() => store.approve(access({ fresh: false }), { rows: [decision()] }));
+  assert.equal(f.calls.length, 0);
+  for (const options of [{ enabled: false }, { wrongTarget: true }, { unauthorized: true }]) {
+    const f = fixture(options),
+      result = await new CatalogApprovalRepository(f.pool).approve(access(), {
+        rows: [decision()],
+      });
+    assert.equal(f.state().variants, 0);
+    assert(["rejected", "uncertain"].includes(result.rows[0].state));
+  }
+});
+test("fallo de auditoría revierte variante y stock; COMMIT incierto no se reintenta", async () => {
+  for (const options of [{ failAudit: true }, { commitUncertain: true }]) {
+    const f = fixture(options),
+      result = await new CatalogApprovalRepository(f.pool).approve(access(), {
+        rows: [decision()],
+      });
+    assert.equal(result.rows[0].state, "uncertain");
+    assert.equal(f.state().variants, 0);
+    assert.equal(f.state().movements, 0);
+    assert.equal(f.calls.filter((c) => c.sql === "BEGIN").length, 1);
+  }
+});
+test("HTTP valida CSRF antes de delegar cualquier aprobación", async () => {
+  let calls = 0;
+  const dependencies = {
+    enabled: true,
+    origin: "http://127.0.0.1:3002",
+    access: access(),
+    preview: async () => {
+      calls++;
+      return { rows: [] };
+    },
+    approve: async () => {
+      calls++;
+      return { rows: [] };
+    },
+  };
+  for (const origin of [
+    "https://external.invalid",
+    "http://127.0.0.1:3003",
+    "https://127.0.0.1:3002",
+    null,
+  ]) {
+    const headers = { host: "127.0.0.1:3002", "content-type": "application/json" };
+    if (origin) {
+      headers.origin = origin;
+    }
+    const response = await handleCatalogApproval(
+      new Request("http://127.0.0.1:3002/api/admin/importados?action=approve", {
+        method: "POST",
+        headers,
+        body: "{}",
+      }),
+      dependencies,
+    );
+    assert.equal(response.status, 403);
+  }
+  assert.equal(calls, 0);
+  const response = await handleCatalogApproval(
+    new Request("http://127.0.0.1:3002/api/admin/importados?action=preview", {
+      method: "POST",
+      headers: {
+        host: "127.0.0.1:3002",
+        origin: "http://127.0.0.1:3002",
+        "content-type": "application/json",
+      },
+      body: "{}",
+    }),
+    dependencies,
+  );
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("cache-control"), /no-store/);
+});
+test("el formulario convencional no puede eludir la aprobación de importados", async () => {
+  const client = {
+    async query(sql) {
+      if (sql.includes("to_regclass")) {
+        return { rows: [{ sources: "zuma.catalog_source_items", approvals: null }] };
+      }
+      return { rows: [{ id }] };
+    },
+  };
+  await assert.rejects(
+    () => assertImportedProductEditable(client, productId),
+    (e) => e.code === "publication_invalid",
+  );
+});
+test("plantilla conserva vacíos, ceros iniciales e historia; no aprueba por defecto", () => {
+  const matrix = approvalSheetRows([reviewRecord(record())]);
+  assert.equal(matrix[1][5], "00001");
+  for (const column of [0, 9, 10, 11, 12, 13, 14, 15, 16]) {
+    assert.equal(matrix[1][column], "");
+  }
+  assert.match(matrix[0].at(-1), /NO_VIGENTE/);
+  assert.deepEqual(decodeApprovalCsv(encodeApprovalCsv(matrix)), matrix);
+  assert.equal(parseApprovalSheet(matrix).rows.length, 0);
+});
+function completedSheet() {
+  const m = approvalSheetRows([reviewRecord(record())]);
+  Object.assign(m[1], {
+    0: "SI",
+    9: "60.00",
+    10: "30.00",
+    11: "stock",
+    12: "2",
+    13: "SI",
+    14: "SI",
+    15: "NO",
+    16: "NO",
+  });
+  return m;
+}
+test("Excel/CSV convierte importes exactos y exige confirmaciones explícitas sin usar historia", () => {
+  const m = completedSheet(),
+    p = parseApprovalSheet(m);
+  assert.equal(p.errors.length, 0);
+  assert.equal(p.rows[0].variant.regularPriceCents, "6000");
+  assert.equal(p.rows[0].commercialCode, "00001");
+  for (const [column, value] of [
+    [9, ""],
+    [9, "=SUM(1;2)"],
+    [10, ""],
+    [12, ""],
+    [13, "NO"],
+    [14, ""],
+    [15, ""],
+    [16, ""],
+  ]) {
+    const bad = structuredClone(m);
+    bad[1][column] = value;
+    assert.equal(parseApprovalSheet(bad).errors.length, 1);
+  }
+});
+test("CSV rechaza comillas incompletas, límites, fórmulas en entradas y neutraliza fórmulas exportadas", () => {
+  assert.throws(() => decodeApprovalCsv('"incompleto'));
+  assert.throws(() => decodeApprovalCsv("x".repeat(2000001)));
+  assert.throws(() => parseApprovalSheet([["Cabecera incorrecta"], ["SI"]]));
+  assert.match(encodeApprovalCsv([["=SUM(A1)"]]), /'=/);
+  assert.deepEqual(decodeApprovalCsv(encodeApprovalCsv([['texto; con "comillas"\ny salto']])), [
+    ['texto; con "comillas"\ny salto'],
+  ]);
+});
+test("migración es aditiva, destino limitado y permisos inmutables mínimos", async () => {
+  const sql = await readFile("src/db/migrations/0009_catalog_commercial_approvals.sql", "utf8");
+  assert.match(sql, /BEGIN;/);
+  assert.match(sql, /COMMIT;/);
+  assert.match(sql, /emdbwbiybqbotwdtlula/);
+  assert.match(sql, /operation_id uuid NOT NULL UNIQUE/);
+  assert.match(sql, /source_id uuid PRIMARY KEY/);
+  assert.match(sql, /ON DELETE RESTRICT/);
+  assert.match(sql, /GRANT INSERT\(/);
+  assert.doesNotMatch(sql, /(?:DROP TABLE|ALTER TABLE|GRANT (?:UPDATE|DELETE|ALL))/);
+});
+
+test("nombres con tono conservan exactamente la identidad creada por el importador", () => {
+  const raw = record();
+  raw.evidence.specifications.variant = "Rosa sintético";
+  raw.specifications = raw.evidence.specifications;
+  raw.name = raw.evidence.name + " — Rosa sintético";
+  raw.request_sha256 = digest(raw.evidence);
+  assert.equal(reviewRecord(raw).issues.length, 0);
+  raw.name = "Otro artículo";
+  assert.equal(reviewRecord(raw).issues.length, 1);
+});
+test("dos aprobaciones concurrentes se serializan sin duplicar stock ni variantes (persistencia simulada)", async () => {
+  for (const same of [true, false]) {
+    const f = fixture();
+    let tail = Promise.resolve();
+    const pool = {
+      async connect() {
+        const before = tail;
+        let unlock;
+        tail = new Promise((resolve) => {
+          unlock = resolve;
+        });
+        await before;
+        return {
+          query: f.client.query.bind(f.client),
+          release() {
+            f.client.release();
+            unlock();
+          },
+        };
+      },
+    };
+    const store = new CatalogApprovalRepository(pool),
+      first = decision(),
+      second = same ? first : { ...first, operationId: randomUUID() };
+    const responses = await Promise.all([
+      store.approve(access(), { rows: [first] }),
+      store.approve(access(), { rows: [second] }),
+    ]);
+    assert.equal(responses[0].rows[0].state, "approved");
+    assert.equal(responses[1].rows[0].state, same ? "reused" : "rejected");
+    assert.equal(f.state().variants, 1);
+    assert.equal(f.state().movements, 1);
+    assert(
+      f.calls.filter((c) => c.sql.includes("SELECT id FROM zuma.products WHERE id=$1 FOR UPDATE"))
+        .length >= 2,
+    );
+  }
+});
+test("consulta y vista previa rechazan visitantes antes de adquirir una conexión", async () => {
+  const f = fixture(),
+    store = new CatalogApprovalRepository(f.pool);
+  await assert.rejects(() => store.list(access({ denied: true }), {}));
+  await assert.rejects(() => store.preview(access({ denied: true }), { rows: [decision()] }));
+  assert.equal(f.calls.length, 0);
+});
+test("vista previa de un reintento confirmado permite recuperar el mismo resultado", async () => {
+  const f = fixture(),
+    store = new CatalogApprovalRepository(f.pool),
+    input = decision();
+  await store.approve(access(), { rows: [input] });
+  const before = f.state().variants;
+  assert.equal((await store.preview(access(), { rows: [input] })).rows.length, 1);
+  assert.equal(f.state().variants, before);
+});
+
+test("NextRequest real acepta el origen numérico autorizado aunque su URL interna se normalice", async () => {
+  let called = false;
+  const request = new NextRequest("http://127.0.0.1:3002/api/admin/importados?action=preview", {
+    method: "POST",
+    headers: {
+      host: "127.0.0.1:3002",
+      origin: "http://127.0.0.1:3002",
+      "content-type": "application/json",
+    },
+    body: "{}",
+  });
+  const response = await handleCatalogApproval(request, {
+    enabled: true,
+    origin: "http://127.0.0.1:3002",
+    access: access(),
+    preview: async () => {
+      called = true;
+      return { rows: [] };
+    },
+    approve: async () => {
+      throw new Error("unexpected write");
+    },
+  });
+  assert.equal(response.status, 200);
+  assert.equal(called, true);
+});

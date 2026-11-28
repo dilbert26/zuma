@@ -24,6 +24,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Informes locales generados; el código fuente permanece en scripts/catalog.
+    "output/catalog-import/**",
   ]),
 ]);
 
