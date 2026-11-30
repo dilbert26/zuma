@@ -10,6 +10,7 @@ import type { ShopProduct } from "../../schemas/commerce";
 import { photoUrl } from "../../schemas/product-photos";
 import { ProductGallery } from "./product-gallery";
 import { isProvisionalSku, PROVISIONAL_LABEL } from "../../config/provisional-catalog";
+import { demoCheckoutEnabled } from "../../config/demo-checkout";
 
 export function ShopCard({ product }: { product: ShopProduct }) {
   const price = product.variants.reduce(
@@ -369,6 +370,7 @@ export async function ShopCheckout() {
       delivery={methods.delivery}
       payment={methods.payment}
       enabled={config.checkoutEnabled}
+      demo={demoCheckoutEnabled()}
     />
   );
 }

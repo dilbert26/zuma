@@ -12,6 +12,7 @@ import { adminCommerceContext } from "../../../../lib/admin-commerce";
 import { CommerceError } from "../../../../repositories/commerce";
 import { formatBolivianos } from "../../../../services/pricing/money";
 import { orderStatusLabels, orderEventLabels } from "../../../../config/commerce-labels";
+import { isDemoOrder, DEMO_LABEL } from "../../../../config/demo-checkout";
 export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {
   const { commerce, runtime } = await adminCommerceContext();
   const parsed = z.uuid().safeParse((await params).id);
@@ -62,7 +63,9 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
           </section>
         </div>
         <p className="admin-notice">
-          Correo al administrador:{" "}
+          {isDemoOrder(order.number)
+            ? DEMO_LABEL + ". No se generaron notificaciones externas. "
+            : "Correo al administrador: "}
           {notification?.state === "sent"
             ? "aceptado por el proveedor; entrega final no confirmada"
             : notification?.lastError === "provider_missing"
@@ -71,11 +74,15 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
           . La solicitud permanece registrada en el panel.
         </p>
         <OrderControls order={order} methods={methods.payment} />
-        {runtime.communicationsEnabled && (
+        {runtime.communicationsEnabled && !isDemoOrder(order.number) && (
           <NotificationRetry orderId={order.id} enabled={!!runtime.notifications} />
         )}
-        {runtime.controlsEnabled && <OrderRevisionEditor order={order} />}
-        {runtime.controlsEnabled && <AdministrativePrivacyRecording orderId={order.id} />}
+        {runtime.controlsEnabled && !isDemoOrder(order.number) && (
+          <OrderRevisionEditor order={order} />
+        )}
+        {runtime.controlsEnabled && !isDemoOrder(order.number) && (
+          <AdministrativePrivacyRecording orderId={order.id} />
+        )}
         {!!revisions.length && (
           <section className="admin-card">
             <h2>Revisiones de la solicitud</h2>

@@ -7,6 +7,7 @@ import { setCart } from "./cart-store";
 import type { ShopReceipt } from "../../schemas/commerce";
 import { formatBolivianos } from "../../services/pricing/money";
 import { shopPost } from "./cart-page";
+import { isDemoOrder, DEMO_LABEL } from "../../config/demo-checkout";
 export function Receipt() {
   const pendingPrivacy = useRef<string | null>(null),
     lock = useRef(false),
@@ -117,6 +118,7 @@ export function Receipt() {
     );
   }
   const summary = [
+    ...(isDemoOrder(receipt.number) ? [DEMO_LABEL] : []),
     `Solicitud Zuma ${receipt.number}`,
     ...receipt.lines.map(
       (l) =>
@@ -133,6 +135,12 @@ export function Receipt() {
       </h1>
       <section className="shop-summary">
         <h2>{receipt.number}</h2>
+        {isDemoOrder(receipt.number) && (
+          <p className="shop-notice">
+            {DEMO_LABEL}. WhatsApp y correo están deshabilitados. La confirmación administrativa es
+            únicamente simulada.
+          </p>
+        )}
         {message && <p role="status">{message}</p>}
         <p>
           Estado:{" "}
@@ -221,7 +229,7 @@ export function Receipt() {
           registra otro pedido.
         </p>
       </section>
-      {receipt.revision !== undefined && (
+      {receipt.revision !== undefined && !isDemoOrder(receipt.number) && (
         <details className="shop-summary">
           <summary>Privacidad y consentimiento promocional</summary>
           <p>

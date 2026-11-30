@@ -37,7 +37,7 @@ function build(){
  }));
  const mapped={connect:async()=>{const client=await pool.connect();return {query:(sql:string,values?:unknown[])=>client.query(sql.replace(/\\bzuma\\./g,c.namespace+"."),values),release:(discard?:boolean)=>client.release(discard)};}};
  const auth=betterAuth(buildAdministrativeAuthOptions({origin:c.origin,signingKey:c.signingKey},pool,true));
- return {pool:mapped,auth,origin:c.origin,catalog:new CatalogRepository(mapped,undefined,true),photosEnabled:false,creationEnabled:false,commerceEnabled:false,controlsEnabled:false,communicationsEnabled:false,recoveryEnabled:false,securityEvents:null};
+ return {pool:mapped,auth,origin:c.origin,catalog:new CatalogRepository(mapped,undefined,true),photosEnabled:false,creationEnabled:false,commerceEnabled:!!c.demo,controlsEnabled:!!c.demo,communicationsEnabled:false,recoveryEnabled:false,securityEvents:null};
 }
 export const administrationEnabled=()=>true;
 export async function getAdministrationRuntime(){return globalState.__approvalHttp ??= build();}
@@ -63,7 +63,7 @@ async function restrict(directory) {
     },
   );
 }
-export async function catalogApprovalHttpAcceptance(fixture, createSource, t) {
+export async function catalogApprovalHttpAcceptance(fixture, createSource, t, options = {}) {
   const directory = await realpath(await mkdtemp(path.join(tmpdir(), "zuma-approval-http-"))),
     app = path.join(directory, "app");
   let running,
@@ -138,6 +138,7 @@ export async function catalogApprovalHttpAcceptance(fixture, createSource, t) {
         origin: base,
         namespace: fixture.namespace,
         projectRef: "emdbwbiybqbotwdtlula",
+        demo: !!options.interact,
       }),
       { mode: 0o600, flag: "wx" },
     );
@@ -161,10 +162,20 @@ export async function catalogApprovalHttpAcceptance(fixture, createSource, t) {
           NODE_ENV: "development",
           NEXT_TELEMETRY_DISABLED: "1",
           ZUMA_APPROVAL_HTTP_FILE: privateFile,
+          ...(options.interact
+            ? {
+                ZUMA_SHOP_ENABLED: "true",
+                ZUMA_ENVIRONMENT: "development",
+                ZUMA_DEV_PROJECT_REF: "emdbwbiybqbotwdtlula",
+                ZUMA_DEV_AUTH_ORIGIN: base,
+                ZUMA_DEV_AUTH_SECRET: signingKey,
+                ZUMA_DEMO_CHECKOUT: "true",
+              }
+            : {}),
           NODE_OPTIONS: `--import=${pathToFileURL(bootstrap).href}`,
         },
         signal: controller.signal,
-        timeoutMs: 240000,
+        timeoutMs: options.interact ? 900000 : 240000,
         cap: 2097152,
       },
     ).then((result) => {
@@ -188,6 +199,10 @@ export async function catalogApprovalHttpAcceptance(fixture, createSource, t) {
       await pause(500);
     }
     assert(ready, "synthetic_http_server_not_ready");
+    if (options.interact) {
+      await options.interact(base);
+      return;
+    }
     const headers = { origin: base, host: new URL(base).host, "content-type": "application/json" };
     const credentials = fixture.syntheticLogin();
     let cookie;

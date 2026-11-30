@@ -19,15 +19,18 @@ import { formatBolivianos } from "../../services/pricing/money";
 import { useCart, setCart } from "./cart-store";
 import { shopPost, ShopRequestError } from "./cart-page";
 import { ZodError } from "zod";
+import { DEMO_CUSTOMER, DEMO_LABEL } from "../../config/demo-checkout";
 
 export function Checkout({
   delivery,
   payment,
   enabled,
+  demo = false,
 }: {
   delivery: DeliveryMethod[];
   payment: PaymentMethod[];
   enabled: boolean;
+  demo?: boolean;
 }) {
   const lines = useCart(),
     router = useRouter(),
@@ -221,15 +224,30 @@ export function Checkout({
       >
         <div>
           <fieldset disabled={busy || locked} className="shop-form">
-            <legend>Tus datos</legend>
+            <legend>{demo ? DEMO_LABEL : "Tus datos"}</legend>
+            {demo && (
+              <p>
+                Solo datos sintéticos predefinidos. No introduzcas información personal. No se
+                enviarán mensajes ni se realizarán pagos o entregas.
+              </p>
+            )}
             <label>
               Nombre
-              <input name="name" autoComplete="name" required maxLength={160} />
+              <input
+                name="name"
+                autoComplete={demo ? "off" : "name"}
+                required
+                maxLength={160}
+                defaultValue={demo ? DEMO_CUSTOMER.name : undefined}
+                readOnly={demo}
+              />
             </label>
             <label>
               WhatsApp con código de país
               <input
                 name="phone"
+                defaultValue={demo ? DEMO_CUSTOMER.phone : undefined}
+                readOnly={demo}
                 type="tel"
                 autoComplete="tel"
                 placeholder="Incluye el código de país"
@@ -240,7 +258,14 @@ export function Checkout({
             </label>
             <label>
               Correo electrónico (opcional)
-              <input name="email" type="email" autoComplete="email" maxLength={254} />
+              <input
+                name="email"
+                type="email"
+                autoComplete={demo ? "off" : "email"}
+                maxLength={254}
+                defaultValue={demo ? DEMO_CUSTOMER.email : undefined}
+                readOnly={demo}
+              />
             </label>
             <label>
               Forma de entrega
@@ -257,6 +282,8 @@ export function Checkout({
               Dirección de entrega
               <input
                 name="address"
+                defaultValue={demo ? DEMO_CUSTOMER.address : undefined}
+                readOnly={demo}
                 autoComplete="street-address"
                 required={quote?.delivery.kind === "delivery"}
                 maxLength={1000}
@@ -266,6 +293,8 @@ export function Checkout({
               Ciudad o zona
               <input
                 name="city"
+                defaultValue={demo ? DEMO_CUSTOMER.city : undefined}
+                readOnly={demo}
                 autoComplete="address-level2"
                 required={quote?.delivery.kind === "delivery"}
                 maxLength={120}
@@ -273,7 +302,13 @@ export function Checkout({
             </label>
             <label>
               Indicaciones adicionales
-              <textarea name="notes" maxLength={2000} rows={3} />
+              <textarea
+                name="notes"
+                maxLength={2000}
+                rows={3}
+                defaultValue={demo ? DEMO_CUSTOMER.notes : undefined}
+                readOnly={demo}
+              />
             </label>
             <label>
               Método de pago
@@ -301,14 +336,20 @@ export function Checkout({
             </p>
             <label className="shop-checkbox" key={quote?.sha256 ?? "pending"}>
               <input name="acceptPolicies" type="checkbox" required />
-              He leído y acepto las{" "}
-              <Link href="/politicas/condiciones" target="_blank">
-                condiciones de compra
-              </Link>{" "}
-              y las políticas vigentes.
+              {demo ? (
+                "He leído el aviso de demostración, sin efectos comerciales."
+              ) : (
+                <>
+                  He leído y acepto las{" "}
+                  <Link href="/politicas/condiciones" target="_blank">
+                    condiciones de compra
+                  </Link>{" "}
+                  y las políticas vigentes.
+                </>
+              )}
             </label>
             <label className="shop-checkbox">
-              <input name="promotionalConsent" type="checkbox" />
+              <input name="promotionalConsent" type="checkbox" disabled={demo} />
               Quiero recibir novedades y promociones. Es opcional.
             </label>
           </fieldset>

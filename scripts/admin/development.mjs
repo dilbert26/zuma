@@ -68,6 +68,7 @@ async function main() {
       options: {
         shop: { type: "boolean", default: false },
         mail: { type: "boolean", default: false },
+        demo: { type: "boolean", default: false },
         origin: { type: "string" },
       },
       strict: true,
@@ -82,7 +83,7 @@ async function main() {
     const environment = { ...process.env };
     for (const key of Object.keys(environment)) {
       if (
-        /^(?:DATABASE_URL|PG|ZUMA_DEV_|ZUMA_ADMIN_|ZUMA_PRODUCTION_|ZUMA_MAIL_|ZUMA_ENVIRONMENT|ZUMA_SEARCH_INDEXING|ZUMA_SHOP_|BETTER_AUTH_|NEXT_PUBLIC_.*(?:SECRET|DATABASE)|NODE_OPTIONS)/i.test(
+        /^(?:DATABASE_URL|PG|ZUMA_DEV_|ZUMA_DEMO_|ZUMA_ADMIN_|ZUMA_PRODUCTION_|ZUMA_MAIL_|ZUMA_ENVIRONMENT|ZUMA_SEARCH_INDEXING|ZUMA_SHOP_|BETTER_AUTH_|NEXT_PUBLIC_.*(?:SECRET|DATABASE)|NODE_OPTIONS)/i.test(
           key,
         )
       ) {
@@ -94,6 +95,7 @@ async function main() {
       ZUMA_ENVIRONMENT: "development",
       ZUMA_SHOP_ENABLED: options.shop ? "true" : "false",
       ZUMA_MAIL_ENABLED: options.mail ? "true" : "false",
+      ZUMA_DEMO_CHECKOUT: options.demo && options.shop ? "true" : "false",
       NODE_ENV: "development",
       NEXT_TELEMETRY_DISABLED: "1",
       NODE_OPTIONS: `--import=${pathToFileURL(path.join(root, "scripts/admin/development-bootstrap.mjs")).href}`,

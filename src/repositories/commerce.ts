@@ -3,6 +3,16 @@ import { createHash, randomUUID } from "node:crypto";
 import type { PoolClient } from "pg";
 import { z } from "zod";
 import { provisionalProductRestriction } from "../config/provisional-catalog.ts";
+import { isProvisionalSku } from "../config/provisional-catalog.ts";
+import {
+  demoCheckoutEnabled,
+  isDemoOrder,
+  DEMO_CUSTOMER,
+  DEMO_PAYMENT,
+  DEMO_DELIVERY,
+  DEMO_LABEL,
+  demoPolicies,
+} from "../config/demo-checkout.ts";
 import { withClient, withTransaction, RepositoryError, type CatalogPool } from "./database.ts";
 import { lockAdministrativeAuthorization } from "./administration.ts";
 import { requireFreshAdministrator } from "../services/auth/authorization.ts";
@@ -36,6 +46,12 @@ import {
   type PaymentMethod,
   quotedLineSchema,
 } from "../schemas/commerce.ts";
+
+const publicRestriction = () =>
+  provisionalProductRestriction() +
+  (demoCheckoutEnabled()
+    ? " AND EXISTS(SELECT 1 FROM zuma.product_variants demo WHERE demo.product_id=p.id AND demo.is_active AND demo.sku LIKE 'ZUMA-TEST-%') AND NOT EXISTS(SELECT 1 FROM zuma.product_variants own WHERE own.product_id=p.id AND own.sku NOT LIKE 'ZUMA-TEST-%')"
+    : "");
 
 export class CommerceError extends RepositoryError {
   readonly reason: "unavailable" | "stock" | "changed" | "conflict" | "state" | "limit" | "missing";
@@ -131,7 +147,7 @@ export class CommerceRepository {
   private async pricedLines<
     T extends { variantId: string; unitCents: string; quantity: number; totalCents: string },
   >(c: PoolClient, lines: T[], locking = false, consuming = false) {
-    if (!this.extended) {
+    if (!this.extended || demoCheckoutEnabled()) {
       return lines;
     }
     const ids = lines.map((l) => l.variantId),
@@ -150,7 +166,7 @@ export class CommerceRepository {
     );
   }
   private async decorateProducts(c: PoolClient, products: z.infer<typeof shopProductSchema>[]) {
-    if (!this.extended || !products.length) {
+    if (!this.extended || !products.length || demoCheckoutEnabled()) {
       return products;
     }
     const campaigns = await loadCampaigns(
@@ -192,9 +208,32 @@ export class CommerceRepository {
     const r = await c.query(
       `SELECT ${configColumns} FROM zuma.shop_configuration WHERE singleton${locking ? " FOR SHARE" : ""}`,
     );
-    return shopConfigurationSchema.parse(r.rows[0] ?? defaultConfig);
+    const config = shopConfigurationSchema.parse(r.rows[0] ?? defaultConfig);
+    if (demoCheckoutEnabled()) {
+      const prepared = (
+        await c.query(
+          "SELECT EXISTS(SELECT 1 FROM zuma.payment_methods WHERE id=$1 AND NOT is_active AND kind='cash' AND qr_url IS NULL AND name=$3) AND EXISTS(SELECT 1 FROM zuma.delivery_methods WHERE id=$2 AND NOT is_active AND kind='pickup' AND fee_cents=0 AND name=$4) AS ready",
+          [DEMO_PAYMENT.id, DEMO_DELIVERY.id, DEMO_PAYMENT.name, DEMO_DELIVERY.name],
+        )
+      ).rows[0];
+      if (!prepared?.ready) {
+        throw new CommerceError("unavailable");
+      }
+    }
+    return demoCheckoutEnabled()
+      ? {
+          ...config,
+          whatsapp: "",
+          contactEmail: "",
+          checkoutEnabled: true,
+          announcement: DEMO_LABEL,
+        }
+      : config;
   }
   async methods(activeOnly = true) {
+    if (demoCheckoutEnabled()) {
+      return { delivery: [DEMO_DELIVERY], payment: [DEMO_PAYMENT] };
+    }
     return withClient(this.pool, async (c) => ({
       delivery: (
         await c.query(
@@ -214,6 +253,9 @@ export class CommerceRepository {
     return withClient(this.pool, (c) => this.policiesOn(c));
   }
   private async policiesOn(c: PoolClient, locking = false) {
+    if (demoCheckoutEnabled()) {
+      return demoPolicies();
+    }
     if (locking) {
       await c.query("SELECT id FROM zuma.policy_documents ORDER BY id FOR SHARE");
     }
@@ -259,7 +301,7 @@ export class CommerceRepository {
       const result = await c.query(
         `SELECT jsonb_build_object('id',p.id,'name',p.name,'slug',p.slug,'description',p.description,'isFeatured',p.is_featured,'brand',CASE WHEN b.id IS NULL THEN NULL ELSE jsonb_build_object('id',b.id,'name',b.name,'slug',b.slug) END,'category',jsonb_build_object('id',cat.id,'name',cat.name,'slug',cat.slug),'primaryImage',jsonb_build_object('url',p.primary_image_url,'alt',p.primary_image_alt),'variants',(SELECT jsonb_agg(jsonb_build_object('id',v.id,'sku',v.sku,'label',v.label,'regularPriceCents',v.regular_price_cents::text,'availabilityMode',v.availability_mode,'available',CASE WHEN v.availability_mode='stock' THEN COALESCE(i.physical-i.reserved,0) ELSE NULL END) ORDER BY v.regular_price_cents,v.sku) FROM zuma.product_variants v LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.product_id=p.id AND v.is_active)) AS product,count(*) OVER()::int AS total
  FROM zuma.products p JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id
- WHERE p.status='published' AND p.primary_image_url IS NOT NULL${provisionalProductRestriction()} AND cat.is_active AND (b.id IS NULL OR b.is_active)
+ WHERE p.status='published' AND p.primary_image_url IS NOT NULL${publicRestriction()} AND cat.is_active AND (b.id IS NULL OR b.is_active)
  AND EXISTS(SELECT 1 FROM zuma.product_variants v WHERE v.product_id=p.id AND v.is_active)
  AND ($1='' OR strpos(lower(p.name),lower($1))>0 OR strpos(lower(coalesce(b.name,'')),lower($1))>0 OR EXISTS(SELECT 1 FROM zuma.product_variants v WHERE v.product_id=p.id AND strpos(lower(v.sku),lower($1))>0))
  AND ($2='' OR cat.slug=$2) AND ($3='' OR b.slug=$3) AND (NOT $4 OR p.is_featured)
@@ -315,7 +357,7 @@ export class CommerceRepository {
     return withClient(this.pool, async (c) => {
       const r = (
         await c.query(
-          `SELECT p.id,p.name,p.slug,p.description,p.is_featured AS "isFeatured",CASE WHEN b.id IS NULL THEN NULL ELSE jsonb_build_object('id',b.id,'name',b.name,'slug',b.slug) END AS brand,jsonb_build_object('id',cat.id,'name',cat.name,'slug',cat.slug) AS category,jsonb_build_object('url',p.primary_image_url,'alt',p.primary_image_alt) AS "primaryImage",(SELECT jsonb_agg(jsonb_build_object('id',v.id,'sku',v.sku,'label',v.label,'regularPriceCents',v.regular_price_cents::text,'availabilityMode',v.availability_mode,'available',CASE WHEN v.availability_mode='stock' THEN coalesce(i.physical-i.reserved,0) ELSE NULL END) ORDER BY v.sku) FROM zuma.product_variants v LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.product_id=p.id AND v.is_active) AS variants FROM zuma.products p JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id WHERE p.id=$1 AND p.status='published' AND cat.is_active AND (b.id IS NULL OR b.is_active) AND p.primary_image_url IS NOT NULL${provisionalProductRestriction()}`,
+          `SELECT p.id,p.name,p.slug,p.description,p.is_featured AS "isFeatured",CASE WHEN b.id IS NULL THEN NULL ELSE jsonb_build_object('id',b.id,'name',b.name,'slug',b.slug) END AS brand,jsonb_build_object('id',cat.id,'name',cat.name,'slug',cat.slug) AS category,jsonb_build_object('url',p.primary_image_url,'alt',p.primary_image_alt) AS "primaryImage",(SELECT jsonb_agg(jsonb_build_object('id',v.id,'sku',v.sku,'label',v.label,'regularPriceCents',v.regular_price_cents::text,'availabilityMode',v.availability_mode,'available',CASE WHEN v.availability_mode='stock' THEN coalesce(i.physical-i.reserved,0) ELSE NULL END) ORDER BY v.sku) FROM zuma.product_variants v LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.product_id=p.id AND v.is_active) AS variants FROM zuma.products p JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id WHERE p.id=$1 AND p.status='published' AND cat.is_active AND (b.id IS NULL OR b.is_active) AND p.primary_image_url IS NOT NULL${publicRestriction()}`,
           [id],
         )
       ).rows[0];
@@ -340,7 +382,7 @@ export class CommerceRepository {
     return withClient(this.pool, async (c) => {
       const rows = (
         await c.query<{ slug: string }>(
-          `SELECT p.slug FROM zuma.products p JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id WHERE p.status='published' AND p.primary_image_url IS NOT NULL${provisionalProductRestriction()} AND cat.is_active AND (b.id IS NULL OR b.is_active) AND EXISTS(SELECT 1 FROM zuma.product_variants v WHERE v.product_id=p.id AND v.is_active) ORDER BY p.slug LIMIT 49991`,
+          `SELECT p.slug FROM zuma.products p JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id WHERE p.status='published' AND p.primary_image_url IS NOT NULL${publicRestriction()} AND cat.is_active AND (b.id IS NULL OR b.is_active) AND EXISTS(SELECT 1 FROM zuma.product_variants v WHERE v.product_id=p.id AND v.is_active) ORDER BY p.slug LIMIT 49991`,
         )
       ).rows;
       if (rows.length > 49990) {
@@ -358,7 +400,7 @@ export class CommerceRepository {
     return withClient(this.pool, async (c) => {
       const rows = (
         await c.query(
-          `SELECT v.id,p.name,v.label,v.regular_price_cents::text AS price,v.availability_mode AS mode,coalesce(i.physical-i.reserved,0) AS available,p.slug,p.primary_image_url AS image,p.primary_image_alt AS alt FROM zuma.product_variants v JOIN zuma.products p ON p.id=v.product_id JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.id=ANY($1::uuid[]) AND v.is_active AND p.status='published' AND p.primary_image_url IS NOT NULL${provisionalProductRestriction()} AND cat.is_active AND (b.id IS NULL OR b.is_active)`,
+          `SELECT v.id,p.name,v.label,v.regular_price_cents::text AS price,v.availability_mode AS mode,coalesce(i.physical-i.reserved,0) AS available,p.slug,p.primary_image_url AS image,p.primary_image_alt AS alt FROM zuma.product_variants v JOIN zuma.products p ON p.id=v.product_id JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.id=ANY($1::uuid[]) AND v.is_active AND p.status='published' AND p.primary_image_url IS NOT NULL${publicRestriction()} AND cat.is_active AND (b.id IS NULL OR b.is_active)`,
           [input.map((l) => l.variantId)],
         )
       ).rows;
@@ -413,25 +455,37 @@ export class CommerceRepository {
     consuming = false,
   ): Promise<ShopQuote> {
     const config = await this.configurationOn(c, locking);
+    const demo = demoCheckoutEnabled();
+    if (
+      demo
+        ? input.deliveryId !== DEMO_DELIVERY.id || input.paymentId !== DEMO_PAYMENT.id
+        : input.deliveryId === DEMO_DELIVERY.id || input.paymentId === DEMO_PAYMENT.id
+    ) {
+      throw new CommerceError("unavailable");
+    }
     if (enabledRequired && !config.checkoutEnabled) {
       throw new CommerceError("unavailable");
     }
-    const delivery = deliveryMethodSchema.parse(
-      (
-        await c.query(
-          `SELECT ${deliveryColumns} FROM zuma.delivery_methods WHERE id=$1 AND is_active${locking ? " FOR SHARE" : ""}`,
-          [input.deliveryId],
-        )
-      ).rows[0],
-    );
-    const payment = paymentMethodSchema.parse(
-      (
-        await c.query(
-          `SELECT ${paymentColumns} FROM zuma.payment_methods WHERE id=$1 AND is_active${locking ? " FOR SHARE" : ""}`,
-          [input.paymentId],
-        )
-      ).rows[0],
-    );
+    const delivery = demo
+      ? DEMO_DELIVERY
+      : deliveryMethodSchema.parse(
+          (
+            await c.query(
+              `SELECT ${deliveryColumns} FROM zuma.delivery_methods WHERE id=$1 AND is_active${locking ? " FOR SHARE" : ""}`,
+              [input.deliveryId],
+            )
+          ).rows[0],
+        );
+    const payment = demo
+      ? DEMO_PAYMENT
+      : paymentMethodSchema.parse(
+          (
+            await c.query(
+              `SELECT ${paymentColumns} FROM zuma.payment_methods WHERE id=$1 AND is_active${locking ? " FOR SHARE" : ""}`,
+              [input.paymentId],
+            )
+          ).rows[0],
+        );
     const policies = (await this.policiesOn(c, locking))
       .filter((p) => p.versionId)
       .map((p) => ({
@@ -444,11 +498,14 @@ export class CommerceRepository {
     }
     const rows = (
       await c.query(
-        `SELECT v.id,p.name,v.label,v.sku,v.regular_price_cents::text AS price,v.availability_mode AS mode,coalesce(i.physical-i.reserved,0) AS available FROM zuma.product_variants v JOIN zuma.products p ON p.id=v.product_id JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.id=ANY($1::uuid[]) AND v.is_active AND p.status='published' AND p.primary_image_url IS NOT NULL${provisionalProductRestriction()} AND cat.is_active AND (b.id IS NULL OR b.is_active) ORDER BY v.id ${locking ? "FOR SHARE OF v,p,cat" : ""}`,
+        `SELECT v.id,p.name,v.label,v.sku,v.regular_price_cents::text AS price,v.availability_mode AS mode,coalesce(i.physical-i.reserved,0) AS available FROM zuma.product_variants v JOIN zuma.products p ON p.id=v.product_id JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.id=ANY($1::uuid[]) AND v.is_active AND p.status='published' AND p.primary_image_url IS NOT NULL${publicRestriction()} AND cat.is_active AND (b.id IS NULL OR b.is_active) ORDER BY v.id ${locking ? "FOR SHARE OF v,p,cat" : ""}`,
         [input.lines.map((l) => l.variantId)],
       )
     ).rows;
     if (rows.length !== input.lines.length) {
+      throw new CommerceError("unavailable");
+    }
+    if (demo && rows.some((r) => !isProvisionalSku(r.sku))) {
       throw new CommerceError("unavailable");
     }
     const baseLines: QuotedLine[] = input.lines
@@ -493,6 +550,10 @@ export class CommerceRepository {
   async checkout(value: unknown) {
     const input = checkoutSchema.parse(value),
       fingerprint = sha(input);
+    const demo = demoCheckoutEnabled();
+    if (demo && (sha(input.customer) !== sha(DEMO_CUSTOMER) || input.promotionalConsent)) {
+      throw new CommerceError("unavailable");
+    }
     return withTransaction(this.pool, async (c) => {
       await lock(c, input.operationId);
       const prior = (
@@ -515,7 +576,7 @@ export class CommerceRepository {
         throw new CommerceError("missing");
       }
       const id = randomUUID(),
-        number = "Z-" + id.replaceAll("-", "").slice(0, 16).toUpperCase();
+        number = (demo ? "DEMO-" : "Z-") + id.replaceAll("-", "").slice(0, 16).toUpperCase();
       await c.query(
         `INSERT INTO zuma.shop_orders(id,number,operation_id,request_sha256,receipt_sha256,customer_name,phone,email,address,city,notes,delivery_method_id,payment_method_id,delivery_snapshot,payment_snapshot,subtotal_cents,delivery_cents,total_cents,policy_versions,promotional_consent) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14::jsonb,$15::jsonb,$16,$17,$18,$19::jsonb,$20)`,
         [
@@ -571,10 +632,12 @@ export class CommerceRepository {
         "INSERT INTO zuma.order_events(id,order_id,operation_id,kind) VALUES($1,$2,$3,'created')",
         [randomUUID(), id, input.operationId],
       );
-      await c.query(
-        "INSERT INTO zuma.notification_outbox(id,order_id,state,last_error) VALUES($1,$2,'failed','provider_missing')",
-        [randomUUID(), id],
-      );
+      if (!demo) {
+        await c.query(
+          "INSERT INTO zuma.notification_outbox(id,order_id,state,last_error) VALUES($1,$2,'failed','provider_missing')",
+          [randomUUID(), id],
+        );
+      }
       return this.receiptOn(c, id, input.receiptKey);
     });
   }
@@ -605,6 +668,9 @@ export class CommerceRepository {
     ).rows[0];
     if (!order) {
       throw new CommerceError("missing");
+    }
+    if (isDemoOrder(order.number) && !demoCheckoutEnabled()) {
+      throw new CommerceError("unavailable");
     }
     const lines = (
       await c.query(
@@ -942,6 +1008,9 @@ export class CommerceRepository {
     };
   }
   async reviseOrder(access: AdministrationAccess, value: unknown) {
+    if (demoCheckoutEnabled()) {
+      throw new CommerceError("unavailable");
+    }
     if (!this.extended) {
       throw new CommerceError("unavailable");
     }
@@ -1002,6 +1071,9 @@ export class CommerceRepository {
     });
   }
   async acceptRevision(access: AdministrationAccess, value: unknown) {
+    if (demoCheckoutEnabled()) {
+      throw new CommerceError("unavailable");
+    }
     if (!this.extended) {
       throw new CommerceError("unavailable");
     }
@@ -1066,6 +1138,9 @@ export class CommerceRepository {
     return row;
   }
   async customerAcceptRevision(value: unknown) {
+    if (demoCheckoutEnabled()) {
+      throw new CommerceError("unavailable");
+    }
     if (!this.extended) {
       throw new CommerceError("unavailable");
     }
@@ -1089,6 +1164,9 @@ export class CommerceRepository {
     });
   }
   async requestPrivacy(value: unknown) {
+    if (demoCheckoutEnabled()) {
+      throw new CommerceError("unavailable");
+    }
     if (!this.extended) {
       throw new CommerceError("unavailable");
     }
@@ -1222,6 +1300,17 @@ export class CommerceRepository {
             note: "note",
           } as const
         )[input.action];
+      const demo = isDemoOrder(order.number);
+      if (
+        demoCheckoutEnabled() !== demo ||
+        (demo &&
+          (order.paymentId !== DEMO_PAYMENT.id ||
+            order.deliveryId !== DEMO_DELIVERY.id ||
+            order.lines.some((l) => !isProvisionalSku(l.sku)) ||
+            input.action === "dispatch"))
+      ) {
+        throw new CommerceError("unavailable");
+      }
       const prior = (
         await c.query("SELECT order_id,kind,note FROM zuma.order_events WHERE operation_id=$1", [
           input.operationId,
@@ -1269,7 +1358,7 @@ export class CommerceRepository {
         ) {
           throw new CommerceError("changed");
         }
-        if (this.extended) {
+        if (this.extended && !demo) {
           await consumePromotions(c, input.orderId, quote.lines);
         }
       }
@@ -1279,13 +1368,14 @@ export class CommerceRepository {
       ) {
         throw new CommerceError("state");
       }
-      if (this.extended && input.action === "cancel" && order.status === "confirmed") {
+      if (!demo && this.extended && input.action === "cancel" && order.status === "confirmed") {
         await releasePromotions(c, input.orderId);
       }
       if (
-        input.action === "confirm" ||
-        input.action === "dispatch" ||
-        (input.action === "cancel" && order.status === "confirmed")
+        !demo &&
+        (input.action === "confirm" ||
+          input.action === "dispatch" ||
+          (input.action === "cancel" && order.status === "confirmed"))
       ) {
         for (const line of order.lines
           .filter((l) => l.availabilityMode === "stock")
@@ -1330,11 +1420,17 @@ export class CommerceRepository {
     });
   }
   async confirmPayment(access: AdministrationAccess, value: unknown) {
+    if (demoCheckoutEnabled()) {
+      throw new CommerceError("unavailable");
+    }
     const input = paymentConfirmationSchema.parse(value);
     return this.admin(access, async (c, actor) => {
       await lock(c, input.operationId);
       await c.query("SELECT id FROM zuma.shop_orders WHERE id=$1 FOR UPDATE", [input.orderId]);
       const order = await this.orderOn(c, input.orderId);
+      if (isDemoOrder(order.number)) {
+        throw new CommerceError("unavailable");
+      }
       const old = (
         await c.query(
           "SELECT order_id,method_id,amount_cents::text AS amount,reference FROM zuma.manual_payments WHERE operation_id=$1",
@@ -1382,6 +1478,9 @@ export class CommerceRepository {
     kind: "configuration" | "delivery" | "payment" | "policy",
     value: unknown,
   ) {
+    if (demoCheckoutEnabled()) {
+      throw new CommerceError("unavailable");
+    }
     return this.admin(access, async (c, actor) => {
       if (kind === "configuration") {
         const v = shopConfigurationSchema.parse(value);

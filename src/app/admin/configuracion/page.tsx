@@ -6,8 +6,24 @@ import {
 } from "../../../components/admin/commerce-forms";
 import { adminCommerceContext } from "../../../lib/admin-commerce";
 import { mailStatusMessage } from "../../../config/commerce-labels";
+import { demoCheckoutEnabled, DEMO_LABEL } from "../../../config/demo-checkout";
 export default async function ConfigurationPage() {
   const { commerce, runtime } = await adminCommerceContext();
+  if (demoCheckoutEnabled()) {
+    return (
+      <>
+        <AdminNavigation />
+        <div className="admin-content">
+          <h1>Configuración de demostración</h1>
+          <p className="admin-notice">
+            {DEMO_LABEL}. Pago y entrega simulados, sin QR, mensajes ni correos. La configuración
+            comercial permanece intacta y su modificación está bloqueada mientras se ejecuta con
+            --demo.
+          </p>
+        </div>
+      </>
+    );
+  }
   const [configuration, methods] = await Promise.all([
     commerce.configuration(),
     commerce.methods(false),

@@ -16,6 +16,7 @@ import { formatBolivianos, parseBolivianos } from "../../services/pricing/money"
 import Link from "next/link";
 import { ZodError } from "zod";
 import { orderStatusLabels } from "../../config/commerce-labels";
+import { isDemoOrder, DEMO_LABEL } from "../../config/demo-checkout";
 
 function useCommand() {
   const router = useRouter(),
@@ -208,7 +209,10 @@ export function OrdersList({ orders }: { orders: OrderListRow[] }) {
                   <small>{new Date(o.createdAt).toLocaleString("es-BO")}</small>
                 </td>
                 <td>{o.name}</td>
-                <td>{orderStatusLabels[o.status]}</td>
+                <td>
+                  {orderStatusLabels[o.status]}
+                  {isDemoOrder(o.number) && <small>DATOS DE PRUEBA</small>}
+                </td>
                 <td>Bs {formatBolivianos(BigInt(o.totalCents))}</td>
                 <td>Bs {formatBolivianos(BigInt(o.paidCents))}</td>
                 <td>{o.reviewedAt ? "Revisada" : "Nueva"}</td>
@@ -234,6 +238,11 @@ export function OrderControls({
     <div className="admin-grid">
       <section className="admin-card">
         <h2>Atender solicitud</h2>
+        {isDemoOrder(order.number) && (
+          <p className="admin-notice">
+            {DEMO_LABEL}. Confirmar no modifica existencias. Los pagos y despachos están bloqueados.
+          </p>
+        )}
         <form
           method="post"
           className="admin-form"
@@ -257,13 +266,21 @@ export function OrderControls({
                 <option value="review">Marcar revisada</option>
                 <option value="note">Registrar observación o acuerdo</option>
                 {order.status === "pending" && (
-                  <option value="confirm">Confirmar y reservar inventario</option>
+                  <option value="confirm">
+                    {isDemoOrder(order.number)
+                      ? "Confirmar simulación sin reservar"
+                      : "Confirmar y reservar inventario"}
+                  </option>
                 )}
-                {order.status === "confirmed" && (
+                {order.status === "confirmed" && !isDemoOrder(order.number) && (
                   <option value="dispatch">Despachar: registrar salida física</option>
                 )}
                 {["pending", "confirmed"].includes(order.status) && (
-                  <option value="cancel">Cancelar y liberar reservas</option>
+                  <option value="cancel">
+                    {isDemoOrder(order.number)
+                      ? "Cancelar simulación"
+                      : "Cancelar y liberar reservas"}
+                  </option>
                 )}
               </select>
             </label>
@@ -313,7 +330,10 @@ export function OrderControls({
         >
           <fieldset
             disabled={
-              payment.busy || order.status === "cancelled" || order.paidCents === order.totalCents
+              isDemoOrder(order.number) ||
+              payment.busy ||
+              order.status === "cancelled" ||
+              order.paidCents === order.totalCents
             }
             className="admin-form-lock"
           >

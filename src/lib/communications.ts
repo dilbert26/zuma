@@ -10,6 +10,7 @@ import { NotificationRepository } from "../repositories/notifications.ts";
 import { SecurityEvents } from "../repositories/security-events.ts";
 import { withClient } from "../repositories/database.ts";
 import { readAdministratorBinding } from "../repositories/administration.ts";
+import { demoCheckoutEnabled } from "../config/demo-checkout.ts";
 
 type Runtime = { pool: Pool; origin: string; auth: ReturnType<typeof betterAuth> };
 export interface CommunicationCapabilities {
@@ -36,7 +37,7 @@ export async function withCommunications<T extends Runtime>(
     recoveryEnabled: false,
     mailUnavailable: false,
   };
-  if (!enabled) {
+  if (!enabled || demoCheckoutEnabled()) {
     return inactive;
   }
   let mail;
