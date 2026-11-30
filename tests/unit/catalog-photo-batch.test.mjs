@@ -11,12 +11,25 @@ import {
   supplementalPhotoPlanSchema,
   photoReviewIssuesSchema,
 } from "../../src/services/catalog/supplement-photos.ts";
+import { photoUrl } from "../../src/schemas/product-photos.ts";
+import {
+  PROVISIONAL_PLACEHOLDER_KEY,
+  PROVISIONAL_PURPOSE,
+} from "../../src/config/provisional-catalog.ts";
 
 const data = Buffer.from("imagen sintética de prueba"),
   hash = createHash("sha256").update(data).digest("hex");
 const photo = { data, sha256: hash, bytes: data.length, width: 10, height: 10 };
 const item = { review: { state: "verified" }, confidence: "high" };
-function sqlFixture({ foreign = false, failProduct = false } = {}) {
+function sqlFixture({
+  foreign = false,
+  failProduct = false,
+  provisional = false,
+  enabled = provisional,
+  approvalPatch = {},
+  proofPatch = {},
+  image = provisional ? photoUrl(PROVISIONAL_PLACEHOLDER_KEY) : null,
+} = {}) {
   const source = {
     ...item,
     brand: "esika",
@@ -25,7 +38,7 @@ function sqlFixture({ foreign = false, failProduct = false } = {}) {
   };
   const productId = sourceUuid("product", sourceIdentity(source));
   let rows = [],
-    primary = null,
+    primary = image,
     saved,
     transaction = false,
     released = 0;
@@ -65,7 +78,31 @@ function sqlFixture({ foreign = false, failProduct = false } = {}) {
         return { rows: [{ operator_id: "sintetico" }] };
       }
       if (sql.startsWith("SELECT status")) {
-        return { rows: [{ status: "draft", primary_image_url: primary }] };
+        return {
+          rows: [{ status: provisional ? "published" : "draft", primary_image_url: primary }],
+        };
+      }
+      if (sql.startsWith("SELECT a.administrator_id")) {
+        return {
+          rows: [
+            {
+              administrator_id: "sintetico",
+              sku: "ZUMA-TEST-ESIKA-00001",
+              ...approvalPatch,
+              decision: {
+                publish: true,
+                provisional: {
+                  purpose: PROVISIONAL_PURPOSE,
+                  projectRef: "emdbwbiybqbotwdtlula",
+                  commercialApproval: false,
+                  stockSimulated: true,
+                  genericImage: true,
+                  ...proofPatch,
+                },
+              },
+            },
+          ],
+        };
       }
       if (sql.startsWith("SELECT id,administrator_id")) {
         return { rows };
@@ -113,6 +150,7 @@ function sqlFixture({ foreign = false, failProduct = false } = {}) {
       async () => {
         assert(transaction);
       },
+      enabled,
     ),
   };
 }
@@ -125,6 +163,35 @@ test("repositorio SQL: reserva y asociación usan transacciones breves independi
   assert.equal(f.calls.filter((s) => s === "COMMIT").length, 2);
   assert.equal(f.state().released, 2);
 });
+
+test("publicado provisional: reemplaza solo el marcador compartido y repetir no duplica", async () => {
+  const f = sqlFixture({ provisional: true });
+  const first = await f.repository.reserve(f.source, photo);
+  assert(!f.state().transaction);
+  assert(await f.repository.attach(f.source, photo, first));
+  const repeated = await f.repository.reserve(f.source, photo);
+  assert.equal(await f.repository.attach(f.source, photo, repeated), false);
+  assert.equal(f.state().rows.length, 1);
+  assert.equal(f.calls.filter((s) => s.startsWith("INSERT INTO")).length, 1);
+});
+for (const [name, options] of [
+  ["modo no autorizado", { enabled: false }],
+  ["imagen manual", { image: "https://example.test/foto-propia.webp" }],
+  ["otro proyecto", { proofPatch: { projectRef: "otro" } }],
+  ["aprobación comercial real", { proofPatch: { commercialApproval: true } }],
+  ["stock no simulado", { proofPatch: { stockSimulated: false } }],
+  ["fotografía ya aprobada", { proofPatch: { genericImage: false } }],
+  ["campaña ajena", { proofPatch: { purpose: "otra" } }],
+  ["SKU comercial", { approvalPatch: { sku: "REAL-00001" } }],
+  ["administrador ajeno", { approvalPatch: { administrator_id: "otro" } }],
+]) {
+  test(`provisional: bloquea ${name} antes de insertar`, async () => {
+    const f = sqlFixture({ provisional: true, ...options });
+    await assert.rejects(() => f.repository.reserve(f.source, photo));
+    assert.equal(f.state().rows.length, 0);
+    assert(f.calls.includes("ROLLBACK"));
+  });
+}
 test("repositorio SQL: administrador ajeno bloquea con rollback antes de insertar", async () => {
   const f = sqlFixture({ foreign: true });
   await assert.rejects(() => f.repository.reserve(f.source, photo));

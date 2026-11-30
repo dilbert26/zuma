@@ -1,0 +1,125 @@
+{
+  "verifiedOn": "2026-11-30",
+  "baseCommit": "3d8ded38e741af8e6bb8229ee547f70d164e17bc",
+  "code": 0,
+  "projectRef": "emdbwbiybqbotwdtlula",
+  "byBrand": [
+    {
+      "brand": "esika",
+      "total": 497,
+      "authentic": 101,
+      "newPhotos": 21,
+      "missing": 396,
+      "rejectedCrops": 16,
+      "notVisuallyVerified": 380,
+      "lowResolution": 27
+    },
+    {
+      "brand": "cyzone",
+      "total": 351,
+      "authentic": 84,
+      "newPhotos": 13,
+      "missing": 267,
+      "rejectedCrops": 5,
+      "notVisuallyVerified": 262,
+      "lowResolution": 28
+    },
+    {
+      "brand": "lbel",
+      "total": 229,
+      "authentic": 53,
+      "newPhotos": 3,
+      "missing": 176,
+      "rejectedCrops": 6,
+      "notVisuallyVerified": 170,
+      "lowResolution": 21
+    }
+  ],
+  "storage": {
+    "objects": 242,
+    "bytes": "5096764"
+  },
+  "replacementsWithHigherResolution": 0,
+  "originalPhotosPreserved": true,
+  "automaticPublication": false,
+  "totalAuthentic": 238,
+  "totalMissing": 839,
+  "batches": [
+    {
+      "batch": "014",
+      "manifestSha256": "4bf0e7357fb346a3eaaeb78f025e6d3e6b7c07be6fa580666cbbbc14e8f6b2f8",
+      "created": 19,
+      "reusedOnRepeat": 19,
+      "objectsAddedOnRepeat": 0,
+      "documentalEvidenceIntact": true,
+      "pricesVariantsStockIntact": true,
+      "otherProductsIntact": true
+    },
+    {
+      "batch": "015",
+      "manifestSha256": "56e8e88d0886702856418d90d2354d28f7dc7aeeb94879ff933efd9e83cc9e80",
+      "created": 18,
+      "reusedOnRepeat": 18,
+      "objectsAddedOnRepeat": 0,
+      "documentalEvidenceIntact": true,
+      "pricesVariantsStockIntact": true,
+      "otherProductsIntact": true
+    }
+  ],
+  "http": {
+    "code": 0,
+    "results": [
+      {
+        "brand": "esika",
+        "productPage": 200,
+        "catalog": 200,
+        "publicImage": 200,
+        "imageShaVerified": true,
+        "privateCostAbsent": true
+      },
+      {
+        "brand": "cyzone",
+        "productPage": 200,
+        "catalog": 200,
+        "publicImage": 200,
+        "imageShaVerified": true,
+        "privateCostAbsent": true
+      },
+      {
+        "brand": "lbel",
+        "productPage": 200,
+        "catalog": 200,
+        "publicImage": 200,
+        "imageShaVerified": true,
+        "privateCostAbsent": true
+      }
+    ],
+    "adminProtected": true,
+    "streamedRedirect": true,
+    "adminApi": 401,
+    "noCredentialsUsed": true,
+    "serverRestarted": false
+  },
+  "pdfAudit": {
+    "pages": 336,
+    "esikaPages": 160,
+    "cyzonePages": 100,
+    "lbelPages": 76,
+    "imagesPerPage": 1,
+    "widthRange": [864, 865],
+    "height": 1057,
+    "hiddenHigherResolutionImagesFound": 0,
+    "allPdfHashesVerified": true
+  },
+  "rights": {
+    "ownerAuthorizationPreviouslyConfirmed": true,
+    "source": "data/catalogs/c18-2026/sources.json",
+    "externalWebsitePhotosUsed": 0,
+    "productionRightsEvidenceStillRequired": true
+  },
+  "browserVisualInspection": {
+    "completed": false,
+    "reason": "browser_access_host_unavailable_and_native_window_minimized"
+  },
+  "remainingWork": "839 referencias todavía requieren una fotografía auténtica verificada. No se declaran todos los casos ambiguos ni agotadas las fuentes posibles."
+}

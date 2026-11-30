@@ -9,6 +9,7 @@ import type {
   SupplementalClaim,
 } from "../services/catalog/supplement-photos.ts";
 import { photoUrl } from "../schemas/product-photos.ts";
+import { PROVISIONAL_PLACEHOLDER_KEY, PROVISIONAL_PURPOSE } from "../config/provisional-catalog.ts";
 
 /** Herramienta privada de lote autorizada. No representa una sesión web.
  * El vínculo documental original es inmutable; la galería es la asociación vigente. */
@@ -17,16 +18,19 @@ export class CatalogPhotoBatchRepository implements SupplementalPhotoStore {
   private readonly operatorId: string;
   private readonly batchId: string;
   private readonly destination: (client: PoolClient) => Promise<void>;
+  private readonly provisionalMissing: boolean;
   constructor(
     pool: CatalogPool,
     operatorId: string,
     batchId: string,
     destination: (client: PoolClient) => Promise<void>,
+    provisionalMissing = false,
   ) {
     this.pool = pool;
     this.operatorId = operatorId;
     this.batchId = batchId;
     this.destination = destination;
+    this.provisionalMissing = provisionalMissing;
   }
   private async write<T>(
     item: CatalogSourceItem,
@@ -81,8 +85,32 @@ export class CatalogPhotoBatchRepository implements SupplementalPhotoStore {
           [productId],
         )
       ).rows[0];
-      if (product?.status !== "draft") {
+      const provisional = this.provisionalMissing && product?.status === "published";
+      if (!product || (product.status !== "draft" && !provisional)) {
         throw new CatalogImportError("conflict");
+      }
+      if (provisional) {
+        const approval = (
+          await client.query(
+            `SELECT a.administrator_id,a.decision,v.sku FROM zuma.catalog_commercial_approvals a
+             JOIN zuma.product_variants v ON v.id=a.variant_id AND v.product_id=$2
+             WHERE a.source_id=$1`,
+            [sourceUuid("source", identity), productId],
+          )
+        ).rows[0];
+        const proof = approval?.decision?.provisional;
+        if (
+          approval?.administrator_id !== this.operatorId ||
+          approval?.decision?.publish !== true ||
+          proof?.purpose !== PROVISIONAL_PURPOSE ||
+          proof?.projectRef !== "emdbwbiybqbotwdtlula" ||
+          proof?.commercialApproval !== false ||
+          proof?.genericImage !== true ||
+          proof?.stockSimulated !== true ||
+          !approval?.sku?.startsWith("ZUMA-TEST-")
+        ) {
+          throw new CatalogImportError("conflict");
+        }
       }
       const rows = (
         await client.query(
@@ -109,7 +137,8 @@ export class CatalogPhotoBatchRepository implements SupplementalPhotoStore {
       }
       const attached = row?.state === "attached";
       if (
-        product.primary_image_url !== (attached ? photoUrl(key) : null) ||
+        product.primary_image_url !==
+          (attached ? photoUrl(key) : provisional ? photoUrl(PROVISIONAL_PLACEHOLDER_KEY) : null) ||
         (attached && row.position !== 0)
       ) {
         throw new CatalogImportError("conflict");

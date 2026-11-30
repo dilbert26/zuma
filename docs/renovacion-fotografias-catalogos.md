@@ -1,0 +1,159 @@
+# Renovación progresiva de fotografías C18/2026
+
+Trabajo exclusivo de `zuma-development` (`emdbwbiybqbotwdtlula`). No publica
+productos ni cambia precios, costos, existencias, variantes, pedidos o decisiones
+históricas de aprobación. Continúa desde las 201 asociaciones verificadas; no
+repite OCR, importación documental ni los lotes 002–013.
+
+## Fuentes y derechos
+
+Los originales locales de Ésika, Cyzone y L’Bel mantienen las huellas fijadas en
+`data/catalogs/c18-2026/sources.json`. El propietario confirmó autorización
+comercial para las tres marcas; el manifiesto conserva
+`rightsConfirmedByOwner: true`. Esta declaración no equivale a una licencia
+general de cualquier sitio web. Antes de producción corresponde conservar el
+respaldo documental del permiso y comprobar su alcance comercial.
+
+Se consultaron fuentes oficiales el 30 de noviembre de 2026:
+
+- [Catálogo digital de Belcorp Bolivia](https://catalogo.somosbelcorp.com/BO):
+  la página pública respondió, pero sus consultas anónimas de catálogo devolvieron
+  error 400. El servicio de catálogo referenciado por el sitio exigió autorización
+  (401). No se intentó eludirla ni utilizar credenciales del portal de consultoras.
+- [Sitio de Ésika Bolivia](https://belcorp.esika.com/bo/): la consulta directa no
+  proporcionó una ficha utilizable; respondió 503.
+- [Catálogo Cyzone Bolivia](https://cyzone.cyzone.com/bo/catalogo/): no permitió
+  establecer una correspondencia inequívoca con los códigos de esta campaña.
+- [Ficha oficial de Experté Elixir de Luxe](https://lbel.tiendabelcorp.com.co/ligne-experte-elixir-de-luxe-upg/p):
+  se identificó el nombre y presentación en el índice público de búsqueda, pero la
+  descarga directa respondió 500. No se aprobó una fotografía a partir del nombre.
+- [Condiciones oficiales de Belcorp](https://belcorp-store-prd.s3.amazonaws.com/Docs/Legal/AWS/terminos-y-condiciones.pdf):
+  el contenido está protegido por propiedad intelectual y no concede una licencia
+  abierta de reutilización. No se descargaron fotografías de terceros ni se
+  confundió acceso público con autorización de uso.
+
+No se incorporaron imágenes externas de esas páginas. Las fotografías nuevas
+proceden exclusivamente de los PDF originales autorizados.
+
+## Resolución y decisiones visuales
+
+PyMuPDF inspeccionó metadatos de las 336 páginas y todos los objetos `/Image` de
+los tres PDF: una imagen por página, de 864–865 × 1.057 píxeles, sin originales
+ocultos de mayor resolución. Se verificaron las huellas de los PDF y de cada
+JPEG nativo utilizado. Las ampliaciones anteriores destinadas a OCR no agregan
+detalle y no se usan como fuente fotográfica.
+
+Los planes `photo-batches/014.json` y `015.json` conservan código, página,
+coordenadas, decisión y motivo por recorte. La verificación compara el texto de
+origen, la presentación y las etiquetas del propio artículo. Las máscaras
+exteriores solo eliminan fondo u otros artículos, sin reconstruir ni modificar
+los píxeles interiores. Se optimiza a WebP mediante el normalizador existente,
+sin ampliación artificial.
+
+Un set se fotografía con sus componentes; no recibe la fotografía de su perfume
+individual. Ejemplos: Sweet Black con crema, y Monumental con máscara,
+desmaquillador y bálsamo. No se resuelven las discrepancias `20352`/`00352`,
+`10889`/`10869` ni `15 g`/`15 ml` del inventario histórico. Las coincidencias
+dudosas se rechazan, aunque nombre y precio parezcan corresponder.
+
+Las fotografías de campaña pueden conservar textos o contexto publicitario.
+No convierten sus anuncios en especificaciones ni promociones vigentes. Los
+recortes pequeños requieren revisión de calidad para producción; no se afirma
+haber obtenido mejores originales cuando no están disponibles.
+
+## Integración y recuperación
+
+Se reutiliza el importador privado existente. Su comportamiento predeterminado
+continúa aceptando solamente un borrador sin galería. La opción explícita
+`--provisional-missing` permite sustituir el marcador genérico compartido de un
+producto publicado **solo** si la aprobación inmutable demuestra simultáneamente:
+
+- Administrador habilitado y propietario del registro y del lote documental.
+- Propósito provisional exacto y proyecto de desarrollo autorizado.
+- Ausencia de aprobación comercial real; existencias simuladas.
+- Imagen genérica registrada originalmente y SKU con prefijo `ZUMA-TEST-`.
+- Galería vacía o únicamente la fila determinista del mismo lote y hash.
+
+Una imagen manual, una aprobación ajena, otro propósito o una fotografía
+preexistente diferente bloquean la operación. No se amplían permisos SQL ni se
+modifican migraciones o rutas web. La aplicación de 3001 no necesita reiniciarse:
+los cambios son asociaciones de datos compatibles con su galería existente.
+
+Preparación y aplicación autorizada de un lote:
+
+```powershell
+node --conditions=react-server scripts/catalog/supplement-photos.mjs --prepare 014
+# Revisar manifiesto y contacto visual antes de aplicar; usar su huella exacta.
+node --conditions=react-server scripts/catalog/supplement-photos.mjs --apply 014 <SHA_DEL_MANIFIESTO> --provisional-missing
+```
+
+Cada intento guarda un respaldo local ignorado por Git con referencias anteriores,
+huellas de todas las tablas, estructura y estado del bucket. La reserva es una
+transacción breve; la subida y verificación de Storage se hacen fuera de ella;
+otra transacción breve asocia la principal. IDs y rutas son deterministas. Un
+POST incierto se reconcilia mediante lectura; no se sobrescriben objetos ni se
+borran fotografías anteriores. Un objeto pendiente queda registrado y permite
+reanudar el mismo manifiesto, sin inventar otra identidad.
+
+Después se comparan las estructuras y todas las filas ajenas, se conserva cada
+fotografía anterior y se comprueban todos los campos del producto excepto su URL
+y texto alternativo. La evidencia documental y las aprobaciones no se reescriben.
+Las repeticiones deben producir cero filas y objetos nuevos.
+
+Si es preciso revertir una asociación, detener el lote y revisar el respaldo:
+restaurar únicamente la referencia anterior cuando la actual siga correspondiendo
+al objeto creado por ese lote; nunca restaurar una tabla completa ni sobreescribir
+ediciones posteriores. Cualquier retirada debe limitarse a la fila y objeto propios
+verificados. No se ejecutan borrados automáticos ante incertidumbre.
+
+## Revisión humana
+
+```powershell
+node --conditions=react-server scripts/catalog/review-photo-renewal.mjs
+```
+
+Genera `output/catalog-import/c18-2026/photo-renewal/review.html`, `review.csv`,
+`review.json` y `summary.json` mediante lecturas de desarrollo. La galería permite
+filtrar marca, código, nombre y estado, enlaza las páginas nativas y muestra por
+separado fotografías aprobadas, recortes rechazados y artículos todavía no
+verificados visualmente. Sus enlaces a originales requieren conservar los archivos
+locales extraídos. Los informes y contactos no se publican ni se incluyen en Git.
+
+Una referencia sin revisar no se declara ambigua ni imposible de fotografiar.
+Permanecen pendientes especialmente tonos sin envase individual identificado,
+sets incompletos o compartidos y fuentes oficiales que no pudieron consultarse.
+El resultado es una mejora parcial auditable, no la certificación fotográfica
+completa de los 1.077 artículos.
+
+## Resultado de los lotes 014 y 015
+
+| Marca  | Referencias | Nuevas fotografías | Con fotografía auténtica | Sin fotografía auténtica |
+| ------ | ----------: | -----------------: | -----------------------: | -----------------------: |
+| Ésika  |         497 |                 21 |                      101 |                      396 |
+| Cyzone |         351 |                 13 |                       84 |                      267 |
+| L’Bel  |         229 |                  3 |                       53 |                      176 |
+| Total  |       1.077 |                 37 |                      238 |                      839 |
+
+Ambos lotes se repitieron realmente: reutilizaron 19 y 18 asociaciones,
+respectivamente, sin añadir filas ni objetos. Se preservaron las 201 fotografías
+anteriores. El bucket contiene 242 objetos y 5.096.764 bytes, incluidos tres
+objetos ajenos y el marcador genérico previo. No se reemplazaron fotografías
+existentes por supuestos originales mayores.
+
+El informe distingue 27 referencias con recorte rechazado y 812 todavía pendientes
+de revisión visual individual. Las tres incidencias documentales conocidas siguen
+intactas. Hay 76 fotografías asociadas con lado menor a 200 píxeles, incluidas las
+69 anteriores: la autenticidad no certifica calidad suficiente para producción.
+
+Una ficha y una imagen pública por marca respondieron 200; los bytes coincidieron
+con las huellas aprobadas. El catálogo local respondió 200. Sin cookie, la página
+administrativa emitió la redirección de autenticación en streaming de Next.js y
+su API respondió 401, sin utilizar la sesión del propietario. La comprobación
+inicial esperaba una redirección HTTP tradicional y se corrigió el diagnóstico,
+sin modificar código de autenticación. El navegador automatizado no estuvo
+disponible; no se afirma una comprobación visual de la interfaz autenticada.
+
+Los resultados cuantitativos y las huellas de lote están registrados en
+`data/catalogs/c18-2026/photo-batches/renewal-results.json`. La copia aislada de
+3001 permanece en su commit anterior: no necesita actualizar código ni reiniciar
+para leer las nuevas asociaciones.

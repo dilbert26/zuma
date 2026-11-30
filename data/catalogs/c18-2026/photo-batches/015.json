@@ -1,0 +1,197 @@
+{
+  "campaign": "2026-18",
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "entries": [
+    {
+      "brand": "esika",
+      "code": "35261",
+      "page": 80,
+      "crop": [65, 145, 140, 395],
+      "status": "approved",
+      "note": "Dual Spark, codigo 35261: tres pares distintos, seis piezas. Sin retrato ni otros productos."
+    },
+    {
+      "brand": "esika",
+      "code": "35172",
+      "page": 80,
+      "crop": [150, 680, 365, 315],
+      "status": "approved",
+      "note": "Pulsera Star Ocean, codigo 35172: perlas, estrella y concha en el mismo articulo. Se excluyen los otros conjuntos. Mascara exterior revisada: solo elimina fondo u otro articulo, sin reconstruccion ni cambios de pixeles interiores.",
+      "polygon": [
+        [0, 0],
+        [340, 0],
+        [365, 45],
+        [365, 315],
+        [0, 315]
+      ]
+    },
+    {
+      "brand": "esika",
+      "code": "35202",
+      "page": 82,
+      "crop": [40, 570, 250, 395],
+      "status": "approved",
+      "note": "Reloj Digital Time negro, codigo 35202. Se conserva esfera analogica y digital y correa; no es el reloj dorado Dark Hours. Mascara exterior revisada: solo elimina fondo u otro articulo, sin reconstruccion ni cambios de pixeles interiores.",
+      "polygon": [
+        [0, 0],
+        [200, 0],
+        [200, 75],
+        [250, 110],
+        [250, 395],
+        [0, 395]
+      ]
+    },
+    {
+      "brand": "esika",
+      "code": "35179",
+      "page": 82,
+      "crop": [250, 425, 255, 370],
+      "status": "approved",
+      "note": "Reloj Dark Hours dorado con correa marron, codigo 35179, diametro 4,5 cm. Separado de Digital Time y Active Diva. Mascara exterior revisada: solo elimina fondo u otro articulo, sin reconstruccion ni cambios de pixeles interiores.",
+      "polygon": [
+        [0, 0],
+        [255, 0],
+        [255, 370],
+        [45, 370],
+        [45, 285],
+        [0, 230]
+      ]
+    },
+    {
+      "brand": "esika",
+      "code": "35226",
+      "page": 85,
+      "crop": [330, 240, 295, 215],
+      "status": "approved",
+      "note": "Everyday Cute, codigo 35226: siete pares completos. La modelo queda excluida del recorte."
+    },
+    {
+      "brand": "esika",
+      "code": "35264",
+      "page": 85,
+      "crop": [55, 485, 260, 235],
+      "status": "approved",
+      "note": "Silver Chic, codigo 35264: cinco pares plateados completos, no el set Everyday Cute."
+    },
+    {
+      "brand": "esika",
+      "code": "35227",
+      "page": 85,
+      "crop": [340, 765, 260, 205],
+      "status": "approved",
+      "note": "Sparkling Dreams, codigo 35227: cinco pares completos con su disposicion original."
+    },
+    {
+      "brand": "esika",
+      "code": "35278",
+      "page": 86,
+      "crop": [215, 580, 245, 215],
+      "status": "approved",
+      "note": "Christmas Glow, codigo 35278: un par de aretes con forma de copo; no se utiliza el retrato."
+    },
+    {
+      "brand": "esika",
+      "code": "35277",
+      "page": 86,
+      "crop": [195, 815, 240, 150],
+      "status": "approved",
+      "note": "Sweet Bow Shine, codigo 35277: un par de lazos rojos y dorados. Excluye el joyero."
+    },
+    {
+      "brand": "esika",
+      "code": "35215",
+      "page": 92,
+      "crop": [305, 465, 375, 245],
+      "status": "approved",
+      "note": "Clean Look, codigo 35215: seis pares fotografiados en el panel central, doce piezas."
+    },
+    {
+      "brand": "esika",
+      "code": "35216",
+      "page": 92,
+      "crop": [305, 725, 375, 245],
+      "status": "approved",
+      "note": "Shining Gems, codigo 35216: siete pares del panel inferior; incluye pares rojos y estrellas sin inferir variantes independientes."
+    },
+    {
+      "brand": "esika",
+      "code": "35220",
+      "page": 92,
+      "crop": [305, 200, 375, 245],
+      "status": "approved",
+      "note": "Weekly Diva, codigo 35220: siete pares del panel superior, separados de los conjuntos de abajo."
+    },
+    {
+      "brand": "esika",
+      "code": "35267",
+      "page": 84,
+      "crop": [100, 695, 255, 280],
+      "status": "approved",
+      "note": "Pink Bunny, codigo 35267: collar con dije de conejo y par de aretes de perla; los tres componentes pertenecen al mismo set."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35056",
+      "page": 67,
+      "crop": [180, 95, 385, 455],
+      "status": "rejected",
+      "note": "La correa Saray roza el asa del bolso Eline. No se aprueba el recorte con otro articulo visible."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35058",
+      "page": 72,
+      "crop": [255, 135, 550, 330],
+      "status": "approved",
+      "note": "Billetera Pierre negra con llavero, codigo 35058. Dos componentes incluidos; no la billetera Fabian del panel inferior. Mascara exterior revisada: solo elimina fondo u otro articulo, sin reconstruccion ni cambios de pixeles interiores.",
+      "polygon": [
+        [110, 0],
+        [550, 0],
+        [550, 330],
+        [0, 330],
+        [0, 190],
+        [60, 80]
+      ]
+    },
+    {
+      "brand": "cyzone",
+      "code": "35069",
+      "page": 72,
+      "crop": [250, 645, 225, 325],
+      "status": "approved",
+      "note": "Billetera Fabian negra, codigo 35069. Elegir la vista cerrada; sin reutilizar la foto de Pierre."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35065",
+      "page": 71,
+      "crop": [35, 230, 580, 245],
+      "status": "approved",
+      "note": "Mini bolso XS Colory amarillo, codigo 35065. Incluye la correa del mismo articulo, sin bolso Malela ni modelo."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35055",
+      "page": 71,
+      "crop": [110, 500, 400, 525],
+      "status": "approved",
+      "note": "Bolso Malela amarillo, codigo 35055. Excluye la modelo que sostiene otra vista del mismo bolso. La computadora del anuncio es utileria y no se registra como componente del bolso."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35061",
+      "page": 69,
+      "crop": [90, 195, 500, 330],
+      "status": "approved",
+      "note": "Morral Corie rosado, codigo 35061. Correa estampada y colgante incluidos; sin portatodo Ninny. Mascara exterior revisada: solo elimina fondo u otro articulo, sin reconstruccion ni cambios de pixeles interiores.",
+      "polygon": [
+        [115, 0],
+        [500, 0],
+        [500, 330],
+        [0, 330],
+        [0, 185],
+        [80, 120]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "campaign": "2026-18",
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "entries": [
+    {
+      "brand": "esika",
+      "code": "21128",
+      "page": 23,
+      "crop": [140, 170, 195, 760],
+      "status": "approved",
+      "note": "La etiqueta del frasco violeta dice MAGIC; c-digo 21128 y 50 ml en el texto. El frasco rosa es SENS y se excluye."
+    },
+    {
+      "brand": "esika",
+      "code": "12607",
+      "page": 23,
+      "crop": [350, 170, 190, 760],
+      "status": "approved",
+      "note": "Etiqueta SENS en frasco rosa; c-digo 12607, 50 ml. Se excluye el frasco violeta MAGIC."
+    },
+    {
+      "brand": "esika",
+      "code": "07521",
+      "page": 108,
+      "crop": [55, 303, 290, 575],
+      "status": "approved",
+      "note": "Suero Vitamina C 28 ml, c-digo 07521. Incluye su pipeta abierta; excluye Hydra Max."
+    },
+    {
+      "brand": "esika",
+      "code": "06582",
+      "page": 108,
+      "crop": [365, 330, 382, 480],
+      "status": "approved",
+      "note": "Suero Hydra Max 28 ml, c-digo 06582, envase azul y su pipeta. Sin el frasco Vitamina C."
+    },
+    {
+      "brand": "esika",
+      "code": "21203",
+      "page": 113,
+      "crop": [155, 435, 505, 480],
+      "status": "approved",
+      "note": "Crema Hidra Reparadora 55+, 200 g y c-digo 21203. Un solo envase completo."
+    },
+    {
+      "brand": "esika",
+      "code": "07734",
+      "page": 120,
+      "crop": [350, 305, 225, 690],
+      "status": "approved",
+      "note": "-leo -sens Pro Reparador 60 ml, c-digo 07734. Envase aut-ntico y contexto de aceite original."
+    },
+    {
+      "brand": "esika",
+      "code": "13014",
+      "page": 27,
+      "crop": [415, 430, 325, 565],
+      "status": "rejected",
+      "note": "El recorte contiene parte de Vanilla Hombre. No se asocia una imagen compartida a Vanilla Scent individual."
+    },
+    {
+      "brand": "cyzone",
+      "code": "07606",
+      "page": 14,
+      "crop": [210, 195, 360, 715],
+      "status": "rejected",
+      "note": "El labial contiguo y el retrato invaden el recorte rectangular. No asociar una imagen compuesta al perfume individual."
+    },
+    {
+      "brand": "cyzone",
+      "code": "21140",
+      "page": 16,
+      "crop": [460, 195, 345, 862],
+      "status": "approved",
+      "note": "In Love 50 ml, c-digo 21140 impreso en envase y texto. Frasco dominante; sin rostros en el recorte."
+    },
+    {
+      "brand": "cyzone",
+      "code": "09119",
+      "page": 17,
+      "crop": [290, 195, 330, 862],
+      "status": "approved",
+      "note": "In Love Passion 50 ml, c-digo 09119 visible en envase y texto. Se excluyen los rostros del anuncio."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35063",
+      "page": 73,
+      "crop": [35, 605, 680, 403],
+      "status": "approved",
+      "note": "Morral Mika 24,8 x 17,8 x 8,3 cm, c-digo 35063; conserva correa y estuche removible incluido."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35089",
+      "page": 77,
+      "crop": [195, 170, 595, 440],
+      "status": "approved",
+      "note": "Malet-n Sivy rosado 48 x 28 x 20 cm, c-digo 35089. Se excluye el malet-n Kiva negro de abajo."
+    },
+    {
+      "brand": "cyzone",
+      "code": "19837",
+      "page": 87,
+      "crop": [208, 400, 192, 645],
+      "status": "approved",
+      "note": "Crema para peinar Rizos Chic 200 ml, c-digo 19837 impreso en el envase; excluir Liso Power."
+    },
+    {
+      "brand": "cyzone",
+      "code": "19838",
+      "page": 87,
+      "crop": [419, 400, 190, 645],
+      "status": "approved",
+      "note": "Crema para peinar Liso Power 200 ml, c-digo 19838 impreso en el envase; excluir Rizos Chic."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35084",
+      "page": 59,
+      "crop": [320, 555, 544, 502],
+      "status": "rejected",
+      "note": "La correa queda cortada en el borde inferior y hay otra fotograf-a pr-xima. Requiere original individual."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35085",
+      "page": 59,
+      "crop": [70, 150, 560, 840],
+      "status": "rejected",
+      "note": "La correa rodea una modelo y se solapa visualmente con el bolso marr-n. Requiere imagen aislada."
+    },
+    {
+      "brand": "lbel",
+      "code": "09106",
+      "page": 34,
+      "crop": [35, 315, 235, 505],
+      "status": "approved",
+      "note": "Concentr- suero dual firmeza 30 ml, c-digo 09106 y etiqueta de doble c-mara; excluye los otros s-rums."
+    },
+    {
+      "brand": "lbel",
+      "code": "20352",
+      "page": 37,
+      "crop": [400, 235, 170, 595],
+      "status": "rejected",
+      "note": "El PDF imprime 00352 frente al c-digo documental 20352. Se conserva la incidencia existente sin corregir datos."
+    },
+    {
+      "brand": "lbel",
+      "code": "09513",
+      "page": 49,
+      "crop": [345, 340, 260, 717],
+      "status": "rejected",
+      "note": "La p-gina original corta la base del envase; no hay una versi-n completa en p48, que muestra una modelo."
+    },
+    {
+      "brand": "lbel",
+      "code": "07753",
+      "page": 42,
+      "crop": [330, 250, 150, 520],
+      "status": "rejected",
+      "note": "El envase indica 15 ml y la ficha individual 15 g. La incidencia documental existente impide aprobar la fotograf-a."
+    },
+    {
+      "brand": "lbel",
+      "code": "07538",
+      "page": 9,
+      "crop": [300, 245, 260, 540],
+      "status": "rejected",
+      "note": "El frasco Fleur oculta una parte del envase Elegance. No reconstruir ni asociar una imagen compartida."
+    },
+    {
+      "brand": "lbel",
+      "code": "09765",
+      "page": 9,
+      "crop": [85, 245, 250, 540],
+      "status": "rejected",
+      "note": "La tapa y el contorno est-n solapados con Elegance. Pendiente de original individual inequ-voco."
+    },
+    {
+      "brand": "esika",
+      "code": "10507",
+      "page": 129,
+      "crop": [115, 263, 260, 610],
+      "status": "approved",
+      "note": "Talco Xtreme 230 g, c-digo 10507. Envase grande completo, separado del de 120 g."
+    },
+    {
+      "brand": "esika",
+      "code": "10508",
+      "page": 129,
+      "crop": [375, 435, 215, 455],
+      "status": "approved",
+      "note": "Talco Xtreme 120 g, c-digo 10508. Envase peque-o completo; no se reutiliza la imagen de 230 g."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35006",
+      "page": 4,
+      "crop": [255, 15, 555, 1010],
+      "status": "approved",
+      "note": "C-digo 35006: Sweet Black Intense 50 ml con crema de 130 ml incluida. Fotograf-a del conjunto de dos art-culos; no se atribuye al perfume individual."
+    },
+    {
+      "brand": "cyzone",
+      "code": "35017",
+      "page": 5,
+      "crop": [145, 20, 500, 1015],
+      "status": "approved",
+      "note": "C-digo 35017: Sweet Black edici-n limitada 50 ml con crema incluida de 130 ml. Imagen del conjunto, no del perfume individual."
+    },
+    {
+      "brand": "lbel",
+      "code": "03773",
+      "page": 61,
+      "crop": [431, 331, 185, 542],
+      "status": "approved",
+      "note": "Monumental Lashes 9 g tono Noir, c-digo 03773. Se conserva m-scara y aplicador abierto; se excluye el desmaquillador del set."
+    },
+    {
+      "brand": "lbel",
+      "code": "35353",
+      "page": 61,
+      "crop": [165, 200, 450, 675],
+      "status": "approved",
+      "note": "C-digo 35353: set Monumental, m-scara 9 g Noir, Essential desmaquillador 125 ml y Pro-Hialuron Balm 2 g Ros- Universel. Los tres componentes est-n fotografiados; no usar como foto individual."
+    }
+  ]
+}

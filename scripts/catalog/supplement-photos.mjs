@@ -23,14 +23,17 @@ import { CatalogImportRepository } from "../../src/repositories/catalog-import.t
 import { CatalogPhotoBatchRepository } from "../../src/repositories/catalog-photo-batch.ts";
 import { cropCatalogPhoto } from "../../src/services/catalog/photo-crop.ts";
 import { PHOTO_BASE, PHOTO_BUCKET } from "../../src/schemas/product-photos.ts";
+import { approvedMigrationSource } from "./approval-contract.mjs";
 
-const [mode, batchNumber, expectedSha] = process.argv.slice(2);
+const [mode, batchNumber, expectedSha, scope] = process.argv.slice(2);
 let client,
   pool,
   phase = "local_prepare";
 try {
   assert(process.env.ZUMA_ENVIRONMENT !== "production" && !process.env.VERCEL, "development_only");
   assert(["--prepare", "--apply"].includes(mode) && /^\d{3}$/.test(batchNumber));
+  assert(scope === undefined || scope === "--provisional-missing");
+  assert(process.argv.length <= 6);
   const inventory = await loadInventory();
   const issues = photoReviewIssuesSchema.parse(
     JSON.parse(
@@ -124,6 +127,7 @@ try {
   } else {
     assert.equal(expectedSha, manifestSha256);
     assert(inventory.sources.rightsConfirmedByOwner === true);
+    await approvedMigrationSource();
     phase = "readonly_preflight";
     client = await connectAdministrative();
     await client.query("BEGIN READ ONLY");
@@ -138,6 +142,18 @@ try {
     assert.equal(actors.length, 1);
     const actor = actors[0].user_id;
     const ids = photos.map((p) => p.productId);
+    const duplicateImages = (
+      await client.query(
+        "SELECT sha256,product_id FROM zuma.product_photos WHERE sha256=ANY($1::text[])",
+        [photos.map((p) => p.sha256)],
+      )
+    ).rows;
+    assert(
+      duplicateImages.every((row) =>
+        photos.some((p) => p.sha256 === row.sha256 && p.productId === row.product_id),
+      ),
+      "duplicate_image_requires_review",
+    );
     const productBefore = (
       await client.query(
         "SELECT id,encode(sha256(convert_to((to_jsonb(p)-'primary_image_url'-'primary_image_alt')::text,'UTF8')),'hex') AS immutable FROM zuma.products p WHERE id=ANY($1::uuid[]) ORDER BY id",
@@ -145,6 +161,22 @@ try {
       )
     ).rows;
     assert.equal(productBefore.length, photos.length);
+    const imageReferences = (
+      await client.query(
+        "SELECT id,status,primary_image_url,primary_image_alt FROM zuma.products WHERE id=ANY($1::uuid[]) ORDER BY id",
+        [ids],
+      )
+    ).rows;
+    // Respaldo previo a cada intento, incluidas las repeticiones. Sin contenido privado.
+    await writeFile(
+      path.join(directory, `backup-${Date.now()}.json`),
+      JSON.stringify(
+        { manifestSha256, before, storageBefore, productBefore, imageReferences },
+        null,
+        2,
+      ) + "\n",
+      { flag: "wx", mode: 0o600 },
+    );
     await client.query("COMMIT");
     await client.end();
     client = null;
@@ -156,8 +188,12 @@ try {
       verifyDestination(c, "zuma_app"),
     );
     await base.batch(manifestSha256, inventory.sources.documents);
-    const store = new CatalogPhotoBatchRepository(pool, actor, batchId, (c) =>
-        verifyDestination(c, "zuma_app"),
+    const store = new CatalogPhotoBatchRepository(
+        pool,
+        actor,
+        batchId,
+        (c) => verifyDestination(c, "zuma_app"),
+        scope === "--provisional-missing",
       ),
       storage = await loadProductStorage(ROOT),
       results = [];
@@ -212,7 +248,7 @@ try {
     assert.equal(storageAfter.policySha256, storageBefore.policySha256);
     const associated = (
       await client.query(
-        "SELECT s.brand,count(*)::int AS products,count(*) FILTER(WHERE p.status='draft' AND f.state='attached' AND f.position=0 AND p.primary_image_url=$2||f.object_key)::int AS consistent FROM zuma.catalog_source_items s JOIN zuma.products p ON p.id=s.product_id JOIN zuma.product_photos f ON f.product_id=p.id WHERE p.id=ANY($1::uuid[]) GROUP BY s.brand ORDER BY s.brand",
+        "SELECT s.brand,count(*)::int AS products,count(*) FILTER(WHERE f.state='attached' AND f.position=0 AND p.primary_image_url=$2||f.object_key)::int AS consistent FROM zuma.catalog_source_items s JOIN zuma.products p ON p.id=s.product_id JOIN zuma.product_photos f ON f.product_id=p.id WHERE p.id=ANY($1::uuid[]) GROUP BY s.brand ORDER BY s.brand",
         [ids, `${PHOTO_BASE}/object/public/${PHOTO_BUCKET}/`],
       )
     ).rows;
