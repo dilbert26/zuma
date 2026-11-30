@@ -29,10 +29,13 @@ function sqlFixture({
   approvalPatch = {},
   proofPatch = {},
   image = provisional ? photoUrl(PROVISIONAL_PLACEHOLDER_KEY) : null,
+  productPatch = {},
 } = {}) {
   const source = {
     ...item,
     brand: "esika",
+    name: "Artículo sintético",
+    category: "perfumes",
     code: "00001",
     specifications: { presentation: null, variant: null },
   };
@@ -79,7 +82,16 @@ function sqlFixture({
       }
       if (sql.startsWith("SELECT status")) {
         return {
-          rows: [{ status: provisional ? "published" : "draft", primary_image_url: primary }],
+          rows: [
+            {
+              status: provisional ? "published" : "draft",
+              primary_image_url: primary,
+              name: source.name,
+              brand_slug: source.brand,
+              category_slug: source.category,
+              ...productPatch,
+            },
+          ],
         };
       }
       if (sql.startsWith("SELECT a.administrator_id")) {
@@ -163,6 +175,19 @@ test("repositorio SQL: reserva y asociación usan transacciones breves independi
   assert.equal(f.calls.filter((s) => s === "COMMIT").length, 2);
   assert.equal(f.state().released, 2);
 });
+
+for (const patch of [
+  { name: "Producto distinto" },
+  { brand_slug: "lbel" },
+  { category_slug: "joyeria" },
+]) {
+  test(`identidad operativa modificada bloquea el lote: ${Object.keys(patch)[0]}`, async () => {
+    const f = sqlFixture({ provisional: true, productPatch: patch });
+    await assert.rejects(() => f.repository.reserve(f.source, photo));
+    assert(!f.calls.some((s) => s.startsWith("INSERT INTO")));
+    assert(f.calls.includes("ROLLBACK"));
+  });
+}
 
 test("publicado provisional: reemplaza solo el marcador compartido y repetir no duplica", async () => {
   const f = sqlFixture({ provisional: true });

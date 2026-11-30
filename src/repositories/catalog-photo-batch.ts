@@ -81,12 +81,21 @@ export class CatalogPhotoBatchRepository implements SupplementalPhotoStore {
       }
       const product = (
         await client.query(
-          "SELECT status,primary_image_url FROM zuma.products WHERE id=$1 FOR UPDATE",
+          "SELECT status,primary_image_url,p.name,b.slug AS brand_slug,c.slug AS category_slug FROM zuma.products p JOIN zuma.brands b ON b.id=p.brand_id JOIN zuma.categories c ON c.id=p.category_id WHERE p.id=$1 FOR UPDATE OF p FOR SHARE OF b,c",
           [productId],
         )
       ).rows[0];
       const provisional = this.provisionalMissing && product?.status === "published";
       if (!product || (product.status !== "draft" && !provisional)) {
+        throw new CatalogImportError("conflict");
+      }
+      const expectedName =
+        item.name + (item.specifications.variant ? " — " + item.specifications.variant : "");
+      if (
+        product.name !== expectedName ||
+        product.brand_slug !== item.brand ||
+        product.category_slug !== item.category
+      ) {
         throw new CatalogImportError("conflict");
       }
       if (provisional) {

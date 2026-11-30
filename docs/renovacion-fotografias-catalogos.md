@@ -157,3 +157,94 @@ Los resultados cuantitativos y las huellas de lote están registrados en
 `data/catalogs/c18-2026/photo-batches/renewal-results.json`. La copia aislada de
 3001 permanece en su commit anterior: no necesita actualizar código ni reiniciar
 para leer las nuevas asociaciones.
+
+## Galería asistida para la siguiente revisión
+
+La misma `review.html` incorpora ahora revisión individual. No es otra aplicación
+ni un endpoint público: funciona como archivo local, sin credenciales ni conexión
+de escritura. Se conservan `review.json`, `review.csv` y los originales extraídos.
+No se repiten OCR, importaciones ni lotes 002–015.
+
+1. Abrir `output/catalog-import/c18-2026/photo-renewal/review.html` en el navegador.
+   Filtrar por marca, categoría, código/nombre/tono y página **del PDF**. La estrella
+   prioriza productos publicados con marca/categoría y variante activas que aún
+   utilizan el marcador genérico. La cola de baja resolución es independiente.
+2. Comparar ficha, presentación, tono, componentes y fotografía actual con la
+   página original que aparece al lado. La ampliación al 200 % solo facilita
+   inspeccionar píxeles; no mejora la resolución. Los originales permanecen en
+   `tmp/pdfs/c18-2026-originals`.
+3. Arrastrar un rectángulo o introducir sus coordenadas nativas. Los candidatos
+   anteriores se recuperan sin extracciones nuevas. Si se modifica el recorte,
+   se retira su máscara anterior y deben confirmarse nuevamente las comprobaciones.
+   No hay aprobación de página completa por defecto.
+4. Aprobar, rechazar o marcar fuente externa necesaria, con motivo de 10–800
+   caracteres. Aprobar exige comprobar marca/código/nombre, presentación, variante
+   y totalidad del set cuando corresponda. Otra página exige una referencia
+   documental de identidad y justificación explícita. Las incidencias documentales
+   conocidas bloquean la aprobación. Declarar insuficiente el PDF exige confirmar
+   que se revisaron todas las páginas documentadas de esa referencia.
+5. **Exportar las decisiones**. El navegador intenta conservarlas localmente,
+   pero no debe ser su único respaldo. El JSON guarda fecha, motivo, código exacto,
+   producto, revisión, huella de la página, coordenadas, máscara y confirmaciones.
+   «Respaldar todas» conserva el historial completo. «Exportar lote» selecciona
+   hasta 25 aprobaciones desde el número indicado, además de rechazos y casos
+   externos. No introducir datos personales ni secretos en los motivos.
+
+La aprobación local todavía no sube fotografías. Para aplicar el lote mediante
+la herramienta privada existente:
+
+```powershell
+# Copiar el JSON descargado al directorio output/catalog-import/c18-2026/photo-renewal/.
+# Nombre admitido: review-decisions.json o review-decisions-<12 hex>.json.
+node --conditions=react-server scripts/catalog/apply-photo-review.mjs --prepare review-decisions.json 016
+# Revisar el resultado y usar exactamente reviewSha256:
+node --conditions=react-server scripts/catalog/apply-photo-review.mjs --apply <REVIEW_SHA256> 016
+```
+
+Se reserva un número libre desde 016; nunca se reutilizan 002–015 para estas
+decisiones. Preparar refresca el inventario por lectura, comprueba individualmente
+identidad/revisión/origen y genera un plan compatible con `supplement-photos.mjs`.
+No escribe en Supabase. Los rechazos se conservan aunque no haya aprobaciones.
+La preparación crea un plan local nuevo y no sobrescribe uno diferente; ante un
+fallo local, revisar la causa antes de utilizar otro número o repetir.
+
+Aplicar vuelve a validar documento, plan, manifiesto y píxeles de origen. Reutiliza
+la reserva determinista, transacciones breves, comprobaciones de destino/TLS,
+backups y verificaciones independientes del importador. Solo admite el borrador
+vacío o el marcador provisional autorizado; una fotografía ajena o una de las
+238 actuales impide reemplazarla. Repetir el mismo recibo reutiliza su propia
+asociación. No se crean rutas arbitrarias, nuevas reglas SQL ni permisos.
+
+Los lotes independientes se vinculan a cada producto y su revisión: una asociación
+en otro artículo no invalida decisiones intactas. Al reimportar un respaldo, las
+decisiones con revisión cambiada no se incorporan y se informa su cantidad.
+Una vez aplicada la asociación se refresca la galería; recargarla para ver el
+avance real. Los contadores distinguen fotografías asociadas de aprobaciones
+locales aún pendientes de aplicación.
+
+La revisión incluye el nombre operativo. El importador comprueba de nuevo nombre,
+marca y categoría bajo bloqueos breves; si el artículo se reutilizó o cambió de
+identidad, bloquea antes de reservar o asociar la fotografía. No modifica esos datos.
+
+Un error o timeout detiene el proceso sin reintentos automáticos. Si falla el
+refresco posterior, `associationConfirmed: true` indica que la asociación ya se
+confirmó: repetir solo la auditoría de lectura antes de decidir otra operación.
+Si el error ocurrió durante la aplicación, inspeccionar manifiesto, `progress.json`
+y estado remoto antes de reanudar. No borrar productos ni fotografías ajenos.
+
+Las 76 fotografías pequeñas pueden revisarse y solicitar una fuente mejor, pero
+esta herramienta **no las sustituye**. Su reemplazo requiere aprobación expresa
+de una versión auténtica mejor y un procedimiento específico de sustitución.
+
+`photo-batches/pdf-usability.json` conserva un caso de insuficiencia comprobada en
+las páginas documentadas: L’Bel `09513`, Experté Elixir de Luxe 90 ml. La página 48
+solo muestra una modelo; la 49 corta la base del envase. Hace falta una fotografía
+externa auténtica o nueva evidencia en otra página. Esto no declara imposibles
+los otros 838 casos ni autoriza reconstruir el envase. Las fotografías externas
+necesitan también identidad y derechos verificados antes de incorporarse.
+
+La galería usa CSP con hash del script, escapa el JSON y bloquea conexiones de
+escritura desde el navegador. El JSON exportado es entrada no confiable y se
+valida nuevamente en Node; no representa una sesión Better Auth ni una firma
+criptográfica de aprobación. La ejecución privada corresponde al operador local
+autorizado. La instancia de 3001 no necesita actualizarse para esta ampliación.

@@ -7,13 +7,10 @@ import { approvedMigrationSource } from "./approval-contract.mjs";
 import { supplementalPhotoPlanSchema } from "../../src/services/catalog/supplement-photos.ts";
 import { digest } from "../../src/services/catalog/import-manifest.ts";
 import { photoUrl } from "../../src/schemas/product-photos.ts";
+import { PROVISIONAL_PLACEHOLDER_KEY } from "../../src/config/provisional-catalog.ts";
+import { renderPhotoReviewGallery } from "./photo-review-gallery.mjs";
 
 // Auditoría de lectura. No inicia sesiones ni cambia productos o fotografías.
-const escape = (value) =>
-  String(value ?? "").replace(
-    /[&<>"']/g,
-    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
-  );
 const csv = (value) =>
   '"' +
   String(/^[=+@\-\t\r]/.test(String(value ?? "")) ? "'" + value : (value ?? "")).replaceAll(
@@ -33,6 +30,27 @@ try {
     baseline = JSON.parse(await readFile(path.join(directory, "baseline.json"), "utf8")),
     plansDirectory = path.join(ROOT, "data/catalogs/c18-2026/photo-batches"),
     decisions = new Map();
+  const sources = JSON.parse(
+      await readFile(path.join(ROOT, "data/catalogs/c18-2026/page-review.json"), "utf8"),
+    ),
+    native = JSON.parse(await readFile(path.join(directory, "pdf-native-audit.json"), "utf8")),
+    blockers = JSON.parse(await readFile(path.join(plansDirectory, "review-issues.json"), "utf8")),
+    sourceAssessments = JSON.parse(
+      await readFile(path.join(plansDirectory, "pdf-usability.json"), "utf8"),
+    ),
+    pageIndex = sources.map((source) => {
+      const page = native
+        .find((n) => n.brand === source.brand)
+        ?.pagesMetadata.find((p) => p.page === source.page);
+      assert(page && page.images === 1 && page.sameNativeSize);
+      return {
+        brand: source.brand,
+        page: source.page,
+        originalSha256: source.originalSha256,
+        width: page.width,
+        height: page.height,
+      };
+    });
   for (const file of (await readdir(plansDirectory))
     .filter((f) => /^\d{3}\.json$/.test(f))
     .sort()) {
@@ -48,10 +66,12 @@ try {
   const storage = await verifyStorage(client);
   const rows = (
     await client.query(`SELECT s.brand,s.commercial_code,s.product_id,s.evidence,s.request_sha256,
-    p.status,p.primary_image_url,
+    p.status,p.primary_image_url,p.name AS operational_name,b.slug AS brand_slug,c.slug AS category_slug,
+    (p.status='published' AND b.is_active AND c.is_active AND EXISTS(SELECT 1 FROM zuma.product_variants v WHERE v.product_id=p.id AND v.is_active)) AS visible,
     (SELECT jsonb_agg(to_jsonb(f) ORDER BY f.position)
      FROM zuma.product_photos f WHERE f.product_id=p.id AND f.state='attached') AS photos
-    FROM zuma.catalog_source_items s JOIN zuma.products p ON p.id=s.product_id ORDER BY s.brand,s.commercial_code`)
+    FROM zuma.catalog_source_items s JOIN zuma.products p ON p.id=s.product_id
+    JOIN zuma.brands b ON b.id=p.brand_id JOIN zuma.categories c ON c.id=p.category_id ORDER BY s.brand,s.commercial_code`)
   ).rows;
   assert.equal(rows.length, baseline.sources.length);
   assert.equal(rows.length, 1077);
@@ -68,6 +88,16 @@ try {
     }
     if (before.photos?.length) {
       assert.equal(r.primary_image_url, before.primary_image_url);
+    }
+    const sourceAssessment = sourceAssessments.find(
+      (a) => a.brand === r.brand && a.code === r.commercial_code,
+    );
+    if (sourceAssessment) {
+      assert.equal(sourceAssessment.sourceHash, r.request_sha256);
+      assert.deepEqual(
+        sourceAssessment.examinedPages,
+        r.evidence.sources.map((s) => s.page),
+      );
     }
     const decision = decisions.get(r.brand + ":" + r.commercial_code),
       main = r.photos?.find((p) => p.position === 0),
@@ -88,6 +118,30 @@ try {
       code: r.commercial_code,
       name: r.evidence.name,
       productId: r.product_id,
+      category: r.evidence.category,
+      operationalName: r.operational_name,
+      sourceAssessment: sourceAssessment ?? null,
+      status: r.status,
+      sourceHash: r.request_sha256,
+      revision: digest({
+        productId: r.product_id,
+        sourceHash: r.request_sha256,
+        name: r.operational_name,
+        brandSlug: r.brand_slug,
+        categorySlug: r.category_slug,
+        status: r.status,
+        primaryUrl: r.primary_image_url,
+        photoSha256: main?.sha256 ?? null,
+      }),
+      visibleGeneric:
+        !!r.visible && !main && r.primary_image_url === photoUrl(PROVISIONAL_PLACEHOLDER_KEY),
+      photoBlocked:
+        r.operational_name !==
+          r.evidence.name +
+            (r.evidence.specifications.variant ? " — " + r.evidence.specifications.variant : "") ||
+        r.brand_slug !== r.brand ||
+        r.category_slug !== r.evidence.category ||
+        blockers.some((b) => b.brand === r.brand && b.code === r.commercial_code && b.blocksPhoto),
       kind: r.evidence.specifications.kind,
       specifications: r.evidence.specifications,
       pages: r.evidence.sources.map((s) => s.page),
@@ -105,6 +159,17 @@ try {
         decision?.status === "rejected"
           ? `../photo-batches/${decision.batch}/${r.brand}-${r.commercial_code}.png`
           : null,
+      currentPhoto: main ? { sha256: main.sha256, width: main.width, height: main.height } : null,
+      proposedCrop: decision
+        ? {
+            page: decision.page,
+            identityPage: decision.identityPage,
+            crop: decision.crop,
+            ...(decision.polygon ? { polygon: decision.polygon } : {}),
+            note: decision.note,
+            status: decision.status,
+          }
+        : null,
     };
   });
   for (const item of results.filter((r) => r.newPhoto)) {
@@ -134,6 +199,9 @@ try {
       rejectedCrops: items.filter((r) => r.review === "rejected_crop").length,
       notVisuallyVerified: items.filter((r) => r.review === "not_visually_verified").length,
       lowResolution: items.filter((r) => r.lowResolution).length,
+      priorityGeneric: items.filter((r) => r.visibleGeneric).length,
+      documentedExternalSourceNeeded: items.filter((r) => r.sourceAssessment && !r.authentic)
+        .length,
     };
   });
   const summary = {
@@ -144,22 +212,31 @@ try {
     replacementsWithHigherResolution: 0,
     originalPhotosPreserved: true,
     automaticPublication: false,
+    baseManifestSha256: "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+    datasetSha256: digest(
+      results.map((r) => ({
+        productId: r.productId,
+        sourceHash: r.sourceHash,
+        revision: r.revision,
+      })),
+    ),
   };
-  await writeFile(
-    path.join(directory, "review.json"),
-    JSON.stringify({ ...summary, results }, null, 2) + "\n",
-  );
+  const report = { ...summary, pageIndex, results };
+  await writeFile(path.join(directory, "review.json"), JSON.stringify(report, null, 2) + "\n");
   const fields = [
     "brand",
     "code",
     "name",
     "kind",
+    "category",
+    "visibleGeneric",
     "pages",
     "authentic",
     "newPhoto",
     "lowResolution",
     "review",
     "issue",
+    "sourceAssessment",
     "primaryUrl",
   ];
   await writeFile(
@@ -167,21 +244,21 @@ try {
     [
       fields.map(csv).join(","),
       ...results.map((r) =>
-        fields.map((f) => csv(Array.isArray(r[f]) ? r[f].join(";") : r[f])).join(","),
+        fields
+          .map((f) =>
+            csv(
+              f === "sourceAssessment"
+                ? (r[f]?.reason ?? "")
+                : Array.isArray(r[f])
+                  ? r[f].join(";")
+                  : r[f],
+            ),
+          )
+          .join(","),
       ),
     ].join("\r\n") + "\r\n",
   );
-  const cards = results
-    .map((r) => {
-      const original = `../../../../tmp/pdfs/c18-2026-originals/${r.brand}/page-${String(r.pages[0]).padStart(3, "0")}.jpeg`,
-        image = r.primaryUrl ?? r.candidate ?? original;
-      return `<article data-brand="${r.brand}" data-state="${r.review}"><h2>${escape(r.brand)} · ${escape(r.code)} · ${escape(r.name)}</h2><p>${escape(r.review)}${r.lowResolution ? " · resolución limitada" : ""}</p><a href="${escape(image)}"><img loading="lazy" src="${escape(image)}" alt="${escape(r.name)}"></a><p>${escape(r.issue)}</p><p>${escape(JSON.stringify(r.specifications))}</p><p>Origen: ${r.pages.map((p) => `<a href="../../../../tmp/pdfs/c18-2026-originals/${r.brand}/page-${String(p).padStart(3, "0")}.jpeg">p.${p}</a>`).join(" · ")}</p></article>`;
-    })
-    .join("");
-  await writeFile(
-    path.join(directory, "review.html"),
-    `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width"><title>Zuma · Revisión fotográfica</title><style>body{font:16px system-ui;background:#fff8f6;color:#542c41;margin:24px}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}article{padding:16px;background:white;border:1px solid #ead7dd;overflow-wrap:anywhere}h2{font-size:18px}img{width:100%;height:300px;object-fit:contain}select,input{padding:10px;margin:8px} [hidden]{display:none}</style><h1>Revisión local de fotografías</h1><p>Los registros pendientes no están aprobados. Los recortes rechazados se muestran solamente para revisión; no se suben. No hay controles de publicación en esta galería.</p><label>Buscar <input id="search" type="search"></label><label>Marca <select id="brand"><option value="">Todas</option><option>esika</option><option>cyzone</option><option>lbel</option></select></label><label>Estado <select id="state"><option value="">Todos</option><option value="verified">Verificadas</option><option value="rejected_crop">Recorte rechazado</option><option value="not_visually_verified">Pendientes</option></select></label><main>${cards}</main><script>const fields=['search','brand','state'].map(id=>document.getElementById(id));function filter(){for(const card of document.querySelectorAll('article'))card.hidden=!(card.textContent.toLowerCase().includes(fields[0].value.toLowerCase())&&(!fields[1].value||card.dataset.brand===fields[1].value)&&(!fields[2].value||card.dataset.state===fields[2].value));}fields.forEach(e=>e.addEventListener('input',filter));</script></html>`,
-  );
+  await writeFile(path.join(directory, "review.html"), renderPhotoReviewGallery(report));
   await writeFile(path.join(directory, "summary.json"), JSON.stringify(summary, null, 2) + "\n");
   console.log(JSON.stringify(summary));
 } catch {

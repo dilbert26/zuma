@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-%%CSP_HASH%%'; style-src 'unsafe-inline'; img-src 'self' file: https://emdbwbiybqbotwdtlula.supabase.co; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Zuma · Revisión asistida de fotografías</title>
+    <style>
+      body {
+        font: 16px system-ui;
+        background: #fff8f6;
+        color: #542c41;
+        margin: 20px;
+      }
+      h1 {
+        font-size: 28px;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      button,
+      select,
+      input,
+      textarea {
+        font: inherit;
+        padding: 8px;
+        border: 1px solid #c9a7b4;
+        border-radius: 6px;
+      }
+      button {
+        cursor: pointer;
+        background: #fff;
+      }
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+      button.primary {
+        background: #7b214b;
+        color: white;
+      }
+      header,
+      .panel {
+        background: #fff;
+        padding: 16px;
+        border: 1px solid #ead7dd;
+        border-radius: 10px;
+        margin-bottom: 14px;
+      }
+      .filters {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 300px minmax(0, 1fr);
+        gap: 16px;
+      }
+      #items {
+        width: 100%;
+        height: 60vh;
+        white-space: normal;
+      }
+      .compare {
+        display: grid;
+        grid-template-columns: minmax(280px, 1fr) minmax(0, 1.4fr);
+        gap: 16px;
+      }
+      .scroll {
+        overflow: auto;
+        max-height: 72vh;
+        border: 1px solid #ead7dd;
+        background: #eee;
+      }
+      canvas {
+        display: block;
+        touch-action: none;
+      }
+      #original {
+        cursor: crosshair;
+      }
+      #candidate {
+        max-width: none;
+      }
+      #current {
+        max-width: 100%;
+        max-height: 280px;
+        object-fit: contain;
+      }
+      .coordinates input {
+        width: 80px;
+      }
+      .checklist label {
+        display: block;
+        margin: 10px 0;
+      }
+      textarea {
+        width: 95%;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 13px;
+      }
+      #feedback {
+        position: sticky;
+        bottom: 0;
+        background: #542c41;
+        color: white;
+        padding: 12px;
+        z-index: 2;
+      }
+      progress {
+        width: 120px;
+      }
+      .notice {
+        background: #fff1d7;
+        padding: 12px;
+      }
+      #progress > div {
+        padding: 5px;
+      }
+      a {
+        color: #7b214b;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 1000px) {
+        .layout,
+        .compare {
+          grid-template-columns: 1fr;
+        }
+        #items {
+          height: 220px;
+        }
+        .scroll {
+          max-height: 60vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Zuma · Revisión asistida de fotografías</h1>
+      <p>
+        Solo desarrollo. Aprobar aquí registra una decisión local; no publica ni sube archivos. Las
+        %%EXISTING_COUNT%% fotografías existentes están protegidas.
+      </p>
+      <div id="progress"></div>
+      <p id="decisionCount"></p>
+      <label
+        >Primer aprobado del lote <input id="exportStart" type="number" min="1" value="1" /></label
+      ><button id="export">Exportar lote JSON (25 aprobadas máximo)</button
+      ><button id="backup">Respaldar todas las decisiones</button>
+      <label
+        >Importar decisiones <input id="import" type="file" accept="application/json,.json"
+      /></label>
+      <p id="saved">Exporta las decisiones para conservar la evidencia fuera del navegador.</p>
+    </header>
+    <section class="panel filters">
+      <label
+        >Marca
+        <select id="brand">
+          <option value="">Todas</option>
+          <option>esika</option>
+          <option>cyzone</option>
+          <option>lbel</option>
+        </select></label
+      ><label
+        >Categoría
+        <select id="category">
+          <option value="">Todas</option>
+        </select></label
+      ><label>Código, nombre o tono <input id="search" type="search" /></label
+      ><label>Página PDF <input id="pageFilter" type="number" min="1" max="160" /></label
+      ><label
+        >Cola
+        <select id="queue">
+          <option value="missing">Sin fotografía real</option>
+          <option value="priority">Visibles con imagen genérica</option>
+          <option value="low">Baja resolución (%%LOW_COUNT%%)</option>
+          <option value="rejected">Recortes rechazados</option>
+          <option value="approved">Aprobadas localmente</option>
+          <option value="external">Requieren fuente externa confirmada</option>
+          <option value="all">Todas las pendientes y pequeñas</option>
+        </select></label
+      >
+    </section>
+    <div class="layout">
+      <aside class="panel">
+        <p id="filteredCount"></p>
+        <select id="items" size="14" aria-label="Productos por revisar"></select>
+        <p>★ Prioridad: catálogo visible con imagen genérica.</p>
+        <button id="previous">Anterior</button> <button id="next">Siguiente</button>
+      </aside>
+      <main id="workspace" class="panel">
+        <h2 id="identity"></h2>
+        <p id="warnings" class="notice"></p>
+        <div class="compare">
+          <section>
+            <details open>
+              <summary>Ficha documental y atributos</summary>
+              <pre id="details"></pre>
+            </details>
+            <h3>Fotografía actual protegida</h3>
+            <img id="current" alt="Fotografía actual del producto" />
+            <h3>Candidato de recorte</h3>
+            <div class="scroll">
+              <canvas
+                id="candidate"
+                width="1"
+                height="1"
+                aria-label="Vista previa del recorte"
+              ></canvas>
+            </div>
+            <p id="resolution"></p>
+          </section>
+          <section>
+            <h3>Página original y selección</h3>
+            <label
+              >Fotografía en
+              <select id="photoPage"></select
+            ></label>
+            <label
+              >Identidad documentada en
+              <select id="identityPage"></select
+            ></label>
+            <p>
+              Arrastra sobre la página o introduce coordenadas nativas. No recortes envases ni
+              confundas tonos o componentes.
+            </p>
+            <label
+              >Ampliación
+              <select id="zoom">
+                <option value="1">100 % nativo</option>
+                <option value="2">200 % visual</option>
+              </select></label
+            >
+            <button id="priorCandidate">Recuperar candidato anterior</button>
+            <div class="scroll">
+              <canvas
+                id="original"
+                aria-label="Página original; arrastra para seleccionar el producto"
+              ></canvas>
+            </div>
+            <div class="coordinates">
+              <label>X <input id="x" type="number" min="0" /></label
+              ><label>Y <input id="y" type="number" min="0" /></label
+              ><label>Ancho <input id="w" type="number" min="1" /></label
+              ><label>Alto <input id="h" type="number" min="1" /></label>
+            </div>
+          </section>
+        </div>
+        <section class="checklist">
+          <h3>Decisión individual</h3>
+          <label
+            ><input id="identityCheck" type="checkbox" /> Confirmé marca, código y nombre del mismo
+            artículo.</label
+          ><label
+            ><input id="presentationCheck" type="checkbox" /> Confirmé presentación, contenido y
+            unidad.</label
+          ><label
+            ><input id="variantCheck" type="checkbox" /> Confirmé el tono o variante cuando
+            corresponda; no es una foto de otra variante.</label
+          ><label
+            ><input id="setCheck" type="checkbox" /> Si es set, aparecen sus componentes; no estoy
+            usando el perfume individual como fotografía del set.</label
+          ><label
+            ><input id="crossCheck" type="checkbox" /> Si usé otra página, comprobé la
+            correspondencia y la explico en el motivo.</label
+          ><label
+            ><input id="allPages" type="checkbox" /> Revisé todas las páginas de origen de esta
+            referencia antes de declarar insuficiente el PDF.</label
+          ><label
+            >Evidencia de aprobación o motivo de rechazo (10–800 caracteres, sin datos privados)<br /><textarea
+              id="note"
+              rows="3"
+              maxlength="800"
+            ></textarea>
+          </label>
+          <p>
+            <button id="approve" class="primary">Aprobar candidato</button>
+            <button id="reject">Rechazar recorte</button>
+            <button id="external">Marcar fuente externa necesaria</button>
+            <button id="undo">Retirar decisión local</button>
+          </p>
+        </section>
+      </main>
+    </div>
+    <p id="feedback" role="status" aria-live="polite">Cargando revisión local…</p>
+    <script id="review-data" type="application/json">
+      %%REVIEW_DATA%%
+    </script>
+    <script>
+      %%SCRIPT%%
+    </script>
+  </body>
+</html>
