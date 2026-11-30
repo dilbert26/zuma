@@ -172,6 +172,8 @@ export function ImportedCatalogReview({
         </div>
       </div>
       <p className="admin-notice">
+        {(data.summary.provisional ?? 0) > 0 &&
+          `${data.summary.provisional} artículos contienen DATOS PROVISIONALES DE PRUEBA; no son aprobaciones comerciales. `}
         Los precios de campaña 18/2026 son históricos. Los campos comerciales comienzan vacíos.
         Aprobar convierte el mismo producto y crea una variante: no duplica la ficha ni reserva
         componentes de sets.
@@ -253,7 +255,11 @@ export function ImportedCatalogReview({
                       unoptimized
                     />
                   ) : (
-                    <span>Sin imagen</span>
+                    <span>
+                      {row.provisional
+                        ? "Imagen genérica en catálogo · Sin fotografía original"
+                        : "Sin fotografía original"}
+                    </span>
                   )}
                   <div>
                     <strong>{row.name}</strong>
@@ -262,7 +268,11 @@ export function ImportedCatalogReview({
                     </p>
                     <small>
                       Páginas {row.pages.join(", ")} ·{" "}
-                      {row.approved ? "Conversión aprobada" : "Pendiente de aprobación"}
+                      {row.provisional
+                        ? "DATOS PROVISIONALES DE PRUEBA · No confirmado comercialmente"
+                        : row.approved
+                          ? "Conversión aprobada"
+                          : "Pendiente de aprobación"}
                     </small>
                     <p>
                       <Link href={`/admin/productos/${row.productId}`}>

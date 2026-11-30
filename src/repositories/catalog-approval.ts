@@ -74,7 +74,7 @@ export async function readCatalogReviewRecords(
       FROM zuma.product_photos ph WHERE ph.product_id=p.id AND ph.state='attached' AND ph.position=0) AS photo,
     coalesce((SELECT jsonb_agg(jsonb_build_object('id',v.id,'sku',v.sku,'label',v.label,'cost',v.acquisition_cost_cents::text,'price',v.regular_price_cents::text,'active',v.is_active,'mode',v.availability_mode,'physical',coalesce(i.physical,0),'reserved',coalesce(i.reserved,0)) ORDER BY v.id)
       FROM zuma.product_variants v LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.product_id=p.id),'[]'::jsonb) AS variants,
-    ${enabled ? "(SELECT jsonb_build_object('operation_id',a.operation_id,'request_sha256',a.request_sha256,'administrator_id',a.administrator_id,'variant_id',a.variant_id) FROM zuma.catalog_commercial_approvals a WHERE a.source_id=s.id)" : "null::jsonb"} AS approval
+    ${enabled ? "(SELECT jsonb_build_object('operation_id',a.operation_id,'request_sha256',a.request_sha256,'administrator_id',a.administrator_id,'variant_id',a.variant_id,'provisional',a.decision ? 'provisional') FROM zuma.catalog_commercial_approvals a WHERE a.source_id=s.id)" : "null::jsonb"} AS approval
     FROM zuma.catalog_source_items s JOIN zuma.products p ON p.id=s.product_id JOIN zuma.brands b ON b.id=p.brand_id JOIN zuma.categories c ON c.id=p.category_id
     WHERE s.state='imported' AND ($1::uuid IS NULL OR s.id=$1) ORDER BY s.brand,s.commercial_code,s.id LIMIT 2001`,
       [sourceId ?? null],
@@ -139,7 +139,8 @@ export class CatalogApprovalRepository {
         summary: {
           total: rows.length,
           photographed: rows.filter((r) => r.photo).length,
-          approved: rows.filter((r) => r.approved).length,
+          approved: rows.filter((r) => r.approved && !r.provisional).length,
+          provisional: rows.filter((r) => r.provisional).length,
           issues: rows.filter((r) => r.issues.length).length,
         },
       };

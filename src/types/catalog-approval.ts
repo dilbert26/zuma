@@ -16,6 +16,7 @@ export interface CatalogReviewRow {
   issues: string[];
   warnings: string[];
   approved: boolean;
+  provisional?: boolean;
   taxonomyActive: boolean;
   proposedSku: string;
   proposedLabel: string;
@@ -27,5 +28,11 @@ export interface CatalogReviewResult {
   hasMore: boolean;
   categories: string[];
   approvalEnabled: boolean;
-  summary: { total: number; photographed: number; approved: number; issues: number };
+  summary: {
+    total: number;
+    photographed: number;
+    approved: number;
+    issues: number;
+    provisional?: number;
+  };
 }

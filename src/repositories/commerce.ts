@@ -2,6 +2,7 @@ import "server-only";
 import { createHash, randomUUID } from "node:crypto";
 import type { PoolClient } from "pg";
 import { z } from "zod";
+import { provisionalProductRestriction } from "../config/provisional-catalog.ts";
 import { withClient, withTransaction, RepositoryError, type CatalogPool } from "./database.ts";
 import { lockAdministrativeAuthorization } from "./administration.ts";
 import { requireFreshAdministrator } from "../services/auth/authorization.ts";
@@ -258,7 +259,7 @@ export class CommerceRepository {
       const result = await c.query(
         `SELECT jsonb_build_object('id',p.id,'name',p.name,'slug',p.slug,'description',p.description,'isFeatured',p.is_featured,'brand',CASE WHEN b.id IS NULL THEN NULL ELSE jsonb_build_object('id',b.id,'name',b.name,'slug',b.slug) END,'category',jsonb_build_object('id',cat.id,'name',cat.name,'slug',cat.slug),'primaryImage',jsonb_build_object('url',p.primary_image_url,'alt',p.primary_image_alt),'variants',(SELECT jsonb_agg(jsonb_build_object('id',v.id,'sku',v.sku,'label',v.label,'regularPriceCents',v.regular_price_cents::text,'availabilityMode',v.availability_mode,'available',CASE WHEN v.availability_mode='stock' THEN COALESCE(i.physical-i.reserved,0) ELSE NULL END) ORDER BY v.regular_price_cents,v.sku) FROM zuma.product_variants v LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.product_id=p.id AND v.is_active)) AS product,count(*) OVER()::int AS total
  FROM zuma.products p JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id
- WHERE p.status='published' AND p.primary_image_url IS NOT NULL AND cat.is_active AND (b.id IS NULL OR b.is_active)
+ WHERE p.status='published' AND p.primary_image_url IS NOT NULL${provisionalProductRestriction()} AND cat.is_active AND (b.id IS NULL OR b.is_active)
  AND EXISTS(SELECT 1 FROM zuma.product_variants v WHERE v.product_id=p.id AND v.is_active)
  AND ($1='' OR strpos(lower(p.name),lower($1))>0 OR strpos(lower(coalesce(b.name,'')),lower($1))>0 OR EXISTS(SELECT 1 FROM zuma.product_variants v WHERE v.product_id=p.id AND strpos(lower(v.sku),lower($1))>0))
  AND ($2='' OR cat.slug=$2) AND ($3='' OR b.slug=$3) AND (NOT $4 OR p.is_featured)
@@ -314,7 +315,7 @@ export class CommerceRepository {
     return withClient(this.pool, async (c) => {
       const r = (
         await c.query(
-          `SELECT p.id,p.name,p.slug,p.description,p.is_featured AS "isFeatured",CASE WHEN b.id IS NULL THEN NULL ELSE jsonb_build_object('id',b.id,'name',b.name,'slug',b.slug) END AS brand,jsonb_build_object('id',cat.id,'name',cat.name,'slug',cat.slug) AS category,jsonb_build_object('url',p.primary_image_url,'alt',p.primary_image_alt) AS "primaryImage",(SELECT jsonb_agg(jsonb_build_object('id',v.id,'sku',v.sku,'label',v.label,'regularPriceCents',v.regular_price_cents::text,'availabilityMode',v.availability_mode,'available',CASE WHEN v.availability_mode='stock' THEN coalesce(i.physical-i.reserved,0) ELSE NULL END) ORDER BY v.sku) FROM zuma.product_variants v LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.product_id=p.id AND v.is_active) AS variants FROM zuma.products p JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id WHERE p.id=$1 AND p.status='published' AND cat.is_active AND (b.id IS NULL OR b.is_active) AND p.primary_image_url IS NOT NULL`,
+          `SELECT p.id,p.name,p.slug,p.description,p.is_featured AS "isFeatured",CASE WHEN b.id IS NULL THEN NULL ELSE jsonb_build_object('id',b.id,'name',b.name,'slug',b.slug) END AS brand,jsonb_build_object('id',cat.id,'name',cat.name,'slug',cat.slug) AS category,jsonb_build_object('url',p.primary_image_url,'alt',p.primary_image_alt) AS "primaryImage",(SELECT jsonb_agg(jsonb_build_object('id',v.id,'sku',v.sku,'label',v.label,'regularPriceCents',v.regular_price_cents::text,'availabilityMode',v.availability_mode,'available',CASE WHEN v.availability_mode='stock' THEN coalesce(i.physical-i.reserved,0) ELSE NULL END) ORDER BY v.sku) FROM zuma.product_variants v LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.product_id=p.id AND v.is_active) AS variants FROM zuma.products p JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id WHERE p.id=$1 AND p.status='published' AND cat.is_active AND (b.id IS NULL OR b.is_active) AND p.primary_image_url IS NOT NULL${provisionalProductRestriction()}`,
           [id],
         )
       ).rows[0];
@@ -339,7 +340,7 @@ export class CommerceRepository {
     return withClient(this.pool, async (c) => {
       const rows = (
         await c.query<{ slug: string }>(
-          "SELECT p.slug FROM zuma.products p JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id WHERE p.status='published' AND p.primary_image_url IS NOT NULL AND cat.is_active AND (b.id IS NULL OR b.is_active) AND EXISTS(SELECT 1 FROM zuma.product_variants v WHERE v.product_id=p.id AND v.is_active) ORDER BY p.slug LIMIT 49991",
+          `SELECT p.slug FROM zuma.products p JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id WHERE p.status='published' AND p.primary_image_url IS NOT NULL${provisionalProductRestriction()} AND cat.is_active AND (b.id IS NULL OR b.is_active) AND EXISTS(SELECT 1 FROM zuma.product_variants v WHERE v.product_id=p.id AND v.is_active) ORDER BY p.slug LIMIT 49991`,
         )
       ).rows;
       if (rows.length > 49990) {
@@ -357,7 +358,7 @@ export class CommerceRepository {
     return withClient(this.pool, async (c) => {
       const rows = (
         await c.query(
-          `SELECT v.id,p.name,v.label,v.regular_price_cents::text AS price,v.availability_mode AS mode,coalesce(i.physical-i.reserved,0) AS available,p.slug,p.primary_image_url AS image,p.primary_image_alt AS alt FROM zuma.product_variants v JOIN zuma.products p ON p.id=v.product_id JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.id=ANY($1::uuid[]) AND v.is_active AND p.status='published' AND p.primary_image_url IS NOT NULL AND cat.is_active AND (b.id IS NULL OR b.is_active)`,
+          `SELECT v.id,p.name,v.label,v.regular_price_cents::text AS price,v.availability_mode AS mode,coalesce(i.physical-i.reserved,0) AS available,p.slug,p.primary_image_url AS image,p.primary_image_alt AS alt FROM zuma.product_variants v JOIN zuma.products p ON p.id=v.product_id JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.id=ANY($1::uuid[]) AND v.is_active AND p.status='published' AND p.primary_image_url IS NOT NULL${provisionalProductRestriction()} AND cat.is_active AND (b.id IS NULL OR b.is_active)`,
           [input.map((l) => l.variantId)],
         )
       ).rows;
@@ -443,7 +444,7 @@ export class CommerceRepository {
     }
     const rows = (
       await c.query(
-        `SELECT v.id,p.name,v.label,v.sku,v.regular_price_cents::text AS price,v.availability_mode AS mode,coalesce(i.physical-i.reserved,0) AS available FROM zuma.product_variants v JOIN zuma.products p ON p.id=v.product_id JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.id=ANY($1::uuid[]) AND v.is_active AND p.status='published' AND p.primary_image_url IS NOT NULL AND cat.is_active AND (b.id IS NULL OR b.is_active) ORDER BY v.id ${locking ? "FOR SHARE OF v,p,cat" : ""}`,
+        `SELECT v.id,p.name,v.label,v.sku,v.regular_price_cents::text AS price,v.availability_mode AS mode,coalesce(i.physical-i.reserved,0) AS available FROM zuma.product_variants v JOIN zuma.products p ON p.id=v.product_id JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.id=ANY($1::uuid[]) AND v.is_active AND p.status='published' AND p.primary_image_url IS NOT NULL${provisionalProductRestriction()} AND cat.is_active AND (b.id IS NULL OR b.is_active) ORDER BY v.id ${locking ? "FOR SHARE OF v,p,cat" : ""}`,
         [input.lines.map((l) => l.variantId)],
       )
     ).rows;

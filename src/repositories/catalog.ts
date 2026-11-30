@@ -19,6 +19,7 @@ import {
 import { RepositoryError, withClient, withTransaction } from "./database.ts";
 import type { CatalogPool } from "./database.ts";
 import { ProductPhotoRepository } from "./product-photos.ts";
+import { isProvisionalSku, provisionalProductRestriction } from "../config/provisional-catalog.ts";
 
 const pageSize = z.number().int().min(1).max(100);
 const active = z.boolean();
@@ -316,12 +317,20 @@ export class CatalogRepository extends CatalogConnection {
       ? null
       : variantInputSchema.extend({ isActive: active }).parse(value);
     return this.transaction(async (client) => {
-      const owner = await client.query<{ productId: string }>(
-        'SELECT product_id AS "productId" FROM zuma.product_variants WHERE id=$1',
+      const owner = await client.query<{ productId: string; sku?: string }>(
+        'SELECT product_id AS "productId",sku FROM zuma.product_variants WHERE id=$1',
         [id],
       );
       if (!owner.rows[0]) {
         throw new RepositoryError("not_found");
+      }
+      if (
+        input &&
+        owner.rows[0].sku &&
+        isProvisionalSku(owner.rows[0].sku) &&
+        !isProvisionalSku(input.sku)
+      ) {
+        throw new RepositoryError("publication_invalid");
       }
       const parent = await lockProduct(client, catalogIdSchema.parse(owner.rows[0].productId));
       await checkVariantDeactivation(client, parent, id, input?.isActive ?? false);
@@ -365,9 +374,10 @@ export class CatalogRepository extends CatalogConnection {
   async getPublicProduct(identifier: string): Promise<PublicProduct | null> {
     const id = catalogIdSchema.parse(identifier);
     return this.read(async (client) => {
-      const result = await client.query<{ product: unknown }>(PUBLIC_PRODUCT_SQL + " AND p.id=$1", [
-        id,
-      ]);
+      const result = await client.query<{ product: unknown }>(
+        PUBLIC_PRODUCT_SQL + provisionalProductRestriction() + " AND p.id=$1",
+        [id],
+      );
       return result.rows[0] ? publicProductSchema.parse(result.rows[0].product) : null;
     });
   }
@@ -375,7 +385,7 @@ export class CatalogRepository extends CatalogConnection {
     pageSize.parse(limit);
     return this.read(async (client) => {
       const result = await client.query<{ product: unknown }>(
-        PUBLIC_PRODUCT_SQL + " ORDER BY p.slug LIMIT $1",
+        PUBLIC_PRODUCT_SQL + provisionalProductRestriction() + " ORDER BY p.slug LIMIT $1",
         [limit],
       );
       return result.rows.map((row) => publicProductSchema.parse(row.product));
@@ -423,7 +433,7 @@ export class CatalogRepository extends CatalogConnection {
     const value = productInputSchema.shape.slug.parse(slug);
     const product = await this.read(async (client) => {
       const result = await client.query<{ product: unknown }>(
-        PUBLIC_PRODUCT_SQL + " AND p.slug=$1",
+        PUBLIC_PRODUCT_SQL + provisionalProductRestriction() + " AND p.slug=$1",
         [value],
       );
       return result.rows[0] ? publicProductSchema.parse(result.rows[0].product) : null;

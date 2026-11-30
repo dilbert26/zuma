@@ -18,6 +18,18 @@ import {
 import { handleCatalogApproval } from "../../src/services/administration/catalog-review-http.ts";
 import { approvedMigrationSource } from "../../scripts/catalog/approval-contract.mjs";
 import { catalogApprovalHttpAcceptance } from "./catalog-approval-http.mjs";
+import { provisionalPlan } from "../../src/services/catalog/provisional-plan.ts";
+import { ProvisionalCatalogRepository } from "../../src/repositories/provisional-catalog.ts";
+import {
+  PROVISIONAL_PLACEHOLDER_KEY,
+  PROVISIONAL_LABEL,
+} from "../../src/config/provisional-catalog.ts";
+import { CommerceRepository } from "../../src/repositories/commerce.ts";
+import { CatalogRepository } from "../../src/repositories/catalog.ts";
+import { randomBytes } from "node:crypto";
+import { restoreProvisional } from "../../scripts/catalog/recover-provisional.mjs";
+import { immutable } from "../../scripts/catalog/provisional-development.mjs";
+import { PROVISIONAL_PURPOSE } from "../../src/config/provisional-catalog.ts";
 
 const skip =
   commerceIntegrationSkip ||
@@ -62,7 +74,7 @@ test(
         [categoryId],
       );
       let serial = 0;
-      async function source() {
+      async function source(priceCents = null) {
         const id = randomUUID(),
           productId = randomUUID(),
           code = String(90000 + ++serial),
@@ -91,11 +103,11 @@ test(
             {
               currency: "BOB",
               regularCents: null,
-              campaignCents: null,
-              kind: "not_shown",
-              basis: "unspecified",
+              campaignCents: priceCents,
+              kind: priceCents ? "individual" : "not_shown",
+              basis: priceCents ? "per_item" : "unspecified",
               minimumQuantity: null,
-              conditions: "Fixture sin precios de revista",
+              conditions: priceCents ? null : "Fixture sin precios de revista",
               campaign: "2026-18",
               page: 1,
               documentSha256: hash,
@@ -391,6 +403,355 @@ test(
           403,
         );
       });
+      await t.test(
+        "provisionales reales: lote atómico, reintento y exclusión de producción",
+        async () => {
+          const names = ["NODE_ENV", "ZUMA_ENVIRONMENT", "ZUMA_DEV_PROJECT_REF", "VERCEL"],
+            before = Object.fromEntries(names.map((k) => [k, process.env[k]]));
+          try {
+            Object.assign(process.env, {
+              NODE_ENV: "development",
+              ZUMA_ENVIRONMENT: "development",
+              ZUMA_DEV_PROJECT_REF: "emdbwbiybqbotwdtlula",
+            });
+            delete process.env.VERCEL;
+            const row = await source("12501"),
+              client = await fixture.pool.connect();
+            let plan;
+            try {
+              plan = provisionalPlan(await readCatalogReviewRecords(client, true, row.id));
+            } finally {
+              client.release();
+            }
+            assert.equal(plan.rows[0].eligible, true);
+            const provisional = new ProvisionalCatalogRepository(fixture.pool),
+              placeholder = {
+                url: `https://emdbwbiybqbotwdtlula.supabase.co/storage/v1/object/public/zuma-product-images/${PROVISIONAL_PLACEHOLDER_KEY}`,
+                alt: "Imagen genérica · " + PROVISIONAL_LABEL,
+              };
+            assert.deepEqual(await provisional.seedBatch(fixture.adminId, plan.rows, placeholder), {
+              created: 1,
+              reused: 0,
+            });
+            assert.deepEqual(await provisional.seedBatch(fixture.adminId, plan.rows, placeholder), {
+              created: 0,
+              reused: 1,
+            });
+            const variant = plan.rows[0],
+              inventory = (
+                await fixture.adminQuery(
+                  "SELECT physical,reserved FROM zuma.inventory_balances WHERE variant_id=$1",
+                  [variant.variantId],
+                )
+              ).rows[0];
+            assert.equal(inventory.physical, variant.stock);
+            assert.equal(inventory.reserved, 0);
+            const commerce = new CommerceRepository(fixture.pool, true),
+              catalog = new CatalogRepository(fixture.pool);
+            const card = await commerce.product("test-" + row.id);
+            assert(card);
+            assert.equal(card.variants[0].regularPriceCents, "12501");
+            assert.equal(JSON.stringify(card).includes("acquisitionCostCents"), false);
+            assert.equal(
+              (await commerce.cart([{ variantId: variant.variantId, quantity: 1 }]))[0].canBuy,
+              true,
+            );
+            await assert.rejects(
+              catalog.updateVariant(variant.variantId, {
+                sku: "COMERCIAL-SIN-MARCADOR",
+                label: variant.label,
+                regularPriceCents: "12501",
+                acquisitionCostCents: "6251",
+                availabilityMode: "stock",
+                isActive: true,
+              }),
+              { code: "publication_invalid" },
+            );
+            const decision = (
+              await fixture.adminQuery(
+                "SELECT decision FROM zuma.catalog_commercial_approvals WHERE source_id=$1",
+                [row.id],
+              )
+            ).rows[0].decision;
+            assert.equal(decision.provisional.commercialApproval, false);
+            assert.equal(decision.provisional.stockSimulated, true);
+            const deliveryId = randomUUID(),
+              paymentId = randomUUID();
+            await commerce.saveSettings(access, "delivery", {
+              id: deliveryId,
+              name: "Recojo sintético",
+              kind: "pickup",
+              instructions: "Solo pruebas",
+              feeCents: "0",
+              isActive: true,
+            });
+            await commerce.saveSettings(access, "payment", {
+              id: paymentId,
+              name: "Pago sintético",
+              kind: "cash",
+              instructions: "Sin cobros",
+              qrUrl: null,
+              isActive: true,
+            });
+            for (const slug of [
+              "privacidad",
+              "condiciones",
+              "entregas",
+              "cancelaciones",
+              "devoluciones",
+            ]) {
+              await commerce.saveSettings(access, "policy", {
+                id: randomUUID(),
+                slug,
+                title: "Texto sintético",
+                content: "Solo aceptación aislada; no uso comercial",
+                publish: true,
+                operationId: randomUUID(),
+              });
+            }
+            await commerce.saveSettings(access, "configuration", {
+              name: "Ensayo provisional",
+              whatsapp: "",
+              contactEmail: "",
+              city: "Solo pruebas",
+              checkoutEnabled: true,
+              announcement: "Pruebas",
+              heroTitle: "Ensayo",
+              heroText: "",
+            });
+            const input = {
+                lines: [{ variantId: variant.variantId, quantity: 1 }],
+                deliveryId,
+                paymentId,
+              },
+              quote = await commerce.quote(input),
+              order = {
+                ...input,
+                operationId: randomUUID(),
+                receiptKey: randomBytes(32).toString("hex"),
+                quoteSha256: quote.sha256,
+                customer: {
+                  name: "Cliente sintético",
+                  phone: "59170000000",
+                  email: "",
+                  address: "",
+                  city: "",
+                  notes: "No entregar",
+                },
+                acceptPolicies: true,
+                promotionalConsent: false,
+              };
+            const saved = await commerce.checkout(order);
+            assert.equal((await commerce.checkout(order)).id, saved.id);
+            await commerce.orderAction(access, {
+              operationId: randomUUID(),
+              orderId: saved.id,
+              action: "confirm",
+              note: "Reserva sintética",
+            });
+            assert.equal(
+              (
+                await fixture.adminQuery(
+                  "SELECT reserved FROM zuma.inventory_balances WHERE variant_id=$1",
+                  [variant.variantId],
+                )
+              ).rows[0].reserved,
+              1,
+            );
+            process.env.NODE_ENV = "production";
+            process.env.ZUMA_ENVIRONMENT = "production";
+            process.env.VERCEL = "1";
+            assert.equal(await commerce.product("test-" + row.id), null);
+            assert.equal(await catalog.getPublicProduct(row.productId), null);
+            assert.equal((await commerce.cart(input.lines))[0].canBuy, false);
+            await assert.rejects(commerce.quote(input));
+            assert(!(await commerce.sitemapProducts()).some((p) => p.slug === "test-" + row.id));
+          } finally {
+            for (const [k, v] of Object.entries(before)) {
+              if (v === undefined) {
+                delete process.env[k];
+              } else {
+                process.env[k] = v;
+              }
+            }
+          }
+        },
+      );
+      await t.test(
+        "provisionales reales: error de auditoría revierte toda la conversión",
+        async () => {
+          const before = {
+            NODE_ENV: process.env.NODE_ENV,
+            ZUMA_ENVIRONMENT: process.env.ZUMA_ENVIRONMENT,
+            ZUMA_DEV_PROJECT_REF: process.env.ZUMA_DEV_PROJECT_REF,
+            VERCEL: process.env.VERCEL,
+          };
+          try {
+            Object.assign(process.env, {
+              NODE_ENV: "development",
+              ZUMA_ENVIRONMENT: "development",
+              ZUMA_DEV_PROJECT_REF: "emdbwbiybqbotwdtlula",
+            });
+            delete process.env.VERCEL;
+            const row = await source("10000"),
+              client = await fixture.pool.connect();
+            let plan;
+            try {
+              plan = provisionalPlan(await readCatalogReviewRecords(client, true, row.id));
+            } finally {
+              client.release();
+            }
+            let auditAttempted = false;
+            const failing = {
+              connect: async () => {
+                const c = await fixture.pool.connect();
+                return {
+                  query: (sql, values) => {
+                    if (sql.startsWith("INSERT INTO zuma.admin_audit_events")) {
+                      auditAttempted = true;
+                    }
+                    return c.query(
+                      sql.startsWith("INSERT INTO zuma.admin_audit_events") ? "SELECT 1/0" : sql,
+                      sql.startsWith("INSERT INTO zuma.admin_audit_events") ? undefined : values,
+                    );
+                  },
+                  release: (d) => c.release(d),
+                };
+              },
+            };
+            await assert.rejects(
+              new ProvisionalCatalogRepository(failing).seedBatch(fixture.adminId, plan.rows, {
+                url: `https://emdbwbiybqbotwdtlula.supabase.co/storage/v1/object/public/zuma-product-images/${PROVISIONAL_PLACEHOLDER_KEY}`,
+                alt: PROVISIONAL_LABEL,
+              }),
+            );
+            assert.equal(auditAttempted, true);
+            assert.equal(
+              (
+                await fixture.adminQuery(
+                  "SELECT count(*)::int AS count FROM zuma.product_variants WHERE product_id=$1",
+                  [row.productId],
+                )
+              ).rows[0].count,
+              0,
+            );
+            assert.equal(
+              (
+                await fixture.adminQuery("SELECT status FROM zuma.products WHERE id=$1", [
+                  row.productId,
+                ])
+              ).rows[0].status,
+              "draft",
+            );
+          } finally {
+            for (const [k, v] of Object.entries(before)) {
+              if (v === undefined) {
+                delete process.env[k];
+              } else {
+                process.env[k] = v;
+              }
+            }
+          }
+        },
+      );
+      await t.test(
+        "recuperación provisional: inspección, cambios posteriores bloqueados y restauración exclusiva",
+        async () => {
+          const keys = ["NODE_ENV", "ZUMA_ENVIRONMENT", "ZUMA_DEV_PROJECT_REF", "VERCEL"],
+            before = Object.fromEntries(keys.map((k) => [k, process.env[k]]));
+          try {
+            Object.assign(process.env, {
+              NODE_ENV: "development",
+              ZUMA_ENVIRONMENT: "development",
+              ZUMA_DEV_PROJECT_REF: "emdbwbiybqbotwdtlula",
+            });
+            delete process.env.VERCEL;
+            const row = await source("10001"),
+              client = await fixture.pool.connect();
+            let plan;
+            try {
+              plan = provisionalPlan(await readCatalogReviewRecords(client, true, row.id));
+            } finally {
+              client.release();
+            }
+            const placeholder = {
+              url: `https://emdbwbiybqbotwdtlula.supabase.co/storage/v1/object/public/zuma-product-images/${PROVISIONAL_PLACEHOLDER_KEY}`,
+              alt: PROVISIONAL_LABEL,
+            };
+            const backup = {
+              projectRef: "emdbwbiybqbotwdtlula",
+              purpose: PROVISIONAL_PURPOSE,
+              immutable: await immutable({ query: fixture.adminQuery }),
+              products: (
+                await fixture.adminQuery(
+                  "SELECT to_jsonb(p) AS row FROM zuma.products p WHERE id=$1",
+                  [row.productId],
+                )
+              ).rows.map((r) => r.row),
+              actor: [{ user_id: fixture.adminId }],
+            };
+            await new ProvisionalCatalogRepository(fixture.pool).seedBatch(
+              fixture.adminId,
+              plan.rows,
+              placeholder,
+            );
+            plan.placeholderUrl = placeholder.url;
+            const inspection = await restoreProvisional(fixture.adminQuery, backup, plan);
+            assert.equal(inspection.restorable, 1);
+            assert.equal(inspection.applied, false);
+            await fixture.adminQuery(
+              "UPDATE zuma.product_variants SET regular_price_cents=10002 WHERE id=$1",
+              [plan.rows[0].variantId],
+            );
+            await assert.rejects(restoreProvisional(fixture.adminQuery, backup, plan, true), {
+              message: /recovery_variant_changed/,
+            });
+            assert.equal(
+              (
+                await fixture.adminQuery(
+                  "SELECT count(*)::int AS count FROM zuma.catalog_commercial_approvals WHERE source_id=$1",
+                  [row.id],
+                )
+              ).rows[0].count,
+              1,
+            );
+            await fixture.adminQuery(
+              "UPDATE zuma.product_variants SET regular_price_cents=10001 WHERE id=$1",
+              [plan.rows[0].variantId],
+            );
+            const restored = await restoreProvisional(fixture.adminQuery, backup, plan, true);
+            assert.equal(restored.restorable, 1);
+            assert.equal(restored.applied, true);
+            assert.equal(
+              (
+                await fixture.adminQuery(
+                  "SELECT count(*)::int AS count FROM zuma.product_variants WHERE product_id=$1",
+                  [row.productId],
+                )
+              ).rows[0].count,
+              0,
+            );
+            assert.equal(
+              (
+                await fixture.adminQuery(
+                  "SELECT status,primary_image_url FROM zuma.products WHERE id=$1",
+                  [row.productId],
+                )
+              ).rows[0].status,
+              "draft",
+            );
+            assert.deepEqual(await immutable({ query: fixture.adminQuery }), backup.immutable);
+          } finally {
+            for (const [k, v] of Object.entries(before)) {
+              if (v === undefined) {
+                delete process.env[k];
+              } else {
+                process.env[k] = v;
+              }
+            }
+          }
+        },
+      );
       await t.test(
         "cierre de sesión revoca realmente el acceso a revisión y aprobaciones",
         async () => {

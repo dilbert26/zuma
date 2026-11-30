@@ -9,6 +9,7 @@ import { formatBolivianos } from "../../services/pricing/money";
 import type { ShopProduct } from "../../schemas/commerce";
 import { photoUrl } from "../../schemas/product-photos";
 import { ProductGallery } from "./product-gallery";
+import { isProvisionalSku, PROVISIONAL_LABEL } from "../../config/provisional-catalog";
 
 export function ShopCard({ product }: { product: ShopProduct }) {
   const price = product.variants.reduce(
@@ -43,6 +44,9 @@ export function ShopCard({ product }: { product: ShopProduct }) {
           ))}
       </Link>
       <div className="shop-product-copy">
+        {product.variants.some((v) => isProvisionalSku(v.sku)) && (
+          <p className="shop-muted">{PROVISIONAL_LABEL}</p>
+        )}
         <p className="eyebrow">{product.brand?.name ?? product.category.name}</p>
         <h3>
           <Link href={`/producto/${product.slug}`}>{product.name}</Link>
@@ -322,6 +326,12 @@ export async function ShopDetail({ slug }: { slug: string }) {
         <section>
           <p className="eyebrow">{product.brand?.name ?? product.category.name}</p>
           <h1>{product.name}</h1>
+          {product.variants.some((v) => isProvisionalSku(v.sku)) && (
+            <p className="admin-notice">
+              {PROVISIONAL_LABEL}. Existencias simuladas e importes de campaña para pruebas, sin
+              aprobación comercial.
+            </p>
+          )}
           <p className="shop-description">{product.description}</p>
           <ProductBuy product={product} />
           <details className="shop-details">

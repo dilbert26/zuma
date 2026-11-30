@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+  <rect width="640" height="640" fill="#fff8f4"/>
+  <rect x="160" y="100" width="320" height="260" rx="24" fill="#f3e4e5" stroke="#784258" stroke-width="4"/>
+  <path d="M240 230h160m-80-80v160" fill="none" stroke="#784258" stroke-width="8"/>
+  <g fill="#633347" text-anchor="middle" font-family="Arial, sans-serif">
+    <text x="320" y="425" font-size="30" font-weight="bold">IMAGEN GENÉRICA</text>
+    <text x="320" y="475" font-size="25">SIN FOTOGRAFÍA DEL ARTÍCULO</text>
+    <text x="320" y="535" font-size="24">DATOS PROVISIONALES</text>
+    <text x="320" y="573" font-size="24">DE PRUEBA</text>
+  </g>
+</svg>

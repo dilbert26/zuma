@@ -10,6 +10,12 @@ import {
 } from "../../src/schemas/catalog-approval.ts";
 import { reviewRecord, filterReviewRows } from "../../src/services/catalog/commercial-review.ts";
 import { digest } from "../../src/services/catalog/import-manifest.ts";
+import { provisionalPlan, provisionalPrice } from "../../src/services/catalog/provisional-plan.ts";
+import { provisionalDecision } from "../../src/repositories/provisional-catalog.ts";
+import {
+  provisionalCatalogEnabled,
+  provisionalProductRestriction,
+} from "../../src/config/provisional-catalog.ts";
 import {
   CatalogApprovalRepository,
   validateApproval,
@@ -31,6 +37,137 @@ const id = randomUUID(),
   photoId = randomUUID();
 const hash = "a".repeat(64),
   image = "https://images.example.invalid/synthetic.webp";
+test("provisionales: solo precios explícitos individuales, sin dividir promociones por cantidad", () => {
+  const base = item();
+  const price = {
+    ...base.prices[0],
+    kind: "individual",
+    basis: "per_item",
+    campaignCents: "12501",
+    regularCents: "20000",
+    minimumQuantity: null,
+    conditions: null,
+  };
+  const normal = { ...base, prices: [price] };
+  assert.equal(provisionalPrice(normal).cents, "12501");
+  assert.equal(provisionalPrice(normal).costCents, "6251");
+  assert.equal(
+    provisionalPrice({ ...normal, prices: [{ ...price, campaignCents: null }] }).cents,
+    "20000",
+  );
+  assert.equal(
+    provisionalPrice({ ...normal, prices: [price, { ...price, campaignCents: "12500" }] }).reason,
+    "conflicting_prices",
+  );
+  assert.equal(
+    provisionalPrice({
+      ...normal,
+      prices: [{ ...price, kind: "quantity", basis: "bundle_total", minimumQuantity: 2 }],
+    }).eligible,
+    false,
+  );
+  assert.equal(
+    provisionalPrice({
+      ...normal,
+      prices: [{ ...price, conditions: "Compra otro artículo para acceder" }],
+    }).eligible,
+    false,
+  );
+  assert.equal(
+    provisionalPrice({ ...normal, prices: [{ ...price, kind: "conditional" }] }).eligible,
+    false,
+  );
+  assert.equal(
+    provisionalPrice({ ...normal, prices: [{ ...price, campaignCents: null, regularCents: null }] })
+      .reason,
+    "missing_price",
+  );
+});
+test("provisionales: set con código propio conserva precio conjunto y no agrega contenidos", () => {
+  const base = item();
+  base.specifications.kind = "set";
+  base.specifications.saleUnit = "set";
+  base.specifications.netContent = null;
+  base.prices = [
+    {
+      ...base.prices[0],
+      kind: "set",
+      basis: "bundle_total",
+      campaignCents: "25900",
+      regularCents: null,
+      conditions: "Perfume y crema incluidos en el set",
+    },
+  ];
+  assert.equal(provisionalPrice(base).cents, "25900");
+  assert.equal(provisionalPrice(base).costCents, "12950");
+});
+test("provisionales: plan estable, stock 10–15 y marcador que no constituye aprobación comercial", () => {
+  const row = record();
+  const evidence = item();
+  evidence.prices = [
+    {
+      ...evidence.prices[0],
+      kind: "individual",
+      basis: "per_item",
+      campaignCents: "12501",
+      regularCents: "20000",
+      minimumQuantity: null,
+      conditions: null,
+    },
+  ];
+  row.evidence = evidence;
+  row.request_sha256 = digest(evidence);
+  const a = provisionalPlan([row]),
+    b = provisionalPlan([structuredClone(row)]);
+  assert.deepEqual(a, b);
+  const entry = a.rows[0];
+  assert(entry.eligible);
+  assert(entry.stock >= 10 && entry.stock <= 15);
+  assert.match(entry.sku, /^ZUMA-TEST-/);
+  const d = provisionalDecision(entry);
+  assert.equal(d.provisional.commercialApproval, false);
+  assert.equal(d.provisional.stockSimulated, true);
+  assert.equal(d.provisional.projectRef, "emdbwbiybqbotwdtlula");
+  assert.equal(d.variant.acquisitionCostCents, "6251");
+  assert.deepEqual(entry.specifications, evidence.specifications);
+});
+test("provisionales: producción, Vercel y referencias ausentes nunca admiten los SKU de prueba", () => {
+  const good = {
+    NODE_ENV: "development",
+    ZUMA_ENVIRONMENT: "development",
+    ZUMA_DEV_PROJECT_REF: "emdbwbiybqbotwdtlula",
+  };
+  assert.equal(provisionalCatalogEnabled(good), true);
+  for (const patch of [
+    { NODE_ENV: "production" },
+    { ZUMA_ENVIRONMENT: "production" },
+    { VERCEL: "1" },
+    { ZUMA_DEV_PROJECT_REF: undefined },
+    { ZUMA_DEV_PROJECT_REF: "abcdefghijklmnopqrst" },
+  ]) {
+    assert.equal(provisionalCatalogEnabled({ ...good, ...patch }), false);
+  }
+  const saved = {
+    NODE_ENV: process.env.NODE_ENV,
+    ZUMA_ENVIRONMENT: process.env.ZUMA_ENVIRONMENT,
+    VERCEL: process.env.VERCEL,
+  };
+  try {
+    process.env.NODE_ENV = "production";
+    process.env.ZUMA_ENVIRONMENT = "production";
+    process.env.VERCEL = "1";
+    assert.match(provisionalProductRestriction(), /NOT EXISTS.*ZUMA-TEST-/);
+    assert.throws(() => provisionalProductRestriction("p;DELETE"));
+  } finally {
+    for (const [k, v] of Object.entries(saved)) {
+      if (v === undefined) {
+        delete process.env[k];
+      } else {
+        process.env[k] = v;
+      }
+    }
+  }
+});
 function item() {
   return {
     brand: "esika",

@@ -2,12 +2,18 @@ import Link from "next/link";
 import { shopRuntime } from "../../lib/shop";
 import { ShopCartLink } from "./header-cart";
 import { connection } from "next/server";
+import { provisionalCatalogEnabled, PROVISIONAL_LABEL } from "../../config/provisional-catalog";
 export async function ShopHeader() {
   await connection();
   const { commerce } = await shopRuntime(),
     config = await commerce.configuration();
   return (
     <header className="shop-header">
+      {provisionalCatalogEnabled() && (
+        <p className="shop-top-note">
+          {PROVISIONAL_LABEL} · Entorno local de desarrollo. Sin ventas ni pagos reales.
+        </p>
+      )}
       <div className="container shop-header-row">
         <Link href="/" className="shop-logo" aria-label="Zuma, inicio">
           zuma<span>Tu esencia, a tu manera</span>
