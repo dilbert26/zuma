@@ -26,7 +26,8 @@
     "test:security": "node tests/security/scan-secrets.test.mjs",
     "security:test": "node tests/security/scan-secrets.test.mjs",
     "security:scan": "node scripts/security/scan-secrets.mjs",
-    "test:catalog-approvals:integration": "node --conditions=react-server --test tests/integration/catalog-approval.test.mjs"
+    "test:catalog-approvals:integration": "node --conditions=react-server --test tests/integration/catalog-approval.test.mjs",
+    "test:commercial-flow:integration": "node --conditions=react-server --test tests/integration/commercial-flow.test.mjs"
   },
   "dependencies": {
     "better-auth": "1.7.28",

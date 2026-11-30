@@ -62,7 +62,14 @@ export async function launchWebFixture(fixture, storage, catalog) {
     // módulos nativos de sharp cargados hasta entonces. No se publica el adaptador.
   }
   try {
-    for (const name of ["src", "public", "package.json", "tsconfig.json", "next.config.ts"]) {
+    for (const name of [
+      "src",
+      "public",
+      "data",
+      "package.json",
+      "tsconfig.json",
+      "next.config.ts",
+    ]) {
       await cp(path.join(root, name), path.join(project, name), { recursive: true });
     }
     if (process.platform === "win32") {
