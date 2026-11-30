@@ -5,8 +5,9 @@ import {
   PaymentMethodForm,
 } from "../../../components/admin/commerce-forms";
 import { adminCommerceContext } from "../../../lib/admin-commerce";
+import { mailStatusMessage } from "../../../config/commerce-labels";
 export default async function ConfigurationPage() {
-  const { commerce } = await adminCommerceContext();
+  const { commerce, runtime } = await adminCommerceContext();
   const [configuration, methods] = await Promise.all([
     commerce.configuration(),
     commerce.methods(false),
@@ -17,8 +18,11 @@ export default async function ConfigurationPage() {
       <div className="admin-content">
         <h1>Configuración comercial</h1>
         <aside className="admin-notice">
-          Las notificaciones y recuperación por correo están pendientes de un proveedor autorizado.
-          No se envían mensajes automáticamente.{" "}
+          {mailStatusMessage({
+            mailUnavailable: runtime.mailUnavailable,
+            notificationsEnabled: runtime.notifications !== null,
+            recoveryEnabled: runtime.recoveryEnabled,
+          })}{" "}
           {!configuration.whatsapp &&
             "Completa también el WhatsApp comercial antes de lanzar la tienda."}
         </aside>

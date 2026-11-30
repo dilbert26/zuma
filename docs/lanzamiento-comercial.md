@@ -4,25 +4,135 @@ Esta entrega conserva el diseño aprobado. No publica ni autoriza cambios sobre
 Vercel o el proyecto PostgreSQL original. La candidata local no equivale a una
 aceptación en el alojamiento productivo.
 
-## Datos del propietario
+## Configuración operativa auditada — 29/11/2026
 
-1. WhatsApp comercial con código de país, correo de contacto y nombre comercial.
-2. Métodos habilitados: transferencia, QR y/o efectivo; instrucciones, titular y
-   datos destinados expresamente a ser públicos. Imagen QR HTTPS y condiciones.
-   Nunca contraseñas bancarias, tarjetas, tokens ni credenciales del banco.
-3. Zonas de entrega, costo en Bs por opción, plazos, condiciones y lugar/horarios
-   de recojo. Cada zona con tarifa diferente puede ser una opción de entrega.
-4. Textos aprobados de privacidad, compra, entregas, cancelaciones y devoluciones;
-   contacto y plazos de atención. No publicar textos sintéticos como políticas reales.
-5. Precios de venta y existencias iniciales comprobadas por variante. Los costos
-   de adquisición son privados y no se envían al catálogo ni a las notificaciones.
-6. Aprobación del destino de producción, plan comercial de Vercel, correo de
-   recuperación y responsable/destino de respaldos. No enviar claves por chat:
-   se configurarán por un canal privado una vez autorizado el destino.
+Revisión iniciada desde `fc2b8dce9faf55ed1b6a15cc6acd5d0dfb04e818`, sin
+reconstruir módulos ni repetir la aceptación comercial anterior. La base consultada
+fue exclusivamente `emdbwbiybqbotwdtlula`, con `zuma_app`, TLS 1.3 en ambos tramos,
+identidad y migraciones verificadas, dentro de transacciones READ ONLY cerradas.
+No se guardaron decisiones comerciales, se leyó una clave de correo ni se contactó
+al proveedor. El informe local sin valores personales está en
+`output/catalog-import/c18-2026/commercial-review/operational-readiness-2026-11-29.json`.
 
-Los puntos 1–5 se administran desde Configuración, Políticas, Productos e Inventario.
+Estado encontrado: WhatsApp y correo público sin configurar; cero métodos de pago,
+entregas o documentos de políticas; registro de solicitudes desactivado. Continúan
+1.077 fichas en borrador, 201 con foto principal y cero aprobaciones comerciales.
+El destinatario administrativo existe, pero no se mostró su dirección. No existe
+el archivo privado de correo; su ausencia se comprobó por metadatos, sin leer secretos.
+
+### Datos del propietario y lugar exacto de registro
+
+Las rutas siguientes corresponden al administrador de desarrollo, normalmente
+`http://127.0.0.1:3001`. No representan una configuración ya aplicada en producción.
+
+| Decisión o dato                                                                                       | Lugar existente                                              | Alcance y estado verificado                                                                                                                                                                                                                                                                                            |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nombre, ciudad, teléfono comercial con país y correo público                                          | `/admin/configuracion` → «Datos comerciales y portada»       | WhatsApp admite solo dígitos, sin `+`, espacios ni guiones. El contacto aparece en el pie y el enlace de WhatsApp de la constancia. No se inventa un número. El correo comercial es público; no configura envíos.                                                                                                      |
+| Transferencia, QR o efectivo/contra entrega habilitados; nombre e instrucciones                       | `/admin/configuracion` → «Pagos manuales»                    | Cada método tiene «Disponible en checkout». El titular, banco y datos que el propietario autorice como públicos se escriben en «Datos e instrucciones públicos». No introducir claves bancarias. Seleccionar un método nunca marca el pedido como pagado.                                                              |
+| Imagen QR bancaria aprobada                                                                           | Mismo formulario → «Imagen HTTPS del QR, si corresponde»     | El método QR exige URL HTTPS. La imagen se muestra en la constancia después de registrar el pedido. No hay cargador específico de QR: primero debe alojarse el archivo mediante un destino público autorizado, con apoyo técnico si es necesario. No usar un producto ficticio para alojarlo.                          |
+| Zonas, tarifa exacta en Bs, plazos, dirección y horarios de recojo                                    | `/admin/configuracion` → «Entregas»                          | Crear una opción por zona/tarifa y completar «Zona, lugar o instrucciones». Elegir domicilio o recojo. No existe cálculo automático geográfico: la cobertura y la opción elegida deben revisarse al atender la solicitud.                                                                                              |
+| Textos definitivos de privacidad, compra, entrega/recojo, cancelación y cambios/devoluciones          | `/admin/politicas`                                           | Cinco documentos: `privacidad`, `condiciones`, `entregas`, `cancelaciones`, `devoluciones`. Guardar borrador, previsualizar y «Publicar expresamente». El enlace «Ver historial de versiones publicadas» abre `/admin/politicas/<id>`. Texto plano, versiones publicadas inmutables y referencia histórica por pedido. |
+| Primera selección, identidad, SKU, presentación, precio vigente, costo privado y disponibilidad/stock | `/admin/importados`                                          | Aprobación individual o CSV compatible con Excel, con vista previa y confirmación expresa. Los precios de campaña no rellenan los importes de venta. Ver el procedimiento inferior.                                                                                                                                    |
+| Cambios posteriores y mínimos de alerta                                                               | `/admin` → producto; `/admin/inventario`                     | El producto permite sus datos y variantes. Los movimientos y ajustes se realizan en Inventario con motivo obligatorio. Reservas y salidas físicas permanecen separadas.                                                                                                                                                |
+| Autorizar la apertura de solicitudes                                                                  | `/admin/configuracion` → «Habilitar registro de solicitudes» | El servidor exige al menos un pago y una entrega activos y las cinco políticas publicadas. **Dejar desmarcado durante la preparación**. Esa validación técnica no sustituye la aprobación de textos, tarifas, productos, correo ni del lanzamiento.                                                                    |
+
+Los métodos desactivados se omiten de nuevas solicitudes. Los pedidos anteriores
+conservan copias históricas de sus condiciones. Los datos de prueba o textos
+provisionales no deben tratarse como información comercial aprobada.
+
+### Correo: intervención técnica pendiente
+
+El adaptador existente admite Resend. Su autorización comercial, costos,
+dominio/remitente verificados y una prueba real de recepción están pendientes.
+No hay un formulario para introducir claves del proveedor en el navegador.
+
+- El propietario debe confirmar el remitente público autorizado y, privadamente,
+  que la cuenta administrativa existente tiene la dirección correcta. Los avisos
+  y la recuperación se dirigen a esa identidad; `contactEmail` no los redirige.
+  No hay selector independiente de destinatario en Configuración. Cambiar la
+  identidad administrativa requeriría una intervención autorizada separada.
+- Desarrollo: un técnico configura `.env.zuma-mail.local`, ignorado por Git y con
+  ACL restringidas, con `ZUMA_MAIL_PROVIDER`, `ZUMA_MAIL_FROM` y `ZUMA_MAIL_API_KEY`.
+  La clave se introduce por un canal privado, nunca por chat o argumentos.
+  `npm run dev:shop -- --mail` activa su carga explícita después de autorizarlo;
+  no se ejecutó ni se reinició la instancia 3001 en esta auditoría.
+- Producción: las mismas variables y `ZUMA_MAIL_ENABLED=true` se configuran como
+  variables privadas del servidor autorizado. No copiar el archivo de desarrollo.
+- La cola y los reintentos controlados ya existen; el detalle del pedido en
+  `/admin/pedidos/<id>` muestra el estado y permite reintentar. Un fallo de aviso
+  no revierte el pedido. «Aceptado» por el proveedor no acredita recepción final.
+- La recuperación administrativa depende del proveedor y se mantiene cerrada
+  si no hay configuración válida. No se enviaron avisos ni enlaces reales aquí.
+
+Se corrigió un aviso estático de `/admin/configuracion` que siempre declaraba el
+correo pendiente, incluso con proveedor configurado. Ahora distingue configuración
+pendiente, inválida, parcial y disponible usando capacidades del servidor; nunca
+afirma recepción comprobada. La prueba de regresión usa solo indicadores sintéticos
+y no modifica el envío, autenticación o permisos.
+
+### Primera selección sin activar el catálogo completo
+
+1. Abrir `/admin/importados?photo=verified&state=pending` y filtrar marca, categoría
+   o código. Los artículos con incidencias bloqueantes no deben aprobarse.
+2. En fichas individuales, seleccionar solo los artículos elegidos; completar
+   precio, costo, modalidad y stock comprobados; confirmar identidad y foto.
+   «Publicar» y activar marca/categoría requieren decisiones expresas.
+3. Para trabajo masivo, «Descargar plantilla del filtro» devuelve hasta 250 filas.
+   Importar columnas como texto en Excel para conservar ceros, completar solamente
+   las elegidas y guardar CSV UTF-8. `.xlsx` no está soportado.
+4. `Aprobar=SI` selecciona una fila. `Aprobar=NO` o vacío la omite sin completar
+   importes. `Publicar=NO` convierte en producto operativo todavía en borrador;
+   `Publicar=SI` exige foto, precio y disponibilidad válidos. Para stock exige al
+   menos una unidad; el encargo no inventa existencias físicas.
+5. «Validar lote sin guardar» no escribe; «Confirmar las … aprobaciones» guarda
+   solo las filas seleccionadas, en grupos de 25 y con resultado por artículo.
+   No reintentar a ciegas un resultado incierto: consultar primero el listado.
+
+Activar una marca o categoría cambia esa taxonomía compartida, pero no publica
+los demás borradores. El servidor actualiza únicamente el producto identificado
+por cada fila aprobada. La regresión de selección comprueba que las filas NO/vacías
+no se aprueban ni se rellenan, aunque la fila elegida solicite publicación.
+
 Seleccionar un pago manual no significa que se haya recibido dinero. Las solicitudes
 pendientes no reservan unidades; confirmar reserva y despachar registra la salida.
+La política comercial de atención debe expresar esa condición al comprador.
+
+### Bloqueos y preparación de producción
+
+No se identificó un defecto nuevo que impida el flujo comercial ya probado. La
+corrección del indicador de correo evita un diagnóstico operativo engañoso.
+Persisten bloqueos de configuración y aceptación: datos del propietario, correo
+real con recuperación y recepción verificados, alojamiento del QR si se elige ese
+método, destino productivo autorizado, respaldo y prueba de restauración.
+
+Antes de un lanzamiento autorizado:
+
+1. Revisar una primera selección y conservar el resto en borrador. Autorizar un
+   lote comercial explícito; no copiar automáticamente los 1.077 importados.
+2. Autorizar el destino de producción independiente. El código rechaza la base
+   original protegida y `zuma-development` como destino productivo. Preparar el
+   esquema y los permisos mediante un procedimiento revisado específico; no
+   reutilizar a ciegas los ejecutores de migración limitados a desarrollo.
+3. Configurar privadamente `ZUMA_PRODUCTION_PROJECT_REF`,
+   `ZUMA_PRODUCTION_RUNTIME_URL` de `zuma_app`, `ZUMA_PRODUCTION_DATABASE_CA`,
+   `ZUMA_PRODUCTION_ORIGIN`, `ZUMA_PRODUCTION_AUTH_SECRET` y
+   `ZUMA_PRODUCTION_STORAGE_SECRET_KEY`. Separar usuario administrativo, claves,
+   cuenta administrativa y sesiones de los de desarrollo. No dejar imágenes
+   productivas dependiendo del bucket de desarrollo sin una decisión explícita.
+4. Mantener las activaciones `ZUMA_ENVIRONMENT=production`, `ZUMA_ADMIN_ENABLED`,
+   `ZUMA_SHOP_ENABLED` y correo sujetas a la configuración y autorización del
+   entorno previsto. Comprobar origen HTTPS, TLS, cookies, Storage y conexiones.
+5. Confirmar plan de alojamiento apto, cuotas y costos, respaldos diarios y
+   retención de 30 días; incluir Storage y ensayar restauración aislada. No se
+   verificaron ni contrataron esas prestaciones en esta tarea.
+6. Solo con autorización posterior, probar en el alojamiento previsto, comprobar
+   correo y QR reales, revisar aceptación y abrir solicitudes. No publicar ni
+   hacer push antes de esa autorización; considerar despliegues automáticos.
+
+La auditoría no ejecutó escrituras remotas, envíos de correo ni cobros. No se
+repitió la batería integral de `fc2b8dc`; sus resultados permanecen como antecedente
+verificado. Las pruebas locales de regresión, calidad y compilación se realizan
+sin credenciales, con PostgreSQL bloqueado, antes del commit de esta corrección.
 
 ## Candidata local y aceptación
 

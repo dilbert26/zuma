@@ -624,6 +624,22 @@ function completedSheet() {
   });
   return m;
 }
+test("primera selección CSV: publicar una fila no aprueba ni completa las filas omitidas", () => {
+  const matrix = completedSheet();
+  matrix[1][16] = "SI";
+  const omitted = approvalSheetRows([reviewRecord(record()), reviewRecord(record())]).slice(1);
+  omitted[0][0] = "NO";
+  matrix.push(...omitted);
+  const before = structuredClone(matrix);
+  const result = parseApprovalSheet(decodeApprovalCsv(encodeApprovalCsv(matrix)));
+  assert.equal(result.errors.length, 0);
+  assert.equal(result.skipped, 2);
+  assert.equal(result.rows.length, 1);
+  assert.equal(result.rows[0].sourceId, matrix[1][1]);
+  assert.equal(result.rows[0].publish, true);
+  assert.equal(result.rows[0].activateTaxonomies, false);
+  assert.deepEqual(matrix, before);
+});
 test("Excel/CSV convierte importes exactos y exige confirmaciones explícitas sin usar historia", () => {
   const m = completedSheet(),
     p = parseApprovalSheet(m);

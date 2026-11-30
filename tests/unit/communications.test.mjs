@@ -12,6 +12,31 @@ import { verifyCommunicationsSource } from "../../scripts/db/communications-cont
 import { DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER } from "../../src/config/development-schema.ts";
 import { handleAdministrativeAuth } from "../../src/services/auth/http.ts";
 import pg from "pg";
+import { mailStatusMessage } from "../../src/config/commerce-labels.ts";
+
+test("Panel de configuración: distingue correo pendiente, inválido y configurado sin certificar entrega", () => {
+  const inactive = { mailUnavailable: false, notificationsEnabled: false, recoveryEnabled: false };
+  assert.match(mailStatusMessage(inactive), /pendientes de un proveedor/);
+  assert.match(
+    mailStatusMessage({ ...inactive, mailUnavailable: true }),
+    /permanecen deshabilitados/,
+  );
+  const configured = mailStatusMessage({
+    ...inactive,
+    notificationsEnabled: true,
+    recoveryEnabled: true,
+  });
+  assert.match(configured, /configurado para avisos y recuperación/);
+  assert.match(configured, /no acredita la recepción/);
+  assert.doesNotMatch(configured, /pendientes de un proveedor/);
+  for (const patch of [{ notificationsEnabled: true }, { recoveryEnabled: true }]) {
+    assert.match(mailStatusMessage({ ...inactive, ...patch }), /incompleta/);
+  }
+  assert.match(
+    mailStatusMessage({ mailUnavailable: true, notificationsEnabled: true, recoveryEnabled: true }),
+    /permanecen deshabilitados/,
+  );
+});
 
 const configuration = () => ({
   provider: "resend",
