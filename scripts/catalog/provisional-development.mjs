@@ -229,6 +229,30 @@ export async function files() {
   );
   return { manifest, value, backup };
 }
+/** Compara JSONB dentro de PostgreSQL: conserva incluso microsegundos y zona horaria. */
+export async function verifyTaxonomies(c, backup, value) {
+  for (const [table, key] of [
+    ["brands", "brandId"],
+    ["categories", "categoryId"],
+  ]) {
+    const activated = [...new Set(value.rows.filter((r) => r.eligible).map((r) => r[key]))];
+    const current = (
+      await c.query(
+        `WITH originals AS (SELECT * FROM jsonb_to_recordset($1::jsonb) AS b(id uuid,is_active boolean)), restored AS (SELECT to_jsonb(t)||jsonb_build_object('is_active',CASE WHEN t.id=ANY($2::uuid[]) THEN b.is_active ELSE t.is_active END) AS value,t.id=ANY($2::uuid[]) AND NOT t.is_active AS inactive FROM zuma.${table} t LEFT JOIN originals b ON b.id=t.id), hashes AS (SELECT encode(sha256(convert_to(value::text,'UTF8')),'hex') AS hash,inactive FROM restored) SELECT count(*)::int AS count,count(*) FILTER(WHERE inactive)::int AS inactive,encode(sha256(convert_to(coalesce(string_agg(hash,'' ORDER BY hash),''),'UTF8')),'hex') AS sha256 FROM hashes`,
+        [
+          JSON.stringify(backup[table].map((r) => ({ id: r.id, is_active: r.is_active }))),
+          activated,
+        ],
+      )
+    ).rows[0];
+    assert.equal(current.inactive, 0, "taxonomy_not_activated");
+    assert.deepEqual(
+      { name: table, count: current.count, sha256: current.sha256 },
+      backup.baseline.data.find((r) => r.name === table),
+      "taxonomy_changed",
+    );
+  }
+}
 async function verify() {
   const { value, backup } = await files();
   let c;
@@ -248,24 +272,7 @@ async function verify() {
         );
       }
     }
-    for (const [table, key] of [
-      ["brands", "brandId"],
-      ["categories", "categoryId"],
-    ]) {
-      const current = (
-        await c.query(`SELECT to_jsonb(t) AS row FROM zuma.${table} t ORDER BY id`)
-      ).rows.map((r) => r.row);
-      assert.equal(current.length, backup[table].length);
-      const activated = new Set(value.rows.filter((r) => r.eligible).map((r) => r[key]));
-      for (const original of backup[table]) {
-        const actual = current.find((r) => r.id === original.id);
-        for (const field of Object.keys(original)) {
-          if (!activated.has(original.id) || !["is_active", "updated_at"].includes(field)) {
-            assert.deepEqual(actual[field], original[field], "taxonomy_changed");
-          }
-        }
-      }
-    }
+    await verifyTaxonomies(c, backup, value);
     const state = await catalogState(c);
     const allowed = new Set([
       "products",

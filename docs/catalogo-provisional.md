@@ -100,6 +100,15 @@ consumido ni modifica artículos ya convertidos. `--verify` exige el estado inic
 exacto, de modo que cambios posteriores impiden declarar una repetición íntegra.
 Ante fallo no se reintenta automáticamente; se inspecciona el estado comprometido.
 
+La primera ejecución confirmó los 42 lotes, pero su verificación se detuvo por una
+comparación de fechas serializadas en formatos distintos. El verificador corregido
+reconstruye únicamente el valor original de `is_active` dentro de PostgreSQL y
+compara las huellas JSONB completas contra el respaldo. Detecta incluso cambios de
+un microsegundo y no omite columnas. No requiere repetir las escrituras.
+Al actualizar este verificador se conserva el manifiesto original como
+`manifest-v1.json`; el manifiesto actual registra su huella y el nuevo commit.
+El plan, el respaldo, sus huellas y los módulos de selección y conversión no cambian.
+
 ## Recuperación acotada
 
 ```powershell

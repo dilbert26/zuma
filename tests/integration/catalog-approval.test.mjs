@@ -28,7 +28,7 @@ import { CommerceRepository } from "../../src/repositories/commerce.ts";
 import { CatalogRepository } from "../../src/repositories/catalog.ts";
 import { randomBytes } from "node:crypto";
 import { restoreProvisional } from "../../scripts/catalog/recover-provisional.mjs";
-import { immutable } from "../../scripts/catalog/provisional-development.mjs";
+import { immutable, verifyTaxonomies } from "../../scripts/catalog/provisional-development.mjs";
 import { PROVISIONAL_PURPOSE } from "../../src/config/provisional-catalog.ts";
 
 const skip =
@@ -750,6 +750,57 @@ test(
               }
             }
           }
+        },
+      );
+      await t.test(
+        "taxonomías provisionales: fechas equivalentes y detección exacta de microsegundos",
+        async () => {
+          const data = [];
+          await fixture.adminQuery("UPDATE zuma.brands SET is_active=false WHERE id=$1", [brandId]);
+          await fixture.adminQuery("UPDATE zuma.categories SET is_active=false WHERE id=$1", [
+            categoryId,
+          ]);
+          const backup = {};
+          for (const table of ["brands", "categories"]) {
+            backup[table] = JSON.parse(
+              JSON.stringify(
+                (await fixture.adminQuery(`SELECT * FROM zuma.${table} ORDER BY id`)).rows,
+              ),
+            );
+            const row = (
+              await fixture.adminQuery(
+                `SELECT count(*)::int AS count,encode(sha256(convert_to(coalesce(string_agg(encode(sha256(convert_to(to_jsonb(t)::text,'UTF8')),'hex'),'' ORDER BY encode(sha256(convert_to(to_jsonb(t)::text,'UTF8')),'hex')),''),'UTF8')),'hex') AS sha256 FROM zuma.${table} t`,
+              )
+            ).rows[0];
+            data.push({ name: table, ...row });
+          }
+          backup.baseline = { data };
+          const plan = { rows: [{ eligible: true, brandId, categoryId }] },
+            c = { query: fixture.adminQuery };
+          const instant = (
+            await fixture.adminQuery(
+              "SELECT to_jsonb(b)->>'created_at' AS value FROM zuma.brands b WHERE id=$1",
+              [brandId],
+            )
+          ).rows[0].value;
+          const old = backup.brands.find((b) => b.id === brandId);
+          assert.notEqual(instant, old.created_at);
+          assert.equal(Date.parse(instant), Date.parse(old.created_at));
+          await fixture.adminQuery("UPDATE zuma.brands SET is_active=true WHERE id=$1", [brandId]);
+          await fixture.adminQuery("UPDATE zuma.categories SET is_active=true WHERE id=$1", [
+            categoryId,
+          ]);
+          await verifyTaxonomies(c, backup, plan);
+          await fixture.adminQuery(
+            "UPDATE zuma.brands SET created_at=created_at+interval '1 microsecond' WHERE id=$1",
+            [brandId],
+          );
+          await assert.rejects(verifyTaxonomies(c, backup, plan), { message: /taxonomy_changed/ });
+          await fixture.adminQuery(
+            "UPDATE zuma.brands SET created_at=created_at-interval '1 microsecond' WHERE id=$1",
+            [brandId],
+          );
+          await verifyTaxonomies(c, backup, plan);
         },
       );
       await t.test(
