@@ -3,7 +3,8 @@ import { createHash, randomUUID } from "node:crypto";
 import type { PoolClient } from "pg";
 import { z } from "zod";
 import { provisionalProductRestriction } from "../config/provisional-catalog.ts";
-import { isProvisionalSku } from "../config/provisional-catalog.ts";
+import { isProvisionalSku, provisionalCatalogEnabled } from "../config/provisional-catalog.ts";
+import { verifiedPhotoEvidence, verifiedPhotoSelection } from "./verified-catalog-photos.ts";
 import {
   demoCheckoutEnabled,
   isDemoOrder,
@@ -289,8 +290,14 @@ export class CommerceRepository {
         featured: z.boolean().default(false),
         offers: z.boolean().default(false),
         availableOnly: z.boolean().default(false),
+        photoPriority: z.boolean().optional(),
       })
       .parse(value);
+    const preferPhotos =
+      provisionalCatalogEnabled() &&
+      !input.search &&
+      !["price_asc", "price_desc"].includes(input.sort) &&
+      (input.photoPriority ?? input.sort === "relevance");
     const minimumPrice = this.extended
       ? `(SELECT min(LEAST(vv.regular_price_cents,COALESCE((SELECT min(CASE cp.kind WHEN 'special' THEN cp.value ELSE vv.regular_price_cents-(vv.regular_price_cents*cp.value/100) END) FROM zuma.promotions cp WHERE cp.is_active AND cp.starts_at<=now() AND cp.ends_at>now() AND cp.units_consumed<cp.unit_limit AND EXISTS(SELECT 1 FROM zuma.promotion_targets ct WHERE ct.promotion_id=cp.id AND ct.is_active AND (ct.variant_id=vv.id OR ct.product_id=p.id))),vv.regular_price_cents))) FROM zuma.product_variants vv WHERE vv.product_id=p.id AND vv.is_active)`
       : `(SELECT min(regular_price_cents)FROM zuma.product_variants WHERE product_id=p.id AND is_active)`;
@@ -298,15 +305,17 @@ export class CommerceRepository {
       ? `EXISTS(SELECT 1 FROM zuma.product_variants ov JOIN zuma.promotion_targets ot ON (ot.variant_id=ov.id OR ot.product_id=p.id) JOIN zuma.promotions op ON op.id=ot.promotion_id WHERE ov.product_id=p.id AND ov.is_active AND ot.is_active AND op.is_active AND op.starts_at<=now() AND op.ends_at>now() AND op.units_consumed<op.unit_limit AND (CASE op.kind WHEN 'special' THEN op.value ELSE ov.regular_price_cents-(ov.regular_price_cents*op.value/100) END)<ov.regular_price_cents)`
       : "false";
     return withClient(this.pool, async (c) => {
-      const statement = `SELECT jsonb_build_object('id',p.id,'name',p.name,'slug',p.slug,'description',p.description,'isFeatured',p.is_featured,'brand',CASE WHEN b.id IS NULL THEN NULL ELSE jsonb_build_object('id',b.id,'name',b.name,'slug',b.slug) END,'category',jsonb_build_object('id',cat.id,'name',cat.name,'slug',cat.slug),'primaryImage',jsonb_build_object('url',p.primary_image_url,'alt',p.primary_image_alt),'variants',(SELECT jsonb_agg(jsonb_build_object('id',v.id,'sku',v.sku,'label',v.label,'regularPriceCents',v.regular_price_cents::text,'availabilityMode',v.availability_mode,'available',CASE WHEN v.availability_mode='stock' THEN COALESCE(i.physical-i.reserved,0) ELSE NULL END) ORDER BY v.regular_price_cents,v.sku) FROM zuma.product_variants v LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.product_id=p.id AND v.is_active)) AS product,count(*) OVER()::int AS total
+      const statement = `${preferPhotos ? `WITH verified_photography AS MATERIALIZED (${verifiedPhotoSelection}) ` : ""}SELECT jsonb_build_object('id',p.id,'name',p.name,'slug',p.slug,'description',p.description,'isFeatured',p.is_featured,'brand',CASE WHEN b.id IS NULL THEN NULL ELSE jsonb_build_object('id',b.id,'name',b.name,'slug',b.slug) END,'category',jsonb_build_object('id',cat.id,'name',cat.name,'slug',cat.slug),'primaryImage',jsonb_build_object('url',p.primary_image_url,'alt',p.primary_image_alt),'variants',(SELECT jsonb_agg(jsonb_build_object('id',v.id,'sku',v.sku,'label',v.label,'regularPriceCents',v.regular_price_cents::text,'availabilityMode',v.availability_mode,'available',CASE WHEN v.availability_mode='stock' THEN COALESCE(i.physical-i.reserved,0) ELSE NULL END) ORDER BY v.regular_price_cents,v.sku) FROM zuma.product_variants v LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.product_id=p.id AND v.is_active)) AS product,count(*) OVER()::int AS total,
+ ${preferPhotos ? "vp.product_id IS NOT NULL" : "false"} AS verified_photo,${preferPhotos ? "vp.family" : "NULL::text"} AS photo_family,${preferPhotos ? "coalesce(vp.clear,false)" : "false"} AS photo_clear
  FROM zuma.products p JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id
+ ${preferPhotos ? "LEFT JOIN verified_photography vp ON vp.product_id=p.id" : ""}
  WHERE p.status='published' AND p.primary_image_url IS NOT NULL${publicRestriction()} AND cat.is_active AND (b.id IS NULL OR b.is_active)
  AND EXISTS(SELECT 1 FROM zuma.product_variants v WHERE v.product_id=p.id AND v.is_active)
  AND ($1='' OR strpos(lower(p.name),lower($1))>0 OR strpos(lower(coalesce(b.name,'')),lower($1))>0 OR EXISTS(SELECT 1 FROM zuma.product_variants v WHERE v.product_id=p.id AND strpos(lower(v.sku),lower($1))>0))
  AND ($2='' OR cat.slug=$2) AND ($3='' OR b.slug=$3) AND (NOT $4 OR p.is_featured)
  AND (NOT $7 OR ${hasOffer})
  AND (NOT $8 OR EXISTS(SELECT 1 FROM zuma.product_variants av LEFT JOIN zuma.inventory_balances bi ON bi.variant_id=av.id WHERE av.product_id=p.id AND av.is_active AND (av.availability_mode='on_request' OR coalesce(bi.physical-bi.reserved,0)>0)))
- ORDER BY CASE WHEN $5='relevance' THEN p.is_featured::int END DESC,
+ ORDER BY ${preferPhotos ? "(vp.product_id IS NOT NULL) DESC,coalesce(vp.clear,false) DESC," : ""}CASE WHEN $5='relevance' THEN p.is_featured::int END DESC,
  CASE WHEN $5='price_asc' THEN ${minimumPrice} END ASC,
  CASE WHEN $5='price_desc' THEN ${minimumPrice} END DESC,
  CASE WHEN $5='newest' THEN p.created_at END DESC,p.name,p.id LIMIT 24 OFFSET $6`;
@@ -319,6 +328,7 @@ export class CommerceRepository {
         (input.page - 1) * 24,
         input.offers,
         input.availableOnly,
+        ...(preferPhotos ? [verifiedPhotoEvidence] : []),
       ];
       let result = await c.query(statement, values);
       // COUNT OVER no devuelve el total si OFFSET queda fuera del resultado.
@@ -333,6 +343,16 @@ export class CommerceRepository {
         c.query("SELECT id,name,slug FROM zuma.brands WHERE is_active ORDER BY name"),
       ]);
       return {
+        photography: Object.fromEntries(
+          result.rows.map((row) => [
+            row.product.id,
+            {
+              verified: row.verified_photo === true,
+              clear: row.photo_clear === true,
+              family: typeof row.photo_family === "string" ? row.photo_family : row.product.name,
+            },
+          ]),
+        ),
         products: await this.decorateProducts(
           c,
           result.rows.map((r) => shopProductSchema.parse(r.product)),

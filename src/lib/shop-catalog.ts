@@ -11,6 +11,8 @@ export function catalogPageInput(params: Record<string, string | string[] | unde
     page: page > 0 && page <= 10000 ? page : 1,
     offers: get("ofertas") === "1",
     availableOnly: get("disponibles") === "1",
+    photoPriority: !get("orden") && !bounded("q"),
+    explicitOrder: !!get("orden"),
   };
 }
 
@@ -20,7 +22,7 @@ export function catalogPageLink(input: ReturnType<typeof catalogPageInput>, page
     ["q", input.search],
     ["categoria", input.category],
     ["marca", input.brand],
-    ["orden", input.sort],
+    ["orden", input.explicitOrder ? input.sort : ""],
     ["ofertas", input.offers ? "1" : ""],
     ["disponibles", input.availableOnly ? "1" : ""],
   ]) {

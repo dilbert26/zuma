@@ -12,6 +12,10 @@ import { productStorage } from "../../src/lib/product-storage.ts";
 import { shopPost, ShopRequestError } from "../../src/lib/shop-client.ts";
 import { catalogPageInput, catalogPageLink } from "../../src/lib/shop-catalog.ts";
 import { CommerceRepository } from "../../src/repositories/commerce.ts";
+import {
+  selectHomeProducts,
+  selectRelatedProducts,
+} from "../../src/services/catalog/presentation.ts";
 
 test("Tienda local: el lanzador solo admite orígenes loopback explícitos", () => {
   assert.deepEqual(localDevelopmentOrigin("http://localhost:3002"), {
@@ -201,8 +205,20 @@ function catalogFixture(empty = false) {
   const client = {
     async query(sql, values) {
       calls.push({ sql, values: structuredClone(values) });
-      if (sql.startsWith("SELECT jsonb_build_object")) {
-        return { rows: empty || values[5] >= 1050 ? [] : [{ product, total: 1050 }] };
+      if (sql.includes(" AS product,count(*) OVER()")) {
+        return {
+          rows:
+            empty || values[5] >= 1050
+              ? []
+              : [
+                  {
+                    product,
+                    total: 1050,
+                    verified_photo: values.length === 9,
+                    photo_family: "Familia sintética",
+                  },
+                ],
+        };
       }
       return { rows: [] };
     },
@@ -241,6 +257,195 @@ test("Catálogo: una página fuera de rango vuelve a la primera con el total y l
   assert.equal(selects[1].values[5], 0);
   assert.equal(f.releases(), 1);
   assert(!JSON.stringify(result.products).includes("acquisitionCost"));
+});
+
+test("Fotografías: el orden implícito conserva su prioridad al paginar; búsquedas y órdenes explícitos no", () => {
+  const input = catalogPageInput({ marca: "esika", categoria: "perfumes" });
+  assert.equal(input.photoPriority, true);
+  const url = new URL(catalogPageLink(input, 2), "https://shop.example.test");
+  assert.equal(url.searchParams.has("orden"), false);
+  assert.equal(catalogPageInput(Object.fromEntries(url.searchParams)).photoPriority, true);
+  assert.equal(
+    catalogPageInput({ marca: "cyzone", categoria: "perfumes", orden: "" }).photoPriority,
+    true,
+  );
+  assert.equal(catalogPageInput({ q: "perfume" }).explicitOrder, false);
+  assert.equal(
+    new URL(
+      catalogPageLink(catalogPageInput({ q: "perfume" }), 2),
+      "https://shop.example.test",
+    ).searchParams.has("orden"),
+    false,
+  );
+  for (const params of [
+    { q: "perfume" },
+    { orden: "price_asc" },
+    { orden: "price_desc" },
+    { orden: "newest" },
+    { orden: "relevance" },
+  ]) {
+    assert.equal(catalogPageInput(params).photoPriority, false);
+  }
+});
+
+async function inDevelopment(work) {
+  const keys = ["NODE_ENV", "ZUMA_ENVIRONMENT", "ZUMA_DEV_PROJECT_REF", "VERCEL"];
+  const previous = Object.fromEntries(keys.map((k) => [k, process.env[k]]));
+  try {
+    Object.assign(process.env, {
+      NODE_ENV: "development",
+      ZUMA_ENVIRONMENT: "development",
+      ZUMA_DEV_PROJECT_REF: "emdbwbiybqbotwdtlula",
+    });
+    delete process.env.VERCEL;
+    return await work();
+  } finally {
+    for (const key of keys) {
+      if (previous[key] === undefined) {
+        delete process.env[key];
+      } else {
+        process.env[key] = previous[key];
+      }
+    }
+  }
+}
+
+test("Fotografías: la consulta cruza aprobación, hash y galería vigente sin cambiar el total", async () => {
+  await inDevelopment(async () => {
+    const f = catalogFixture(),
+      result = await f.repo.catalog();
+    assert.equal(result.total, 1050);
+    assert.equal(Object.values(result.photography)[0].verified, true);
+    const query = f.calls.find((c) => c.sql.includes(" AS product,count(*) OVER()"));
+    assert(query.sql.includes("WITH verified_photography AS MATERIALIZED"));
+    assert(query.sql.includes("ph.sha256=proof.sha256"));
+    assert(query.sql.includes("ph.state='attached' AND ph.position=0"));
+    assert(query.sql.includes("approval.rights_confirmed"));
+    assert.equal(JSON.parse(query.values[8]).length, 290);
+    assert(!JSON.stringify(result.products).includes("batch_sha256"));
+  });
+});
+
+test("Fotografías: jamás reordena búsquedas o precios ni consulta tablas de desarrollo en producción", async () => {
+  await inDevelopment(async () => {
+    for (const input of [
+      { search: "código", photoPriority: true },
+      { sort: "price_asc", photoPriority: true },
+      { sort: "price_desc", photoPriority: true },
+      { sort: "newest" },
+      { photoPriority: false },
+    ]) {
+      const f = catalogFixture();
+      await f.repo.catalog(input);
+      assert(
+        f.calls
+          .filter((c) => c.sql.includes(" AS product,count(*) OVER()"))
+          .every((c) => !c.sql.includes("verified_photography") && c.values.length === 8),
+      );
+    }
+    process.env.NODE_ENV = "production";
+    process.env.ZUMA_ENVIRONMENT = "production";
+    const f = catalogFixture();
+    await f.repo.catalog({ photoPriority: true });
+    assert(f.calls.every((c) => !c.sql.includes("zuma.catalog_source_items")));
+  });
+});
+
+function presentationFixture({ perBrand = 12, verified = 12, offers = 0 } = {}) {
+  const pools = ["esika", "cyzone", "lbel"].map((brand, b) => {
+    const products = Array.from({ length: perBrand }, (_, i) => ({
+      id: `synthetic-${brand}-${i}`,
+      name: `Producto ${i}`,
+      slug: `synthetic-${brand}-${i}`,
+      isFeatured: i === 0,
+      brand: { slug: brand },
+      category: { slug: i % 2 ? "perfumes" : "cuidado-facial" },
+      primaryImage: { url: "https://images.example.test/identical-name.webp", alt: "Sintética" },
+      variants: [],
+    }));
+    return {
+      products,
+      photography: Object.fromEntries(
+        products.map((p, i) => [
+          p.id,
+          { verified: i < verified, family: i < 3 ? "Familia compartida" : `Familia ${b}-${i}` },
+        ]),
+      ),
+    };
+  });
+  return {
+    pools,
+    offers: {
+      products: pools.flatMap((p) => p.products).slice(0, offers),
+      photography: Object.assign({}, ...pools.map((p) => p.photography)),
+    },
+  };
+}
+
+test("Portada: dieciséis artículos auténticos, tres marcas y ningún duplicado entre secciones", () => {
+  const f = presentationFixture();
+  const before = JSON.stringify(f),
+    selected = selectHomeProducts([...f.pools, ...f.pools], f.offers);
+  const all = [...selected.featured, ...selected.offers, ...selected.newest];
+  assert.equal(all.length, 16);
+  assert.equal(new Set(all.map((p) => p.id)).size, 16);
+  for (const section of [selected.featured, selected.newest]) {
+    assert.equal(new Set(section.map((p) => p.brand.slug)).size, 3);
+  }
+  const counts = ["esika", "cyzone", "lbel"].map(
+    (b) => all.filter((p) => p.brand.slug === b).length,
+  );
+  assert(Math.max(...counts) - Math.min(...counts) <= 1);
+  assert.equal(JSON.stringify(f), before);
+});
+
+test("Portada: agota las fotografías verificadas antes del marcador y utiliza alternativas sin repetir", () => {
+  const f = presentationFixture({ verified: 1 });
+  const selected = selectHomeProducts(f.pools, f.offers),
+    all = [...selected.featured, ...selected.newest];
+  const meta = Object.assign({}, ...f.pools.map((p) => p.photography));
+  assert.equal(all.length, 16);
+  assert.equal(new Set(all.map((p) => p.id)).size, 16);
+  assert(all.slice(0, 3).every((p) => meta[p.id].verified));
+  assert(all.slice(3).every((p) => !meta[p.id].verified));
+});
+
+test("Portada: conserva ofertas solo en su sección y diversifica familias", () => {
+  const f = presentationFixture({ offers: 2 }),
+    s = selectHomeProducts(f.pools, f.offers);
+  assert.equal(s.offers.length, 2);
+  assert(s.featured.every((p) => !s.offers.some((o) => o.id === p.id)));
+  const all = [...s.featured, ...s.offers, ...s.newest];
+  assert.equal(new Set(all.map((p) => p.id)).size, all.length);
+  const firstBrand = s.featured.filter((p) => p.brand.slug === "esika"),
+    meta = f.pools[0].photography;
+  assert.equal(new Set(firstBrand.map((p) => meta[p.id].family)).size, firstBrand.length);
+});
+
+test("Recomendaciones: excluye la ficha actual; una URL sin aprobación no recibe prioridad", () => {
+  const f = presentationFixture({ perBrand: 6, verified: 0 }),
+    pool = f.pools[0];
+  pool.photography[pool.products[5].id].verified = true;
+  const result = selectRelatedProducts(pool, pool.products[0].id);
+  assert.equal(result[0].id, pool.products[5].id);
+  assert.equal(result.length, 4);
+  assert(result.every((p) => p.id !== pool.products[0].id));
+  assert.equal(new Set(result.map((p) => p.id)).size, 4);
+  const empty = selectHomeProducts([], { products: [], photography: {} });
+  assert.deepEqual(empty, { featured: [], offers: [], newest: [] });
+});
+
+test("Portada: prefiere fotografías verificadas legibles sin excluir una marca ni perder alternativas", () => {
+  const f = presentationFixture();
+  for (const pool of f.pools) {
+    for (const [index, product] of pool.products.entries()) {
+      pool.photography[product.id].clear = index >= 4;
+    }
+  }
+  const selected = selectHomeProducts(f.pools, f.offers);
+  const metadata = Object.assign({}, ...f.pools.map((p) => p.photography));
+  assert([...selected.featured, ...selected.newest].every((p) => metadata[p.id].clear));
+  assert.equal(new Set(selected.featured.map((p) => p.brand.slug)).size, 3);
 });
 
 test("Catálogo: una página válida no repite consultas; un filtro vacío no entra en un bucle", async () => {

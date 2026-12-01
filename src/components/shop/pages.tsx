@@ -12,6 +12,7 @@ import { ProductGallery } from "./product-gallery";
 import { isProvisionalSku, PROVISIONAL_LABEL } from "../../config/provisional-catalog";
 import { demoCheckoutEnabled } from "../../config/demo-checkout";
 import { catalogPageInput, catalogPageLink } from "../../lib/shop-catalog";
+import { selectHomeProducts, selectRelatedProducts } from "../../services/catalog/presentation";
 
 export function ShopCard({ product }: { product: ShopProduct }) {
   const price = product.variants.reduce(
@@ -75,12 +76,15 @@ export function ShopCard({ product }: { product: ShopProduct }) {
 export async function ShopHome() {
   await connection();
   const { commerce } = await shopRuntime(),
-    [config, featured, newest, offers] = await Promise.all([
+    [config, newest, offers, ...brands] = await Promise.all([
       commerce.configuration(),
-      commerce.catalog({ featured: true }),
-      commerce.catalog({ sort: "newest" }),
+      commerce.catalog({ sort: "newest", photoPriority: true }),
       commerce.catalog({ offers: true }),
+      ...["esika", "cyzone", "lbel"].map((brand) =>
+        commerce.catalog({ brand, sort: "newest", photoPriority: true }),
+      ),
     ]);
+  const selection = selectHomeProducts([...brands, newest], offers);
   return (
     <main id="contenido">
       <section className="shop-hero">
@@ -120,7 +124,7 @@ export async function ShopHome() {
           ))}
         </nav>
       </section>
-      {featured.products.length > 0 && (
+      {selection.featured.length > 0 && (
         <section className="container shop-section">
           <div className="shop-section-title">
             <h2>
@@ -129,13 +133,13 @@ export async function ShopHome() {
             <Link href="/catalogo">Ver todos →</Link>
           </div>
           <div className="shop-product-grid">
-            {featured.products.slice(0, 8).map((p) => (
+            {selection.featured.map((p) => (
               <ShopCard key={p.id} product={p} />
             ))}
           </div>
         </section>
       )}
-      {offers.products.length > 0 && (
+      {selection.offers.length > 0 && (
         <section className="container shop-section">
           <div className="shop-section-title">
             <h2>
@@ -147,7 +151,7 @@ export async function ShopHome() {
             Ofertas sujetas a vigencia y cupos al confirmar tu solicitud.
           </p>
           <div className="shop-product-grid">
-            {offers.products.slice(0, 8).map((p) => (
+            {selection.offers.map((p) => (
               <ShopCard key={p.id} product={p} />
             ))}
           </div>
@@ -158,9 +162,9 @@ export async function ShopHome() {
         <h2>
           Algo nuevo para <em>descubrir.</em>
         </h2>
-        {newest.products.length ? (
+        {selection.newest.length ? (
           <div className="shop-product-grid">
-            {newest.products.slice(0, 8).map((p) => (
+            {selection.newest.map((p) => (
               <ShopCard key={p.id} product={p} />
             ))}
           </div>
@@ -239,7 +243,8 @@ export async function ShopCatalog({
         </label>
         <label>
           Ordenar
-          <select name="orden" defaultValue={input.sort}>
+          <select name="orden" defaultValue={input.explicitOrder ? input.sort : ""}>
+            <option value="">Recomendados</option>
             <option value="relevance">Destacados</option>
             <option value="newest">Novedades</option>
             <option value="price_asc">Menor precio</option>
@@ -303,6 +308,7 @@ export async function ShopDetail({ slug }: { slug: string }) {
     commerce.gallery(product.id),
     commerce.catalog({ category: product.category.slug }),
   ]);
+  const recommendations = selectRelatedProducts(related, product.id);
   return (
     <main id="contenido" className="container shop-section">
       <nav className="shop-breadcrumb" aria-label="Ubicación">
@@ -338,18 +344,15 @@ export async function ShopDetail({ slug }: { slug: string }) {
           </details>
         </section>
       </div>
-      {related.products.filter((p) => p.id !== product.id).length > 0 && (
+      {recommendations.length > 0 && (
         <section className="shop-section">
           <h2>
             También podría <em>gustarte.</em>
           </h2>
           <div className="shop-product-grid">
-            {related.products
-              .filter((p) => p.id !== product.id)
-              .slice(0, 4)
-              .map((p) => (
-                <ShopCard key={p.id} product={p} />
-              ))}
+            {recommendations.map((p) => (
+              <ShopCard key={p.id} product={p} />
+            ))}
           </div>
         </section>
       )}
