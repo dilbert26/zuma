@@ -25,7 +25,12 @@ export async function ShopHeader() {
         </nav>
         <ShopCartLink />
       </div>
-      <form action="/catalogo" className="container shop-header-search">
+      <form
+        action="/catalogo"
+        className="container shop-header-search"
+        role="search"
+        aria-label="Buscar en la tienda"
+      >
         <label htmlFor="shop-search" className="sr-only">
           Buscar productos
         </label>

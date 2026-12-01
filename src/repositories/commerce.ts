@@ -298,8 +298,7 @@ export class CommerceRepository {
       ? `EXISTS(SELECT 1 FROM zuma.product_variants ov JOIN zuma.promotion_targets ot ON (ot.variant_id=ov.id OR ot.product_id=p.id) JOIN zuma.promotions op ON op.id=ot.promotion_id WHERE ov.product_id=p.id AND ov.is_active AND ot.is_active AND op.is_active AND op.starts_at<=now() AND op.ends_at>now() AND op.units_consumed<op.unit_limit AND (CASE op.kind WHEN 'special' THEN op.value ELSE ov.regular_price_cents-(ov.regular_price_cents*op.value/100) END)<ov.regular_price_cents)`
       : "false";
     return withClient(this.pool, async (c) => {
-      const result = await c.query(
-        `SELECT jsonb_build_object('id',p.id,'name',p.name,'slug',p.slug,'description',p.description,'isFeatured',p.is_featured,'brand',CASE WHEN b.id IS NULL THEN NULL ELSE jsonb_build_object('id',b.id,'name',b.name,'slug',b.slug) END,'category',jsonb_build_object('id',cat.id,'name',cat.name,'slug',cat.slug),'primaryImage',jsonb_build_object('url',p.primary_image_url,'alt',p.primary_image_alt),'variants',(SELECT jsonb_agg(jsonb_build_object('id',v.id,'sku',v.sku,'label',v.label,'regularPriceCents',v.regular_price_cents::text,'availabilityMode',v.availability_mode,'available',CASE WHEN v.availability_mode='stock' THEN COALESCE(i.physical-i.reserved,0) ELSE NULL END) ORDER BY v.regular_price_cents,v.sku) FROM zuma.product_variants v LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.product_id=p.id AND v.is_active)) AS product,count(*) OVER()::int AS total
+      const statement = `SELECT jsonb_build_object('id',p.id,'name',p.name,'slug',p.slug,'description',p.description,'isFeatured',p.is_featured,'brand',CASE WHEN b.id IS NULL THEN NULL ELSE jsonb_build_object('id',b.id,'name',b.name,'slug',b.slug) END,'category',jsonb_build_object('id',cat.id,'name',cat.name,'slug',cat.slug),'primaryImage',jsonb_build_object('url',p.primary_image_url,'alt',p.primary_image_alt),'variants',(SELECT jsonb_agg(jsonb_build_object('id',v.id,'sku',v.sku,'label',v.label,'regularPriceCents',v.regular_price_cents::text,'availabilityMode',v.availability_mode,'available',CASE WHEN v.availability_mode='stock' THEN COALESCE(i.physical-i.reserved,0) ELSE NULL END) ORDER BY v.regular_price_cents,v.sku) FROM zuma.product_variants v LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.product_id=p.id AND v.is_active)) AS product,count(*) OVER()::int AS total
  FROM zuma.products p JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id
  WHERE p.status='published' AND p.primary_image_url IS NOT NULL${publicRestriction()} AND cat.is_active AND (b.id IS NULL OR b.is_active)
  AND EXISTS(SELECT 1 FROM zuma.product_variants v WHERE v.product_id=p.id AND v.is_active)
@@ -310,18 +309,25 @@ export class CommerceRepository {
  ORDER BY CASE WHEN $5='relevance' THEN p.is_featured::int END DESC,
  CASE WHEN $5='price_asc' THEN ${minimumPrice} END ASC,
  CASE WHEN $5='price_desc' THEN ${minimumPrice} END DESC,
- CASE WHEN $5='newest' THEN p.created_at END DESC,p.name,p.id LIMIT 24 OFFSET $6`,
-        [
-          input.search,
-          input.category,
-          input.brand,
-          input.featured,
-          input.sort,
-          (input.page - 1) * 24,
-          input.offers,
-          input.availableOnly,
-        ],
-      );
+ CASE WHEN $5='newest' THEN p.created_at END DESC,p.name,p.id LIMIT 24 OFFSET $6`;
+      const values = [
+        input.search,
+        input.category,
+        input.brand,
+        input.featured,
+        input.sort,
+        (input.page - 1) * 24,
+        input.offers,
+        input.availableOnly,
+      ];
+      let result = await c.query(statement, values);
+      // COUNT OVER no devuelve el total si OFFSET queda fuera del resultado.
+      // Reutilizar exactamente los mismos filtros, sin una consulta por producto.
+      if (!result.rows.length && input.page > 1) {
+        input.page = 1;
+        values[5] = 0;
+        result = await c.query(statement, values);
+      }
       const [categories, brands] = await Promise.all([
         c.query("SELECT id,name,slug FROM zuma.categories WHERE is_active ORDER BY name"),
         c.query("SELECT id,name,slug FROM zuma.brands WHERE is_active ORDER BY name"),

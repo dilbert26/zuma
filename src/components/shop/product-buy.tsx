@@ -62,11 +62,16 @@ export function ProductBuy({ product }: { product: ShopProduct }) {
         Cantidad
         <input
           type="number"
+          step={1}
           value={quantity}
           min={1}
           max={Math.max(1, Math.min(99, variant.available ?? 99))}
           disabled={variant.availabilityMode === "stock" && !variant.available}
-          onChange={(e) => setQuantity(Math.min(99, Math.max(1, Number(e.target.value) || 1)))}
+          onChange={(e) => {
+            if (Number.isInteger(Number(e.target.value))) {
+              setQuantity(Math.min(99, Math.max(1, Number(e.target.value) || 1)));
+            }
+          }}
         />
       </label>
       <button

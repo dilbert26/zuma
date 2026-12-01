@@ -11,6 +11,7 @@ import { photoUrl } from "../../schemas/product-photos";
 import { ProductGallery } from "./product-gallery";
 import { isProvisionalSku, PROVISIONAL_LABEL } from "../../config/provisional-catalog";
 import { demoCheckoutEnabled } from "../../config/demo-checkout";
+import { catalogPageInput, catalogPageLink } from "../../lib/shop-catalog";
 
 export function ShopCard({ product }: { product: ShopProduct }) {
   const price = product.variants.reduce(
@@ -60,7 +61,11 @@ export function ShopCard({ product }: { product: ShopProduct }) {
           {product.variants.length}{" "}
           {product.variants.length === 1 ? "presentación" : "presentaciones"}
         </p>
-        <Link className="shop-text-button" href={`/producto/${product.slug}`}>
+        <Link
+          className="shop-text-button"
+          href={`/producto/${product.slug}`}
+          aria-label={`Elegir presentación de ${product.name}`}
+        >
           Elegir presentación →
         </Link>
       </div>
@@ -189,50 +194,30 @@ export async function ShopCatalog({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   await connection();
-  const params = await searchParams,
-    get = (key: string) => (typeof params[key] === "string" ? (params[key] as string) : "");
-  const sort = get("orden") || "relevance",
-    page = Number(get("pagina") || 1);
+  const input = catalogPageInput(await searchParams);
   const { commerce } = await shopRuntime();
-  const data = await commerce.catalog({
-    search: get("q"),
-    category: get("categoria"),
-    brand: get("marca"),
-    offers: get("ofertas") === "1",
-    availableOnly: get("disponibles") === "1",
-    sort: ["relevance", "price_asc", "price_desc", "newest"].includes(sort) ? sort : "relevance",
-    page: Number.isInteger(page) && page > 0 && page <= 10000 ? page : 1,
-  });
-  const link = (next: number) => {
-    const query = new URLSearchParams();
-    for (const key of ["q", "categoria", "marca", "orden", "ofertas", "disponibles"]) {
-      if (get(key)) {
-        query.set(key, get(key));
-      }
-    }
-    query.set("pagina", String(next));
-    return "/catalogo?" + query.toString();
-  };
+  const data = await commerce.catalog(input);
+  const link = (next: number) => catalogPageLink(input, next);
   return (
     <main id="contenido" className="container shop-section">
       <p className="eyebrow">ELIGE LO QUE TE HACE SENTIR BIEN</p>
       <h1>
         Nuestra <em>colección.</em>
       </h1>
-      <form className="shop-filters" action="/catalogo">
+      <form className="shop-filters" action="/catalogo" role="search" aria-label="Filtrar catálogo">
         <label>
           Buscar
           <input
             name="q"
             type="search"
-            defaultValue={get("q")}
+            defaultValue={input.search}
             maxLength={100}
             placeholder="Nombre, marca o código"
           />
         </label>
         <label>
           Categoría
-          <select name="categoria" defaultValue={get("categoria")}>
+          <select name="categoria" defaultValue={input.category}>
             <option value="">Todas</option>
             {data.categories.map((c) => (
               <option key={c.id} value={c.slug}>
@@ -243,7 +228,7 @@ export async function ShopCatalog({
         </label>
         <label>
           Marca
-          <select name="marca" defaultValue={get("marca")}>
+          <select name="marca" defaultValue={input.brand}>
             <option value="">Todas</option>
             {data.brands.map((b) => (
               <option key={b.id} value={b.slug}>
@@ -254,7 +239,7 @@ export async function ShopCatalog({
         </label>
         <label>
           Ordenar
-          <select name="orden" defaultValue={sort}>
+          <select name="orden" defaultValue={input.sort}>
             <option value="relevance">Destacados</option>
             <option value="newest">Novedades</option>
             <option value="price_asc">Menor precio</option>
@@ -262,7 +247,7 @@ export async function ShopCatalog({
           </select>
         </label>
         <label className="shop-filter-check">
-          <input type="checkbox" name="ofertas" value="1" defaultChecked={get("ofertas") === "1"} />
+          <input type="checkbox" name="ofertas" value="1" defaultChecked={input.offers} />
           Con oferta vigente
         </label>
         <label className="shop-filter-check">
@@ -270,13 +255,21 @@ export async function ShopCatalog({
             type="checkbox"
             name="disponibles"
             value="1"
-            defaultChecked={get("disponibles") === "1"}
+            defaultChecked={input.availableOnly}
           />
           Disponibles o por encargo
         </label>
         <button className="button button-wine">Buscar</button>
+        <Link href="/catalogo" className="shop-text-button">
+          Quitar filtros
+        </Link>
       </form>
       <p className="shop-muted">{data.total} productos · precios en bolivianos</p>
+      {data.page !== input.page && (
+        <p role="status">
+          Esa página ya no está disponible. Mostramos la primera página con tus filtros.
+        </p>
+      )}
       {data.products.length ? (
         <div className="shop-product-grid">
           {data.products.map((p) => (
@@ -291,7 +284,9 @@ export async function ShopCatalog({
       )}
       <nav className="shop-pagination" aria-label="Páginas del catálogo">
         {data.page > 1 && <Link href={link(data.page - 1)}>← Anterior</Link>}
-        <span>Página {data.page}</span>
+        <span aria-current="page">
+          Página {data.page} de {Math.max(1, Math.ceil(data.total / 24))}
+        </span>
         {data.page * 24 < data.total && <Link href={link(data.page + 1)}>Siguiente →</Link>}
       </nav>
     </main>

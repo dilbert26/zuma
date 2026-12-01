@@ -4,8 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useCart, updateCart } from "./cart-store";
 import { formatBolivianos } from "../../services/pricing/money";
-import { shopResponseSchemas } from "../../schemas/commerce";
-import type { z } from "zod";
+import { shopPost } from "../../lib/shop-client";
 export interface CartViewLine {
   variantId: string;
   quantity: number;
@@ -19,37 +18,6 @@ export interface CartViewLine {
   slug: string | null;
   image: string | null;
   alt: string | null;
-}
-export class ShopRequestError extends Error {
-  constructor(
-    message: string,
-    readonly status: number,
-  ) {
-    super(message);
-  }
-}
-export async function shopPost<A extends keyof typeof shopResponseSchemas>(
-  action: A,
-  body: unknown,
-  signal?: AbortSignal,
-): Promise<z.infer<(typeof shopResponseSchemas)[A]>> {
-  const response = await fetch("/api/shop/" + action, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-    credentials: "same-origin",
-    cache: "no-store",
-    redirect: "error",
-    signal: signal ?? AbortSignal.timeout(30000),
-  });
-  const value = await response.json();
-  if (!response.ok) {
-    throw new ShopRequestError(
-      typeof value.error === "string" ? value.error : "No se confirmó la operación",
-      response.status,
-    );
-  }
-  return shopResponseSchemas[action].parse(value) as z.infer<(typeof shopResponseSchemas)[A]>;
 }
 export function CartPage() {
   const lines = useCart(),
@@ -145,10 +113,15 @@ export function CartPage() {
                     Cantidad
                     <input
                       type="number"
+                      aria-label={`Cantidad de ${l.name}, ${l.label}`}
+                      step={1}
                       value={l.quantity}
                       min={1}
                       max={99}
                       onChange={(e) => {
+                        if (!Number.isInteger(Number(e.target.value))) {
+                          return;
+                        }
                         try {
                           updateCart(
                             l.variantId,
@@ -165,6 +138,7 @@ export function CartPage() {
                   </label>
                   <button
                     className="shop-text-button"
+                    aria-label={`Quitar ${l.name}, ${l.label} del carrito`}
                     onClick={() => {
                       try {
                         updateCart(l.variantId, 0);

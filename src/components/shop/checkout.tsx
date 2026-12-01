@@ -17,7 +17,7 @@ import {
 } from "../../lib/cart";
 import { formatBolivianos } from "../../services/pricing/money";
 import { useCart, setCart } from "./cart-store";
-import { shopPost, ShopRequestError } from "./cart-page";
+import { shopPost, ShopRequestError } from "../../lib/shop-client";
 import { ZodError } from "zod";
 import { DEMO_CUSTOMER, DEMO_LABEL } from "../../config/demo-checkout";
 

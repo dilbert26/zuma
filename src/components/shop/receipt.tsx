@@ -6,7 +6,7 @@ import { CART_KEY, RECEIPT_KEY, readCart, readReceipt, cartMatchesReceipt } from
 import { setCart } from "./cart-store";
 import type { ShopReceipt } from "../../schemas/commerce";
 import { formatBolivianos } from "../../services/pricing/money";
-import { shopPost } from "./cart-page";
+import { shopPost } from "../../lib/shop-client";
 import { isDemoOrder, DEMO_LABEL } from "../../config/demo-checkout";
 export function Receipt() {
   const pendingPrivacy = useRef<string | null>(null),
