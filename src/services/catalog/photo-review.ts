@@ -4,6 +4,14 @@ import { supplementalPhotoPlanSchema } from "./supplement-photos.ts";
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/);
 const point = z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]);
+const automatedValidationSchema = z.strictObject({
+  method: z.literal("automated_visual"),
+  agent: z.literal("codex"),
+  confidence: z.enum(["high", "insufficient"]),
+  identityEvidence: z.string().min(20).max(800),
+  visualEvidence: z.string().min(20).max(800),
+  normalizedSha256: hash,
+});
 const decisionSchema = z.strictObject({
   productId: z.uuid(),
   brand: z.enum(["esika", "cyzone", "lbel"]),
@@ -38,6 +46,7 @@ const decisionSchema = z.strictObject({
     crossPage: z.boolean(),
   }),
   examinedPages: z.array(z.number().int().positive()).max(160),
+  validation: automatedValidationSchema.optional(),
 });
 export const photoReviewDocumentSchema = z.strictObject({
   schemaVersion: z.literal(1),
@@ -152,6 +161,12 @@ export function reviewedPhotoPlan(input: unknown, context: PhotoReviewContext) {
     }
     if (record.photoBlocked) {
       throw new PhotoReviewError("review_documental_conflict");
+    }
+    if (decision.validation && decision.validation.confidence !== "high") {
+      throw new PhotoReviewError("review_automated_evidence_insufficient");
+    }
+    if (decision.validation && !decision.note.startsWith("VALIDACIÓN AUTOMATIZADA")) {
+      throw new PhotoReviewError("review_automated_label_required");
     }
     if (
       !decision.crop ||

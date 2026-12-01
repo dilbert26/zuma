@@ -25,6 +25,19 @@ async function saveNewOrSame(file, value) {
     );
   }
 }
+/** La evidencia automática se vincula a los bytes WebP realmente preparados,
+ * no solamente al rectángulo o a una declaración de confianza. */
+export function verifyAutomatedPhotoManifest(document, manifest) {
+  for (const decision of document.decisions) {
+    if (decision.outcome !== "approved" || !decision.validation) {
+      continue;
+    }
+    const matches = manifest.photos.filter((photo) => photo.productId === decision.productId);
+    if (matches.length !== 1 || matches[0].sha256 !== decision.validation.normalizedSha256) {
+      throw new PhotoReviewError("review_automated_pixels_changed");
+    }
+  }
+}
 /** No ejecuta código ni comandos procedentes del JSON. Solo scripts locales fijos. */
 async function run(script, args, timeout = 120000) {
   const result = await execute(
@@ -177,7 +190,14 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         saveReview: (hash, value) =>
           saveNewOrSame(path.join(directory, `evidence-${hash}.json`), value),
         savePlan: (_batch, value) => saveNewOrSame(planFile, value),
-        prepare: (batch) => run("supplement-photos.mjs", ["--prepare", batch]),
+        prepare: async (batch) => {
+          const result = await run("supplement-photos.mjs", ["--prepare", batch]);
+          verifyAutomatedPhotoManifest(
+            document,
+            await json(path.join(OUTPUT, "photo-batches", batch, "manifest.json")),
+          );
+          return result;
+        },
         saveReceipt: (_batch, value) => saveNewOrSame(receiptFile, value),
       });
       console.log(JSON.stringify(result));
@@ -189,7 +209,14 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         plan = await json(planFile);
       phase = "associate";
       const result = await applyReviewedBatch(receipt, document, plan, {
-        prepare: (batch) => run("supplement-photos.mjs", ["--prepare", batch]),
+        prepare: async (batch) => {
+          const result = await run("supplement-photos.mjs", ["--prepare", batch]);
+          verifyAutomatedPhotoManifest(
+            document,
+            await json(path.join(OUTPUT, "photo-batches", batch, "manifest.json")),
+          );
+          return result;
+        },
         apply: (batch, hash) =>
           run("supplement-photos.mjs", ["--apply", batch, hash, "--provisional-missing"], 600000),
       });

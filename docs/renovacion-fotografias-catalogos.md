@@ -248,3 +248,90 @@ escritura desde el navegador. El JSON exportado es entrada no confiable y se
 valida nuevamente en Node; no representa una sesión Better Auth ni una firma
 criptográfica de aprobación. La ejecución privada corresponde al operador local
 autorizado. La instancia de 3001 no necesita actualizarse para esta ampliación.
+
+## Validación automatizada autorizada
+
+El propietario autorizó asociar fotografías mediante inspección automatizada,
+sin simular revisiones humanas. El acta `photo-batches/automated-001.json` registra
+`method: automated_visual`, `agent: codex`, `humanReviewed: false`, confianza,
+evidencia de identidad, evidencia visual, páginas, rectángulo/máscara y huellas
+del original y del WebP normalizado. «Alta» se refiere a identidad y encuadre;
+no certifica una resolución elevada ni representa una probabilidad estadística.
+
+Se reutilizaron las imágenes nativas existentes: sin OCR, descargas nuevas,
+reimportación, generación de envases ni repetición de lotes 002–015. Se examinaron
+las 839 referencias pendientes por metadatos y vistas de conjunto de las 218
+páginas que las contienen. Esas vistas no equivalen a aprobar individualmente
+cada artículo. Los 56 candidatos seleccionados se comprobaron además a resolución
+nativa y mediante recortes. Los demás quedan **sin aprobar**, por evidencia
+insuficiente; no se declara que todos sean irrecuperables. Se descartaron envases
+tapados o incompletos y se conservan los tres bloqueos documentales previos.
+
+```powershell
+# Solo archivos locales; requiere la instantánea previa guardada en automated-001.
+node --conditions=react-server scripts/catalog/prepare-automated-photo-review.mjs
+```
+
+El generador solo consume el acta explícita de inspección; no aprueba productos
+por nombre, OCR, categoría ni cercanía de un código. Comprueba las huellas,
+identidades y píxeles, genera tres documentos de 25, 25 y 2 aprobaciones y un
+informe de las 839 referencias en `photo-renewal/automated-001/decisions-all.json`
+y `decisions-all.csv`. No conecta con Supabase ni sube imágenes. No debe volver
+a ejecutarse sobre un estado cambiado para fabricar una nueva aprobación.
+
+Los JSON exportados se preparan y aplican con `apply-photo-review.mjs`, igual que
+los lotes anteriores. La nueva validación exige confianza alta, etiqueta explícita
+de automatización y correspondencia del hash de los píxeles con el manifiesto
+realmente preparado, tanto antes de emitir el recibo como antes de aplicar.
+Conserva los controles de identidad, propietario, duplicados y fotografías ajenas.
+
+El respaldo global previo `automated-001/remote-before.json` conserva cantidades,
+huellas de las tablas, estructuras, imágenes anteriores y referencias principales.
+Cada lote añade su respaldo previo, manifiesto, progreso y resultado. La aplicación
+modifica únicamente la referencia principal del producto autorizado y crea su
+fotografía y registro de lote; Storage se ejecuta entre transacciones SQL breves.
+No cambia evidencia documental, aprobaciones comerciales, variantes, importes,
+existencias ni pedidos.
+
+Si una escritura queda incierta, detener el lote e inspeccionar sus identificadores
+y objetos por lectura antes de reanudar el mismo recibo. Repetir un recibo confirmado
+reutiliza la misma fotografía; no crea otra ni sube otro objeto. Una eventual
+recuperación debe comprobar primero que cada fotografía y objeto pertenece a ese
+manifiesto, sigue siendo el único añadido al producto y no recibió modificaciones
+posteriores. Solo entonces puede restaurarse la referencia anterior del respaldo
+y retirarse la asociación propia mediante un procedimiento separado y autorizado.
+No borrar imágenes anteriores ni ejecutar una limpieza genérica del bucket.
+
+Las imágenes estrechas se conservan con sus píxeles originales, sin ampliación
+artificial. El informe y la cola existente permiten identificar su baja resolución.
+Una sustitución futura requerirá una fuente auténtica de mejor calidad y revisión
+independiente. Las 238 fotografías previas permanecen protegidas.
+
+Resultado de esta ejecución: 52 asociaciones nuevas, 28 Ésika, 15 Cyzone y 9
+L’Bel. Quedan 290 referencias con fotografía auténtica y 787 pendientes. No se
+aprobaron las otras 786 referencias por evidencia insuficiente o conflicto; el
+caso restante conserva la necesidad documentada de una fuente externa. El acta
+incluye los cuatro candidatos descartados durante la inspección y las tres
+incidencias documentales anteriores. Ninguno se corrigió por suposición.
+
+Las 52 URL públicas respondieron con WebP y huella correcta. Las 49 referencias
+publicadas se comprobaron por HTTP en ficha y búsqueda del catálogo local;
+los otros tres productos siguen como borradores. Se inspeccionaron las cinco
+hojas de las imágenes descargadas de Storage. No se afirma una prueba manual
+de navegador autenticado. Las rutas administrativas reales `/admin` y
+`/api/admin/importados` conservaron la protección sin usar la sesión del dueño.
+La sonda inicial utilizó por error `/admin/productos` y GET en una API solo POST;
+se corrigió la sonda, sin modificar ni relajar autenticación.
+
+Los lotes 016–018 terminaron con código 0. Repetir 018 confirmó cero fotografías
+nuevas, dos reutilizadas y cero objetos añadidos. La comprobación global comparó
+las huellas de datos comerciales y estructuras y las filas completas de las
+fotografías anteriores: permanecen intactas. Storage conserva bucket y políticas.
+Se añadieron 27 imágenes estrechas: la cola de baja resolución pasa de 76 a 103.
+No se amplió su resolución artificialmente.
+
+El resumen versionado está en `photo-batches/automated-results.json`. La vista
+de las 52 asociaciones es `photo-renewal/automated-001/associated.html`, y la
+verificación independiente está en `automated-001/verification.json`. Esos
+artefactos locales acompañan a los recibos y respaldos. La instancia 3001 no
+se actualizó ni reinició: ya lee las nuevas referencias desde PostgreSQL.

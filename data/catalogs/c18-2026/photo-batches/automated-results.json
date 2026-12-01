@@ -1,0 +1,113 @@
+{
+  "code": 0,
+  "projectRef": "emdbwbiybqbotwdtlula",
+  "campaign": "2026-18",
+  "method": "automated_visual",
+  "humanReviewed": false,
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "evidenceSha256": "153a28ee4dce72112162b0dc775627202bef75eb42d2a3f8d98d61236a6a8a09",
+  "verificationSha256": "0d087d290ebd1def2c3e7673e90ad3591fd7e8bc9141ae3898c107f5bba680d0",
+  "backupSha256": "cdab9575dcf666086cf103dff132494acf79e247f815b3f1a308c1c28d965840",
+  "scope": {
+    "pending": 839,
+    "pagesWithPending": 218,
+    "overviewSheets": 26,
+    "nativeCropReview": 56,
+    "overviewIsNotIndividualIdentityApproval": true
+  },
+  "examined": 839,
+  "approvedAutomatically": 52,
+  "associated": 52,
+  "notApproved": 786,
+  "documentedExternalRequired": 1,
+  "protectedExistingAuthentic": 238,
+  "authenticAfter": 290,
+  "missingAfter": 787,
+  "lowResolutionAdded": 27,
+  "lowResolutionAfter": 103,
+  "identityBlocked": 3,
+  "byBrand": [
+    {
+      "brand": "esika",
+      "approvedAutomatically": 28,
+      "associated": 28,
+      "authentic": 129,
+      "missing": 368,
+      "notApproved": 368,
+      "externalRequired": 0,
+      "lowResolution": 39,
+      "publicProductAndCatalogVerified": 28
+    },
+    {
+      "brand": "cyzone",
+      "approvedAutomatically": 15,
+      "associated": 15,
+      "authentic": 99,
+      "missing": 252,
+      "notApproved": 252,
+      "externalRequired": 0,
+      "lowResolution": 37,
+      "publicProductAndCatalogVerified": 15
+    },
+    {
+      "brand": "lbel",
+      "approvedAutomatically": 9,
+      "associated": 9,
+      "authentic": 62,
+      "missing": 167,
+      "notApproved": 166,
+      "externalRequired": 1,
+      "lowResolution": 27,
+      "publicProductAndCatalogVerified": 6
+    }
+  ],
+  "batches": [
+    {
+      "batch": "016",
+      "reviewSha256": "313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c",
+      "manifestSha256": "3471b2b8b09a711b1f8f4d3a70fd220c00195d9b11f923b208dcfd01af43c6e3",
+      "created": 25,
+      "objectsAdded": 25,
+      "code": 0
+    },
+    {
+      "batch": "017",
+      "reviewSha256": "0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4",
+      "manifestSha256": "fb751b7b491f6b58c5b826c4096997152b62a5d75830a74e615d48d7d4b28caa",
+      "created": 25,
+      "objectsAdded": 25,
+      "code": 0
+    },
+    {
+      "batch": "018",
+      "reviewSha256": "4862c7e5dde5af60e10db8af08cad214305c528912b40e5ae31a4e50f6390634",
+      "manifestSha256": "8e0725581ab2109ce04c3d4697722e185884653f9d3b2db308d8c9456cf31a05",
+      "created": 2,
+      "objectsAdded": 2,
+      "code": 0
+    }
+  ],
+  "idempotence": {
+    "batch": "018",
+    "code": 0,
+    "created": 0,
+    "reused": 2,
+    "objectsAdded": 0
+  },
+  "controls": {
+    "originalPhotosIntact": true,
+    "commercialDataIntact": true,
+    "structuresIntact": true,
+    "storageConfigurationIntact": true,
+    "duplicateImages": 0,
+    "publicImagesVerified": 52,
+    "publicProductAndCatalogVerified": 49,
+    "adminProtected": true,
+    "serverRestarted": false,
+    "productionTouched": false
+  },
+  "storage": {
+    "objects": 294,
+    "bytes": "5727132"
+  }
+}

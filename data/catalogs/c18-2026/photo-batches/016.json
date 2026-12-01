@@ -1,0 +1,295 @@
+{
+  "campaign": "2026-18",
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "entries": [
+    {
+      "brand": "esika",
+      "code": "09414",
+      "page": 9,
+      "identityPage": 9,
+      "crop": [291, 320, 287, 530],
+      "polygon": [
+        [20, 0],
+        [268, 0],
+        [268, 88],
+        [207, 90],
+        [207, 137],
+        [283, 140],
+        [287, 530],
+        [6, 530],
+        [6, 180],
+        [2, 140],
+        [77, 90],
+        [20, 88]
+      ],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Bloque derecho: Vibranza Provocative Parfum 45 ml, código 09414. Frasco violeta delantero completo, tapa transparente y base visibles; máscara separa la crema posterior. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "08290",
+      "page": 21,
+      "identityPage": 21,
+      "crop": [22, 433, 405, 550],
+      "polygon": [
+        [88, 0],
+        [316, 0],
+        [316, 140],
+        [253, 142],
+        [253, 164],
+        [400, 210],
+        [405, 502],
+        [325, 542],
+        [80, 550],
+        [0, 502],
+        [0, 210],
+        [150, 165],
+        [150, 142],
+        [88, 140]
+      ],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Impredecible Eau de parfum 50 ml, código 08290 impreso arriba a la izquierda. Frasco delantero rosado completo; máscara excluye la segunda representación del mismo perfume. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "13013",
+      "page": 27,
+      "identityPage": 26,
+      "crop": [88, 255, 345, 520],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Vanilla Hombre Eau de toilette 75 ml, código 13013 documentado en página 26; Vanilla For Men legible en frasco de página 27. Frasco masculino izquierdo completo, separado del perfume femenino; cinta decorativa original. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "13014",
+      "page": 27,
+      "identityPage": 26,
+      "crop": [418, 451, 292, 540],
+      "polygon": [
+        [108, 0],
+        [250, 0],
+        [292, 70],
+        [240, 135],
+        [245, 158],
+        [286, 268],
+        [292, 400],
+        [256, 500],
+        [190, 540],
+        [40, 520],
+        [0, 448],
+        [0, 310],
+        [45, 220],
+        [99, 150],
+        [105, 117],
+        [92, 45]
+      ],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Vanilla Scent Eau de parfum 50 ml, código 13014 documentado en página 26; Vanilla Scent legible en frasco de página 27. Frasco femenino derecho completo; máscara evita incluir el frasco masculino. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "35182",
+      "page": 75,
+      "identityPage": 75,
+      "crop": [254, 630, 465, 315],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Set de aretes x7 Clau Silver, código 35182 impreso junto al conjunto. Se distinguen siete pares completos: cadenas, corazones, verdes, gotas, perlas, puntos y corazones dobles. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "35263",
+      "page": 78,
+      "identityPage": 78,
+      "crop": [164, 262, 200, 222],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Número 1 Aretes Twin Glam de 3,4 cm, código 35263. Par bicolor completo de argollas y gotas, aislado del resto. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "35262",
+      "page": 78,
+      "identityPage": 78,
+      "crop": [480, 156, 245, 270],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Número 2 Aretes Amor Doré de 3 cm, código 35262. Par dorado de corazones y aros completo; no incluye otro par. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "35223",
+      "page": 78,
+      "identityPage": 78,
+      "crop": [510, 462, 224, 260],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Número 3 Aretes Silver Tears de 5 cm, código 35223. Par plateado curvo completo con enganches visibles. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "35222",
+      "page": 78,
+      "identityPage": 78,
+      "crop": [150, 568, 327, 250],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Número 4 Aretes Golden Spiral de 3,9 cm, código 35222. Par dorado de espirales y discos oscuros completo. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "35218",
+      "page": 79,
+      "identityPage": 79,
+      "crop": [104, 245, 240, 245],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Número 5 Set de aretes x6 Little Shine, código 35218. Los seis pares del conjunto aparecen completos, sin la fotografía de la modelo. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "35243",
+      "page": 79,
+      "identityPage": 79,
+      "crop": [440, 510, 314, 280],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Número 6 Set de aretes x5 Eternal Silver, código 35243. Cinco pares completos: lunas, cadenas, corazones, tréboles y verdes. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "35194",
+      "page": 83,
+      "identityPage": 83,
+      "crop": [40, 540, 750, 355],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Reloj Four Looks, código 35194; metal 3,4 cm y correas de 24 cm. Cuatro configuraciones completas del mismo reloj intercambiable, no cuatro productos distintos. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "35239",
+      "page": 90,
+      "identityPage": 90,
+      "crop": [480, 690, 350, 305],
+      "polygon": [
+        [150, 0],
+        [340, 0],
+        [350, 305],
+        [0, 305],
+        [0, 90]
+      ],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Número 4 Pulsera Pearl Spell, elástico de 6 cm, código 35239. Pulsera completa y tres dijes; máscara excluye extremos de los aretes superiores. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "35265",
+      "page": 105,
+      "identityPage": 105,
+      "crop": [235, 555, 432, 405],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Set de aretes x5 Brush Of Magic, código 35265. Cinco pares completos: perlas, óvalos, estrellas, mariposas azules y mariposas con cristales. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "06830",
+      "page": 115,
+      "identityPage": 115,
+      "crop": [211, 282, 156, 550],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Número 1 Supreme Suero 8 en 1, 27 ml, código 06830. Gotero y frasco delantero íntegros, recorte estrecho excluye el tarro de crema. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "01688",
+      "page": 116,
+      "identityPage": 116,
+      "crop": [568, 486, 142, 367],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Número 3 Triple Acción Max Contorno Ojos 15 g, código 01688. Tubo pequeño completo con aplicador metálico; hielo decorativo original. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "12148",
+      "page": 117,
+      "identityPage": 117,
+      "crop": [330, 530, 310, 400],
+      "polygon": [
+        [105, 0],
+        [310, 25],
+        [310, 210],
+        [210, 390],
+        [95, 400],
+        [0, 310],
+        [25, 160]
+      ],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Número 2 Perfect Block Protector solar corporal FPS50 80 ml, código 12148. Envase corporal blanco y naranja completo; máscara separa el tubo facial posterior. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "07761",
+      "page": 132,
+      "identityPage": 132,
+      "crop": [394, 124, 106, 222],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Kalos Sport, código 07761 impreso en su propia tapa; medidas 50 g o 50 ml según el bloque documental. Un envase roll-on completo con su tapa y base; código individual visible. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "07746",
+      "page": 132,
+      "identityPage": 132,
+      "crop": [502, 124, 98, 222],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Pulso Absolute, código 07746 impreso en su propia tapa; medidas 50 g o 50 ml según el bloque documental. Un envase roll-on completo con su tapa y base; código individual visible. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "07748",
+      "page": 132,
+      "identityPage": 132,
+      "crop": [600, 124, 100, 222],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Leyenda Absolute, código 07748 impreso en su propia tapa; medidas 50 g o 50 ml según el bloque documental. Un envase roll-on completo con su tapa y base; código individual visible. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "07755",
+      "page": 132,
+      "identityPage": 132,
+      "crop": [702, 124, 101, 222],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Magnat, código 07755 impreso en su propia tapa; medidas 50 g o 50 ml según el bloque documental. Un envase roll-on completo con su tapa y base; código individual visible. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "07745",
+      "page": 132,
+      "identityPage": 132,
+      "crop": [399, 396, 101, 223],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Expression, código 07745 impreso en su propia tapa; medidas 50 g o 50 ml según el bloque documental. Un envase roll-on completo con su tapa y base; código individual visible. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "07785",
+      "page": 132,
+      "identityPage": 132,
+      "crop": [508, 396, 106, 223],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Vanilla Scent, código 07785 impreso en su propia tapa; medidas 50 g o 50 ml según el bloque documental. Un envase roll-on completo con su tapa y base; código individual visible. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "07749",
+      "page": 132,
+      "identityPage": 132,
+      "crop": [622, 396, 104, 223],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Expression Sens, código 07749 impreso en su propia tapa; medidas 50 g o 50 ml según el bloque documental. Un envase roll-on completo con su tapa y base; código individual visible. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    },
+    {
+      "brand": "esika",
+      "code": "00070",
+      "page": 132,
+      "identityPage": 132,
+      "crop": [461, 650, 99, 220],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Total Sec Mujer, código 00070 impreso en su propia tapa; medidas 50 g o 50 ml según el bloque documental. Un envase roll-on completo con su tapa y base; código individual visible. · Revisión 313bd0f9cd0f3f29f213f5573ac7cb9680f06cde925b9b291c5d7208dcd7e54c"
+    }
+  ]
+}

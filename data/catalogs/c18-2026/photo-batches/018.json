@@ -1,0 +1,24 @@
+{
+  "campaign": "2026-18",
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "entries": [
+    {
+      "brand": "lbel",
+      "code": "04615",
+      "page": 60,
+      "identityPage": 60,
+      "crop": [580, 193, 69, 428],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Liner Résist Intense tono Noir, 3 ml; código 04615 en su propia columna inferior. Envase individual entero y nítidamente diferenciado de los aplicadores ampliados; resolución estrecha original conservada. · Revisión 4862c7e5dde5af60e10db8af08cad214305c528912b40e5ae31a4e50f6390634"
+    },
+    {
+      "brand": "lbel",
+      "code": "01702",
+      "page": 63,
+      "identityPage": 63,
+      "crop": [122, 254, 105, 706],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Effet Parfait tratamiento especializado para pestañas AM/PM, 6 ml, código 01702 en bloque superior derecho. Envase doble plateado cerrado completo a la izquierda; no se usan los aplicadores recortados. · Revisión 4862c7e5dde5af60e10db8af08cad214305c528912b40e5ae31a4e50f6390634"
+    }
+  ]
+}

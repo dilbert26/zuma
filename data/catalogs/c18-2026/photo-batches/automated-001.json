@@ -1,0 +1,974 @@
+{
+  "schemaVersion": 1,
+  "method": "automated_visual",
+  "agent": "codex",
+  "humanReviewed": false,
+  "projectRef": "emdbwbiybqbotwdtlula",
+  "campaign": "2026-18",
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "datasetSha256": "95369833552fc1b66f136304acb25b72ce609a64ec644cad3dfcb6e665a08be0",
+  "reviewedAt": "2026-11-30T22:48:49.598Z",
+  "scope": {
+    "pending": 839,
+    "pagesWithPending": 218,
+    "overviewSheets": 26,
+    "nativeCropReview": 56,
+    "overviewIsNotIndividualIdentityApproval": true
+  },
+  "pagesInspected": [
+    {
+      "brand": "esika",
+      "pages": [3, 5, 7, 8, 9, 15, 16, 17, 18]
+    },
+    {
+      "brand": "esika",
+      "pages": [19, 21, 22, 24, 26, 27, 30, 31, 32]
+    },
+    {
+      "brand": "esika",
+      "pages": [33, 34, 35, 36, 37, 39, 41, 43, 44]
+    },
+    {
+      "brand": "esika",
+      "pages": [45, 46, 47, 48, 49, 50, 51, 52, 53]
+    },
+    {
+      "brand": "esika",
+      "pages": [54, 55, 56, 57, 58, 59, 60, 61, 62]
+    },
+    {
+      "brand": "esika",
+      "pages": [63, 64, 65, 66, 67, 68, 69, 70, 71]
+    },
+    {
+      "brand": "esika",
+      "pages": [72, 73, 75, 76, 77, 78, 79, 80, 81]
+    },
+    {
+      "brand": "esika",
+      "pages": [82, 83, 84, 86, 87, 90, 93, 94, 97]
+    },
+    {
+      "brand": "esika",
+      "pages": [98, 100, 101, 102, 103, 104, 105, 107, 115]
+    },
+    {
+      "brand": "esika",
+      "pages": [116, 117, 118, 119, 121, 122, 123, 125, 126]
+    },
+    {
+      "brand": "esika",
+      "pages": [128, 131, 132, 133, 134, 135, 136, 139, 141]
+    },
+    {
+      "brand": "esika",
+      "pages": [145, 146, 147, 152, 153, 155, 157, 160]
+    },
+    {
+      "brand": "cyzone",
+      "pages": [1, 2, 3, 8, 9, 10, 14, 20, 21]
+    },
+    {
+      "brand": "cyzone",
+      "pages": [22, 23, 24, 25, 26, 27, 28, 29, 30]
+    },
+    {
+      "brand": "cyzone",
+      "pages": [31, 32, 33, 34, 35, 36, 37, 38, 39]
+    },
+    {
+      "brand": "cyzone",
+      "pages": [40, 41, 42, 43, 44, 45, 46, 47, 48]
+    },
+    {
+      "brand": "cyzone",
+      "pages": [49, 50, 51, 52, 53, 54, 55, 58, 59]
+    },
+    {
+      "brand": "cyzone",
+      "pages": [62, 67, 68, 69, 70, 73, 74, 75, 76]
+    },
+    {
+      "brand": "cyzone",
+      "pages": [77, 78, 79, 80, 81, 85, 88, 92, 96]
+    },
+    {
+      "brand": "cyzone",
+      "pages": [97]
+    },
+    {
+      "brand": "lbel",
+      "pages": [1, 3, 4, 5, 6, 7, 9, 14, 16]
+    },
+    {
+      "brand": "lbel",
+      "pages": [19, 21, 26, 27, 28, 29, 31, 37, 40]
+    },
+    {
+      "brand": "lbel",
+      "pages": [41, 42, 43, 44, 45, 47, 48, 49, 50]
+    },
+    {
+      "brand": "lbel",
+      "pages": [51, 52, 53, 54, 55, 57, 58, 60, 62]
+    },
+    {
+      "brand": "lbel",
+      "pages": [63, 66, 67, 68, 69, 70, 71, 72, 73]
+    },
+    {
+      "brand": "lbel",
+      "pages": [74, 75]
+    }
+  ],
+  "rejectedCandidates": [
+    {
+      "brand": "esika",
+      "code": "20224",
+      "page": 119,
+      "reason": "El rótulo promocional tapa parte del contorno del envase."
+    },
+    {
+      "brand": "esika",
+      "code": "20261",
+      "page": 119,
+      "reason": "El rótulo promocional tapa parte del contorno del envase."
+    },
+    {
+      "brand": "lbel",
+      "code": "07732",
+      "page": 28,
+      "reason": "El envase contiguo oculta el borde derecho; no se puede aislar completo con certeza."
+    },
+    {
+      "brand": "lbel",
+      "code": "20352",
+      "page": 37,
+      "reason": "Incidencia documental previa: el codigo del inventario no coincide con el codigo impreso. No se corrige ni se asocia."
+    }
+  ],
+  "candidates": [
+    {
+      "brand": "esika",
+      "page": 9,
+      "code": "09414",
+      "crop": [291, 320, 287, 530],
+      "identityEvidence": "Bloque derecho: Vibranza Provocative Parfum 45 ml, código 09414.",
+      "visualEvidence": "Frasco violeta delantero completo, tapa transparente y base visibles; máscara separa la crema posterior.",
+      "polygon": [
+        [20, 0],
+        [268, 0],
+        [268, 88],
+        [207, 90],
+        [207, 137],
+        [283, 140],
+        [287, 530],
+        [6, 530],
+        [6, 180],
+        [2, 140],
+        [77, 90],
+        [20, 88]
+      ],
+      "confidence": "high",
+      "originalSha256": "cf50ad346fa04df127bac57cbdecd59fc73513a16fafb97e971cb55b6dedba84",
+      "normalizedSha256": "a1f1e08001ed610443ad5d1bebe0f454cebccc3bf698358f649a46ab091c4514",
+      "width": 287,
+      "height": 530
+    },
+    {
+      "brand": "esika",
+      "page": 21,
+      "code": "08290",
+      "crop": [22, 433, 405, 550],
+      "identityEvidence": "Impredecible Eau de parfum 50 ml, código 08290 impreso arriba a la izquierda.",
+      "visualEvidence": "Frasco delantero rosado completo; máscara excluye la segunda representación del mismo perfume.",
+      "polygon": [
+        [88, 0],
+        [316, 0],
+        [316, 140],
+        [253, 142],
+        [253, 164],
+        [400, 210],
+        [405, 502],
+        [325, 542],
+        [80, 550],
+        [0, 502],
+        [0, 210],
+        [150, 165],
+        [150, 142],
+        [88, 140]
+      ],
+      "confidence": "high",
+      "originalSha256": "f4c93392c25b7a8e76293da5425f1f2775853ff4cbaeeb0d2e0d15ef1fc60056",
+      "normalizedSha256": "2e0262dd73690f6ecd5eacbfd1e2a069c97cea61bf811087eee7b49fab891eca",
+      "width": 405,
+      "height": 550
+    },
+    {
+      "brand": "esika",
+      "page": 27,
+      "code": "13013",
+      "crop": [88, 255, 345, 520],
+      "identityEvidence": "Vanilla Hombre Eau de toilette 75 ml, código 13013 documentado en página 26; Vanilla For Men legible en frasco de página 27.",
+      "visualEvidence": "Frasco masculino izquierdo completo, separado del perfume femenino; cinta decorativa original.",
+      "identityPage": 26,
+      "confidence": "high",
+      "originalSha256": "980100aa0832a9407a629263c681472706a9dc9c7f4a50abc68b0842adb91e6a",
+      "normalizedSha256": "78c7157e479eda9d3a23c914760a55117fe73bc662f8590035d09e2da296f5e3",
+      "width": 345,
+      "height": 520
+    },
+    {
+      "brand": "esika",
+      "page": 27,
+      "code": "13014",
+      "crop": [418, 451, 292, 540],
+      "identityEvidence": "Vanilla Scent Eau de parfum 50 ml, código 13014 documentado en página 26; Vanilla Scent legible en frasco de página 27.",
+      "visualEvidence": "Frasco femenino derecho completo; máscara evita incluir el frasco masculino.",
+      "polygon": [
+        [108, 0],
+        [250, 0],
+        [292, 70],
+        [240, 135],
+        [245, 158],
+        [286, 268],
+        [292, 400],
+        [256, 500],
+        [190, 540],
+        [40, 520],
+        [0, 448],
+        [0, 310],
+        [45, 220],
+        [99, 150],
+        [105, 117],
+        [92, 45]
+      ],
+      "identityPage": 26,
+      "confidence": "high",
+      "originalSha256": "980100aa0832a9407a629263c681472706a9dc9c7f4a50abc68b0842adb91e6a",
+      "normalizedSha256": "1a820f2ac240ceea55a53d4deea5137c59753ef5691d22b2ca6341ce2adaa4ae",
+      "width": 292,
+      "height": 540
+    },
+    {
+      "brand": "esika",
+      "page": 75,
+      "code": "35182",
+      "crop": [254, 630, 465, 315],
+      "identityEvidence": "Set de aretes x7 Clau Silver, código 35182 impreso junto al conjunto.",
+      "visualEvidence": "Se distinguen siete pares completos: cadenas, corazones, verdes, gotas, perlas, puntos y corazones dobles.",
+      "confidence": "high",
+      "originalSha256": "cccde199fd45ef32876e4360c49690d65aad0fa35d459b189871a80135a85b32",
+      "normalizedSha256": "f5d5541d0f780bdcc108671bdf108d478e86df55931abe3df03d67c74c17f27d",
+      "width": 465,
+      "height": 315
+    },
+    {
+      "brand": "esika",
+      "page": 78,
+      "code": "35263",
+      "crop": [164, 262, 200, 222],
+      "identityEvidence": "Número 1 Aretes Twin Glam de 3,4 cm, código 35263.",
+      "visualEvidence": "Par bicolor completo de argollas y gotas, aislado del resto.",
+      "confidence": "high",
+      "originalSha256": "fd8a331688b25e7957771d058b14851aea3e80de910ca200ded6d97128853b36",
+      "normalizedSha256": "409c5ac8fdc18fa4d58687492384590a7269fa281f1d77bff1506a6b2dfa4073",
+      "width": 200,
+      "height": 222
+    },
+    {
+      "brand": "esika",
+      "page": 78,
+      "code": "35262",
+      "crop": [480, 156, 245, 270],
+      "identityEvidence": "Número 2 Aretes Amor Doré de 3 cm, código 35262.",
+      "visualEvidence": "Par dorado de corazones y aros completo; no incluye otro par.",
+      "confidence": "high",
+      "originalSha256": "fd8a331688b25e7957771d058b14851aea3e80de910ca200ded6d97128853b36",
+      "normalizedSha256": "58e8b5e01b2a2e890a13c7227adcaf4704ec271118d0bdd2d2a5a0576d94c8d4",
+      "width": 245,
+      "height": 270
+    },
+    {
+      "brand": "esika",
+      "page": 78,
+      "code": "35223",
+      "crop": [510, 462, 224, 260],
+      "identityEvidence": "Número 3 Aretes Silver Tears de 5 cm, código 35223.",
+      "visualEvidence": "Par plateado curvo completo con enganches visibles.",
+      "confidence": "high",
+      "originalSha256": "fd8a331688b25e7957771d058b14851aea3e80de910ca200ded6d97128853b36",
+      "normalizedSha256": "a037c7fc16f29a90bef379a20eb60dc45f4a24aa4508128642686dd2075a85e2",
+      "width": 224,
+      "height": 260
+    },
+    {
+      "brand": "esika",
+      "page": 78,
+      "code": "35222",
+      "crop": [150, 568, 327, 250],
+      "identityEvidence": "Número 4 Aretes Golden Spiral de 3,9 cm, código 35222.",
+      "visualEvidence": "Par dorado de espirales y discos oscuros completo.",
+      "confidence": "high",
+      "originalSha256": "fd8a331688b25e7957771d058b14851aea3e80de910ca200ded6d97128853b36",
+      "normalizedSha256": "fb5f158d4b6ec2b3361b7363ce60bde3fe0447d511c3981cdd5152bd9e3744c2",
+      "width": 327,
+      "height": 250
+    },
+    {
+      "brand": "esika",
+      "page": 79,
+      "code": "35218",
+      "crop": [104, 245, 240, 245],
+      "identityEvidence": "Número 5 Set de aretes x6 Little Shine, código 35218.",
+      "visualEvidence": "Los seis pares del conjunto aparecen completos, sin la fotografía de la modelo.",
+      "confidence": "high",
+      "originalSha256": "39f3a10b60d16fcaa13987859e511bc668b5788a564157425d0943bf4686ebb6",
+      "normalizedSha256": "3181513b32502025fcf57693673b2058c70dcb1647bf44333bd20f3c7a348169",
+      "width": 240,
+      "height": 245
+    },
+    {
+      "brand": "esika",
+      "page": 79,
+      "code": "35243",
+      "crop": [440, 510, 314, 280],
+      "identityEvidence": "Número 6 Set de aretes x5 Eternal Silver, código 35243.",
+      "visualEvidence": "Cinco pares completos: lunas, cadenas, corazones, tréboles y verdes.",
+      "confidence": "high",
+      "originalSha256": "39f3a10b60d16fcaa13987859e511bc668b5788a564157425d0943bf4686ebb6",
+      "normalizedSha256": "cff4fcf2fa8b9785ab46b4087005746b5a1e19d302183326ca5c1385aaa41afb",
+      "width": 314,
+      "height": 280
+    },
+    {
+      "brand": "esika",
+      "page": 83,
+      "code": "35194",
+      "crop": [40, 540, 750, 355],
+      "identityEvidence": "Reloj Four Looks, código 35194; metal 3,4 cm y correas de 24 cm.",
+      "visualEvidence": "Cuatro configuraciones completas del mismo reloj intercambiable, no cuatro productos distintos.",
+      "confidence": "high",
+      "originalSha256": "568c8f444d32d660c9f31130b0ec792a5ef37715b400df08c1133d3f1c615ce5",
+      "normalizedSha256": "d4c5a470f866ec9b5c669b6d61a343cc64ab8a8dfee90b4729d4604acb686215",
+      "width": 750,
+      "height": 355
+    },
+    {
+      "brand": "esika",
+      "page": 90,
+      "code": "35239",
+      "crop": [480, 690, 350, 305],
+      "identityEvidence": "Número 4 Pulsera Pearl Spell, elástico de 6 cm, código 35239.",
+      "visualEvidence": "Pulsera completa y tres dijes; máscara excluye extremos de los aretes superiores.",
+      "polygon": [
+        [150, 0],
+        [340, 0],
+        [350, 305],
+        [0, 305],
+        [0, 90]
+      ],
+      "confidence": "high",
+      "originalSha256": "2457f5c91baf320a4486de1dfda8d2d95836c370718b7bf9a7ac8ec82c58a425",
+      "normalizedSha256": "f47e31960c8616e60859d0dc2dbd6455ae99143fcb0fffc58a833f5a2f9e80dc",
+      "width": 350,
+      "height": 305
+    },
+    {
+      "brand": "esika",
+      "page": 105,
+      "code": "35265",
+      "crop": [235, 555, 432, 405],
+      "identityEvidence": "Set de aretes x5 Brush Of Magic, código 35265.",
+      "visualEvidence": "Cinco pares completos: perlas, óvalos, estrellas, mariposas azules y mariposas con cristales.",
+      "confidence": "high",
+      "originalSha256": "c2e76fbe25aed67334ebed11474fd4341b975a92ba277158d607031591a53282",
+      "normalizedSha256": "953e0f163a7f40e7ff1628b49dc1e369f606225fa3ff66942b9fd119db3aadd9",
+      "width": 432,
+      "height": 405
+    },
+    {
+      "brand": "esika",
+      "page": 115,
+      "code": "06830",
+      "crop": [211, 282, 156, 550],
+      "identityEvidence": "Número 1 Supreme Suero 8 en 1, 27 ml, código 06830.",
+      "visualEvidence": "Gotero y frasco delantero íntegros, recorte estrecho excluye el tarro de crema.",
+      "confidence": "high",
+      "originalSha256": "0a201a7d3204e52780a6e9ae6738ad7d2f347967dc248d5c79ec6fc365f7bc9f",
+      "normalizedSha256": "afd4b8eefc1b3451400818472442b19cbe2aeddb5d66756c881a08a95a9ada3e",
+      "width": 156,
+      "height": 550
+    },
+    {
+      "brand": "esika",
+      "page": 116,
+      "code": "01688",
+      "crop": [568, 486, 142, 367],
+      "identityEvidence": "Número 3 Triple Acción Max Contorno Ojos 15 g, código 01688.",
+      "visualEvidence": "Tubo pequeño completo con aplicador metálico; hielo decorativo original.",
+      "confidence": "high",
+      "originalSha256": "005741099ae543574f28eea530d5fd6aa547ebf8657027bc5e29f4480d5b52e4",
+      "normalizedSha256": "9e2926cc9bb7a2af2e7fa273a67acae4b2cfc2a32ee579f0b71273733f390bc3",
+      "width": 142,
+      "height": 367
+    },
+    {
+      "brand": "esika",
+      "page": 117,
+      "code": "12148",
+      "crop": [330, 530, 310, 400],
+      "identityEvidence": "Número 2 Perfect Block Protector solar corporal FPS50 80 ml, código 12148.",
+      "visualEvidence": "Envase corporal blanco y naranja completo; máscara separa el tubo facial posterior.",
+      "polygon": [
+        [105, 0],
+        [310, 25],
+        [310, 210],
+        [210, 390],
+        [95, 400],
+        [0, 310],
+        [25, 160]
+      ],
+      "confidence": "high",
+      "originalSha256": "9589769d32b9140b8f85a0d3655bc3003d2c10c5113ad650da5ee84e714ae460",
+      "normalizedSha256": "eb6df352832a388528d4ec801339cf88fd2168e760c8ec7a0556a2d99c47b940",
+      "width": 310,
+      "height": 400
+    },
+    {
+      "brand": "esika",
+      "page": 132,
+      "code": "07761",
+      "crop": [394, 124, 106, 222],
+      "identityEvidence": "Kalos Sport, código 07761 impreso en su propia tapa; medidas 50 g o 50 ml según el bloque documental.",
+      "visualEvidence": "Un envase roll-on completo con su tapa y base; código individual visible.",
+      "confidence": "high",
+      "originalSha256": "a79aee9427f6630774ab401e733ad744ef99420a720f316ff5683f3a74cbba36",
+      "normalizedSha256": "118093b125bf5560429192d3e6b0fefa8ad343875481d734b96a3c1b1a6a1168",
+      "width": 106,
+      "height": 222
+    },
+    {
+      "brand": "esika",
+      "page": 132,
+      "code": "07746",
+      "crop": [502, 124, 98, 222],
+      "identityEvidence": "Pulso Absolute, código 07746 impreso en su propia tapa; medidas 50 g o 50 ml según el bloque documental.",
+      "visualEvidence": "Un envase roll-on completo con su tapa y base; código individual visible.",
+      "confidence": "high",
+      "originalSha256": "a79aee9427f6630774ab401e733ad744ef99420a720f316ff5683f3a74cbba36",
+      "normalizedSha256": "b571bcb0ada0a1fb99a99bc3d301272b2b636f4d79e65fc2d0f12ff22899fd5d",
+      "width": 98,
+      "height": 222
+    },
+    {
+      "brand": "esika",
+      "page": 132,
+      "code": "07748",
+      "crop": [600, 124, 100, 222],
+      "identityEvidence": "Leyenda Absolute, código 07748 impreso en su propia tapa; medidas 50 g o 50 ml según el bloque documental.",
+      "visualEvidence": "Un envase roll-on completo con su tapa y base; código individual visible.",
+      "confidence": "high",
+      "originalSha256": "a79aee9427f6630774ab401e733ad744ef99420a720f316ff5683f3a74cbba36",
+      "normalizedSha256": "7eea35b6f4bb97133bc816e8ad81751e83839c45005fc465058c5fc783fc2270",
+      "width": 100,
+      "height": 222
+    },
+    {
+      "brand": "esika",
+      "page": 132,
+      "code": "07755",
+      "crop": [702, 124, 101, 222],
+      "identityEvidence": "Magnat, código 07755 impreso en su propia tapa; medidas 50 g o 50 ml según el bloque documental.",
+      "visualEvidence": "Un envase roll-on completo con su tapa y base; código individual visible.",
+      "confidence": "high",
+      "originalSha256": "a79aee9427f6630774ab401e733ad744ef99420a720f316ff5683f3a74cbba36",
+      "normalizedSha256": "a6710bb756a209dc67e3c15c839bd76187cc3ed8f6ad86105488d6c7f51b92ce",
+      "width": 101,
+      "height": 222
+    },
+    {
+      "brand": "esika",
+      "page": 132,
+      "code": "07745",
+      "crop": [399, 396, 101, 223],
+      "identityEvidence": "Expression, código 07745 impreso en su propia tapa; medidas 50 g o 50 ml según el bloque documental.",
+      "visualEvidence": "Un envase roll-on completo con su tapa y base; código individual visible.",
+      "confidence": "high",
+      "originalSha256": "a79aee9427f6630774ab401e733ad744ef99420a720f316ff5683f3a74cbba36",
+      "normalizedSha256": "73de0b2438ad226b703137e4d0cadf8dbe9e7d76d34d546b3b69bf090b97653c",
+      "width": 101,
+      "height": 223
+    },
+    {
+      "brand": "esika",
+      "page": 132,
+      "code": "07785",
+      "crop": [508, 396, 106, 223],
+      "identityEvidence": "Vanilla Scent, código 07785 impreso en su propia tapa; medidas 50 g o 50 ml según el bloque documental.",
+      "visualEvidence": "Un envase roll-on completo con su tapa y base; código individual visible.",
+      "confidence": "high",
+      "originalSha256": "a79aee9427f6630774ab401e733ad744ef99420a720f316ff5683f3a74cbba36",
+      "normalizedSha256": "73d0f40ec490e3ff0bef48c2e8f3ef1fb25e6504951eb26b49c095054db7c943",
+      "width": 106,
+      "height": 223
+    },
+    {
+      "brand": "esika",
+      "page": 132,
+      "code": "07749",
+      "crop": [622, 396, 104, 223],
+      "identityEvidence": "Expression Sens, código 07749 impreso en su propia tapa; medidas 50 g o 50 ml según el bloque documental.",
+      "visualEvidence": "Un envase roll-on completo con su tapa y base; código individual visible.",
+      "confidence": "high",
+      "originalSha256": "a79aee9427f6630774ab401e733ad744ef99420a720f316ff5683f3a74cbba36",
+      "normalizedSha256": "6815ffba529f78327ad1b2950b58d1cb4fa23889b62fd529a87309ab7fffc717",
+      "width": 104,
+      "height": 223
+    },
+    {
+      "brand": "esika",
+      "page": 132,
+      "code": "00070",
+      "crop": [461, 650, 99, 220],
+      "identityEvidence": "Total Sec Mujer, código 00070 impreso en su propia tapa; medidas 50 g o 50 ml según el bloque documental.",
+      "visualEvidence": "Un envase roll-on completo con su tapa y base; código individual visible.",
+      "confidence": "high",
+      "originalSha256": "a79aee9427f6630774ab401e733ad744ef99420a720f316ff5683f3a74cbba36",
+      "normalizedSha256": "d2496cb401bdae0a8df6df6108824bd33f833e68aa29fe22366dbf9e39279f14",
+      "width": 99,
+      "height": 220
+    },
+    {
+      "brand": "esika",
+      "page": 132,
+      "code": "00954",
+      "crop": [557, 650, 104, 220],
+      "identityEvidence": "Total Sec Unisex, código 00954 impreso en su propia tapa; medidas 50 g o 50 ml según el bloque documental.",
+      "visualEvidence": "Un envase roll-on completo con su tapa y base; código individual visible.",
+      "confidence": "high",
+      "originalSha256": "a79aee9427f6630774ab401e733ad744ef99420a720f316ff5683f3a74cbba36",
+      "normalizedSha256": "9199e86f14df3bdf03259cae05c4f10b1f623f02baaa460d63afca8d2ca5afff",
+      "width": 104,
+      "height": 220
+    },
+    {
+      "brand": "cyzone",
+      "page": 29,
+      "code": "15882",
+      "crop": [424, 169, 117, 795],
+      "identityEvidence": "Studio Look Magnetic Lash edición limitada Black 8 g; 15882 impreso en el tubo y junto al rostro.",
+      "visualEvidence": "Tubo morado cerrado completo, sin incorporar el cepillo ampliado que queda cortado.",
+      "confidence": "high",
+      "originalSha256": "f6115a06025dd8452ed5dd4ada1e5816ab0873db0a7a974e5e9baaf2a77870e1",
+      "normalizedSha256": "da1b64e6df36988cb179fc1dbb57e12f968a9c54c7301f04d0f4920b7cb2634d",
+      "width": 117,
+      "height": 795
+    },
+    {
+      "brand": "cyzone",
+      "page": 44,
+      "code": "01321",
+      "crop": [208, 253, 109, 395],
+      "identityEvidence": "Studio Look Mate Velvet Lips 4 g, Grape mousse 01321 impreso en el envase.",
+      "visualEvidence": "Barra y base negras completas, separadas del gloss de la derecha.",
+      "confidence": "high",
+      "originalSha256": "6e72e594f3df934873585310601e1669d153bc4fa5ffdd5abf6831cc2f5f56e9",
+      "normalizedSha256": "b556d1891e1f2bc1a0b9afc51f453591b5ef01c2ae2f895ccac9b5726f7b79aa",
+      "width": 109,
+      "height": 395
+    },
+    {
+      "brand": "cyzone",
+      "page": 44,
+      "code": "12589",
+      "crop": [586, 284, 93, 328],
+      "identityEvidence": "Studio Look Glow Lip Oil 6 g, Pink frost 12589 impreso en tapa.",
+      "visualEvidence": "Frasco y tapa completos; no se usa la imagen de labios como producto.",
+      "confidence": "high",
+      "originalSha256": "6e72e594f3df934873585310601e1669d153bc4fa5ffdd5abf6831cc2f5f56e9",
+      "normalizedSha256": "b569538a8291c6bff96cbe2f68b587b5dd6c7338207dab7c59d212fd07bbdde5",
+      "width": 93,
+      "height": 328
+    },
+    {
+      "brand": "cyzone",
+      "page": 45,
+      "code": "12382",
+      "crop": [200, 274, 84, 614],
+      "identityEvidence": "Studio Look Juicy Lips 2,6 g, Juicy red 12382 impreso en barra.",
+      "visualEvidence": "Barra roja y mecanismo negro completos, aislados de muestras de labios.",
+      "confidence": "high",
+      "originalSha256": "131370e77bb55362b58820a887b5a12834bf4977e412851204ad1502420e5dbf",
+      "normalizedSha256": "d30ae4b3dcd6fcbdb456f7e9522e8c1743f129b525448898d04e10fec37c2ab5",
+      "width": 84,
+      "height": 614
+    },
+    {
+      "brand": "cyzone",
+      "page": 47,
+      "code": "06252",
+      "crop": [210, 338, 120, 625],
+      "identityEvidence": "Cyplay Creamy Lip Balm FPS12 3 g, Cherry creamy 06252 impreso en barra.",
+      "visualEvidence": "Barra rosada completa con base visible.",
+      "confidence": "high",
+      "originalSha256": "613b20ba2ae24efd70bf9c6a9884b1217bdb38bbf22d84a2bacd5fe994757a96",
+      "normalizedSha256": "2ec8b3c0109e49241baeb2163366640b5778e74e471e02828c66d70a54eca4e8",
+      "width": 120,
+      "height": 625
+    },
+    {
+      "brand": "cyzone",
+      "page": 48,
+      "code": "20460",
+      "crop": [303, 479, 120, 489],
+      "identityEvidence": "Cyplay Hydra Bomb FPS15 4 g, Grape 20460 impreso en base.",
+      "visualEvidence": "Barra fucsia y base blanca completas.",
+      "confidence": "high",
+      "originalSha256": "e762d9833b2f39bd35b4d0bd83e2a20224de83aa0d149fb28b9ba3078677e0bf",
+      "normalizedSha256": "f4e66d571c40d51fd7a2a99ee5fa4b8f47e1fdbefdce29fb0b2d9e041bdd09ed",
+      "width": 120,
+      "height": 489
+    },
+    {
+      "brand": "cyzone",
+      "page": 48,
+      "code": "10362",
+      "crop": [471, 370, 92, 595],
+      "identityEvidence": "Cyplay Hydrakiss 4,5 ml, Punch 10362 impreso en tapa.",
+      "visualEvidence": "Tubo rosado con tapa blanca completo, independiente de Hydra Bomb.",
+      "confidence": "high",
+      "originalSha256": "e762d9833b2f39bd35b4d0bd83e2a20224de83aa0d149fb28b9ba3078677e0bf",
+      "normalizedSha256": "73040b320b76663601ab9b7353dec67150b672750b4c5dc5891c59bdb4e9b90b",
+      "width": 92,
+      "height": 595
+    },
+    {
+      "brand": "cyzone",
+      "page": 49,
+      "code": "19633",
+      "crop": [597, 370, 90, 595],
+      "identityEvidence": "Cyplay Ice Cream Gloss 4,5 ml, Watermelon ice 19633 impreso en tapa.",
+      "visualEvidence": "Envase rojo cerrado completo; no incluye el gloss abierto Berry ice.",
+      "confidence": "high",
+      "originalSha256": "68c65269d05a8cea8e8f853cf5c41cd00aabb2681bd5feb03951f0997fba2c67",
+      "normalizedSha256": "f21ef31c16b9f28cb72b7189bb0eb90b26baa834ac8029c0e0f6552a12ff655d",
+      "width": 90,
+      "height": 595
+    },
+    {
+      "brand": "cyzone",
+      "page": 52,
+      "code": "06416",
+      "crop": [410, 153, 290, 303],
+      "identityEvidence": "Cyplay Mix It Up trío de sombras 3 g, Rose petal 06416 impreso en polvera.",
+      "visualEvidence": "Polvera redonda completa con sus tres tonos, sin recortar envase.",
+      "confidence": "high",
+      "originalSha256": "61760063514532b550dadb6cb172bc7fccd7230a6160e9b7b501fd85102a90ac",
+      "normalizedSha256": "89e16fb88523be7532e68282543f59b1949c15ab358aa7bc93cc9729ce8d78da",
+      "width": 290,
+      "height": 303
+    },
+    {
+      "brand": "cyzone",
+      "page": 53,
+      "code": "04745",
+      "crop": [682, 372, 89, 592],
+      "identityEvidence": "Cyplay Secret Lash incoloro 5,8 g, código 04745 en bloque inferior.",
+      "visualEvidence": "Envase doble transparente cerrado completo; no se confunde con los aplicadores ampliados.",
+      "confidence": "high",
+      "originalSha256": "1db9b8ace567d920121d911afe3a9cab6abcbdc45ac64a92b2e6fa5e6e72f283",
+      "normalizedSha256": "708151f80027a9885b62c39a61602e8ba2db83e9627009c068a3d2f2a3d142eb",
+      "width": 89,
+      "height": 592
+    },
+    {
+      "brand": "cyzone",
+      "page": 55,
+      "code": "14881",
+      "crop": [30, 65, 400, 405],
+      "identityEvidence": "Cyplay Say Cheek 5,2 g, Flirty peach 14881 impreso en polvo.",
+      "visualEvidence": "Polvera superior abierta completa con tapa, sin incorporar la polvera inferior.",
+      "confidence": "high",
+      "originalSha256": "df11b3fd70e1a7d76d80a63b88ac47972c5f981f6a148ec75658812a1d132f65",
+      "normalizedSha256": "43e9a8f91f3dc272f5f1e73070abfd1aa1179e863574afdc78d3584c872f0738",
+      "width": 400,
+      "height": 405
+    },
+    {
+      "brand": "cyzone",
+      "page": 55,
+      "code": "14879",
+      "crop": [257, 465, 355, 391],
+      "identityEvidence": "Cyplay Say Cheek 5,2 g, Kiss & blush 14879 impreso en polvo.",
+      "visualEvidence": "Polvera inferior abierta completa con tapa.",
+      "confidence": "high",
+      "originalSha256": "df11b3fd70e1a7d76d80a63b88ac47972c5f981f6a148ec75658812a1d132f65",
+      "normalizedSha256": "42d8391e14f7406a830990c745541b25e02defe73bb0b45e47e80f0dc133b6b3",
+      "width": 355,
+      "height": 391
+    },
+    {
+      "brand": "cyzone",
+      "page": 67,
+      "code": "35056",
+      "crop": [175, 85, 380, 465],
+      "identityEvidence": "Mini bolso Saray negro, código 35056, medidas 18,5 x 17 x 6,2 cm.",
+      "visualEvidence": "Bolso superior completo con asas y correa; máscara excluye el asa del bolso Eline inferior.",
+      "polygon": [
+        [45, 0],
+        [260, 0],
+        [280, 133],
+        [343, 143],
+        [367, 245],
+        [340, 342],
+        [375, 384],
+        [380, 460],
+        [231, 465],
+        [222, 407],
+        [15, 390],
+        [5, 154],
+        [49, 137]
+      ],
+      "confidence": "high",
+      "originalSha256": "a5e6813a627b2974a07cc7ca66698f0cd891cc36e4dfc11d699e14a6f11ce083",
+      "normalizedSha256": "f31a14b8480cf43320798f6975483bef43708291602b9e87457390cf17aba2e6",
+      "width": 380,
+      "height": 465
+    },
+    {
+      "brand": "cyzone",
+      "page": 70,
+      "code": "35059",
+      "crop": [268, 175, 442, 346],
+      "identityEvidence": "Neceser Charming Pack negro y rosado, código 35059, 20 x 14 x 1,5 cm.",
+      "visualEvidence": "Se incluyen los dos neceseres acoplados y su asa tal como se vende el conjunto, sin cosméticos.",
+      "confidence": "high",
+      "originalSha256": "09aa1a49893f61b719027ede3b3a01fb38986c697967f2a9ecf9b77ea55e29af",
+      "normalizedSha256": "ae799ed3858afdc3a5af8c5d35587e5b478d76a75f992b76d8c59623d7ed73cb",
+      "width": 442,
+      "height": 346
+    },
+    {
+      "brand": "cyzone",
+      "page": 76,
+      "code": "35092",
+      "crop": [150, 550, 681, 445],
+      "identityEvidence": "Set de brochas Prime Look con organizador, código 35092; ocho brochas enumeradas.",
+      "visualEvidence": "Ocho brochas completas y el organizador mostrado a la derecha, todos pertenecientes al mismo set.",
+      "confidence": "high",
+      "originalSha256": "0a36d68cacdadfdaed627fbfb69d5e960f9a30383ea3b32e47bf98eb684e143f",
+      "normalizedSha256": "34db8781f1a1636f1e156350d069e5e9deb50c0c6f28bca94c636675782bb166",
+      "width": 681,
+      "height": 445
+    },
+    {
+      "brand": "lbel",
+      "page": 3,
+      "code": "08143",
+      "crop": [235, 215, 289, 611],
+      "identityEvidence": "Chérie Parfum 50 ml, código 08143 en la línea inferior.",
+      "visualEvidence": "Frasco rosa facetado completo con tapa dorada, sin el labial de la derecha.",
+      "confidence": "high",
+      "originalSha256": "a2e36a69aba2a3d9dfd6d719c9fcabb93d6a19a22166a627d77219f5c6678010",
+      "normalizedSha256": "efa1cd44ac52255fcaf4c8605aef58baa673f6084f201323dec8a552120e1907",
+      "width": 289,
+      "height": 611
+    },
+    {
+      "brand": "lbel",
+      "page": 14,
+      "code": "21058",
+      "crop": [406, 199, 76, 284],
+      "identityEvidence": "Mithyka L’Encant Parfum 50 ml, código 21058 al lado de la composición superior.",
+      "visualEvidence": "Frasco rosado delantero completo; máscara excluye crema y bolsa.",
+      "polygon": [
+        [12, 0],
+        [64, 0],
+        [64, 61],
+        [75, 74],
+        [66, 119],
+        [70, 200],
+        [75, 284],
+        [0, 284],
+        [2, 195],
+        [7, 120],
+        [0, 72],
+        [12, 60]
+      ],
+      "confidence": "high",
+      "originalSha256": "604dcf538120b6f71b9326d8efbf6ba65e04fb3df399622ff230b78cb1c97038",
+      "normalizedSha256": "712b9c011bc7cb00708e1e4195d78853bd29537a592c7ea899e689cfab781e09",
+      "width": 76,
+      "height": 284
+    },
+    {
+      "brand": "lbel",
+      "page": 14,
+      "code": "09256",
+      "crop": [405, 660, 78, 291],
+      "identityEvidence": "Mithyka Elixir Parfum 50 ml, código 09256 al lado de la composición inferior.",
+      "visualEvidence": "Frasco negro delantero completo; máscara excluye crema y bolsa.",
+      "polygon": [
+        [12, 0],
+        [65, 0],
+        [65, 60],
+        [77, 73],
+        [68, 119],
+        [72, 205],
+        [78, 291],
+        [0, 291],
+        [2, 195],
+        [7, 120],
+        [0, 72],
+        [12, 60]
+      ],
+      "confidence": "high",
+      "originalSha256": "604dcf538120b6f71b9326d8efbf6ba65e04fb3df399622ff230b78cb1c97038",
+      "normalizedSha256": "00d7dfbda239bc6408afd57443fd95071e4ea7d9119da86421b949aee38eca41",
+      "width": 78,
+      "height": 291
+    },
+    {
+      "brand": "lbel",
+      "page": 41,
+      "code": "02753",
+      "crop": [130, 574, 278, 317],
+      "identityEvidence": "Concentré Cell+ 60+ PM 50 g, código 02753 bajo el tarro azul nocturno.",
+      "visualEvidence": "Tarro azul abierto completo y tapa dorada, sin el producto AM de la derecha.",
+      "confidence": "high",
+      "originalSha256": "ff272559230d3388895c5a7c0228c51060298dbd5c8f22030f57fd668e192f6a",
+      "normalizedSha256": "a072194c5924b8dc803ace2d376c36ab28141b4654527d250ed9c5538d116722",
+      "width": 278,
+      "height": 317
+    },
+    {
+      "brand": "lbel",
+      "page": 47,
+      "code": "11265",
+      "crop": [239, 214, 239, 638],
+      "identityEvidence": "Body Expert sérum corporal 250 ml Antiedad y Nutrición frutal fresco, código 11265 en bloque central.",
+      "visualEvidence": "Tubo central dorado completo; máscara separa los otros dos tubos.",
+      "polygon": [
+        [2, 6],
+        [236, 6],
+        [236, 36],
+        [226, 86],
+        [212, 186],
+        [202, 336],
+        [193, 536],
+        [194, 637],
+        [38, 637],
+        [37, 536],
+        [29, 336],
+        [21, 186],
+        [12, 86],
+        [2, 36]
+      ],
+      "confidence": "high",
+      "originalSha256": "310b6bb0cbe4ce8afc9764bda022cba3f00f59bad725a475c281b57ed893a7db",
+      "normalizedSha256": "c7b9d7667e8e2d74e576f7f7ec688f73d7a55788a67e65effc1d10970272492a",
+      "width": 239,
+      "height": 638
+    },
+    {
+      "brand": "esika",
+      "page": 51,
+      "code": "03646",
+      "crop": [485, 541, 73, 474],
+      "identityEvidence": "Número 2 Plumón Eye PRO negro extremo, 3 ml; código 03646 en el bloque izquierdo inferior.",
+      "visualEvidence": "Envase cerrado completo con las palabras Eye PRO Plumón, separado del aplicador ampliado.",
+      "confidence": "high",
+      "originalSha256": "5fab564e12c02150a23e9d00fbf766c4ae888687c4c3cba55011c355bf50e3b4",
+      "normalizedSha256": "3375900390d6db69162283fb31383803f939ba1773888c96e1c827889a98e1ca",
+      "width": 73,
+      "height": 474
+    },
+    {
+      "brand": "esika",
+      "page": 126,
+      "code": "21454",
+      "crop": [340, 165, 312, 817],
+      "polygon": [
+        [70, 0],
+        [202, 0],
+        [202, 49],
+        [218, 55],
+        [218, 101],
+        [285, 144],
+        [302, 185],
+        [312, 382],
+        [297, 652],
+        [309, 775],
+        [273, 807],
+        [50, 817],
+        [0, 790],
+        [35, 565],
+        [29, 190],
+        [38, 160],
+        [109, 111],
+        [109, 50],
+        [70, 49]
+      ],
+      "identityEvidence": "Multicrem Nutrients 1 L código 21454, separado del tubo de 180 ml código 00047.",
+      "visualEvidence": "Botella delantera de 1 L completa con bomba y base; máscara excluye el tubo pequeño posterior.",
+      "confidence": "high",
+      "originalSha256": "77060accfe971312ec75d9985d08cea259905d886b9b8f3f5f0133c5c1132471",
+      "normalizedSha256": "620c32ea82a2b91ae86d4f436e5107e7b0cd0d01f2bbe1a66a292f52b8f370c5",
+      "width": 312,
+      "height": 817
+    },
+    {
+      "brand": "lbel",
+      "page": 60,
+      "code": "20964",
+      "crop": [250, 170, 43, 449],
+      "identityEvidence": "Gel Intense tono Noir, 1,2 g; código 20964 en su propia columna inferior.",
+      "visualEvidence": "Envase individual entero y nítidamente diferenciado de los aplicadores ampliados; resolución estrecha original conservada.",
+      "confidence": "high",
+      "originalSha256": "a2a55c26d7b62d7fc6ed2b93b4804b9abbeac52d71ac63d8cfb6076ecd1121fb",
+      "normalizedSha256": "c298a88f807dfe7c04d88d012f57e74557a0288b1cf3adfdbac3a6e7de38cdb5",
+      "width": 43,
+      "height": 449
+    },
+    {
+      "brand": "lbel",
+      "page": 60,
+      "code": "08429",
+      "crop": [418, 187, 43, 434],
+      "identityEvidence": "Liner Précis Intense tono Noir, 0,8 ml; código 08429 en su propia columna inferior.",
+      "visualEvidence": "Envase individual entero y nítidamente diferenciado de los aplicadores ampliados; resolución estrecha original conservada.",
+      "confidence": "high",
+      "originalSha256": "a2a55c26d7b62d7fc6ed2b93b4804b9abbeac52d71ac63d8cfb6076ecd1121fb",
+      "normalizedSha256": "30bbbaf1b8316d7d26acae505235b636973bc545260e356c0bf02a678f6e6b22",
+      "width": 43,
+      "height": 434
+    },
+    {
+      "brand": "lbel",
+      "page": 60,
+      "code": "04615",
+      "crop": [580, 193, 69, 428],
+      "identityEvidence": "Liner Résist Intense tono Noir, 3 ml; código 04615 en su propia columna inferior.",
+      "visualEvidence": "Envase individual entero y nítidamente diferenciado de los aplicadores ampliados; resolución estrecha original conservada.",
+      "confidence": "high",
+      "originalSha256": "a2a55c26d7b62d7fc6ed2b93b4804b9abbeac52d71ac63d8cfb6076ecd1121fb",
+      "normalizedSha256": "3e4223a33a345039c34fdc4fd656b73e2ed4bcb1d3e133e8ea29785536f24898",
+      "width": 69,
+      "height": 428
+    },
+    {
+      "brand": "lbel",
+      "page": 63,
+      "code": "01702",
+      "crop": [122, 254, 105, 706],
+      "identityEvidence": "Effet Parfait tratamiento especializado para pestañas AM/PM, 6 ml, código 01702 en bloque superior derecho.",
+      "visualEvidence": "Envase doble plateado cerrado completo a la izquierda; no se usan los aplicadores recortados.",
+      "confidence": "high",
+      "originalSha256": "8b872feb3b128c989cb711f7b8077ab8e046910e5271be032d75fe13645d57df",
+      "normalizedSha256": "2e490ce416c08b424aa95925974ba1a6593f808f41e8ed9de081e52db7350362",
+      "width": 105,
+      "height": 706
+    }
+  ]
+}

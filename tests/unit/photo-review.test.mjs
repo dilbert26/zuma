@@ -7,6 +7,7 @@ import { reviewedPhotoPlan } from "../../src/services/catalog/photo-review.ts";
 import {
   prepareReviewedBatch,
   applyReviewedBatch,
+  verifyAutomatedPhotoManifest,
 } from "../../scripts/catalog/apply-photo-review.mjs";
 import {
   photoReviewApplication,
@@ -87,6 +88,78 @@ test("revisión: conserva ceros y vincula la aprobación a producto, evidencia y
   assert.equal(r.plan.entries[0].code, "00001");
   assert.equal(r.reviewSha256, digest(f.document));
   assert.equal(r.approved, 1);
+});
+
+function automatedFixture() {
+  const f = fixture();
+  f.decision.note = "VALIDACIÓN AUTOMATIZADA. Envase y código sintéticos comprobados.";
+  f.decision.validation = {
+    method: "automated_visual",
+    agent: "codex",
+    confidence: "high",
+    identityEvidence: "Código y presentación sintéticos coinciden en la página original.",
+    visualEvidence: "Envase sintético completo, sin otros artículos ni oclusiones.",
+    normalizedSha256: hash,
+  };
+  return f;
+}
+test("revisión automática: conserva procedencia no humana y huella de píxeles", () => {
+  const f = automatedFixture();
+  const value = reviewedPhotoPlan(f.document, f.context);
+  assert.deepEqual(value.document.decisions[0].validation, f.decision.validation);
+  verifyAutomatedPhotoManifest(value.document, {
+    photos: [{ productId: f.row.productId, sha256: hash }],
+  });
+});
+test("revisión automática: confianza insuficiente no autoriza una asociación", () => {
+  const f = automatedFixture();
+  f.decision.validation.confidence = "insufficient";
+  assert.throws(() => reviewedPhotoPlan(f.document, f.context), {
+    reason: "review_automated_evidence_insufficient",
+  });
+});
+test("revisión automática: exige etiqueta explícita y evidencia suficiente", () => {
+  const f = automatedFixture();
+  f.decision.note = "Aprobación sin indicar el método de revisión.";
+  assert.throws(() => reviewedPhotoPlan(f.document, f.context), {
+    reason: "review_automated_label_required",
+  });
+  f.decision.validation.identityEvidence = "Coincide";
+  assert.throws(() => reviewedPhotoPlan(f.document, f.context), {
+    reason: "review_format_invalid",
+  });
+});
+test("revisión automática: bloquea píxeles cambiados, productos ajenos y duplicados", () => {
+  const f = automatedFixture();
+  for (const photos of [
+    [{ productId: f.row.productId, sha256: otherHash }],
+    [{ productId: randomUUID(), sha256: hash }],
+    [
+      { productId: f.row.productId, sha256: hash },
+      { productId: f.row.productId, sha256: hash },
+    ],
+  ]) {
+    assert.throws(() => verifyAutomatedPhotoManifest(f.document, { photos }), {
+      reason: "review_automated_pixels_changed",
+    });
+  }
+});
+test("revisión automática: no elude fotografías protegidas ni conflictos documentales", () => {
+  for (const [field, reason] of [
+    ["authentic", "review_existing_photo_protected"],
+    ["photoBlocked", "review_documental_conflict"],
+  ]) {
+    const f = automatedFixture();
+    f.row[field] = true;
+    assert.throws(() => reviewedPhotoPlan(f.document, f.context), { reason });
+  }
+});
+test("revisión automática: una modificación de evidencia cambia la identidad del recibo", () => {
+  const f = automatedFixture();
+  const before = reviewedPhotoPlan(f.document, f.context);
+  f.decision.validation.normalizedSha256 = otherHash;
+  const after = reviewedPhotoPlan(f.document, f.context);
+  assert.notEqual(before.reviewSha256, after.reviewSha256);
 });
 for (const [name, mutate, reason] of [
   [

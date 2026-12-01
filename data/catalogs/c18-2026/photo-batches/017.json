@@ -1,0 +1,311 @@
+{
+  "campaign": "2026-18",
+  "baseManifestSha256": "b0e04295f00c586158c55449cad1835ce80f51e0af1c42da49e4a7bea54f1f1a",
+  "entries": [
+    {
+      "brand": "esika",
+      "code": "00954",
+      "page": 132,
+      "identityPage": 132,
+      "crop": [557, 650, 104, 220],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Total Sec Unisex, código 00954 impreso en su propia tapa; medidas 50 g o 50 ml según el bloque documental. Un envase roll-on completo con su tapa y base; código individual visible. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "cyzone",
+      "code": "15882",
+      "page": 29,
+      "identityPage": 29,
+      "crop": [424, 169, 117, 795],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Studio Look Magnetic Lash edición limitada Black 8 g; 15882 impreso en el tubo y junto al rostro. Tubo morado cerrado completo, sin incorporar el cepillo ampliado que queda cortado. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "cyzone",
+      "code": "01321",
+      "page": 44,
+      "identityPage": 44,
+      "crop": [208, 253, 109, 395],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Studio Look Mate Velvet Lips 4 g, Grape mousse 01321 impreso en el envase. Barra y base negras completas, separadas del gloss de la derecha. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "cyzone",
+      "code": "12589",
+      "page": 44,
+      "identityPage": 44,
+      "crop": [586, 284, 93, 328],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Studio Look Glow Lip Oil 6 g, Pink frost 12589 impreso en tapa. Frasco y tapa completos; no se usa la imagen de labios como producto. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "cyzone",
+      "code": "12382",
+      "page": 45,
+      "identityPage": 45,
+      "crop": [200, 274, 84, 614],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Studio Look Juicy Lips 2,6 g, Juicy red 12382 impreso en barra. Barra roja y mecanismo negro completos, aislados de muestras de labios. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "cyzone",
+      "code": "06252",
+      "page": 47,
+      "identityPage": 47,
+      "crop": [210, 338, 120, 625],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Cyplay Creamy Lip Balm FPS12 3 g, Cherry creamy 06252 impreso en barra. Barra rosada completa con base visible. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "cyzone",
+      "code": "20460",
+      "page": 48,
+      "identityPage": 48,
+      "crop": [303, 479, 120, 489],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Cyplay Hydra Bomb FPS15 4 g, Grape 20460 impreso en base. Barra fucsia y base blanca completas. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "cyzone",
+      "code": "10362",
+      "page": 48,
+      "identityPage": 48,
+      "crop": [471, 370, 92, 595],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Cyplay Hydrakiss 4,5 ml, Punch 10362 impreso en tapa. Tubo rosado con tapa blanca completo, independiente de Hydra Bomb. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "cyzone",
+      "code": "19633",
+      "page": 49,
+      "identityPage": 49,
+      "crop": [597, 370, 90, 595],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Cyplay Ice Cream Gloss 4,5 ml, Watermelon ice 19633 impreso en tapa. Envase rojo cerrado completo; no incluye el gloss abierto Berry ice. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "cyzone",
+      "code": "06416",
+      "page": 52,
+      "identityPage": 52,
+      "crop": [410, 153, 290, 303],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Cyplay Mix It Up trío de sombras 3 g, Rose petal 06416 impreso en polvera. Polvera redonda completa con sus tres tonos, sin recortar envase. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "cyzone",
+      "code": "04745",
+      "page": 53,
+      "identityPage": 53,
+      "crop": [682, 372, 89, 592],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Cyplay Secret Lash incoloro 5,8 g, código 04745 en bloque inferior. Envase doble transparente cerrado completo; no se confunde con los aplicadores ampliados. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "cyzone",
+      "code": "14881",
+      "page": 55,
+      "identityPage": 55,
+      "crop": [30, 65, 400, 405],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Cyplay Say Cheek 5,2 g, Flirty peach 14881 impreso en polvo. Polvera superior abierta completa con tapa, sin incorporar la polvera inferior. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "cyzone",
+      "code": "14879",
+      "page": 55,
+      "identityPage": 55,
+      "crop": [257, 465, 355, 391],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Cyplay Say Cheek 5,2 g, Kiss & blush 14879 impreso en polvo. Polvera inferior abierta completa con tapa. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "cyzone",
+      "code": "35056",
+      "page": 67,
+      "identityPage": 67,
+      "crop": [175, 85, 380, 465],
+      "polygon": [
+        [45, 0],
+        [260, 0],
+        [280, 133],
+        [343, 143],
+        [367, 245],
+        [340, 342],
+        [375, 384],
+        [380, 460],
+        [231, 465],
+        [222, 407],
+        [15, 390],
+        [5, 154],
+        [49, 137]
+      ],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Mini bolso Saray negro, código 35056, medidas 18,5 x 17 x 6,2 cm. Bolso superior completo con asas y correa; máscara excluye el asa del bolso Eline inferior. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "cyzone",
+      "code": "35059",
+      "page": 70,
+      "identityPage": 70,
+      "crop": [268, 175, 442, 346],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Neceser Charming Pack negro y rosado, código 35059, 20 x 14 x 1,5 cm. Se incluyen los dos neceseres acoplados y su asa tal como se vende el conjunto, sin cosméticos. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "cyzone",
+      "code": "35092",
+      "page": 76,
+      "identityPage": 76,
+      "crop": [150, 550, 681, 445],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Set de brochas Prime Look con organizador, código 35092; ocho brochas enumeradas. Ocho brochas completas y el organizador mostrado a la derecha, todos pertenecientes al mismo set. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "lbel",
+      "code": "08143",
+      "page": 3,
+      "identityPage": 3,
+      "crop": [235, 215, 289, 611],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Chérie Parfum 50 ml, código 08143 en la línea inferior. Frasco rosa facetado completo con tapa dorada, sin el labial de la derecha. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "lbel",
+      "code": "21058",
+      "page": 14,
+      "identityPage": 14,
+      "crop": [406, 199, 76, 284],
+      "polygon": [
+        [12, 0],
+        [64, 0],
+        [64, 61],
+        [75, 74],
+        [66, 119],
+        [70, 200],
+        [75, 284],
+        [0, 284],
+        [2, 195],
+        [7, 120],
+        [0, 72],
+        [12, 60]
+      ],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Mithyka L’Encant Parfum 50 ml, código 21058 al lado de la composición superior. Frasco rosado delantero completo; máscara excluye crema y bolsa. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "lbel",
+      "code": "09256",
+      "page": 14,
+      "identityPage": 14,
+      "crop": [405, 660, 78, 291],
+      "polygon": [
+        [12, 0],
+        [65, 0],
+        [65, 60],
+        [77, 73],
+        [68, 119],
+        [72, 205],
+        [78, 291],
+        [0, 291],
+        [2, 195],
+        [7, 120],
+        [0, 72],
+        [12, 60]
+      ],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Mithyka Elixir Parfum 50 ml, código 09256 al lado de la composición inferior. Frasco negro delantero completo; máscara excluye crema y bolsa. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "lbel",
+      "code": "02753",
+      "page": 41,
+      "identityPage": 41,
+      "crop": [130, 574, 278, 317],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Concentré Cell+ 60+ PM 50 g, código 02753 bajo el tarro azul nocturno. Tarro azul abierto completo y tapa dorada, sin el producto AM de la derecha. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "lbel",
+      "code": "11265",
+      "page": 47,
+      "identityPage": 47,
+      "crop": [239, 214, 239, 638],
+      "polygon": [
+        [2, 6],
+        [236, 6],
+        [236, 36],
+        [226, 86],
+        [212, 186],
+        [202, 336],
+        [193, 536],
+        [194, 637],
+        [38, 637],
+        [37, 536],
+        [29, 336],
+        [21, 186],
+        [12, 86],
+        [2, 36]
+      ],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Body Expert sérum corporal 250 ml Antiedad y Nutrición frutal fresco, código 11265 en bloque central. Tubo central dorado completo; máscara separa los otros dos tubos. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "esika",
+      "code": "03646",
+      "page": 51,
+      "identityPage": 51,
+      "crop": [485, 541, 73, 474],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Número 2 Plumón Eye PRO negro extremo, 3 ml; código 03646 en el bloque izquierdo inferior. Envase cerrado completo con las palabras Eye PRO Plumón, separado del aplicador ampliado. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "esika",
+      "code": "21454",
+      "page": 126,
+      "identityPage": 126,
+      "crop": [340, 165, 312, 817],
+      "polygon": [
+        [70, 0],
+        [202, 0],
+        [202, 49],
+        [218, 55],
+        [218, 101],
+        [285, 144],
+        [302, 185],
+        [312, 382],
+        [297, 652],
+        [309, 775],
+        [273, 807],
+        [50, 817],
+        [0, 790],
+        [35, 565],
+        [29, 190],
+        [38, 160],
+        [109, 111],
+        [109, 50],
+        [70, 49]
+      ],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Multicrem Nutrients 1 L código 21454, separado del tubo de 180 ml código 00047. Botella delantera de 1 L completa con bomba y base; máscara excluye el tubo pequeño posterior. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "lbel",
+      "code": "20964",
+      "page": 60,
+      "identityPage": 60,
+      "crop": [250, 170, 43, 449],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Gel Intense tono Noir, 1,2 g; código 20964 en su propia columna inferior. Envase individual entero y nítidamente diferenciado de los aplicadores ampliados; resolución estrecha original conservada. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    },
+    {
+      "brand": "lbel",
+      "code": "08429",
+      "page": 60,
+      "identityPage": 60,
+      "crop": [418, 187, 43, 434],
+      "status": "approved",
+      "note": "VALIDACIÓN AUTOMATIZADA. Liner Précis Intense tono Noir, 0,8 ml; código 08429 en su propia columna inferior. Envase individual entero y nítidamente diferenciado de los aplicadores ampliados; resolución estrecha original conservada. · Revisión 0667217bc264dd37570aa64f8076401180857fe0fd274b98d26cc11cbfcd6be4"
+    }
+  ]
+}
