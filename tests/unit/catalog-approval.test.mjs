@@ -28,6 +28,222 @@ import {
   encodeApprovalCsv,
   decodeApprovalCsv,
 } from "../../src/services/catalog/approval-sheet.ts";
+import {
+  updateSheet,
+  parseUpdateSheet,
+  reviewUpdateRows,
+  updateRevision,
+  CatalogUpdatePlanError,
+} from "../../src/services/catalog/update-sheet.ts";
+import { CatalogUpdatePlanRepository } from "../../src/repositories/catalog-update-plan.ts";
+import { handleCatalogUpdatePlan } from "../../src/services/administration/catalog-update-http.ts";
+
+function updateRecord(overrides = {}) {
+  return {
+    variantId,
+    productId,
+    sku: "00123-ROSA",
+    name: "Producto sintético",
+    label: "Tono rosa",
+    price: "12501",
+    cost: "6000",
+    physical: 12,
+    reserved: 2,
+    mode: "stock",
+    active: true,
+    status: "draft",
+    dataState: "PROVISIONAL_DE_PRUEBA",
+    ...overrides,
+  };
+}
+function updateCsv(record, overrides = {}) {
+  const matrix = decodeApprovalCsv(updateSheet([record]));
+  Object.assign(matrix[1], {
+    0: "SI",
+    11: "126.02",
+    14: "COMERCIAL",
+    15: "Valores sintéticos para revisión",
+    ...overrides,
+  });
+  return encodeApprovalCsv(matrix);
+}
+async function withUpdateEnvironment(work) {
+  const names = ["NODE_ENV", "ZUMA_ENVIRONMENT", "ZUMA_DEV_PROJECT_REF", "VERCEL"];
+  const previous = Object.fromEntries(names.map((name) => [name, process.env[name]]));
+  try {
+    process.env.NODE_ENV = "development";
+    process.env.ZUMA_ENVIRONMENT = "development";
+    process.env.ZUMA_DEV_PROJECT_REF = "emdbwbiybqbotwdtlula";
+    delete process.env.VERCEL;
+    return await work();
+  } finally {
+    for (const [name, value] of Object.entries(previous)) {
+      if (value === undefined) {
+        delete process.env[name];
+      } else {
+        process.env[name] = value;
+      }
+    }
+  }
+}
+
+test("SKU: plantilla privada conserva ceros y no propone importes o existencias automáticamente", () => {
+  const record = updateRecord(),
+    matrix = decodeApprovalCsv(updateSheet([record]));
+  assert.equal(matrix[1][2], "00123-ROSA");
+  assert.equal(matrix[1][7], "125.01");
+  assert.equal(matrix[1][8], "60.00");
+  assert.deepEqual(matrix[1].slice(11), ["", "", "", "", ""]);
+  assert.equal(parseUpdateSheet(updateSheet([record])).rows.length, 0);
+  const parsed = parseUpdateSheet(updateCsv(record, { 11: "", 12: "0", 13: "0" }));
+  assert.equal(parsed.rows[0].price, null);
+  assert.equal(parsed.rows[0].cost, "0");
+  assert.equal(parsed.rows[0].physical, 0);
+});
+test("SKU: revisión exacta, reservas y condición provisional no se convierten en aprobación comercial", () => {
+  const record = updateRecord(),
+    parsed = parseUpdateSheet(updateCsv(record, { 12: "61,50", 13: "14" }));
+  const [review] = reviewUpdateRows(parsed.rows, [record]);
+  assert.equal(review.proposed.price, "12602");
+  assert.equal(review.proposed.cost, "6150");
+  assert.equal(review.proposed.physical, 14);
+  assert.equal(review.current.dataState, "PROVISIONAL_DE_PRUEBA");
+  assert.match(review.warning, /no retira/);
+  for (const changed of [
+    { sku: "OTRO" },
+    { variantId: randomUUID() },
+    { reserved: 3 },
+    { price: "12502" },
+  ]) {
+    assert.throws(
+      () => reviewUpdateRows(parsed.rows, [{ ...record, ...changed }]),
+      CatalogUpdatePlanError,
+    );
+  }
+  assert.throws(
+    () => reviewUpdateRows(parseUpdateSheet(updateCsv(record, { 13: "1" })).rows, [record]),
+    /reservadas/,
+  );
+  const request = updateRecord({ mode: "on_request", physical: null, reserved: null });
+  assert.throws(
+    () => reviewUpdateRows(parseUpdateSheet(updateCsv(request, { 13: "0" })).rows, [request]),
+    /reservadas/,
+  );
+});
+test("SKU: rechaza fórmulas, negativos, decimales de stock, intentos inválidos y duplicados", () => {
+  const record = updateRecord();
+  for (const change of [
+    { 11: "=1+2" },
+    { 11: "1e2" },
+    { 11: "-1" },
+    { 11: "0" },
+    { 11: "1.001" },
+    { 12: "+1" },
+    { 13: "1.5" },
+    { 13: "-1" },
+    { 14: "DEFINITIVO" },
+    { 15: "" },
+    { 2: "00123 rosa" },
+    { 1: "not-an-operation" },
+  ]) {
+    assert.equal(parseUpdateSheet(updateCsv(record, change)).errors.length, 1);
+  }
+  const matrix = decodeApprovalCsv(updateCsv(record));
+  matrix.push([...matrix[1]]);
+  assert.ok(parseUpdateSheet(encodeApprovalCsv(matrix)).errors.length > 0);
+  assert.throws(() => parseUpdateSheet("otra;hoja"), CatalogUpdatePlanError);
+  const long = decodeApprovalCsv(updateCsv(record));
+  while (long.length < 252) {
+    long.push([...long[1]]);
+  }
+  assert.throws(() => parseUpdateSheet(encodeApprovalCsv(long)), CatalogUpdatePlanError);
+});
+test("SKU: propuesta y confirmación solo leen; identidad, revisión y administrador vinculados", async () =>
+  withUpdateEnvironment(async () => {
+    let record = updateRecord(),
+      connected = 0,
+      released = 0;
+    const queries = [];
+    const repository = new CatalogUpdatePlanRepository({
+      connect: async () => {
+        connected++;
+        return {
+          query: async (sql, params) => {
+            queries.push({ sql, params });
+            assert.match(sql, /^SELECT /);
+            assert.equal(sql.includes(record.sku), false);
+            return { rows: [record] };
+          },
+          release() {
+            released++;
+          },
+        };
+      },
+    });
+    const text = updateCsv(record),
+      preview = await repository.preview(access(), { text });
+    assert.equal(preview.errors.length, 0);
+    assert.equal(preview.rows.length, 1);
+    const confirm = { text, expectedSha256: preview.planSha256, confirm: true };
+    assert.equal((await repository.confirm(access(), confirm)).applied, false);
+    assert.equal((await repository.confirm(access(), confirm)).planSha256, preview.planSha256);
+    await assert.rejects(() => repository.confirm(access({ actor: "another-admin" }), confirm));
+    await assert.rejects(() =>
+      repository.confirm(access(), { ...confirm, expectedSha256: "0".repeat(64) }),
+    );
+    record = { ...record, reserved: 3 };
+    const stale = await repository.preview(access(), { text });
+    assert.equal(stale.errors[0].row, 2);
+    await assert.rejects(() => repository.confirm(access(), confirm));
+    const before = connected;
+    await assert.rejects(() => repository.preview(access({ denied: true }), { text }));
+    await assert.rejects(() => repository.preview(access({ fresh: false }), { text }));
+    assert.equal(connected, before);
+    process.env.ZUMA_ENVIRONMENT = "production";
+    await assert.rejects(() => repository.template(access(), {}));
+    assert.equal(connected, before);
+    assert.equal(connected, released);
+    assert.ok(queries.length > 0);
+    assert.equal(updateRevision(record).length, 64);
+  }));
+test("SKU HTTP: CSRF, origen exacto, acción de aplicación inexistente y errores controlados", async () => {
+  let calls = 0;
+  const origin = "http://127.0.0.1:3001";
+  const dependencies = {
+    enabled: true,
+    origin,
+    preview: async () => {
+      calls++;
+      return { rows: [] };
+    },
+    confirm: async () => {
+      calls++;
+      return { applied: false };
+    },
+  };
+  const request = (sentOrigin, action = "preview") =>
+    new NextRequest(`${origin}/api/admin/importados/actualizaciones?action=${action}`, {
+      method: "POST",
+      headers: { origin: sentOrigin, "content-type": "application/json", host: "127.0.0.1:3001" },
+      body: "{}",
+    });
+  assert.equal((await handleCatalogUpdatePlan(request(origin), dependencies)).status, 200);
+  for (const external of [
+    "https://example.invalid",
+    "http://localhost:3001",
+    "http://127.0.0.1:3002",
+    "https://127.0.0.1:3001",
+  ]) {
+    assert.equal((await handleCatalogUpdatePlan(request(external), dependencies)).status, 403);
+  }
+  assert.equal(calls, 1);
+  assert.equal((await handleCatalogUpdatePlan(request(origin, "apply"), dependencies)).status, 400);
+  assert.equal(
+    (await handleCatalogUpdatePlan(request(origin), { ...dependencies, enabled: false })).status,
+    404,
+  );
+  assert.equal(calls, 1);
+});
 
 const id = randomUUID(),
   productId = randomUUID(),

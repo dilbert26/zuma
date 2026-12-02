@@ -20,6 +20,13 @@ export default async function ConfigurationPage() {
             comercial permanece intacta y su modificación está bloqueada mientras se ejecuta con
             --demo.
           </p>
+          <p>
+            Los formularios existentes permiten configurar WhatsApp, pagos manuales y entregas en
+            una instancia administrativa sin --demo. Las políticas se gestionan en Políticas. El
+            proveedor y remitente de correo requieren configuración privada del servidor; indicar un
+            correo de contacto no activa las notificaciones. Preparar estos datos no autoriza
+            habilitar pedidos reales ni cambiar el modo de esta instancia.
+          </p>
         </div>
       </>
     );

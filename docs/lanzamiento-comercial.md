@@ -240,3 +240,83 @@ Fuente: [respaldos Supabase](https://supabase.com/docs/guides/platform/backups).
 
 El proveedor/remitente de correo y el destino de los respaldos siguen pendientes;
 no se considera comprobada la entrega de mensajes ni una restauración no ejecutada.
+
+## Preparación por SKU de productos existentes (1 de diciembre de 2026)
+
+En `/admin/importados`, abrir **Preparar precios, costos y existencias por SKU**.
+Es una herramienta privada de desarrollo para revisar propuestas; **no aplica cambios**.
+No sustituye el importador de aprobación inicial ni altera sus decisiones inmutables.
+
+1. Filtrar marca, categoría y búsqueda. Descargar cada lote de hasta 250 variantes.
+   La plantilla contiene SKU, UUID de variante, revisión de los valores actuales,
+   precio y costo privados, stock físico y reservado. Tratar el archivo como privado.
+2. Importar CSV UTF-8 separado por punto y coma en Excel, con SKU como texto.
+   No editar las columnas de identidad/revisión. No se instala un lector `.xlsx`.
+3. Marcar `SI` exclusivamente en las filas elegidas; completar nuevos importes en Bs
+   (hasta dos decimales, sin miles ni fórmulas), stock físico entero cuando corresponda,
+   intención `PRUEBA` o `COMERCIAL` y motivo. **Vacío conserva; cero es explícito**.
+   Un precio de venta cero es inválido; costo y stock cero son valores permitidos.
+   El stock físico nunca puede ser inferior al reservado. No confundir stock con disponible.
+4. Subir el CSV y revisar diferencias. SKU, variante y revisión deben coincidir;
+   no se normalizan códigos ni se adivinan identidades. Filas duplicadas, fórmulas,
+   importes inválidos y datos desactualizados impiden confirmar la propuesta completa.
+5. Confirmar y descargar el JSON de propuesta. El servidor vuelve a leer los valores
+   y comprueba una huella vinculada al administrador. `applied:false` significa que
+   **no se ha escrito nada**. La descarga no constituye registro duradero de aprobación
+   ni autorización para ejecutar ese JSON como instrucciones SQL. No guarda la hoja
+   en el navegador, el repositorio o un informe del servidor.
+
+La condición `PROVISIONAL_DE_PRUEBA` se conserva aunque la intención sea COMERCIAL.
+`APROBACION_COMERCIAL_REGISTRADA` indica una aprobación inicial, no certifica que
+los valores sigan vigentes. `PENDIENTE_CONFIRMACION_COMERCIAL` tampoco autoriza ventas.
+No se copian precios históricos de revista, costos calculados ni stock simulado a las
+columnas nuevas. No se modificaron productos, fotos, aprobaciones, existencias o pedidos.
+
+### Pendiente para aplicar y convertir valores en definitivos
+
+Los 1.050 productos de prueba ya fueron convertidos y no pueden reutilizar la aprobación
+inicial para actualizarse. Falta una operación revisada de aplicación masiva, con revisión
+optimista por variante, bloqueo breve de inventario, historial duradero de precio/costo,
+motivo y administrador, idempotencia y una transición explícita de provisional a definitivo.
+No se elimina `ZUMA-TEST-`, ni se reescribe una aprobación anterior, como atajo.
+Ese procedimiento debe conservar evidencia del origen y excluir los datos de ensayo de
+producción. No se propuso ni aplicó una migración adicional en esta entrega.
+
+El propietario debe proporcionar una primera selección por SKU, precios vigentes aprobados,
+costos reales, existencias físicas comprobadas y modalidad stock/encargo. También debe
+confirmar identidad, fotografía auténtica y presentación; un marcador genérico no basta.
+Los productos no elegidos seguirán pendientes. Ninguna propuesta habilita checkout real.
+
+### Dónde completar la configuración restante
+
+- `/admin/configuracion`: WhatsApp con país, nombre/contacto del negocio, métodos de pago
+  manuales, instrucciones, URL HTTPS del QR y entregas/recojo con tarifa aprobada.
+  No existe subida específica de QR: requiere un alojamiento autorizado y accesible.
+- `/admin/politicas`: revisar y publicar las cinco políticas y sus versiones. No presentar
+  textos provisionales como asesoramiento legal aprobado.
+- Configuración privada del servidor: proveedor/remitente de correo y clave, identidad
+  destinataria administrativa y comprobación de recepción/recuperación. El correo de
+  contacto del formulario no configura esos servicios.
+- En la instancia `--demo`, la edición de configuración comercial está bloqueada. Prepararla
+  en una instancia administrativa autorizada sin `--demo`, conservando desmarcado
+  «Habilitar registro de solicitudes». No cambiar automáticamente la instancia 3001.
+
+### Decisiones de infraestructura antes de publicar
+
+Vercel Hobby es de uso personal no comercial: confirmar un plan apto y aprobar sus costos.
+No se verificó la facturación de esta cuenta ni se contrató un plan.
+Fuente: [Hobby](https://vercel.com/docs/plans/hobby).
+
+Supabase Free admite dos proyectos activos gratuitos por usuario en las organizaciones
+de las que es propietario o administrador. Si el original y desarrollo consumen ambos,
+un tercer proyecto productivo separado no debe asumirse gratuito. Comprobar cuota real
+y aprobar el presupuesto/destino; no eliminar ni pausar proyectos automáticamente.
+Fuente: [preguntas de facturación](https://supabase.com/docs/guides/platform/billing-faq).
+
+La secuencia pendiente es: autorizar proyecto productivo independiente y plan; preparar
+migraciones y permisos específicos con respaldo; configurar TLS, runtime `zuma_app`, Storage
+y autenticación con secretos nuevos; importar únicamente selección y valores definitivos;
+configurar negocio/correo/políticas; autorizar Preview separado; verificar aceptación,
+restauración y sesiones HTTPS; autorizar expresamente Production y apertura de pedidos.
+Se conserva `zumas.vercel.app` hasta esa autorización. No se ejecutó ninguna de esas
+operaciones sobre producción durante esta preparación.
