@@ -1,5 +1,6 @@
 import "server-only";
 import { TLSSocket } from "node:tls";
+import { isDeepStrictEqual } from "node:util";
 import { Pool } from "pg";
 import { betterAuth } from "better-auth";
 import { readFile } from "node:fs/promises";
@@ -69,7 +70,7 @@ export async function getAdministrationRuntime() {
       !(stream instanceof TLSSocket) ||
       stream.getProtocol() !== "TLSv1.3" ||
       !row ||
-      row.marker !== configuration.marker ||
+      !isDeepStrictEqual(JSON.parse(row.marker), JSON.parse(configuration.marker)) ||
       row.owner !== "postgres" ||
       row.ssl !== true ||
       row.version !== "TLSv1.3"
