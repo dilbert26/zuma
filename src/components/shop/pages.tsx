@@ -375,7 +375,9 @@ export async function ShopCheckout() {
 export async function ShopPolicy({ slug }: { slug: string }) {
   await connection();
   const { commerce } = await shopRuntime(),
-    policy = (await commerce.policies()).find((p) => p.slug === slug);
+    policy = (await commerce.policies()).find((p) => p.slug === slug),
+    seller = await commerce.sellerProfile(),
+    config = await commerce.configuration();
   if (!policy) {
     notFound();
   }
@@ -383,6 +385,18 @@ export async function ShopPolicy({ slug }: { slug: string }) {
     <main id="contenido" className="container shop-policy">
       <p className="eyebrow">INFORMACIÓN COMERCIAL</p>
       <h1>{policy.versionId ? policy.publishedTitle : "Documento pendiente de publicación"}</h1>
+      {seller.profile.legalName && (
+        <section aria-label="Datos del vendedor">
+          <h2>Vendedor en Bolivia</h2>
+          <p>{seller.profile.legalName}</p>
+          <p>{seller.profile.address}</p>
+          {seller.profile.taxIdentifier && <p>NIT: {seller.profile.taxIdentifier}</p>}
+          <p>{seller.profile.billingInstructions}</p>
+          <p>Atención: {seller.profile.serviceHours}</p>
+          <p>Contacto: {config.contactEmail}</p>
+          <p>Reclamaciones: {seller.profile.complaintsEmail}</p>
+        </section>
+      )}
       {policy.versionId ? (
         <>
           <p className="shop-muted">

@@ -16,7 +16,11 @@ export async function commerceRuntime() {
   }
   return {
     ...runtime,
-    commerce: new CommerceRepository(runtime.pool, runtime.controlsEnabled),
+    commerce: new CommerceRepository(
+      runtime.pool,
+      runtime.controlsEnabled,
+      !!runtime.notifications && runtime.recoveryEnabled && !runtime.mailUnavailable,
+    ),
     access: (headers: Headers) => administrationAccess(runtime, headers),
   };
 }

@@ -10,6 +10,16 @@ import {
 } from "../../src/schemas/commerce.ts";
 import { changeCart, readCart, writeCart, readReceipt, CART_DAYS } from "../../src/lib/cart.ts";
 import { rateSubject } from "../../src/services/commerce/http.ts";
+import { emptySellerProfile } from "../../src/schemas/bolivia.ts";
+const priorLive = process.env.ZUMA_LIVE_SALES_ENABLED;
+process.env.ZUMA_LIVE_SALES_ENABLED = "true";
+test.after(() => {
+  if (priorLive === undefined) {
+    delete process.env.ZUMA_LIVE_SALES_ENABLED;
+  } else {
+    process.env.ZUMA_LIVE_SALES_ENABLED = priorLive;
+  }
+});
 
 const variantId = "10000000-0000-4000-8000-000000000001",
   deliveryId = "20000000-0000-4000-8000-000000000001",
@@ -38,17 +48,26 @@ function fixture() {
       lines: [],
       events: [],
       payments: [],
+      revisions: [],
+      fulfillment: [],
       movements: [],
       balance: { physical: 1, reserved: 0, minimum: 0 },
     },
     snapshot,
     tail = Promise.resolve();
   const calls = [];
-  const flags = { authorized: true, checkout: true, price: "10000", auditFails: false };
+  const flags = {
+    authorized: true,
+    checkout: true,
+    price: "10000",
+    auditFails: false,
+    launchReady: true,
+    sellerComplete: true,
+  };
   const configuration = {
     name: "Zuma",
-    whatsapp: "",
-    contactEmail: "",
+    whatsapp: "59170000000",
+    contactEmail: "synthetic@example.invalid",
     city: "Entorno sintético",
     checkoutEnabled: true,
     announcement: "",
@@ -66,7 +85,7 @@ function fixture() {
   const payment = {
     id: paymentId,
     name: "Pago de ensayo",
-    kind: "cash",
+    kind: "transfer",
     instructions: "No realizar cobros",
     qrUrl: null,
     isActive: true,
@@ -78,6 +97,118 @@ function fixture() {
   const client = {
     async query(sql, v = []) {
       calls.push({ sql, values: v });
+      if (sql.startsWith("SELECT to_regclass")) {
+        return rows([{ ready: flags.launchReady }]);
+      }
+      if (sql.includes("FROM zuma.seller_profile")) {
+        return rows([
+          {
+            profile: flags.sellerComplete
+              ? {
+                  ...emptySellerProfile,
+                  legalName: "Vendedor sintético",
+                  address: "Domicilio sintético",
+                  billingInstructions: "Procedimiento sintético",
+                  serviceHours: "Horario sintético",
+                  complaintsEmail: "synthetic@example.invalid",
+                  consumerReview: "Revisión sintética",
+                  taxReview: "Revisión sintética",
+                  cosmeticsReview: "Revisión sintética",
+                  policiesApproved: true,
+                }
+              : emptySellerProfile,
+          },
+        ]);
+      }
+      if (sql.startsWith("SELECT EXISTS(SELECT 1 FROM zuma.products")) {
+        return rows([{ ready: true }]);
+      }
+      if (
+        sql.startsWith("SELECT request_sha256,administrator_id FROM zuma.order_fulfillment_events")
+      ) {
+        return rows(
+          state.fulfillment
+            .filter((r) => r.operationId === v[0])
+            .map((r) => ({ request_sha256: r.digest, administrator_id: r.actor })),
+        );
+      }
+      if (sql.includes("FROM zuma.order_fulfillment_events")) {
+        return rows(state.fulfillment.filter((r) => r.orderId === v[0]));
+      }
+      if (sql.startsWith("INSERT INTO zuma.order_fulfillment_events")) {
+        state.fulfillment.push({
+          id: v[0],
+          operationId: v[1],
+          orderId: v[2],
+          actor: v[3],
+          kind: v[4],
+          note: v[5],
+          digest: v[6],
+          createdAt: new Date(),
+        });
+        return rows();
+      }
+      if (sql.includes("FROM zuma.promotions p")) {
+        return rows();
+      }
+      if (sql === "SELECT now() AS now") {
+        return rows([{ now: new Date() }]);
+      }
+      if (sql.startsWith("SELECT id,product_id FROM zuma.product_variants")) {
+        return rows([{ id: variantId, product_id: randomUUID() }]);
+      }
+      if (sql.startsWith("INSERT INTO zuma.consent_events")) {
+        return rows();
+      }
+      if (sql.startsWith("SELECT r.id,r.lines")) {
+        return rows(
+          state.revisions.filter(
+            (r) =>
+              r.order_id === v[0] && state.orders.find((o) => o.id === v[0])?.revisionId === r.id,
+          ),
+        );
+      }
+      if (sql.startsWith("SELECT id,order_id,request_sha256 FROM zuma.order_revisions")) {
+        return rows(state.revisions.filter((r) => r.operation_id === v[0]));
+      }
+      if (sql.startsWith("INSERT INTO zuma.order_revisions")) {
+        state.revisions.push({
+          id: v[0],
+          order_id: v[1],
+          operation_id: v[2],
+          request_sha256: v[3],
+          lines: JSON.parse(v[4]),
+          deliveryId: v[5],
+          paymentId: v[6],
+          delivery: JSON.parse(v[7]),
+          payment: JSON.parse(v[8]),
+          deliveryCents: v[10],
+          totalCents: v[11],
+          acceptedAt: null,
+          agreement: "",
+        });
+        return rows();
+      }
+      if (sql.startsWith("UPDATE zuma.shop_orders SET current_revision_id")) {
+        state.orders.find((o) => o.id === v[0]).revisionId = v[1];
+        return rows();
+      }
+      if (sql.startsWith("UPDATE zuma.order_revisions SET accepted_at")) {
+        Object.assign(
+          state.revisions.find((r) => r.id === v[0]),
+          { acceptedAt: new Date(), agreement: v[1] },
+        );
+        return rows();
+      }
+      if (sql.startsWith("SELECT request_sha256 FROM zuma.order_events")) {
+        return rows(state.events.filter((e) => e.operation_id === v[0]));
+      }
+      if (sql.startsWith("SELECT id FROM zuma.manual_payments WHERE reference")) {
+        return rows(state.payments.filter((p) => p.reference === v[0]));
+      }
+      if (sql.includes("FROM zuma.promotion_allocations")) {
+        return rows();
+      }
       if (sql === "BEGIN") {
         snapshot = structuredClone(state);
         return { rows: [], command: "BEGIN" };
@@ -315,7 +446,7 @@ function fixture() {
       return { ...client, release };
     },
   };
-  const repo = new CommerceRepository(pool);
+  const repo = new CommerceRepository(pool, true);
   return { repo, flags, calls, state: () => state, delivery, payment };
 }
 async function input(f) {
@@ -338,6 +469,25 @@ async function input(f) {
     },
     acceptPolicies: true,
     promotionalConsent: false,
+    country: "BO",
+    department: "Santa Cruz",
+  });
+}
+async function acceptShipping(f, id) {
+  const r = await f.repo.reviseOrder(access(), {
+    operationId: randomUUID(),
+    orderId: id,
+    lines: [{ variantId, quantity: 1 }],
+    deliveryId,
+    paymentId,
+    reason: "Cotización sintética",
+    shipping: { feeCents: "1000", leadTime: "Plazo sintético" },
+  });
+  await f.repo.acceptRevision(access(), {
+    operationId: randomUUID(),
+    orderId: id,
+    revisionId: r.id,
+    agreement: "Aceptación sintética expresa",
   });
 }
 
@@ -347,7 +497,8 @@ test("Comercio: registro idempotente conserva precios históricos sin reservar s
   const first = await f.repo.checkout(request),
     second = await f.repo.checkout(request);
   assert.equal(first.id, second.id);
-  assert.equal(first.totalCents, "11000");
+  assert.equal(first.totalCents, "10000");
+  assert.equal(first.delivery.quoteRequired, true);
   assert.equal(f.state().orders.length, 1);
   assert.equal(f.state().balance.reserved, 0);
   assert.equal(first.status, "pending");
@@ -384,6 +535,7 @@ test("Comercio: solicitud recuperable tras perder respuesta, con prueba privada"
 test("Comercio: confirmar reserva; despachar descuenta una sola vez", async () => {
   const f = fixture(),
     order = await f.repo.checkout(await input(f));
+  await acceptShipping(f, order.id);
   const action = {
     operationId: randomUUID(),
     orderId: order.id,
@@ -394,12 +546,20 @@ test("Comercio: confirmar reserva; despachar descuenta una sola vez", async () =
   assert.deepEqual(f.state().balance, { physical: 1, reserved: 1, minimum: 0 });
   await f.repo.orderAction(access(), action);
   assert.equal(f.state().movements.length, 1);
+  await f.repo.confirmPayment(access(), {
+    operationId: randomUUID(),
+    orderId: order.id,
+    methodId: paymentId,
+    amountCents: "11000",
+    reference: "Comprobante sintético de despacho",
+  });
   await f.repo.orderAction(access(), { ...action, operationId: randomUUID(), action: "dispatch" });
   assert.deepEqual(f.state().balance, { physical: 0, reserved: 0, minimum: 0 });
 });
 test("Comercio: cancelar libera reserva, sin aumentar el stock físico", async () => {
   const f = fixture(),
     order = await f.repo.checkout(await input(f));
+  await acceptShipping(f, order.id);
   await f.repo.orderAction(access(), {
     operationId: randomUUID(),
     orderId: order.id,
@@ -421,6 +581,8 @@ test("Comercio: dos confirmaciones por la última unidad no pueden reservar amba
   const f = fixture(),
     a = await f.repo.checkout(await input(f)),
     b = await f.repo.checkout(await input(f));
+  await acceptShipping(f, a.id);
+  await acceptShipping(f, b.id);
   const results = await Promise.allSettled(
     [a, b].map((o) =>
       f.repo.orderAction(access(), {
@@ -437,6 +599,7 @@ test("Comercio: dos confirmaciones por la última unidad no pueden reservar amba
 test("Comercio: fallo de auditoría revierte reserva y estado", async () => {
   const f = fixture(),
     order = await f.repo.checkout(await input(f));
+  await acceptShipping(f, order.id);
   f.flags.auditFails = true;
   await assert.rejects(
     f.repo.orderAction(access(), {
@@ -467,6 +630,13 @@ test("Comercio: ajustes no comprometen unidades reservadas y exigen motivo", asy
 test("Comercio: pagos manuales son idempotentes y no admiten exceso", async () => {
   const f = fixture(),
     order = await f.repo.checkout(await input(f));
+  await acceptShipping(f, order.id);
+  await f.repo.orderAction(access(), {
+    operationId: randomUUID(),
+    orderId: order.id,
+    action: "confirm",
+    note: "Confirmación sintética",
+  });
   assert.equal(f.state().payments.length, 0);
   const payment = {
     operationId: randomUUID(),
@@ -546,4 +716,169 @@ test("Rate limit: no utiliza una clave vacía", () => {
 });
 test("Contrato público rechaza costos internos", () => {
   assert.equal(shopProductSchema.safeParse({ acquisitionCostCents: "100" }).success, false);
+});
+test("Bolivia: sin ficha o migración de lanzamiento no hay nuevas solicitudes", async () => {
+  const f = fixture();
+  f.flags.launchReady = false;
+  await assert.rejects(input(f), { reason: "unavailable" });
+  f.flags.launchReady = true;
+  f.flags.sellerComplete = false;
+  await assert.rejects(input(f), { reason: "missing" });
+  assert.equal(f.state().orders.length, 0);
+});
+test("Bolivia: una bandera comercial apagada prevalece sobre la casilla administrativa", async () => {
+  const f = fixture();
+  const before = process.env.ZUMA_LIVE_SALES_ENABLED;
+  try {
+    delete process.env.ZUMA_LIVE_SALES_ENABLED;
+    await assert.rejects(input(f), { reason: "unavailable" });
+  } finally {
+    process.env.ZUMA_LIVE_SALES_ENABLED = before;
+  }
+});
+test("Bolivia: país y departamento obligatorios, sin aceptar destinos extranjeros", async () => {
+  const f = fixture(),
+    value = await input(f);
+  assert.equal(checkoutSchema.safeParse({ ...value, country: "PE" }).success, false);
+  assert.equal(checkoutSchema.safeParse({ ...value, department: "Exterior" }).success, false);
+  const { country, ...missing } = value;
+  assert.equal(country, "BO");
+  await assert.rejects(f.repo.checkout(missing), { reason: "missing" });
+});
+test("Bolivia: QR/transferencia exclusivamente; no publica datos bancarios antes del importe final", async () => {
+  const f = fixture();
+  f.payment.kind = "qr";
+  f.payment.qrUrl = "https://example.invalid/synthetic-qr.webp";
+  const q = await f.repo.quote({ lines: [{ variantId, quantity: 1 }], deliveryId, paymentId });
+  assert.equal(q.payment.qrUrl, null);
+  assert.doesNotMatch(q.payment.instructions, /No realizar cobros/);
+  const receipt = await f.repo.checkout(await input(f));
+  assert.equal(receipt.paymentEnabled, false);
+  assert.equal(receipt.payment.qrUrl, null);
+  f.payment.kind = "cash";
+  await assert.rejects(input(f), { reason: "unavailable" });
+});
+test("Bolivia: no confirma ni cobra pedidos sin cotización y aceptación expresa", async () => {
+  const f = fixture(),
+    o = await f.repo.checkout(await input(f));
+  const confirmation = {
+    operationId: randomUUID(),
+    orderId: o.id,
+    action: "confirm",
+    note: "Ensayo sintético",
+  };
+  await assert.rejects(f.repo.orderAction(access(), confirmation), { reason: "changed" });
+  await assert.rejects(
+    f.repo.confirmPayment(access(), {
+      operationId: randomUUID(),
+      orderId: o.id,
+      methodId: paymentId,
+      amountCents: "1",
+      reference: "Ensayo no aceptado",
+    }),
+    { reason: "state" },
+  );
+  assert.equal(f.state().payments.length, 0);
+  assert.equal(f.state().balance.reserved, 0);
+});
+test("Bolivia: el importe aceptado conserva costo y plazo y permite pagar después de reservar", async () => {
+  const f = fixture(),
+    request = await input(f),
+    o = await f.repo.checkout(request);
+  await acceptShipping(f, o.id);
+  let receipt = await f.repo.receipt(request.operationId, request.receiptKey);
+  assert.equal(receipt.totalCents, "11000");
+  assert.equal(receipt.delivery.leadTime, "Plazo sintético");
+  assert.equal(receipt.paymentEnabled, false);
+  await f.repo.orderAction(access(), {
+    operationId: randomUUID(),
+    orderId: o.id,
+    action: "confirm",
+    note: "Confirmación sintética",
+  });
+  receipt = await f.repo.receipt(request.operationId, request.receiptKey);
+  assert.equal(receipt.paymentEnabled, true);
+  assert.equal(receipt.stage, "Pendiente de pago");
+});
+test("Bolivia: dos pedidos no pueden acreditar el mismo comprobante manual", async () => {
+  const f = fixture();
+  f.state().balance.physical = 2;
+  const a = await f.repo.checkout(await input(f)),
+    b = await f.repo.checkout(await input(f));
+  for (const o of [a, b]) {
+    await acceptShipping(f, o.id);
+    await f.repo.orderAction(access(), {
+      operationId: randomUUID(),
+      orderId: o.id,
+      action: "confirm",
+      note: "Ensayo sintético",
+    });
+  }
+  const results = await Promise.allSettled(
+    [a, b].map((o) =>
+      f.repo.confirmPayment(access(), {
+        operationId: randomUUID(),
+        orderId: o.id,
+        methodId: paymentId,
+        amountCents: "11000",
+        reference: "Referencia sintética única",
+      }),
+    ),
+  );
+  assert.equal(results.filter((r) => r.status === "fulfilled").length, 1);
+  assert.equal(f.state().payments.length, 1);
+});
+test("Bolivia: seguimiento revocable y autorizado, revisión no paga y entrega exige envío", async () => {
+  const f = fixture(),
+    o = await f.repo.checkout(await input(f));
+  await acceptShipping(f, o.id);
+  await f.repo.orderAction(access(), {
+    operationId: randomUUID(),
+    orderId: o.id,
+    action: "confirm",
+    note: "Confirmación sintética",
+  });
+  const step = {
+    operationId: randomUUID(),
+    orderId: o.id,
+    action: "payment_review",
+    note: "Comprobante sintético pendiente",
+  };
+  await f.repo.fulfillmentAction(access(), step);
+  await f.repo.fulfillmentAction(access(), step);
+  assert.equal(f.state().fulfillment.length, 1);
+  assert.equal(f.state().payments.length, 0);
+  await assert.rejects(
+    f.repo.fulfillmentAction(access(), { ...step, operationId: randomUUID(), action: "preparing" }),
+    { reason: "state" },
+  );
+  await assert.rejects(
+    f.repo.fulfillmentAction(access(), { ...step, operationId: randomUUID(), action: "delivered" }),
+    { reason: "state" },
+  );
+  await f.repo.confirmPayment(access(), {
+    operationId: randomUUID(),
+    orderId: o.id,
+    methodId: paymentId,
+    amountCents: "11000",
+    reference: "Referencia sintética",
+  });
+  await f.repo.fulfillmentAction(access(), {
+    ...step,
+    operationId: randomUUID(),
+    action: "preparing",
+  });
+  await f.repo.orderAction(access(), {
+    operationId: randomUUID(),
+    orderId: o.id,
+    action: "dispatch",
+    note: "Envío sintético",
+  });
+  const delivered = { ...step, operationId: randomUUID(), action: "delivered" };
+  await f.repo.fulfillmentAction(access(), delivered);
+  await f.repo.fulfillmentAction(access(), delivered);
+  assert.equal(f.state().fulfillment.length, 3);
+  f.flags.authorized = false;
+  await assert.rejects(f.repo.fulfillmentAction(access(), { ...step, operationId: randomUUID() }));
+  assert.equal(f.state().fulfillment.length, 3);
 });

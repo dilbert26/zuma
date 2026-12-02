@@ -13,6 +13,7 @@ import { CommerceError } from "../../../../repositories/commerce";
 import { formatBolivianos } from "../../../../services/pricing/money";
 import { orderStatusLabels, orderEventLabels } from "../../../../config/commerce-labels";
 import { isDemoOrder, DEMO_LABEL } from "../../../../config/demo-checkout";
+import { commercialStage } from "../../../../services/commerce/bolivia";
 export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {
   const { commerce, runtime } = await adminCommerceContext();
   const parsed = z.uuid().safeParse((await params).id);
@@ -57,9 +58,16 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
                 <strong> Bs {formatBolivianos(BigInt(line.totalCents))}</strong>
               </p>
             ))}
-            <p>Entrega: Bs {formatBolivianos(BigInt(order.deliveryCents))}</p>
+            <p>
+              Entrega:{" "}
+              {order.delivery.quoteRequired !== false && !isDemoOrder(order.number)
+                ? "Costo y plazo pendientes de cotización"
+                : `Bs ${formatBolivianos(BigInt(order.deliveryCents))}`}
+            </p>
+            {order.delivery.leadTime && <p>Plazo cotizado: {order.delivery.leadTime}</p>}
             <h3>Total: Bs {formatBolivianos(BigInt(order.totalCents))}</h3>
             <p>Estado: {orderStatusLabels[order.status]}</p>
+            <p>Seguimiento comercial: {commercialStage(order)}</p>
           </section>
         </div>
         <p className="admin-notice">

@@ -7,6 +7,7 @@ import {
 import { adminCommerceContext } from "../../../lib/admin-commerce";
 import { mailStatusMessage } from "../../../config/commerce-labels";
 import { demoCheckoutEnabled, DEMO_LABEL } from "../../../config/demo-checkout";
+import { BoliviaConfiguration } from "../../../components/admin/bolivia-configuration";
 export default async function ConfigurationPage() {
   const { commerce, runtime } = await adminCommerceContext();
   if (demoCheckoutEnabled()) {
@@ -31,9 +32,10 @@ export default async function ConfigurationPage() {
       </>
     );
   }
-  const [configuration, methods] = await Promise.all([
+  const [configuration, methods, seller] = await Promise.all([
     commerce.configuration(),
     commerce.methods(false),
+    commerce.sellerProfile(),
   ]);
   return (
     <>
@@ -54,6 +56,7 @@ export default async function ConfigurationPage() {
           nuevas solicitudes.
         </p>
         <BusinessConfiguration initial={configuration} />
+        <BoliviaConfiguration {...seller} />
         <h2>Entregas</h2>
         <div className="admin-grid">
           {methods.delivery.map((method) => (

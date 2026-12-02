@@ -17,6 +17,7 @@ import Link from "next/link";
 import { ZodError } from "zod";
 import { orderStatusLabels } from "../../config/commerce-labels";
 import { isDemoOrder, DEMO_LABEL } from "../../config/demo-checkout";
+import { commercialStage, paymentAllowed } from "../../services/commerce/bolivia";
 
 function useCommand() {
   const router = useRouter(),
@@ -238,6 +239,40 @@ export function OrderControls({
     <div className="admin-grid">
       <section className="admin-card">
         <h2>Atender solicitud</h2>
+        <p>Estado comercial: {commercialStage(order)}</p>
+        {order.fulfillmentAvailable && !isDemoOrder(order.number) && (
+          <form
+            method="post"
+            className="admin-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const f = new FormData(e.currentTarget);
+              void command.run(() =>
+                financialCommand("fulfillment", order.id, {
+                  orderId: order.id,
+                  action: text(f, "stage"),
+                  note: text(f, "reason"),
+                }),
+              );
+            }}
+          >
+            <fieldset disabled={command.busy} className="admin-form-lock">
+              <label>
+                Seguimiento operativo
+                <select name="stage">
+                  <option value="payment_review">Pago en revisión (sin acreditar dinero)</option>
+                  <option value="preparing">Preparación (requiere pago verificado)</option>
+                  <option value="delivered">Entregado (requiere envío previo)</option>
+                </select>
+              </label>
+              <label>
+                Evidencia o motivo
+                <textarea name="reason" minLength={3} maxLength={1000} required />
+              </label>
+              <button className="admin-button">Registrar seguimiento</button>
+            </fieldset>
+          </form>
+        )}
         {isDemoOrder(order.number) && (
           <p className="admin-notice">
             {DEMO_LABEL}. Confirmar no modifica existencias. Los pagos y despachos están bloqueados.
@@ -332,7 +367,7 @@ export function OrderControls({
             disabled={
               isDemoOrder(order.number) ||
               payment.busy ||
-              order.status === "cancelled" ||
+              !paymentAllowed(order) ||
               order.paidCents === order.totalCents
             }
             className="admin-form-lock"
@@ -352,7 +387,7 @@ export function OrderControls({
               <input name="amount" inputMode="decimal" required placeholder="0.00" />
             </label>
             <label>
-              Referencia o comprobante
+              Referencia bancaria única (banco y número de operación)
               <input name="reference" maxLength={500} required />
             </label>
             <button className="admin-button">Confirmar pago recibido</button>
@@ -440,8 +475,8 @@ export function BusinessConfiguration({ initial }: { initial: ShopConfiguration 
             Habilitar registro de solicitudes
           </span>
           <small>
-            Requiere métodos de entrega, pago y las cinco políticas publicadas. No habilita cobros
-            automáticos.
+            Requiere datos reales del vendedor, productos aprobados, pagos QR/transferencia,
+            entregas, políticas y activación técnica expresa. No habilita cobros automáticos.
           </small>
         </label>
       </fieldset>
@@ -488,17 +523,15 @@ export function DeliveryForm({ method }: { method?: DeliveryMethod }) {
           Modalidad
           <select name="kind" defaultValue={method?.kind ?? "delivery"}>
             <option value="delivery">Entrega a domicilio</option>
-            <option value="pickup">Recojo coordinado</option>
           </select>
         </label>
         <label>
-          Costo de entrega (Bs)
-          <input
-            name="fee"
-            inputMode="decimal"
-            defaultValue={formatBolivianos(BigInt(method?.feeCents ?? "0"))}
-            required
-          />
+          Envío nacional a cotizar
+          <input name="fee" type="hidden" value="0.00" />
+          <small>
+            El costo y plazo reales se proponen en cada pedido y requieren aceptación expresa. Este
+            cero técnico no es una tarifa gratuita.
+          </small>
         </label>
         <label>
           Zona, lugar o instrucciones
@@ -558,7 +591,6 @@ export function PaymentMethodForm({ method }: { method?: PaymentMethod }) {
           <select name="kind" defaultValue={method?.kind ?? "transfer"}>
             <option value="transfer">Transferencia bancaria</option>
             <option value="qr">QR manual</option>
-            <option value="cash">Contra entrega / efectivo</option>
           </select>
         </label>
         <label>

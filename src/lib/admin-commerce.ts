@@ -10,6 +10,12 @@ export async function adminCommerceContext() {
   }
   return {
     ...context,
-    commerce: new CommerceRepository(context.runtime.pool, context.runtime.controlsEnabled),
+    commerce: new CommerceRepository(
+      context.runtime.pool,
+      context.runtime.controlsEnabled,
+      !!context.runtime.notifications &&
+        context.runtime.recoveryEnabled &&
+        !context.runtime.mailUnavailable,
+    ),
   };
 }

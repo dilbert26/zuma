@@ -248,6 +248,10 @@ export function OrderRevisionEditor({ order }: { order: AdministrativeOrder }) {
                 .map((l) => ({ variantId: l.variantId, quantity: Number(f.get(l.variantId)) }))
                 .filter((l) => l.quantity > 0),
               reason: String(f.get("reason") ?? ""),
+              shipping: {
+                feeCents: parseBolivianos(String(f.get("shippingFee") ?? "")).toString(),
+                leadTime: String(f.get("leadTime") ?? ""),
+              },
             }),
           );
         }}
@@ -274,6 +278,34 @@ export function OrderRevisionEditor({ order }: { order: AdministrativeOrder }) {
             Motivo
             <textarea name="reason" minLength={3} maxLength={2000} required />
           </label>
+          <label>
+            Costo de envío cotizado (Bs)
+            <input
+              name="shippingFee"
+              inputMode="decimal"
+              required
+              defaultValue={
+                order.delivery.quoteRequired === false
+                  ? formatBolivianos(BigInt(order.deliveryCents))
+                  : ""
+              }
+            />
+          </label>
+          <label>
+            Plazo y condiciones de entrega cotizados
+            <textarea
+              name="leadTime"
+              maxLength={300}
+              minLength={3}
+              required
+              defaultValue={order.delivery.leadTime ?? ""}
+            />
+          </label>
+          <p>
+            El cliente debe aceptar expresamente este costo, plazo e importe final desde su
+            constancia o mediante un acuerdo documentado. No solicites el pago antes de esa
+            aceptación.
+          </p>
           <button className="admin-button">Preparar revisión con precios actuales</button>
         </fieldset>
       </form>

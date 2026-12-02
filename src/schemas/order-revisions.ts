@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { cartSchema, receiptRequestSchema } from "./commerce.ts";
+import { shippingQuotationSchema } from "./bolivia.ts";
 const note = z
   .string()
   .trim()
@@ -13,6 +14,7 @@ export const revisionSchema = z.strictObject({
   deliveryId: z.uuid(),
   paymentId: z.uuid(),
   reason: note,
+  shipping: shippingQuotationSchema.optional(),
 });
 export const revisionAcceptanceSchema = z.strictObject({
   operationId: z.uuid(),

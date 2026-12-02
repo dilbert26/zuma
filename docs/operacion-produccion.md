@@ -1,5 +1,9 @@
 # Preparación de lanzamiento y recuperación
 
+La decisión vigente de país, pagos, envíos cotizados y activación se concreta en
+[`lanzamiento-bolivia.md`](lanzamiento-bolivia.md). Su lista de datos y bloqueos prevalece
+sobre ejemplos anteriores de métodos de pago o entregas.
+
 Esta guía no autoriza publicaciones, contratación de servicios ni cambios en el
 proyecto original de Supabase. La demostración actual de Vercel se conserva hasta
 la aceptación final del propietario.

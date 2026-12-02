@@ -42,4 +42,7 @@ export const orderEventLabels: Record<string, string> = {
   note: "Observación",
   configuration: "Configuración",
   policy: "Política publicada",
+  payment_review: "Pago en revisión (no confirmado)",
+  preparing: "Preparación",
+  delivered: "Entregado",
 };

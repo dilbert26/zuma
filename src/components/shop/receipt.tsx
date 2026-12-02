@@ -124,7 +124,10 @@ export function Receipt() {
       (l) =>
         `${l.productName} · ${l.label} × ${l.quantity} · Bs ${formatBolivianos(BigInt(l.totalCents))}`,
     ),
-    `Total: Bs ${formatBolivianos(BigInt(receipt.totalCents))}`,
+    `${receipt.delivery.quoteRequired ? "Subtotal sin envío" : "Importe"}: Bs ${formatBolivianos(BigInt(receipt.totalCents))}`,
+    ...(receipt.delivery.quoteRequired
+      ? ["Envío y plazo pendientes de cotización y aceptación; no realizar pagos."]
+      : []),
     "Solicitud registrada; pendiente de confirmación.",
   ].join("\n");
   return (
@@ -144,14 +147,13 @@ export function Receipt() {
         {message && <p role="status">{message}</p>}
         <p>
           Estado:{" "}
-          {
+          {receipt.stage ??
             {
               pending: "Pendiente de revisión",
               confirmed: "Confirmada",
               dispatched: "Despachada",
               cancelled: "Cancelada",
-            }[receipt.status]
-          }
+            }[receipt.status]}
         </p>
         {receipt.lines.map((l, i) => (
           <p key={i}>
@@ -160,6 +162,12 @@ export function Receipt() {
           </p>
         ))}
         <p className="shop-price">Bs {formatBolivianos(BigInt(receipt.totalCents))}</p>
+        {receipt.delivery.quoteRequired && (
+          <p className="shop-notice">
+            Subtotal sin envío. Falta cotizar y aceptar el costo y plazo de entrega; este importe no
+            es una solicitud de pago.
+          </p>
+        )}
         {receipt.revision && !receipt.revision.accepted && receipt.status === "pending" && (
           <div className="shop-notice">
             <p>
@@ -180,10 +188,16 @@ export function Receipt() {
         <p>
           {receipt.delivery.name} · {receipt.delivery.instructions}
         </p>
+        {receipt.delivery.leadTime && (
+          <p>
+            Envío: Bs {formatBolivianos(BigInt(receipt.deliveryCents))} · Plazo:{" "}
+            {receipt.delivery.leadTime}
+          </p>
+        )}
         <p>
           {receipt.payment.name} · {receipt.payment.instructions}
         </p>
-        {receipt.payment.qrUrl && (
+        {receipt.paymentEnabled && receipt.payment.qrUrl && (
           <Image
             src={receipt.payment.qrUrl}
             alt="Código QR del método de pago elegido"

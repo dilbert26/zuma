@@ -40,17 +40,35 @@ export const deliveryMethodSchema = z.strictObject({
   instructions: content(2000).min(1),
   feeCents: centsSchema,
   isActive: z.boolean(),
+  quoteRequired: z.boolean().optional(),
+  leadTime: text(300).min(3).optional(),
+  country: z.literal("BO").optional(),
+  department: z
+    .enum([
+      "Beni",
+      "Chuquisaca",
+      "Cochabamba",
+      "La Paz",
+      "Oruro",
+      "Pando",
+      "Potosí",
+      "Santa Cruz",
+      "Tarija",
+    ])
+    .optional(),
 });
-export const paymentMethodSchema = z
-  .strictObject({
-    id: catalogIdSchema,
-    name: text(120).min(1),
-    kind: z.enum(["transfer", "qr", "cash"]),
-    instructions: content(4000).min(1),
-    qrUrl: imageReferenceSchema.shape.url.nullable(),
-    isActive: z.boolean(),
-  })
-  .refine((v) => v.kind !== "qr" || !!v.qrUrl, "Configura la imagen QR");
+export const paymentDescriptionSchema = z.strictObject({
+  id: catalogIdSchema,
+  name: text(120).min(1),
+  kind: z.enum(["transfer", "qr", "cash"]),
+  instructions: content(4000).min(1),
+  qrUrl: imageReferenceSchema.shape.url.nullable(),
+  isActive: z.boolean(),
+});
+export const paymentMethodSchema = paymentDescriptionSchema.refine(
+  (v) => v.kind !== "qr" || !!v.qrUrl,
+  "Configura la imagen QR",
+);
 export const customerSchema = z.strictObject({
   name: text(160).min(1),
   phone: z
@@ -74,6 +92,20 @@ export const checkoutSchema = quoteRequestSchema.extend({
   customer: customerSchema,
   acceptPolicies: z.literal(true),
   promotionalConsent: z.boolean(),
+  country: z.literal("BO").optional(),
+  department: z
+    .enum([
+      "Beni",
+      "Chuquisaca",
+      "Cochabamba",
+      "La Paz",
+      "Oruro",
+      "Pando",
+      "Potosí",
+      "Santa Cruz",
+      "Tarija",
+    ])
+    .optional(),
 });
 export const receiptRequestSchema = z.strictObject({
   operationId: catalogIdSchema,
@@ -192,7 +224,7 @@ export const quoteResponseSchema = z.strictObject({
   totalCents: centsSchema,
   sha256: z.string().regex(/^[a-f0-9]{64}$/),
   delivery: deliveryMethodSchema,
-  payment: paymentMethodSchema,
+  payment: paymentDescriptionSchema,
   policies: z.array(
     z.strictObject({ id: catalogIdSchema, slug: text(40), version: z.number().int().positive() }),
   ),
@@ -204,7 +236,7 @@ export const receiptResponseSchema = z.strictObject({
   totalCents: centsSchema,
   deliveryCents: centsSchema,
   createdAt: z.iso.datetime(),
-  payment: paymentMethodSchema,
+  payment: paymentDescriptionSchema,
   delivery: deliveryMethodSchema,
   lines: z.array(
     quotedLineSchema.pick({
@@ -219,6 +251,8 @@ export const receiptResponseSchema = z.strictObject({
   ),
   whatsapp: shopConfigurationSchema.shape.whatsapp,
   revision: z.strictObject({ id: z.uuid(), accepted: z.boolean() }).nullable().optional(),
+  stage: text(120).optional(),
+  paymentEnabled: z.boolean().optional(),
 });
 export const shopResponseSchemas = {
   cart: z.array(cartViewLineSchema),

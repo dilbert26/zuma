@@ -39,10 +39,12 @@ export async function POST(request: Request, { params }: { params: Promise<{ act
       await runtime.commerce.orderAction(access, value);
     } else if (action === "payment-confirmation") {
       await runtime.commerce.confirmPayment(access, value);
-    } else if (["configuration", "delivery", "payment", "policy"].includes(action)) {
+    } else if (action === "fulfillment") {
+      await runtime.commerce.fulfillmentAction(access, value);
+    } else if (["configuration", "delivery", "payment", "policy", "seller"].includes(action)) {
       await runtime.commerce.saveSettings(
         access,
-        action as "configuration" | "delivery" | "payment" | "policy",
+        action as "configuration" | "delivery" | "payment" | "policy" | "seller",
         value,
       );
     } else {

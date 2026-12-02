@@ -20,6 +20,7 @@ import { useCart, setCart } from "./cart-store";
 import { shopPost, ShopRequestError } from "../../lib/shop-client";
 import { ZodError } from "zod";
 import { DEMO_CUSTOMER, DEMO_LABEL } from "../../config/demo-checkout";
+import { BOLIVIA_DEPARTMENTS } from "../../schemas/bolivia";
 
 export function Checkout({
   delivery,
@@ -164,6 +165,9 @@ export function Checkout({
                 },
                 acceptPolicies: form.has("acceptPolicies"),
                 promotionalConsent: form.has("promotionalConsent"),
+                ...(!demo
+                  ? { country: "BO", department: String(form.get("department") ?? "") }
+                  : {}),
               });
             }
             setLocked(true);
@@ -225,6 +229,13 @@ export function Checkout({
         <div>
           <fieldset disabled={busy || locked} className="shop-form">
             <legend>{demo ? DEMO_LABEL : "Tus datos"}</legend>
+            {!demo && (
+              <p>
+                Entregas exclusivamente en Bolivia · precios en bolivianos (BOB). Primero
+                registramos la solicitud y cotizamos costo y plazo; no pagues hasta aceptar el
+                importe final.
+              </p>
+            )}
             {demo && (
               <p>
                 Solo datos sintéticos predefinidos. No introduzcas información personal. No se
@@ -272,7 +283,10 @@ export function Checkout({
               <select value={deliveryId} onChange={(e) => setDelivery(e.target.value)}>
                 {delivery.map((m) => (
                   <option key={m.id} value={m.id}>
-                    {m.name} · Bs {formatBolivianos(BigInt(m.feeCents))}
+                    {m.name} ·{" "}
+                    {m.quoteRequired
+                      ? "Costo y plazo a cotizar"
+                      : `Bs ${formatBolivianos(BigInt(m.feeCents))}`}
                   </option>
                 ))}
               </select>
@@ -300,6 +314,21 @@ export function Checkout({
                 maxLength={120}
               />
             </label>
+            {!demo && (
+              <label>
+                Departamento de Bolivia
+                <select name="department" required defaultValue="">
+                  <option value="" disabled>
+                    Selecciona el departamento
+                  </option>
+                  {BOLIVIA_DEPARTMENTS.map((d) => (
+                    <option key={d} value={d}>
+                      {d}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <label>
               Indicaciones adicionales
               <textarea
@@ -370,9 +399,17 @@ export function Checkout({
                 Subtotal <strong>Bs {formatBolivianos(BigInt(quote.subtotalCents))}</strong>
               </p>
               <p>
-                Entrega <strong>Bs {formatBolivianos(BigInt(quote.deliveryCents))}</strong>
+                Entrega{" "}
+                <strong>
+                  {quote.delivery.quoteRequired
+                    ? "Costo y plazo pendientes de cotización y aceptación"
+                    : `Bs ${formatBolivianos(BigInt(quote.deliveryCents))}`}
+                </strong>
               </p>
-              <p className="shop-price">Total · Bs {formatBolivianos(BigInt(quote.totalCents))}</p>
+              <p className="shop-price">
+                {quote.delivery.quoteRequired ? "Subtotal sin envío" : "Total"} · Bs{" "}
+                {formatBolivianos(BigInt(quote.totalCents))}
+              </p>
               <p className="shop-muted">
                 Se verificará nuevamente al guardar. No reservamos stock hasta la confirmación
                 administrativa.

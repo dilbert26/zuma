@@ -281,8 +281,8 @@ columnas nuevas. No se modificaron productos, fotos, aprobaciones, existencias o
 Los 1.050 productos de prueba ya fueron convertidos y no pueden reutilizar la aprobación
 inicial para actualizarse. La aplicación masiva está implementada con revisión por variante,
 bloqueo breve de inventario, historial duradero, motivo, administrador, idempotencia y
-transición explícita a definitivo. Su activación requiere autorizar y aplicar 0010 y
-verificarla en PostgreSQL de desarrollo. No se elimina `ZUMA-TEST-` ni se reescribe una
+transición explícita a definitivo. La migración 0010 ya fue aplicada y verificada en
+PostgreSQL de desarrollo. No se elimina `ZUMA-TEST-` ni se reescribe una
 aprobación anterior. La confirmación por variante no autoriza copiar automáticamente esos
 SKU a producción ni publicar la tienda. No se aplicaron valores comerciales reales.
 
@@ -294,8 +294,8 @@ Los productos no elegidos seguirán pendientes. Ninguna propuesta habilita check
 
 ### Dónde completar la configuración restante
 
-- `/admin/configuracion`: WhatsApp con país, nombre/contacto del negocio, métodos de pago
-  manuales, instrucciones, URL HTTPS del QR y entregas/recojo con tarifa aprobada.
+- `/admin/configuracion`: WhatsApp con país, nombre/contacto del negocio, QR y transferencia
+  manual, instrucciones, URL HTTPS del QR y envíos nacionales cotizados por pedido.
   No existe subida específica de QR: requiere un alojamiento autorizado y accesible.
 - `/admin/politicas`: revisar y publicar las cinco políticas y sus versiones. No presentar
   textos provisionales como asesoramiento legal aprobado.

@@ -22,6 +22,18 @@ import { loadCampaigns, consumePromotions, releasePromotions } from "./promotion
 import { applyPromotions } from "../services/pricing/promotions.ts";
 import { promotionSnapshotSchema } from "../schemas/promotions.ts";
 import {
+  sellerProfileSchema,
+  emptySellerProfile,
+  fulfillmentActionSchema,
+  shippingQuotationSchema,
+} from "../schemas/bolivia.ts";
+import {
+  sellerRequirements,
+  shippingAccepted,
+  paymentAllowed,
+  commercialStage,
+} from "../services/commerce/bolivia.ts";
+import {
   revisionSchema,
   revisionAcceptanceSchema,
   customerRevisionSchema,
@@ -94,6 +106,8 @@ interface OrderEvent {
   createdAt: Date;
 }
 export interface AdministrativeOrder extends OrderRow {
+  fulfillment?: "payment_review" | "preparing" | "delivered" | null;
+  fulfillmentAvailable?: boolean;
   lines: QuotedLine[];
   payments: OrderPayment[];
   events: OrderEvent[];
@@ -141,9 +155,60 @@ const lock = async (c: PoolClient, id: string) => {
 export class CommerceRepository {
   private readonly pool: CatalogPool;
   private readonly extended: boolean;
-  constructor(pool: CatalogPool, extended = false) {
+  private readonly launchServicesReady: boolean;
+  constructor(pool: CatalogPool, extended = false, launchServicesReady = false) {
     this.pool = pool;
     this.extended = extended;
+    this.launchServicesReady = launchServicesReady;
+  }
+  private async launchStructure(c: PoolClient) {
+    const r = await c.query(
+      "SELECT to_regclass('zuma.seller_profile') IS NOT NULL AND to_regclass('zuma.order_fulfillment_events') IS NOT NULL AND obj_description(to_regclass('zuma.seller_profile'),'pg_class')='zuma-bolivia-launch-v1' AND obj_description(to_regclass('zuma.order_fulfillment_events'),'pg_class')='zuma-fulfillment-v1' AS ready",
+    );
+    return r.rows[0]?.ready === true;
+  }
+  async sellerProfile() {
+    return withClient(this.pool, async (c) => {
+      if (!(await this.launchStructure(c))) {
+        return { available: false, profile: emptySellerProfile };
+      }
+      const row = (await c.query("SELECT profile FROM zuma.seller_profile WHERE singleton"))
+        .rows[0];
+      return {
+        available: true,
+        profile: sellerProfileSchema.parse(row?.profile ?? emptySellerProfile),
+      };
+    });
+  }
+  /** Barrera redundante: activar la casilla administrativa nunca basta para abrir ventas. */
+  private async requireLaunchReady(c: PoolClient, config: z.infer<typeof shopConfigurationSchema>) {
+    if (process.env.ZUMA_ENVIRONMENT === "production" && !this.launchServicesReady) {
+      throw new CommerceError("unavailable");
+    }
+    if (
+      process.env.ZUMA_LIVE_SALES_ENABLED !== "true" ||
+      !this.extended ||
+      !(await this.launchStructure(c))
+    ) {
+      throw new CommerceError("unavailable");
+    }
+    const row = (await c.query("SELECT profile FROM zuma.seller_profile WHERE singleton FOR SHARE"))
+      .rows[0];
+    if (
+      sellerRequirements(row?.profile).length ||
+      !/^591[0-9]{8}$/.test(config.whatsapp) ||
+      !config.contactEmail
+    ) {
+      throw new CommerceError("missing");
+    }
+    const ready = (
+      await c.query(
+        "SELECT EXISTS(SELECT 1 FROM zuma.products p JOIN zuma.categories cat ON cat.id=p.category_id LEFT JOIN zuma.brands b ON b.id=p.brand_id WHERE p.status='published' AND cat.is_active AND b.is_active AND lower(b.name) IN ('ésika','esika','cyzone','l''bel','l’bel') AND p.primary_image_url IS NOT NULL AND EXISTS(SELECT 1 FROM zuma.product_variants v LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.product_id=p.id AND v.is_active AND v.regular_price_cents>0 AND v.acquisition_cost_cents IS NOT NULL AND (v.availability_mode='on_request' OR i.physical-i.reserved>0)) AND NOT EXISTS(SELECT 1 FROM zuma.product_variants v WHERE v.product_id=p.id AND v.sku LIKE 'ZUMA-TEST-%')) AS ready",
+      )
+    ).rows[0];
+    if (!ready?.ready) {
+      throw new CommerceError("missing");
+    }
   }
   private async pricedLines<
     T extends { variantId: string; unitCents: string; quantity: number; totalCents: string },
@@ -229,7 +294,10 @@ export class CommerceRepository {
           checkoutEnabled: true,
           announcement: DEMO_LABEL,
         }
-      : config;
+      : {
+          ...config,
+          checkoutEnabled: config.checkoutEnabled && process.env.ZUMA_LIVE_SALES_ENABLED === "true",
+        };
   }
   async methods(activeOnly = true) {
     if (demoCheckoutEnabled()) {
@@ -241,13 +309,23 @@ export class CommerceRepository {
           `SELECT ${deliveryColumns} FROM zuma.delivery_methods WHERE NOT $1 OR is_active ORDER BY name,id`,
           [activeOnly],
         )
-      ).rows.map((r) => deliveryMethodSchema.parse(r)),
+      ).rows.map((r) => deliveryMethodSchema.parse({ ...r, quoteRequired: true })),
       payment: (
         await c.query(
-          `SELECT ${paymentColumns} FROM zuma.payment_methods WHERE NOT $1 OR is_active ORDER BY name,id`,
+          `SELECT ${paymentColumns} FROM zuma.payment_methods WHERE (NOT $1 OR is_active) AND kind IN ('qr','transfer') ORDER BY name,id`,
           [activeOnly],
         )
-      ).rows.map((r) => paymentMethodSchema.parse(r)),
+      ).rows.map((r) => {
+        const method = paymentMethodSchema.parse(r);
+        return activeOnly
+          ? {
+              ...method,
+              instructions:
+                "Pago disponible después de cotizar y aceptar el envío y confirmar el pedido",
+              qrUrl: null,
+            }
+          : method;
+      }),
     }));
   }
   async policies() {
@@ -419,7 +497,20 @@ export class CommerceRepository {
   }
   async quote(value: unknown) {
     const input = quoteRequestSchema.parse(value);
-    return withClient(this.pool, (c) => this.quoteOn(c, input, false));
+    return withClient(this.pool, async (c) => {
+      const quote = await this.quoteOn(c, input, false);
+      return demoCheckoutEnabled()
+        ? quote
+        : {
+            ...quote,
+            payment: {
+              ...quote.payment,
+              instructions:
+                "No realices pagos antes de aceptar el costo y plazo de envío y recibir la confirmación",
+              qrUrl: null,
+            },
+          };
+    });
   }
   async cart(value: unknown) {
     const input = cartSchema.parse(value);
@@ -479,6 +570,7 @@ export class CommerceRepository {
     locking: boolean,
     enabledRequired = true,
     consuming = false,
+    shipping?: z.infer<typeof shippingQuotationSchema>,
   ): Promise<ShopQuote> {
     const config = await this.configurationOn(c, locking);
     const demo = demoCheckoutEnabled();
@@ -492,7 +584,10 @@ export class CommerceRepository {
     if (enabledRequired && !config.checkoutEnabled) {
       throw new CommerceError("unavailable");
     }
-    const delivery = demo
+    if (enabledRequired && !demo) {
+      await this.requireLaunchReady(c, config);
+    }
+    let delivery: DeliveryMethod = demo
       ? DEMO_DELIVERY
       : deliveryMethodSchema.parse(
           (
@@ -502,6 +597,14 @@ export class CommerceRepository {
             )
           ).rows[0],
         );
+    if (!demo) {
+      if (delivery.kind !== "delivery") {
+        throw new CommerceError("unavailable");
+      }
+      delivery = shipping
+        ? { ...delivery, ...shippingQuotationSchema.parse(shipping), quoteRequired: false }
+        : { ...delivery, feeCents: "0", quoteRequired: true };
+    }
     const payment = demo
       ? DEMO_PAYMENT
       : paymentMethodSchema.parse(
@@ -512,6 +615,9 @@ export class CommerceRepository {
             )
           ).rows[0],
         );
+    if (!demo && !["qr", "transfer"].includes(payment.kind)) {
+      throw new CommerceError("unavailable");
+    }
     const policies = (await this.policiesOn(c, locking))
       .filter((p) => p.versionId)
       .map((p) => ({
@@ -532,6 +638,9 @@ export class CommerceRepository {
       throw new CommerceError("unavailable");
     }
     if (demo && rows.some((r) => !isProvisionalSku(r.sku))) {
+      throw new CommerceError("unavailable");
+    }
+    if (!demo && rows.some((r) => isProvisionalSku(r.sku))) {
       throw new CommerceError("unavailable");
     }
     const baseLines: QuotedLine[] = input.lines
@@ -580,6 +689,9 @@ export class CommerceRepository {
     if (demo && (sha(input.customer) !== sha(DEMO_CUSTOMER) || input.promotionalConsent)) {
       throw new CommerceError("unavailable");
     }
+    if (!demo && (input.country !== "BO" || !input.department)) {
+      throw new CommerceError("missing");
+    }
     return withTransaction(this.pool, async (c) => {
       await lock(c, input.operationId);
       const prior = (
@@ -619,7 +731,10 @@ export class CommerceRepository {
           input.customer.notes,
           input.deliveryId,
           input.paymentId,
-          JSON.stringify(quote.delivery),
+          JSON.stringify({
+            ...quote.delivery,
+            ...(!demo ? { country: "BO", department: input.department } : {}),
+          }),
           JSON.stringify(quote.payment),
           quote.subtotalCents,
           quote.deliveryCents,
@@ -707,6 +822,7 @@ export class CommerceRepository {
     const config = await this.configurationOn(c);
     if (this.extended) {
       const current = await this.orderOn(c, id);
+      const canPay = !isDemoOrder(current.number) && paymentAllowed(current);
       return {
         id: current.id,
         number: current.number,
@@ -714,7 +830,14 @@ export class CommerceRepository {
         totalCents: current.totalCents,
         deliveryCents: current.deliveryCents,
         createdAt: new Date(current.createdAt).toISOString(),
-        payment: current.payment,
+        payment: canPay
+          ? current.payment
+          : {
+              ...current.payment,
+              instructions:
+                "No realices pagos. Primero debes aceptar el costo y plazo de entrega y obtener la confirmación del pedido.",
+              qrUrl: null,
+            },
         delivery: current.delivery,
         lines: current.lines.map((l) => ({
           variantId: l.variantId,
@@ -726,6 +849,8 @@ export class CommerceRepository {
           discountCents: l.discountCents ?? "0",
         })),
         whatsapp: config.whatsapp,
+        stage: commercialStage(current),
+        paymentEnabled: canPay,
         revision: current.revision
           ? { id: current.revision.id, accepted: !!current.revision.acceptedAt }
           : null,
@@ -733,6 +858,12 @@ export class CommerceRepository {
     }
     return {
       ...order,
+      payment: {
+        ...order.payment,
+        instructions: "Pago pendiente de confirmación administrativa del importe final",
+        qrUrl: null,
+      },
+      paymentEnabled: false,
       createdAt: new Date(order.createdAt).toISOString(),
       lines,
       whatsapp: config.whatsapp,
@@ -929,6 +1060,7 @@ export class CommerceRepository {
           "inventory",
           "order",
           "payment-confirmation",
+          "fulfillment",
           "order-revision",
           "revision-acceptance",
         ]),
@@ -948,7 +1080,9 @@ export class CommerceRepository {
             ? "SELECT order_id AS target,administrator_id AS actor FROM zuma.order_revisions WHERE operation_id=$1"
             : v.action === "order" || v.action === "revision-acceptance"
               ? "SELECT order_id AS target,administrator_id AS actor FROM zuma.order_events WHERE operation_id=$1"
-              : "SELECT order_id AS target,administrator_id AS actor FROM zuma.manual_payments WHERE operation_id=$1";
+              : v.action === "fulfillment"
+                ? "SELECT order_id AS target,administrator_id AS actor FROM zuma.order_fulfillment_events WHERE operation_id=$1"
+                : "SELECT order_id AS target,administrator_id AS actor FROM zuma.manual_payments WHERE operation_id=$1";
       const rows = (await c.query(query, [v.operationId])).rows;
       if (rows.some((row) => row.target !== v.targetId || row.actor !== actor.administratorId)) {
         throw new CommerceError("conflict");
@@ -1024,11 +1158,26 @@ export class CommerceRepository {
         [id],
       )
     ).rows;
+    let fulfillment: AdministrativeOrder["fulfillment"] = null;
+    const fulfillmentAvailable = await this.launchStructure(c);
+    if (fulfillmentAvailable) {
+      const stages = (
+        await c.query<OrderEvent>(
+          'SELECT kind,note,created_at AS "createdAt" FROM zuma.order_fulfillment_events WHERE order_id=$1 ORDER BY created_at,id',
+          [id],
+        )
+      ).rows;
+      events.push(...stages);
+      events.sort((a, b) => +new Date(a.createdAt) - +new Date(b.createdAt));
+      fulfillment = (stages.at(-1)?.kind as AdministrativeOrder["fulfillment"]) ?? null;
+    }
     return {
       ...row,
       lines,
       events,
       payments,
+      fulfillment,
+      fulfillmentAvailable,
       paidCents: payments.reduce((n, p) => n + BigInt(p.amountCents), BigInt(0)).toString(),
       ...(this.extended ? { revision } : {}),
     };
@@ -1061,7 +1210,16 @@ export class CommerceRepository {
       if (order.status !== "pending") {
         throw new CommerceError("state");
       }
-      const quote = await this.quoteOn(c, v, true, false);
+      if (!v.shipping) {
+        throw new CommerceError("missing");
+      }
+      const quote = await this.quoteOn(c, v, true, false, false, v.shipping);
+      quote.delivery = {
+        ...quote.delivery,
+        ...(order.delivery.country
+          ? { country: order.delivery.country, department: order.delivery.department }
+          : {}),
+      };
       if (BigInt(order.paidCents) > BigInt(quote.totalCents)) {
         throw new CommerceError("state");
       }
@@ -1355,6 +1513,9 @@ export class CommerceRepository {
         if (order.revision && !order.revision.acceptedAt) {
           throw new CommerceError("changed");
         }
+        if (!demo && !shippingAccepted(order)) {
+          throw new CommerceError("changed");
+        }
         const quote = await this.quoteOn(
           c,
           {
@@ -1367,6 +1528,7 @@ export class CommerceRepository {
           true,
           false,
           true,
+          !demo ? { feeCents: order.deliveryCents, leadTime: order.delivery.leadTime! } : undefined,
         );
         if (
           quote.totalCents !== order.totalCents ||
@@ -1392,6 +1554,9 @@ export class CommerceRepository {
         (input.action === "cancel" && !["pending", "confirmed"].includes(order.status)) ||
         (input.action === "dispatch" && order.status !== "confirmed")
       ) {
+        throw new CommerceError("state");
+      }
+      if (!demo && input.action === "dispatch" && order.paidCents !== order.totalCents) {
         throw new CommerceError("state");
       }
       if (!demo && this.extended && input.action === "cancel" && order.status === "confirmed") {
@@ -1475,10 +1640,21 @@ export class CommerceRepository {
         return order;
       }
       if (
-        order.status === "cancelled" ||
+        !paymentAllowed(order) ||
+        input.methodId !== order.paymentId ||
+        !["qr", "transfer"].includes(order.payment.kind) ||
         BigInt(order.paidCents) + BigInt(input.amountCents) > BigInt(order.totalCents)
       ) {
         throw new CommerceError("state");
+      }
+      // Un mismo comprobante no puede abonarse a dos pedidos; serializa también referencias.
+      // El bloqueo se adquiere antes de volver a comprobar para impedir una carrera entre pedidos.
+      await lock(c, "payment-reference:" + sha(input.reference));
+      if (
+        (await c.query("SELECT id FROM zuma.manual_payments WHERE reference=$1", [input.reference]))
+          .rows.length
+      ) {
+        throw new CommerceError("conflict");
       }
       await c.query(
         "INSERT INTO zuma.manual_payments(id,operation_id,order_id,method_id,amount_cents,reference,administrator_id) VALUES($1,$2,$3,$4,$5,$6,$7)",
@@ -1499,9 +1675,54 @@ export class CommerceRepository {
       return this.orderOn(c, input.orderId);
     });
   }
+  async fulfillmentAction(access: AdministrationAccess, value: unknown) {
+    if (demoCheckoutEnabled()) {
+      throw new CommerceError("unavailable");
+    }
+    const v = fulfillmentActionSchema.parse(value),
+      digest = sha(v);
+    return this.admin(access, async (c, actor) => {
+      if (!(await this.launchStructure(c))) {
+        throw new CommerceError("unavailable");
+      }
+      await lock(c, v.operationId);
+      await c.query("SELECT id FROM zuma.shop_orders WHERE id=$1 FOR UPDATE", [v.orderId]);
+      const old = (
+        await c.query(
+          "SELECT request_sha256,administrator_id FROM zuma.order_fulfillment_events WHERE operation_id=$1",
+          [v.operationId],
+        )
+      ).rows[0];
+      if (old) {
+        if (old.request_sha256 !== digest || old.administrator_id !== actor.administratorId) {
+          throw new CommerceError("conflict");
+        }
+        return;
+      }
+      const order = await this.orderOn(c, v.orderId);
+      if (isDemoOrder(order.number)) {
+        throw new CommerceError("unavailable");
+      }
+      if (
+        v.action === "payment_review"
+          ? !paymentAllowed(order) || BigInt(order.paidCents) >= BigInt(order.totalCents)
+          : v.action === "preparing"
+            ? order.status !== "confirmed" ||
+              order.paidCents !== order.totalCents ||
+              order.fulfillment === "preparing"
+            : order.status !== "dispatched" || order.fulfillment === "delivered"
+      ) {
+        throw new CommerceError("state");
+      }
+      await c.query(
+        "INSERT INTO zuma.order_fulfillment_events(id,operation_id,order_id,administrator_id,kind,note,request_sha256) VALUES($1,$2,$3,$4,$5,$6,$7)",
+        [randomUUID(), v.operationId, v.orderId, actor.administratorId, v.action, v.note, digest],
+      );
+    });
+  }
   async saveSettings(
     access: AdministrationAccess,
-    kind: "configuration" | "delivery" | "payment" | "policy",
+    kind: "configuration" | "delivery" | "payment" | "policy" | "seller",
     value: unknown,
   ) {
     if (demoCheckoutEnabled()) {
@@ -1511,8 +1732,9 @@ export class CommerceRepository {
       if (kind === "configuration") {
         const v = shopConfigurationSchema.parse(value);
         if (v.checkoutEnabled) {
+          await this.requireLaunchReady(c, v);
           const methods = await c.query(
-            "SELECT EXISTS(SELECT 1 FROM zuma.delivery_methods WHERE is_active) AND EXISTS(SELECT 1 FROM zuma.payment_methods WHERE is_active) AS ready",
+            "SELECT EXISTS(SELECT 1 FROM zuma.delivery_methods WHERE is_active AND kind='delivery') AND EXISTS(SELECT 1 FROM zuma.payment_methods WHERE is_active AND kind IN ('qr','transfer')) AND NOT EXISTS(SELECT 1 FROM zuma.payment_methods WHERE is_active AND kind NOT IN ('qr','transfer')) AS ready",
           );
           if (
             !methods.rows[0].ready ||
@@ -1542,9 +1764,25 @@ export class CommerceRepository {
         );
       } else if (kind === "payment") {
         const v = paymentMethodSchema.parse(value);
+        if (!["qr", "transfer"].includes(v.kind)) {
+          throw new CommerceError("unavailable");
+        }
         await c.query(
           "INSERT INTO zuma.payment_methods(id,name,kind,instructions,qr_url,is_active) VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(id) DO UPDATE SET name=$2,kind=$3,instructions=$4,qr_url=$5,is_active=$6,updated_at=now()",
           [v.id, v.name, v.kind, v.instructions, v.qrUrl, v.isActive],
+        );
+      } else if (kind === "seller") {
+        const v = sellerProfileSchema.parse(value);
+        if (!(await this.launchStructure(c))) {
+          throw new CommerceError("unavailable");
+        }
+        await c.query(
+          "INSERT INTO zuma.seller_profile(singleton,profile,administrator_id) VALUES(true,$1::jsonb,$2) ON CONFLICT(singleton) DO UPDATE SET profile=$1::jsonb,administrator_id=$2,updated_at=now()",
+          [JSON.stringify(v), actor.administratorId],
+        );
+        // Cambiar la identidad o las constancias exige una nueva activación expresa.
+        await c.query(
+          "UPDATE zuma.shop_configuration SET checkout_enabled=false,updated_at=now() WHERE singleton",
         );
       } else {
         const v = policyDraftSchema.parse(value);
