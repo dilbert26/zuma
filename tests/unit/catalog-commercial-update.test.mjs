@@ -16,6 +16,8 @@ import {
   definitiveUpdateMatches,
 } from "../../src/services/catalog/commercial-update.ts";
 import { handleCatalogUpdatePlan } from "../../src/services/administration/catalog-update-http.ts";
+import { PHOTO_BASE, PHOTO_BUCKET } from "../../src/schemas/product-photos.ts";
+import { PROVISIONAL_PLACEHOLDER_KEY } from "../../src/config/provisional-catalog.ts";
 
 function access(actor = "synthetic-admin", valid = true, fresh = true) {
   const now = new Date();
@@ -362,6 +364,7 @@ function fixture(count = 3) {
             }
             const packed = JSON.parse(values[0]);
             if (sql.startsWith("UPDATE zuma.product_variants")) {
+              assert.doesNotMatch(sql, /updated_at/);
               for (const change of packed) {
                 const r = records.find((r) => r.record.variantId === change.variant_id);
                 r.record.price = change.price;
@@ -596,7 +599,30 @@ test("comercial: nunca hereda importes o stock simulados y exige aprobación exp
     await assert.rejects(() => confirmed(f));
     const small = fixture();
     small.records()[0].raw.photo.width = 120;
-    await assert.rejects(() => confirmed(small));
+    assert.equal((await confirmed(small)).receipt.applied, false);
+  }));
+test("comercial: fotografía opcional mantiene evidencia de identidad y no utiliza imágenes ajenas", async () =>
+  development(async () => {
+    for (const image of [
+      null,
+      `${PHOTO_BASE}/object/public/${PHOTO_BUCKET}/${PROVISIONAL_PLACEHOLDER_KEY}`,
+    ]) {
+      const f = fixture();
+      f.records()[0].raw.photo = null;
+      f.records()[0].raw.primary_image_url = image;
+      f.options({ verified: false });
+      const c = await confirmed(f, csv(f), { photoConfirmed: false });
+      assert.equal(c.receipt.rows[0].proof.photoId, null);
+      assert.equal(c.receipt.rows[0].proof.photoSha256, null);
+      const result = await c.repository.apply(access(), c.apply);
+      assert.equal(result.history[0].after_data.dataState, "COMERCIAL_DEFINITIVO");
+      assert.equal(f.records()[0].raw.primary_image_url, image);
+    }
+    const wrong = fixture();
+    wrong.options({ verified: false });
+    wrong.records()[0].raw.primary_image_url = "https://images.example.invalid/otro-articulo.webp";
+    await assert.rejects(() => confirmed(wrong, csv(wrong), { photoConfirmed: false }));
+    assert.equal(wrong.state().batches.length, 0);
   }));
 test("comercial: PRUEBA no se vuelve definitivo; encargo no inventa inventario; cero real es explícito", async () =>
   development(async () => {
@@ -692,7 +718,7 @@ test("comercial: un lote de 250 usa escrituras por conjuntos y no afecta variant
     );
     assert.equal(many.state().batches.length, 0);
   }));
-test("comercial: aprobación de precio/costo o fotografía alterados pierde vigencia; no elimina la evidencia", async () =>
+test("comercial: cambios de precio/costo o falta de evidencia de identidad pierden vigencia; no elimina la evidencia", async () =>
   development(async () => {
     const f = fixture(),
       r = f.records()[0],

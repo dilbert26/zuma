@@ -118,6 +118,9 @@ export class CatalogUpdatePlanRepository {
         proofs: parsed.rows.map((r) => state.proofs.get(r.variantId) ?? null),
       }),
       applicationEnabled: state.installed,
+      photoConfirmationRequired: parsed.rows.some(
+        (r) => r.intent === "COMERCIAL" && !!state.proofs.get(r.variantId)?.photoId,
+      ),
       blockers,
     };
     return { preview, parsed, records, proofs: state.proofs };

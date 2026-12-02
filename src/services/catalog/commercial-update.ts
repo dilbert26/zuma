@@ -9,14 +9,21 @@ import {
 } from "./update-sheet.ts";
 import { reviewRecord, type ReviewRecord } from "./commercial-review.ts";
 import { digest } from "./import-manifest.ts";
+import { PROVISIONAL_PLACEHOLDER_KEY } from "../../config/provisional-catalog.ts";
+import { PHOTO_BASE, PHOTO_BUCKET } from "../../schemas/product-photos.ts";
 
-export const commercialProofSchema = z.strictObject({
-  sourceId: z.uuid(),
-  sourceSha256: z.string().regex(/^[a-f0-9]{64}$/),
-  identitySha256: z.string().regex(/^[a-f0-9]{64}$/),
-  photoId: z.uuid(),
-  photoSha256: z.string().regex(/^[a-f0-9]{64}$/),
-});
+export const commercialProofSchema = z
+  .strictObject({
+    sourceId: z.uuid(),
+    sourceSha256: z.string().regex(/^[a-f0-9]{64}$/),
+    identitySha256: z.string().regex(/^[a-f0-9]{64}$/),
+    photoId: z.uuid().nullable(),
+    photoSha256: z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .nullable(),
+  })
+  .refine((p) => (p.photoId === null) === (p.photoSha256 === null));
 export type CommercialProof = z.infer<typeof commercialProofSchema>;
 export const confirmedUpdateSchema = z
   .strictObject({
@@ -47,7 +54,8 @@ export const confirmedUpdateSchema = z
         r.input.sku === r.before.sku &&
         r.input.revision === updateRevision(r.before) &&
         commercialBlocker(r.input, r.before, r.proof) === null &&
-        (r.input.intent !== "COMERCIAL" || (v.identityConfirmed && v.photoConfirmed)),
+        (r.input.intent !== "COMERCIAL" ||
+          (v.identityConfirmed && (r.proof?.photoId === null || v.photoConfirmed))),
     ),
   )
   .refine((v) => {
@@ -64,16 +72,19 @@ export function commercialProof(
   raw: ReviewRecord | undefined,
   verifiedPhoto: boolean,
 ): CommercialProof | null {
-  if (!raw || raw.product_id !== current.productId || !verifiedPhoto || !current.active) {
+  if (!raw || raw.product_id !== current.productId || !current.active) {
     return null;
   }
   const review = reviewRecord(raw);
+  if (review.issues.length || !review.taxonomyActive || current.label !== review.proposedLabel) {
+    return null;
+  }
+  const placeholder = `${PHOTO_BASE}/object/public/${PHOTO_BUCKET}/${PROVISIONAL_PLACEHOLDER_KEY}`;
+  const hasAuthenticPhoto = verifiedPhoto && review.photo !== null;
   if (
-    review.issues.length ||
-    !review.taxonomyActive ||
-    !review.photo ||
-    Math.min(review.photo.width, review.photo.height) < 200 ||
-    current.label !== review.proposedLabel
+    !hasAuthenticPhoto &&
+    raw.primary_image_url !== null &&
+    raw.primary_image_url !== placeholder
   ) {
     return null;
   }
@@ -87,8 +98,8 @@ export function commercialProof(
       label: current.label,
       mode: current.mode,
     }),
-    photoId: review.photo.id,
-    photoSha256: review.photo.sha256,
+    photoId: hasAuthenticPhoto ? review.photo!.id : null,
+    photoSha256: hasAuthenticPhoto ? review.photo!.sha256 : null,
   };
 }
 export function commercialBlocker(
@@ -115,7 +126,7 @@ export function commercialBlocker(
     return "Resuelve las reservas de prueba antes de aprobar existencias reales";
   }
   if (!proof) {
-    return "Requiere identidad documental, presentación, taxonomías activas y fotografía auténtica legible verificada";
+    return "Requiere identidad documental, presentación y taxonomías activas. Una imagen presente debe estar verificada o ser el marcador provisional autorizado";
   }
   return null;
 }
@@ -132,7 +143,9 @@ export function definitiveUpdateMatches(
     after.data.dataState === "COMERCIAL_DEFINITIVO" &&
     evidence.success &&
     proof !== null &&
-    digest(evidence.data) === digest(proof) &&
+    evidence.data.sourceId === proof.sourceId &&
+    evidence.data.sourceSha256 === proof.sourceSha256 &&
+    evidence.data.identitySha256 === proof.identitySha256 &&
     after.data.variantId === current.variantId &&
     after.data.sku === current.sku &&
     after.data.price === current.price &&

@@ -65,7 +65,7 @@ export async function readCommercialStates(
     const proof = commercialProof(
       record,
       raw.find((r) => r.product_id === record.productId),
-      photos.some((p) => p.product_id === record.productId && p.clear === true),
+      photos.some((p) => p.product_id === record.productId),
     );
     proofs.set(record.variantId, proof);
     const event = events.find((e) => e.variant_id === record.variantId);

@@ -214,11 +214,15 @@ export class CatalogCommercialUpdateRepository {
       }
       if (
         parsed.rows.some((r) => r.intent === "COMERCIAL") &&
-        (!input.identityConfirmed || !input.photoConfirmed)
+        (!input.identityConfirmed ||
+          (prepared.parsed.rows.some(
+            (r) => r.intent === "COMERCIAL" && prepared.proofs.get(r.variantId)?.photoId !== null,
+          ) &&
+            !input.photoConfirmed))
       ) {
         fail(
           "commercial_confirmation",
-          "Confirma expresamente identidad y fotografías de las filas comerciales",
+          "Confirma expresamente la identidad y las fotografías auténticas presentes; los productos sin foto pueden usar el marcador provisional",
         );
       }
       const payload = confirmedUpdateSchema.parse({
@@ -440,7 +444,7 @@ export class CatalogCommercialUpdateRepository {
     const packed = JSON.stringify(rows),
       stockCount = rows.filter((r) => r.stock_changed).length;
     const updated = await c.query(
-      "UPDATE zuma.product_variants v SET regular_price_cents=x.price,acquisition_cost_cents=x.cost,updated_at=now() FROM jsonb_to_recordset($1::jsonb) AS x(variant_id uuid,price bigint,cost bigint) WHERE v.id=x.variant_id",
+      "UPDATE zuma.product_variants v SET regular_price_cents=x.price,acquisition_cost_cents=x.cost FROM jsonb_to_recordset($1::jsonb) AS x(variant_id uuid,price bigint,cost bigint) WHERE v.id=x.variant_id",
       [packed],
     );
     if (updated.rowCount !== rows.length) {

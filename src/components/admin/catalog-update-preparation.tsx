@@ -205,8 +205,9 @@ export function CatalogUpdatePreparation({
       <summary>Revisar, confirmar y aplicar precios, costos y existencias por SKU</summary>
       <p>
         1. Descarga y completa el CSV. 2. Revisa diferencias. 3. Confirma y descarga el respaldo. 4.
-        Aplica el lote completo. COMERCIAL exige valores reales explícitos, identidad y fotografía
-        auténtica verificadas. PRUEBA conserva su condición. Ningún paso habilita ventas reales.
+        Aplica el lote completo. COMERCIAL exige valores reales explícitos e identidad verificada.
+        La fotografía auténtica es opcional: si falta, se utiliza el marcador provisional. PRUEBA
+        conserva su condición. Ningún paso habilita ventas reales.
       </p>
       <form action={endpoint} method="get" className="admin-form">
         <input type="hidden" name="brand" value={brand} />
@@ -338,16 +339,18 @@ export function CatalogUpdatePreparation({
                 />
                 Confirmo identidad, SKU, presentación y valores reales de todas las filas COMERCIAL.
               </label>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={photoConfirmed}
-                  disabled={busy}
-                  onChange={(e) => setPhotoConfirmed(e.target.checked)}
-                />
-                He revisado y apruebo las fotografías auténticas de esas filas. El marcador genérico
-                no es válido.
-              </label>
+              {preview.photoConfirmationRequired && (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={photoConfirmed}
+                    disabled={busy}
+                    onChange={(e) => setPhotoConfirmed(e.target.checked)}
+                  />
+                  He revisado y apruebo las fotografías auténticas presentes. Las demás filas pueden
+                  conservar el marcador provisional, que no representa el artículo real.
+                </label>
+              )}
             </>
           )}
           <button
@@ -362,7 +365,8 @@ export function CatalogUpdatePreparation({
               (!!preview.applicationEnabled &&
                 (!!preview.blockers?.length ||
                   (preview.rows.some((r) => r.intent === "COMERCIAL") &&
-                    (!identityConfirmed || !photoConfirmed))))
+                    (!identityConfirmed ||
+                      (!!preview.photoConfirmationRequired && !photoConfirmed)))))
             }
             onClick={() => void send(preview.applicationEnabled ? "confirm" : "proposal")}
           >

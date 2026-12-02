@@ -232,4 +232,5 @@ export interface UpdatePlanPreview {
   planSha256: string;
   applicationEnabled?: boolean;
   blockers?: { sku: string; message: string }[];
+  photoConfirmationRequired?: boolean;
 }

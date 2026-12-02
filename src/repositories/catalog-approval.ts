@@ -21,6 +21,9 @@ import { digest } from "../services/catalog/import-manifest.ts";
 import { DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER } from "../config/development-schema.ts";
 import { catalogUpdateInstalled, readCommercialStates } from "./catalog-update-state.ts";
 import { updateSnapshotSchema } from "../services/catalog/update-sheet.ts";
+import { PROVISIONAL_PLACEHOLDER_KEY } from "../config/provisional-catalog.ts";
+import { PHOTO_BASE, PHOTO_BUCKET } from "../schemas/product-photos.ts";
+const placeholderImage = `${PHOTO_BASE}/object/public/${PHOTO_BUCKET}/${PROVISIONAL_PLACEHOLDER_KEY}`;
 
 export class CatalogApprovalError extends RepositoryError {
   readonly reason:
@@ -105,7 +108,12 @@ export function validateApproval(record: ReviewRecord, input: CatalogApproval) {
   if (input.photoApproved && !row.photo) {
     throw new CatalogApprovalError("photo");
   }
-  if (input.publish && (!row.photo || !input.photoApproved)) {
+  if (
+    input.publish &&
+    record.primary_image_url !== null &&
+    record.primary_image_url !== placeholderImage &&
+    (!row.photo || !input.photoApproved)
+  ) {
     throw new CatalogApprovalError("photo");
   }
   if (input.publish && !row.taxonomyActive && !input.activateTaxonomies) {
@@ -366,9 +374,14 @@ export class CatalogApprovalRepository {
         ],
       );
       if (input.publish) {
-        await client.query("UPDATE zuma.products SET status='published' WHERE id=$1", [
-          record.product_id,
-        ]);
+        await client.query(
+          "UPDATE zuma.products SET status='published',primary_image_alt=CASE WHEN primary_image_url IS NULL THEN $3 ELSE primary_image_alt END,primary_image_url=coalesce(primary_image_url,$2) WHERE id=$1",
+          [
+            record.product_id,
+            placeholderImage,
+            "IMAGEN PROVISIONAL · No representa el artículo real",
+          ],
+        );
       }
       await appendAdministratorAudit(client, actor.administratorId, {
         entity: "variant",
@@ -386,7 +399,10 @@ export class CatalogApprovalRepository {
         entity: "product",
         entityId: record.product_id,
         operation: input.publish ? "publish" : "update",
-        changedFields: ["status"],
+        changedFields: [
+          "status",
+          ...(input.publish && record.primary_image_url === null ? ["primaryImage" as const] : []),
+        ],
       });
       return "approved";
     });

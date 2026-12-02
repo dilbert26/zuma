@@ -743,14 +743,17 @@ test("aprobar no acepta importes ausentes, cero de venta, stock negativo ni conf
     true,
   );
 });
-test("publicar requiere disponibilidad y foto explícita; encargo no inventa stock", () => {
+test("publicar admite fotografía opcional y exige disponibilidad; encargo no inventa stock", () => {
   for (const patch of [
-    { publish: true, photoApproved: false },
     { publish: true, stock: 0 },
     { stock: 1, variant: { ...decision().variant, availabilityMode: "on_request" } },
   ]) {
     assert.equal(catalogApprovalSchema.safeParse({ ...decision(), ...patch }).success, false);
   }
+  assert.equal(
+    catalogApprovalSchema.safeParse({ ...decision(), publish: true, photoApproved: false }).success,
+    true,
+  );
   assert.equal(
     catalogApprovalSchema.safeParse({
       ...decision(),
@@ -827,7 +830,7 @@ test("otro administrador, otro precio u otra operación no reutilizan una aproba
   }
   assert.equal(f.state().variants, 1);
 });
-test("revisión desactualizada, código sustituido o fotografía ausente no escriben", async () => {
+test("revisión desactualizada, código sustituido o fotografía declarada pero ausente no escriben", async () => {
   for (const patch of [
     { revision: "b".repeat(64) },
     { commercialCode: "00002" },
@@ -854,6 +857,7 @@ test("borrador sin foto es válido con decisión explícita; publicar exige taxo
   raw.primary_image_url = null;
   const d = { ...decision(raw), photoApproved: false };
   assert.doesNotThrow(() => validateApproval(raw, d));
+  assert.doesNotThrow(() => validateApproval(raw, { ...d, publish: true }));
   raw.brand_active = false;
   raw.photo = record().photo;
   raw.primary_image_url = image;

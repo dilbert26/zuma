@@ -82,7 +82,8 @@ y no modifica el envío, autenticación o permisos.
    las elegidas y guardar CSV UTF-8. `.xlsx` no está soportado.
 4. `Aprobar=SI` selecciona una fila. `Aprobar=NO` o vacío la omite sin completar
    importes. `Publicar=NO` convierte en producto operativo todavía en borrador;
-   `Publicar=SI` exige foto, precio y disponibilidad válidos. Para stock exige al
+   `Publicar=SI` exige precio y disponibilidad válidos. Sin fotografía auténtica utiliza
+   un marcador provisional identificado; una foto presente requiere aprobación. Para stock exige al
    menos una unidad; el encargo no inventa existencias físicas.
 5. «Validar lote sin guardar» no escribe; «Confirmar las … aprobaciones» guarda
    solo las filas seleccionadas, en grupos de 25 y con resultado por artículo.
@@ -287,7 +288,8 @@ SKU a producción ni publicar la tienda. No se aplicaron valores comerciales rea
 
 El propietario debe proporcionar una primera selección por SKU, precios vigentes aprobados,
 costos reales, existencias físicas comprobadas y modalidad stock/encargo. También debe
-confirmar identidad, fotografía auténtica y presentación; un marcador genérico no basta.
+confirmar identidad y presentación. La fotografía auténtica conserva prioridad visual,
+pero no es obligatoria: el marcador provisional no acredita identidad ni representa el artículo.
 Los productos no elegidos seguirán pendientes. Ninguna propuesta habilita checkout real.
 
 ### Dónde completar la configuración restante

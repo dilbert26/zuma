@@ -28,7 +28,8 @@
     "security:scan": "node scripts/security/scan-secrets.mjs",
     "test:catalog-approvals:integration": "node --conditions=react-server --test tests/integration/catalog-approval.test.mjs",
     "test:commercial-flow:integration": "node --conditions=react-server --test tests/integration/commercial-flow.test.mjs",
-    "test:demo:integration": "node --conditions=react-server --test tests/integration/demo-checkout.test.mjs"
+    "test:demo:integration": "node --conditions=react-server --test tests/integration/demo-checkout.test.mjs",
+    "test:catalog-updates:integration": "node --conditions=react-server --test tests/integration/catalog-commercial-update.test.mjs"
   },
   "dependencies": {
     "better-auth": "1.7.28",

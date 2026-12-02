@@ -442,6 +442,12 @@ export function ImportedCatalogReview({
                           />{" "}
                           Publicar este artículo al aprobar
                         </label>
+                        {!row.photo && (
+                          <p>
+                            Sin fotografía auténtica se mostrará una imagen provisional
+                            identificada. No se utilizará la foto de otro artículo.
+                          </p>
+                        )}
                       </div>
                     )}
                   </>

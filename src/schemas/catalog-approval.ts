@@ -33,13 +33,11 @@ export const catalogApprovalSchema = z
         message: "La variante debe estar activa. El encargo no registra existencias iniciales",
       });
     }
-    if (
-      value.publish &&
-      (!value.photoApproved || (value.variant.availabilityMode === "stock" && value.stock < 1))
-    ) {
+    if (value.publish && value.variant.availabilityMode === "stock" && value.stock < 1) {
       ctx.addIssue({
         code: "custom",
-        message: "Publicar requiere fotografía aprobada y disponibilidad confirmada",
+        message:
+          "Publicar requiere disponibilidad confirmada; si falta fotografía se mostrará el marcador provisional",
       });
     }
   });

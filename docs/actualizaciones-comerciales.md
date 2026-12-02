@@ -16,7 +16,8 @@ No cambia fotos, SKU, taxonomías, estado publicado, pedidos, métodos de pago n
    Para encargo dejar stock nuevo vacío. No se cambia la modalidad desde esta hoja.
 3. «Revisar diferencias sin aplicar» relee SKU, UUID, revisión, valores y evidencias.
    Resolver todas las incidencias; ninguna fila defectuosa se aplica por separado.
-   Para COMERCIAL, confirmar expresamente valores, identidad/presentación y fotografías.
+   Para COMERCIAL, confirmar expresamente valores e identidad/presentación. Confirmar las
+   fotografías auténticas cuando existan; su ausencia no bloquea la aprobación comercial.
 4. «Confirmar lote y descargar respaldo» guarda una confirmación inmutable y sus valores
    anteriores. **Todavía no modifica precios, costos o stock**. Guardar el JSON en lugar privado:
    contiene costos internos. La base conserva también el respaldo si falla la descarga.
@@ -35,10 +36,16 @@ de un JSON descargado ni se permite cargar snapshots de respaldo como cambios di
 ## Qué significa definitivo
 
 La confirmación COMERCIAL exige evidencia documental sin conflictos, correspondencia de
-nombre/presentación, marca y categoría activas, variante activa y fotografía auténtica
-aprobada en los registros existentes, con lado menor de al menos 200 píxeles. El marcador
-genérico, una URL aislada y una foto pequeña no bastan. Los casos no cubiertos por esa
-evidencia permanecen pendientes; esta entrega no amplía el sistema de revisión fotográfica.
+nombre/presentación, marca y categoría activas, variante activa y valores reales explícitos.
+La fotografía auténtica no es obligatoria. La evidencia de identidad se conserva aunque
+`photoId` y `photoSha256` sean nulos; una imagen no sustituye la aprobación comercial.
+Sin fotografía se admite ausencia de URL o el marcador provisional autorizado. Los productos
+publicados del catálogo provisional ya conservan ese marcador. Esta actualización no cambia
+su URL ni publica automáticamente borradores. Al aprobar inicialmente un artículo sin URL y
+solicitar su publicación expresa, se asigna el marcador con texto «IMAGEN PROVISIONAL»;
+una fotografía existente nunca se sobrescribe. No admite una URL ajena o una imagen no verificada
+como si fuera propia. Si hay foto real, debe corresponder a los registros de asociación existentes.
+La prioridad de fotos auténticas de la portada y el orden por calidad no cambian.
 
 No se convierten reservas simuladas en compromisos reales: las variantes provisionales
 con reservas deben conciliarlas antes de aprobar stock comercial. El stock físico debe
@@ -46,7 +53,10 @@ cubrir las reservas; disponible sigue siendo físico menos reservado. Cero stock
 aprobado es válido, pero no permite comprar bajo modalidad stock.
 
 El estado definitivo se deriva del último historial por variante y su evidencia vigente.
-Si cambian precio, costo, SKU, modalidad, identidad o foto aprobada, requiere otra revisión.
+Si cambian precio, costo, SKU, modalidad o identidad, requiere otra revisión.
+Una fotografía auténtica nueva o la ausencia de fotografía no revocan una aprobación financiera;
+la asociación fotográfica vigente se comprueba de forma independiente. Una imagen ajena bloquea
+el estado verificable hasta corregirla o usar el marcador provisional.
 Los movimientos normales posteriores de inventario no borran la aprobación financiera.
 Un producto figura definitivo únicamente cuando todas sus variantes cumplen las condiciones.
 Una variante definitiva no acepta propuestas PRUEBA. No se renombran SKU ni se borra la
@@ -84,17 +94,38 @@ anterior del código es compatible si se conservan las tablas y el contrato oper
 borrar la extensión ni su historial para revertir código. Respaldo de base y restauración
 ensayada siguen siendo requisitos separados del lanzamiento.
 
-## Activación pendiente
+## Activación de desarrollo — 2 de diciembre de 2026
 
-No se aplicó 0010 ni se cargaron precios, costos o existencias reales en esta entrega.
+0010 se aplicó mediante una única transacción, con COMMIT confirmado y lectura independiente.
+Se crearon las dos tablas vacías, con tres claves foráneas, dieciséis CHECK y seis índices.
+Se verificaron 272 permisos efectivos por columna, las restricciones y los datos anteriores.
+El contrato operativo permanece en 7 y la extensión tiene marcador propio `catalog-updates:v1`.
+No se cargaron precios, costos ni existencias reales.
 SHA-256 de `0010_catalog_commercial_updates.sql`:
 `6ebf269b7a786e3f038b05489e0211158841ae588901ef262202084453e01674`.
-Antes de autorizar su aplicación en desarrollo: revisar la huella del archivo confirmado,
-verificar proyecto/TLS, huellas 0001–0009 y permisos; conservar respaldo y comprobar actividad.
-Aplicar el SQL en una transacción, verificar tablas, restricciones, índices y permisos por
-columna antes de COMMIT y leer el resultado desde otra conexión. No cambiar marcadores a mano.
-Después ejecutar la aceptación con datos sintéticos aislados, incluida concurrencia real de
-PostgreSQL. Las pruebas actuales simulan persistencia y no certifican esa ejecución remota.
+La identidad, TLS 1.3 en ambos tramos y las huellas 0001–0009 se verificaron antes de escribir.
+Se conservó una copia lógica cifrada con DPAPI en `.secrets/backups/`, con ACL restringidas
+al usuario de Windows y SYSTEM; se comprobó el descifrado exacto sin mostrar sus datos.
+Incluye filas y metadatos del esquema y las migraciones revisadas. No contiene archivos de
+entorno ni claves de conexión. DPAPI depende del perfil de Windows: no sustituye respaldos
+productivos independientes ni una prueba completa de restauración.
+
+La aceptación `tests/integration/catalog-commercial-update.test.mjs` usa un esquema temporal,
+un administrador sintético y productos ficticios; nunca la cuenta ni sesión del propietario.
+Requiere `ZUMA_RUN_COMMERCE_INTEGRATION` y `ZUMA_RUN_CATALOG_UPDATES_INTEGRATION` con valor
+`emdbwbiybqbotwdtlula`. Ejecutar `npm run test:catalog-updates:integration` únicamente con
+autorización vigente para esas escrituras sintéticas. Verifica confirmación, aplicación,
+historial, reintentos, revisión obsoleta, concurrencia, permisos y limpieza del namespace.
+Las pruebas no se ejecutan durante instalación, compilación ni arranque de la aplicación.
+
+Resultado de aceptación del 2 de diciembre: seis pruebas reales superadas, ninguna fallida
+u omitida. Se comprobó también la publicación expresa y lectura pública de artículos
+sintéticos con marcador provisional y la ausencia de costos en el DTO público.
+La lectura final independiente confirmó las 1.077 referencias, los 1.050 productos provisionales,
+ambas tablas nuevas vacías y cero namespaces sintéticos. Se compararon todos los datos y
+metadatos anteriores con el respaldo descifrado en memoria, sin imprimirlos.
+La aceptación detectó y corrigió una referencia a `updated_at` inexistente en variantes;
+la consulta usa ahora únicamente las columnas aprobadas, sin alterar migraciones ni permisos.
 
 No se suministró un CSV comercial aprobado: los 1.050 productos operativos provisionales
 continúan sin convertirse en definitivos. El modo demostración y las ventas reales no cambian.
