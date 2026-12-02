@@ -244,8 +244,11 @@ no se considera comprobada la entrega de mensajes ni una restauración no ejecut
 ## Preparación por SKU de productos existentes (1 de diciembre de 2026)
 
 En `/admin/importados`, abrir **Preparar precios, costos y existencias por SKU**.
-Es una herramienta privada de desarrollo para revisar propuestas; **no aplica cambios**.
-No sustituye el importador de aprobación inicial ni altera sus decisiones inmutables.
+La preparación se amplía con confirmación duradera y aplicación atómica mediante
+la extensión `0010_catalog_commercial_updates.sql`. Mientras esa migración siga
+pendiente de autorización y aplicación, **solo se descargan propuestas sin escrituras**.
+No sustituye el importador inicial ni altera sus decisiones inmutables. El procedimiento
+vigente está en [Actualizaciones comerciales](actualizaciones-comerciales.md).
 
 1. Filtrar marca, categoría y búsqueda. Descargar cada lote de hasta 250 variantes.
    La plantilla contiene SKU, UUID de variante, revisión de los valores actuales,
@@ -275,12 +278,12 @@ columnas nuevas. No se modificaron productos, fotos, aprobaciones, existencias o
 ### Pendiente para aplicar y convertir valores en definitivos
 
 Los 1.050 productos de prueba ya fueron convertidos y no pueden reutilizar la aprobación
-inicial para actualizarse. Falta una operación revisada de aplicación masiva, con revisión
-optimista por variante, bloqueo breve de inventario, historial duradero de precio/costo,
-motivo y administrador, idempotencia y una transición explícita de provisional a definitivo.
-No se elimina `ZUMA-TEST-`, ni se reescribe una aprobación anterior, como atajo.
-Ese procedimiento debe conservar evidencia del origen y excluir los datos de ensayo de
-producción. No se propuso ni aplicó una migración adicional en esta entrega.
+inicial para actualizarse. La aplicación masiva está implementada con revisión por variante,
+bloqueo breve de inventario, historial duradero, motivo, administrador, idempotencia y
+transición explícita a definitivo. Su activación requiere autorizar y aplicar 0010 y
+verificarla en PostgreSQL de desarrollo. No se elimina `ZUMA-TEST-` ni se reescribe una
+aprobación anterior. La confirmación por variante no autoriza copiar automáticamente esos
+SKU a producción ni publicar la tienda. No se aplicaron valores comerciales reales.
 
 El propietario debe proporcionar una primera selección por SKU, precios vigentes aprobados,
 costos reales, existencias físicas comprobadas y modalidad stock/encargo. También debe

@@ -19,6 +19,8 @@ import {
 } from "../services/catalog/commercial-review.ts";
 import { digest } from "../services/catalog/import-manifest.ts";
 import { DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER } from "../config/development-schema.ts";
+import { catalogUpdateInstalled, readCommercialStates } from "./catalog-update-state.ts";
+import { updateSnapshotSchema } from "../services/catalog/update-sheet.ts";
 
 export class CatalogApprovalError extends RepositoryError {
   readonly reason:
@@ -65,6 +67,7 @@ export async function readCatalogReviewRecords(
   client: PoolClient,
   enabled: boolean,
   sourceId?: string,
+  productIds?: string[],
 ): Promise<ReviewRecord[]> {
   return (
     await client.query<ReviewRecord>(
@@ -76,8 +79,8 @@ export async function readCatalogReviewRecords(
       FROM zuma.product_variants v LEFT JOIN zuma.inventory_balances i ON i.variant_id=v.id WHERE v.product_id=p.id),'[]'::jsonb) AS variants,
     ${enabled ? "(SELECT jsonb_build_object('operation_id',a.operation_id,'request_sha256',a.request_sha256,'administrator_id',a.administrator_id,'variant_id',a.variant_id,'provisional',a.decision ? 'provisional') FROM zuma.catalog_commercial_approvals a WHERE a.source_id=s.id)" : "null::jsonb"} AS approval
     FROM zuma.catalog_source_items s JOIN zuma.products p ON p.id=s.product_id JOIN zuma.brands b ON b.id=p.brand_id JOIN zuma.categories c ON c.id=p.category_id
-    WHERE s.state='imported' AND ($1::uuid IS NULL OR s.id=$1) ORDER BY s.brand,s.commercial_code,s.id LIMIT 2001`,
-      [sourceId ?? null],
+    WHERE s.state='imported' AND ($1::uuid IS NULL OR s.id=$1) AND ($2::uuid[] IS NULL OR p.id=ANY($2)) ORDER BY s.brand,s.commercial_code,s.id LIMIT 2001`,
+      [sourceId ?? null, productIds ?? null],
     )
   ).rows;
 }
@@ -125,6 +128,48 @@ export class CatalogApprovalRepository {
         raw = await readCatalogReviewRecords(client, approvalEnabled);
       if (raw.length > 2000) {
         throw new CatalogApprovalError("unavailable");
+      }
+      if (await catalogUpdateInstalled(client)) {
+        const snapshots = raw.flatMap((r) =>
+          r.variants.map((value) => {
+            const v = value as {
+              id: string;
+              sku: string;
+              label: string;
+              price: string;
+              cost: string;
+              physical: number;
+              reserved: number;
+              mode: string;
+              active: boolean;
+            };
+            return updateSnapshotSchema.parse({
+              variantId: v.id,
+              productId: r.product_id,
+              sku: v.sku,
+              label: v.label,
+              name: r.name,
+              price: v.price,
+              cost: v.cost,
+              physical: v.physical,
+              reserved: v.reserved,
+              mode: v.mode,
+              active: v.active,
+              status: r.status,
+              dataState: r.approval?.provisional
+                ? "PROVISIONAL_DE_PRUEBA"
+                : "APROBACION_COMERCIAL_REGISTRADA",
+            });
+          }),
+        );
+        const states = await readCommercialStates(client, snapshots, raw, true);
+        for (const record of raw) {
+          const variants = states.snapshots.filter((v) => v.productId === record.product_id);
+          if (record.approval) {
+            record.approval.definitive =
+              variants.length > 0 && variants.every((v) => v.dataState === "COMERCIAL_DEFINITIVO");
+          }
+        }
       }
       const rows = raw.map(reviewRecord),
         selected = filterReviewRows(rows, filters),

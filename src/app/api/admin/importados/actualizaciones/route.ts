@@ -5,6 +5,7 @@ import {
 } from "../../../../../lib/administration-runtime";
 import { provisionalCatalogEnabled } from "../../../../../config/provisional-catalog";
 import { CatalogUpdatePlanRepository } from "../../../../../repositories/catalog-update-plan";
+import { CatalogCommercialUpdateRepository } from "../../../../../repositories/catalog-commercial-update";
 import {
   catalogUpdateError,
   handleCatalogUpdatePlan,
@@ -42,12 +43,17 @@ export async function POST(request: Request) {
   try {
     const runtime = await getAdministrationRuntime(),
       access = administrationAccess(runtime, request.headers),
-      repository = new CatalogUpdatePlanRepository(runtime.pool);
+      repository = new CatalogUpdatePlanRepository(runtime.pool),
+      updates = new CatalogCommercialUpdateRepository(runtime.pool);
     return handleCatalogUpdatePlan(request, {
       enabled: true,
       origin: runtime.origin,
       preview: (value) => repository.preview(access, value),
-      confirm: (value) => repository.confirm(access, value),
+      proposal: (value) => repository.confirmProposal(access, value),
+      confirm: (value) => updates.confirm(access, value),
+      apply: (value) => updates.apply(access, value),
+      status: (value) => updates.status(access, value),
+      history: () => updates.history(access),
     });
   } catch (error) {
     return catalogUpdateError(error);

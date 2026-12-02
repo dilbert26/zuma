@@ -29,6 +29,7 @@ export interface ReviewRecord {
     administrator_id: string;
     variant_id: string;
     provisional?: boolean;
+    definitive?: boolean;
   } | null;
 }
 export function reviewRecord(record: ReviewRecord): CatalogReviewRow {
@@ -97,7 +98,8 @@ export function reviewRecord(record: ReviewRecord): CatalogReviewRow {
     issues: blockers,
     warnings,
     approved: Boolean(record.approval),
-    provisional: record.approval?.provisional === true,
+    provisional: record.approval?.provisional === true && record.approval?.definitive !== true,
+    commercialDefinitive: record.approval?.definitive === true,
     taxonomyActive: record.brand_active && record.category_active,
     proposedSku: `${item.brand.toUpperCase()}-${item.code}-${record.source_id.slice(0, 8).toUpperCase()}`,
     proposedLabel:

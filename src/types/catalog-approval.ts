@@ -17,6 +17,7 @@ export interface CatalogReviewRow {
   warnings: string[];
   approved: boolean;
   provisional?: boolean;
+  commercialDefinitive?: boolean;
   taxonomyActive: boolean;
   proposedSku: string;
   proposedLabel: string;

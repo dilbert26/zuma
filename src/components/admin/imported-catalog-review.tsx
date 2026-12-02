@@ -270,9 +270,11 @@ export function ImportedCatalogReview({
                       Páginas {row.pages.join(", ")} ·{" "}
                       {row.provisional
                         ? "DATOS PROVISIONALES DE PRUEBA · No confirmado comercialmente"
-                        : row.approved
-                          ? "Conversión aprobada"
-                          : "Pendiente de aprobación"}
+                        : row.commercialDefinitive
+                          ? "DATOS COMERCIALES DEFINITIVOS · Sin autorización de lanzamiento"
+                          : row.approved
+                            ? "Conversión aprobada"
+                            : "Pendiente de aprobación"}
                     </small>
                     <p>
                       <Link href={`/admin/productos/${row.productId}`}>

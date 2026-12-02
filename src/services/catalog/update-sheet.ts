@@ -57,6 +57,7 @@ export const updateSnapshotSchema = z.strictObject({
     "PROVISIONAL_DE_PRUEBA",
     "APROBACION_COMERCIAL_REGISTRADA",
     "PENDIENTE_CONFIRMACION_COMERCIAL",
+    "COMERCIAL_DEFINITIVO",
   ]),
 });
 export type UpdateSnapshot = z.infer<typeof updateSnapshotSchema>;
@@ -218,7 +219,7 @@ export function reviewUpdateRows(rows: UpdateRow[], records: UpdateSnapshot[]) {
       ),
       warning:
         row.intent === "COMERCIAL" && current.dataState === "PROVISIONAL_DE_PRUEBA"
-          ? "Propuesta pendiente: no retira la condición provisional, no cambia el SKU y no habilita producción"
+          ? "La vista previa no retira la condición provisional. Aplicar COMERCIAL exige valores reales y evidencia; no cambia SKU ni habilita producción"
           : "Revisión pendiente de aplicación; no se modificó ningún dato",
     };
   });
@@ -229,4 +230,6 @@ export interface UpdatePlanPreview {
   errors: { row: number; message: string }[];
   skipped: number;
   planSha256: string;
+  applicationEnabled?: boolean;
+  blockers?: { sku: string; message: string }[];
 }

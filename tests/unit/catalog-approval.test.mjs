@@ -170,7 +170,7 @@ test("SKU: propuesta y confirmación solo leen; identidad, revisión y administr
         return {
           query: async (sql, params) => {
             queries.push({ sql, params });
-            assert.match(sql, /^SELECT /);
+            assert.match(sql.trimStart(), /^SELECT /);
             assert.equal(sql.includes(record.sku), false);
             return { rows: [record] };
           },
@@ -185,16 +185,21 @@ test("SKU: propuesta y confirmación solo leen; identidad, revisión y administr
     assert.equal(preview.errors.length, 0);
     assert.equal(preview.rows.length, 1);
     const confirm = { text, expectedSha256: preview.planSha256, confirm: true };
-    assert.equal((await repository.confirm(access(), confirm)).applied, false);
-    assert.equal((await repository.confirm(access(), confirm)).planSha256, preview.planSha256);
-    await assert.rejects(() => repository.confirm(access({ actor: "another-admin" }), confirm));
+    assert.equal((await repository.confirmProposal(access(), confirm)).applied, false);
+    assert.equal(
+      (await repository.confirmProposal(access(), confirm)).planSha256,
+      preview.planSha256,
+    );
     await assert.rejects(() =>
-      repository.confirm(access(), { ...confirm, expectedSha256: "0".repeat(64) }),
+      repository.confirmProposal(access({ actor: "another-admin" }), confirm),
+    );
+    await assert.rejects(() =>
+      repository.confirmProposal(access(), { ...confirm, expectedSha256: "0".repeat(64) }),
     );
     record = { ...record, reserved: 3 };
     const stale = await repository.preview(access(), { text });
     assert.equal(stale.errors[0].row, 2);
-    await assert.rejects(() => repository.confirm(access(), confirm));
+    await assert.rejects(() => repository.confirmProposal(access(), confirm));
     const before = connected;
     await assert.rejects(() => repository.preview(access({ denied: true }), { text }));
     await assert.rejects(() => repository.preview(access({ fresh: false }), { text }));
