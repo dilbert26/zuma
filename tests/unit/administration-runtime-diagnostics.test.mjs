@@ -72,3 +72,31 @@ test("runtime logger writes only its fixed event and diagnostic code", () => {
   assert.deepEqual(calls, [["zuma_admin_runtime_failure", "runtime_initialization_unknown"]]);
   assert.equal(JSON.stringify(calls).includes("synthetic-private-diagnostic-marker"), false);
 });
+
+test("runtime logger emits only approved username metadata for a pooler-role mismatch", () => {
+  const originalError = console.error;
+  const calls = [];
+  const diagnostic = {
+    usernameLength: 30,
+    containsPercentEncoding: true,
+    containsWhitespaceOrControl: true,
+    matchesExpected: false,
+  };
+  console.error = (...values) => calls.push(values);
+  try {
+    logAdministrationRuntimeFailure(
+      new AdministrationRuntimeDiagnosticError(
+        "production_database_runtime_role_invalid",
+        diagnostic,
+      ),
+    );
+  } finally {
+    console.error = originalError;
+  }
+
+  assert.deepEqual(calls, [
+    ["zuma_admin_runtime_failure", "production_database_runtime_role_invalid", diagnostic],
+  ]);
+  assert.equal(JSON.stringify(calls).includes("zuma_app"), false);
+  assert.equal(JSON.stringify(calls).includes("synthetic-password"), false);
+});

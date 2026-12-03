@@ -74,7 +74,7 @@ export async function getAdministrationRuntime() {
     configuration = loadProductionRuntimeConfiguration(process.env);
   } catch (error) {
     if (error instanceof ProductionRuntimeConfigurationError) {
-      throw new AdministrationRuntimeDiagnosticError(error.code);
+      throw new AdministrationRuntimeDiagnosticError(error.code, error.usernameDiagnostic);
     }
     throw new AdministrationRuntimeDiagnosticError("production_configuration_unknown");
   }

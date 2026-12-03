@@ -6,6 +6,7 @@ import type { PoolConfig } from "pg";
 import { DEVELOPMENT_PROJECT_REF } from "./development-database.ts";
 import { DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER } from "./development-schema.ts";
 import { developmentAuthenticationSchema } from "../schemas/auth.ts";
+import type { ProductionRuntimeUsernameDiagnostic } from "../types/administration.ts";
 
 const authorizedProductionProjectHash =
   "d2117ed701104924fa1d45a297c6e9e0494919c1a121cdddc345d9f132b9f0f2";
@@ -29,11 +30,16 @@ export type ProductionRuntimeConfigurationFailureCode =
 
 export class ProductionRuntimeConfigurationError extends Error {
   readonly code: ProductionRuntimeConfigurationFailureCode;
+  readonly usernameDiagnostic?: ProductionRuntimeUsernameDiagnostic;
 
-  constructor(code: ProductionRuntimeConfigurationFailureCode) {
+  constructor(
+    code: ProductionRuntimeConfigurationFailureCode,
+    usernameDiagnostic?: ProductionRuntimeUsernameDiagnostic,
+  ) {
     super("La configuración de administración de producción no es válida");
     this.name = "ProductionRuntimeConfigurationError";
     this.code = code;
+    this.usernameDiagnostic = usernameDiagnostic;
   }
 }
 
@@ -131,7 +137,12 @@ export function loadProductionRuntimeConfiguration(
     }
     const expectedRuntimeUser = directHost ? "zuma_app" : `zuma_app.${reference}`;
     if (user !== expectedRuntimeUser) {
-      throw new ProductionRuntimeConfigurationError("production_database_runtime_role_invalid");
+      throw new ProductionRuntimeConfigurationError("production_database_runtime_role_invalid", {
+        usernameLength: user.length,
+        containsPercentEncoding: /%[0-9a-f]{2}/i.test(connection.username),
+        containsWhitespaceOrControl: /[\s\p{Cc}\p{Cf}]/u.test(user),
+        matchesExpected: user === expectedRuntimeUser,
+      });
     }
     const ca = parseConfiguration(
       z.string().min(1).max(65536),

@@ -65,6 +65,17 @@ test("Producción: ausencia de configuración no recurre a desarrollo o DATABASE
     (error) => error.code === "production_runtime_url_syntax_invalid",
   );
 });
+test("Producción: el usuario exacto del Session Pooler se decodifica sin alteraciones", () => {
+  const input = fixture();
+  const url = new URL(input.ZUMA_PRODUCTION_RUNTIME_URL);
+  url.hostname = "aws-1-us-east-1.pooler.supabase.com";
+  url.username = `zuma_app.${input.ZUMA_PRODUCTION_PROJECT_REF}`;
+  input.ZUMA_PRODUCTION_RUNTIME_URL = url.href;
+
+  const configuration = loadProductionRuntimeConfiguration(input);
+  assert.equal(configuration.poolConfig.user, `zuma_app.${input.ZUMA_PRODUCTION_PROJECT_REF}`);
+  assert.equal(configuration.poolConfig.ssl.rejectUnauthorized, true);
+});
 test("Producción: rechaza destino de desarrollo, rol administrativo, HTTP y parámetros TLS externos", () => {
   for (const [change, code] of [
     [
@@ -107,6 +118,29 @@ test("Producción: rechaza destino de desarrollo, rol administrativo, HTTP y par
       (error) => error.code === code,
     );
   }
+});
+test("Producción: registra solo metadatos seguros cuando el usuario del pooler no coincide", () => {
+  const input = fixture();
+  const url = new URL(input.ZUMA_PRODUCTION_RUNTIME_URL);
+  url.hostname = "aws-1-us-east-1.pooler.supabase.com";
+  url.username = `zuma_app.${input.ZUMA_PRODUCTION_PROJECT_REF}\u200b`;
+  input.ZUMA_PRODUCTION_RUNTIME_URL = url.href;
+
+  assert.throws(
+    () => loadProductionRuntimeConfiguration(input),
+    (error) => {
+      assert.equal(error.code, "production_database_runtime_role_invalid");
+      assert.deepEqual(error.usernameDiagnostic, {
+        usernameLength: 30,
+        containsPercentEncoding: true,
+        containsWhitespaceOrControl: true,
+        matchesExpected: false,
+      });
+      assert.equal(JSON.stringify(error.usernameDiagnostic).includes("zuma_app"), false);
+      assert.equal(JSON.stringify(error.usernameDiagnostic).includes("synthetic"), false);
+      return true;
+    },
+  );
 });
 test("Producción: Better Auth conserva registro bloqueado y cookies Secure revocables", async () => {
   const configuration = loadProductionRuntimeConfiguration(fixture()),

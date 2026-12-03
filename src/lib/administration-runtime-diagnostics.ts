@@ -1,3 +1,5 @@
+import type { ProductionRuntimeUsernameDiagnostic } from "../types/administration.ts";
+
 export const ADMINISTRATION_RUNTIME_FAILURE_CODES = [
   "production_config_validation",
   "better_auth_package_check",
@@ -30,11 +32,19 @@ export type AdministrationRuntimeFailureCode =
 
 export class AdministrationRuntimeDiagnosticError extends Error {
   readonly code: AdministrationRuntimeFailureCode;
+  readonly productionRuntimeUsernameDiagnostic?: ProductionRuntimeUsernameDiagnostic;
 
-  constructor(code: AdministrationRuntimeFailureCode) {
+  constructor(
+    code: AdministrationRuntimeFailureCode,
+    productionRuntimeUsernameDiagnostic?: ProductionRuntimeUsernameDiagnostic,
+  ) {
     super("La inicialización de la administración no está disponible");
     this.name = "AdministrationRuntimeDiagnosticError";
     this.code = code;
+    this.productionRuntimeUsernameDiagnostic =
+      code === "production_database_runtime_role_invalid"
+        ? productionRuntimeUsernameDiagnostic
+        : undefined;
   }
 }
 
@@ -64,5 +74,14 @@ export function administrationRuntimeFailureCode(error: unknown): Administration
 
 /** Registra únicamente un código constante; nunca serializa el error original. */
 export function logAdministrationRuntimeFailure(error: unknown): void {
-  console.error("zuma_admin_runtime_failure", administrationRuntimeFailureCode(error));
+  const code = administrationRuntimeFailureCode(error);
+  if (
+    error instanceof AdministrationRuntimeDiagnosticError &&
+    code === "production_database_runtime_role_invalid" &&
+    error.productionRuntimeUsernameDiagnostic
+  ) {
+    console.error("zuma_admin_runtime_failure", code, error.productionRuntimeUsernameDiagnostic);
+    return;
+  }
+  console.error("zuma_admin_runtime_failure", code);
 }
