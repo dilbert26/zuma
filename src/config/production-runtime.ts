@@ -16,6 +16,10 @@ export const PRODUCTION_RUNTIME_CONFIGURATION_FAILURE_CODES = [
   "production_origin_invalid",
   "production_auth_secret_invalid",
   "production_runtime_url_invalid",
+  "production_runtime_url_syntax_invalid",
+  "production_database_target_invalid",
+  "production_connection_policy_invalid",
+  "production_database_password_invalid",
   "production_database_ca_invalid",
   "production_schema_marker_invalid",
   "production_configuration_unknown",
@@ -104,16 +108,22 @@ export function loadProductionRuntimeConfiguration(
     const connectionValue = parseConfiguration(
       z.string().min(1).max(4096),
       environment.ZUMA_PRODUCTION_RUNTIME_URL,
-      "production_runtime_url_invalid",
+      "production_runtime_url_syntax_invalid",
     );
     let connection: URL;
     try {
       connection = new URL(connectionValue);
     } catch {
-      throw new ProductionRuntimeConfigurationError("production_runtime_url_invalid");
+      throw new ProductionRuntimeConfigurationError("production_runtime_url_syntax_invalid");
     }
-    const user = decodeURIComponent(connection.username),
+    let user: string;
+    let password: string;
+    try {
+      user = decodeURIComponent(connection.username);
       password = decodeURIComponent(connection.password);
+    } catch {
+      throw new ProductionRuntimeConfigurationError("production_runtime_url_syntax_invalid");
+    }
     const direct = connection.hostname === `db.${reference}.supabase.co` && user === "zuma_app";
     const session =
       /^[a-z0-9-]+\.pooler\.supabase\.com$/.test(connection.hostname) &&
@@ -123,17 +133,20 @@ export function loadProductionRuntimeConfiguration(
       environment.ZUMA_PRODUCTION_DATABASE_CA,
       "production_database_ca_invalid",
     );
+    if (!direct && !session) {
+      throw new ProductionRuntimeConfigurationError("production_database_target_invalid");
+    }
     if (
       !["postgres:", "postgresql:"].includes(connection.protocol) ||
       connection.port !== "5432" ||
       connection.pathname !== "/postgres" ||
       connection.search ||
-      connection.hash ||
-      (!direct && !session) ||
-      !password ||
-      /[\x00-\x1f\x7f]/.test(password)
+      connection.hash
     ) {
-      throw new ProductionRuntimeConfigurationError("production_runtime_url_invalid");
+      throw new ProductionRuntimeConfigurationError("production_connection_policy_invalid");
+    }
+    if (!password || /[\x00-\x1f\x7f]/.test(password)) {
+      throw new ProductionRuntimeConfigurationError("production_database_password_invalid");
     }
     if (
       !/^-----BEGIN CERTIFICATE-----\r?\n/.test(ca) ||

@@ -62,7 +62,7 @@ test("Producción: ausencia de configuración no recurre a desarrollo o DATABASE
   input.DATABASE_URL = "synthetic";
   assert.throws(
     () => loadProductionRuntimeConfiguration(input),
-    (error) => error.code === "production_runtime_url_invalid",
+    (error) => error.code === "production_runtime_url_syntax_invalid",
   );
 });
 test("Producción: rechaza destino de desarrollo, rol administrativo, HTTP y parámetros TLS externos", () => {
@@ -91,11 +91,12 @@ test("Producción: rechaza destino de desarrollo, rol administrativo, HTTP y par
       },
     );
   }
-  for (const mutate of [
-    (u) => (u.username = "postgres"),
-    (u) => (u.search = "?sslmode=disable"),
-    (u) => (u.hostname = "other.example.test"),
-    (u) => (u.port = "6543"),
+  for (const [mutate, code] of [
+    [(u) => (u.username = "postgres"), "production_database_target_invalid"],
+    [(u) => (u.search = "?sslmode=disable"), "production_connection_policy_invalid"],
+    [(u) => (u.hostname = "other.example.test"), "production_database_target_invalid"],
+    [(u) => (u.port = "6543"), "production_connection_policy_invalid"],
+    [(u) => (u.password = ""), "production_database_password_invalid"],
   ]) {
     const input = fixture(),
       url = new URL(input.ZUMA_PRODUCTION_RUNTIME_URL);
@@ -103,7 +104,7 @@ test("Producción: rechaza destino de desarrollo, rol administrativo, HTTP y par
     input.ZUMA_PRODUCTION_RUNTIME_URL = url.href;
     assert.throws(
       () => loadProductionRuntimeConfiguration(input),
-      (error) => error.code === "production_runtime_url_invalid",
+      (error) => error.code === code,
     );
   }
 });
