@@ -92,9 +92,9 @@ test("Producción: rechaza destino de desarrollo, rol administrativo, HTTP y par
     );
   }
   for (const [mutate, code] of [
-    [(u) => (u.username = "postgres"), "production_database_target_invalid"],
+    [(u) => (u.username = "postgres"), "production_database_runtime_role_invalid"],
     [(u) => (u.search = "?sslmode=disable"), "production_connection_policy_invalid"],
-    [(u) => (u.hostname = "other.example.test"), "production_database_target_invalid"],
+    [(u) => (u.hostname = "other.example.test"), "production_database_host_invalid"],
     [(u) => (u.port = "6543"), "production_connection_policy_invalid"],
     [(u) => (u.password = ""), "production_database_password_invalid"],
   ]) {

@@ -15,9 +15,9 @@ export const PRODUCTION_RUNTIME_CONFIGURATION_FAILURE_CODES = [
   "production_project_reference_invalid",
   "production_origin_invalid",
   "production_auth_secret_invalid",
-  "production_runtime_url_invalid",
   "production_runtime_url_syntax_invalid",
-  "production_database_target_invalid",
+  "production_database_host_invalid",
+  "production_database_runtime_role_invalid",
   "production_connection_policy_invalid",
   "production_database_password_invalid",
   "production_database_ca_invalid",
@@ -124,18 +124,20 @@ export function loadProductionRuntimeConfiguration(
     } catch {
       throw new ProductionRuntimeConfigurationError("production_runtime_url_syntax_invalid");
     }
-    const direct = connection.hostname === `db.${reference}.supabase.co` && user === "zuma_app";
-    const session =
-      /^[a-z0-9-]+\.pooler\.supabase\.com$/.test(connection.hostname) &&
-      user === `zuma_app.${reference}`;
+    const directHost = connection.hostname === `db.${reference}.supabase.co`;
+    const sessionHost = /^[a-z0-9-]+\.pooler\.supabase\.com$/.test(connection.hostname);
+    if (!directHost && !sessionHost) {
+      throw new ProductionRuntimeConfigurationError("production_database_host_invalid");
+    }
+    const expectedRuntimeUser = directHost ? "zuma_app" : `zuma_app.${reference}`;
+    if (user !== expectedRuntimeUser) {
+      throw new ProductionRuntimeConfigurationError("production_database_runtime_role_invalid");
+    }
     const ca = parseConfiguration(
       z.string().min(1).max(65536),
       environment.ZUMA_PRODUCTION_DATABASE_CA,
       "production_database_ca_invalid",
     );
-    if (!direct && !session) {
-      throw new ProductionRuntimeConfigurationError("production_database_target_invalid");
-    }
     if (
       !["postgres:", "postgresql:"].includes(connection.protocol) ||
       connection.port !== "5432" ||
