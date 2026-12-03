@@ -6,7 +6,10 @@ import type { PoolConfig } from "pg";
 import { DEVELOPMENT_PROJECT_REF } from "./development-database.ts";
 import { DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER } from "./development-schema.ts";
 import { developmentAuthenticationSchema } from "../schemas/auth.ts";
-import type { ProductionRuntimeUsernameDiagnostic } from "../types/administration.ts";
+import type {
+  ProductionRuntimeUsernameClassification,
+  ProductionRuntimeUsernameDiagnostic,
+} from "../types/administration.ts";
 
 const authorizedProductionProjectHash =
   "d2117ed701104924fa1d45a297c6e9e0494919c1a121cdddc345d9f132b9f0f2";
@@ -136,12 +139,15 @@ export function loadProductionRuntimeConfiguration(
       throw new ProductionRuntimeConfigurationError("production_database_host_invalid");
     }
     const expectedRuntimeUser = directHost ? "zuma_app" : `zuma_app.${reference}`;
-    if (user !== expectedRuntimeUser) {
+    const usernameClassification: ProductionRuntimeUsernameClassification =
+      user === expectedRuntimeUser
+        ? "expected_zuma_app"
+        : sessionHost && user === `postgres.${reference}`
+          ? "default_postgres"
+          : "other";
+    if (usernameClassification !== "expected_zuma_app") {
       throw new ProductionRuntimeConfigurationError("production_database_runtime_role_invalid", {
-        usernameLength: user.length,
-        containsPercentEncoding: /%[0-9a-f]{2}/i.test(connection.username),
-        containsWhitespaceOrControl: /[\s\p{Cc}\p{Cf}]/u.test(user),
-        matchesExpected: user === expectedRuntimeUser,
+        classification: usernameClassification,
       });
     }
     const ca = parseConfiguration(
@@ -192,7 +198,13 @@ export function loadProductionRuntimeConfiguration(
     } catch {
       throw new ProductionRuntimeConfigurationError("production_schema_marker_invalid");
     }
-    return { poolConfig, authentication: { origin, signingKey }, reference, marker };
+    return {
+      poolConfig,
+      authentication: { origin, signingKey },
+      reference,
+      marker,
+      usernameClassification,
+    };
   } catch (error) {
     if (error instanceof ProductionRuntimeConfigurationError) {
       throw error;

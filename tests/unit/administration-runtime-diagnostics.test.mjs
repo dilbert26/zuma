@@ -6,6 +6,7 @@ import {
   administrationRuntimeFailureCode,
   atAdministrationRuntimeStage,
   logAdministrationRuntimeFailure,
+  logProductionRuntimeUsernameClassification,
 } from "../../src/lib/administration-runtime-diagnostics.ts";
 
 test("runtime diagnosis replaces original errors with a fixed connection-stage code", async () => {
@@ -73,15 +74,10 @@ test("runtime logger writes only its fixed event and diagnostic code", () => {
   assert.equal(JSON.stringify(calls).includes("synthetic-private-diagnostic-marker"), false);
 });
 
-test("runtime logger emits only approved username metadata for a pooler-role mismatch", () => {
+test("runtime logger emits only the approved classification for a pooler-role mismatch", () => {
   const originalError = console.error;
   const calls = [];
-  const diagnostic = {
-    usernameLength: 30,
-    containsPercentEncoding: true,
-    containsWhitespaceOrControl: true,
-    matchesExpected: false,
-  };
+  const diagnostic = { classification: "default_postgres" };
   console.error = (...values) => calls.push(values);
   try {
     logAdministrationRuntimeFailure(
@@ -98,5 +94,19 @@ test("runtime logger emits only approved username metadata for a pooler-role mis
     ["zuma_admin_runtime_failure", "production_database_runtime_role_invalid", diagnostic],
   ]);
   assert.equal(JSON.stringify(calls).includes("zuma_app"), false);
+  assert.equal(JSON.stringify(calls).includes("postgres."), false);
   assert.equal(JSON.stringify(calls).includes("synthetic-password"), false);
+});
+
+test("runtime username classification logger emits only the fixed category", () => {
+  const originalInfo = console.info;
+  const calls = [];
+  console.info = (...values) => calls.push(values);
+  try {
+    logProductionRuntimeUsernameClassification("expected_zuma_app");
+  } finally {
+    console.info = originalInfo;
+  }
+
+  assert.deepEqual(calls, [["zuma_admin_runtime_username_class", "expected_zuma_app"]]);
 });

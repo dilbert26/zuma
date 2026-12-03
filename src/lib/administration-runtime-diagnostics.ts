@@ -1,4 +1,7 @@
-import type { ProductionRuntimeUsernameDiagnostic } from "../types/administration.ts";
+import type {
+  ProductionRuntimeUsernameClassification,
+  ProductionRuntimeUsernameDiagnostic,
+} from "../types/administration.ts";
 
 export const ADMINISTRATION_RUNTIME_FAILURE_CODES = [
   "production_config_validation",
@@ -70,6 +73,15 @@ export function administrationRuntimeFailureCode(error: unknown): Administration
     return error.code;
   }
   return "runtime_initialization_unknown";
+}
+
+export function logProductionRuntimeUsernameClassification(
+  classification: ProductionRuntimeUsernameClassification,
+): void {
+  if (!["expected_zuma_app", "default_postgres", "other"].includes(classification)) {
+    return;
+  }
+  console.info("zuma_admin_runtime_username_class", classification);
 }
 
 /** Registra únicamente un código constante; nunca serializa el error original. */

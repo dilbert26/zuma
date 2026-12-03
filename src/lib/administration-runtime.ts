@@ -22,6 +22,7 @@ import { withCommunications } from "./communications.ts";
 import {
   AdministrationRuntimeDiagnosticError,
   atAdministrationRuntimeStage,
+  logProductionRuntimeUsernameClassification,
 } from "./administration-runtime-diagnostics.ts";
 export { administrationAccess };
 export function administrationEnabled(environment = process.env) {
@@ -51,6 +52,7 @@ async function buildProduction(
 }
 const globalState = globalThis as typeof globalThis & {
   zumaProductionRuntime?: Promise<Awaited<ReturnType<typeof buildProduction>>>;
+  zumaProductionUsernameClassificationLogged?: boolean;
 };
 type ProductionIdentityRow = {
   database: string;
@@ -77,6 +79,10 @@ export async function getAdministrationRuntime() {
       throw new AdministrationRuntimeDiagnosticError(error.code, error.usernameDiagnostic);
     }
     throw new AdministrationRuntimeDiagnosticError("production_configuration_unknown");
+  }
+  if (!globalState.zumaProductionUsernameClassificationLogged) {
+    logProductionRuntimeUsernameClassification(configuration.usernameClassification);
+    globalState.zumaProductionUsernameClassificationLogged = true;
   }
   if (!globalState.zumaProductionRuntime) {
     globalState.zumaProductionRuntime = (async () => {

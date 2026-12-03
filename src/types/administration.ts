@@ -4,11 +4,11 @@ import type { adminAuditSchema, administratorBindingSchema } from "../schemas/au
 export type AdministratorBinding = z.infer<typeof administratorBindingSchema>;
 export type AdminAuditChange = z.infer<typeof adminAuditSchema>;
 
+export type ProductionRuntimeUsernameClassification =
+  "expected_zuma_app" | "default_postgres" | "other";
+
 export type ProductionRuntimeUsernameDiagnostic = Readonly<{
-  usernameLength: number;
-  containsPercentEncoding: boolean;
-  containsWhitespaceOrControl: boolean;
-  matchesExpected: boolean;
+  classification: ProductionRuntimeUsernameClassification;
 }>;
 
 /** Solo procede del autorizador de servidor; nunca deserializarlo desde un formulario. */
