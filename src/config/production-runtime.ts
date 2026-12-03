@@ -7,7 +7,8 @@ import { DEVELOPMENT_PROJECT_REF } from "./development-database.ts";
 import { DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER } from "./development-schema.ts";
 import { developmentAuthenticationSchema } from "../schemas/auth.ts";
 
-const originalProjectHash = "d2117ed701104924fa1d45a297c6e9e0494919c1a121cdddc345d9f132b9f0f2";
+const authorizedProductionProjectHash =
+  "d2117ed701104924fa1d45a297c6e9e0494919c1a121cdddc345d9f132b9f0f2";
 export const PRODUCTION_RUNTIME_CONFIGURATION_FAILURE_CODES = [
   "production_environment_invalid",
   "production_tls_policy_invalid",
@@ -72,7 +73,7 @@ export function loadProductionRuntimeConfiguration(
     );
     if (
       reference === DEVELOPMENT_PROJECT_REF ||
-      createHash("sha256").update(reference).digest("hex") === originalProjectHash
+      createHash("sha256").update(reference).digest("hex") !== authorizedProductionProjectHash
     ) {
       throw new ProductionRuntimeConfigurationError("production_project_reference_invalid");
     }

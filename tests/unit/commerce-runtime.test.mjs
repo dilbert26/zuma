@@ -11,7 +11,7 @@ import { financialCommand } from "../../src/lib/admin-command.ts";
 import pg from "pg";
 
 function fixture() {
-  const reference = "abcdefghijklmnopqrst";
+  const reference = "gdtytvohawxsvtqtigek";
   const url = new URL(`postgresql://db.${reference}.supabase.co:5432/postgres`);
   url.username = "zuma_app";
   url.password = randomBytes(24).toString("hex");
@@ -69,6 +69,10 @@ test("Producción: rechaza destino de desarrollo, rol administrativo, HTTP y par
   for (const [change, code] of [
     [
       { ZUMA_PRODUCTION_PROJECT_REF: "emdbwbiybqbotwdtlula" },
+      "production_project_reference_invalid",
+    ],
+    [
+      { ZUMA_PRODUCTION_PROJECT_REF: "abcdefghijklmnopqrst" },
       "production_project_reference_invalid",
     ],
     [{ ZUMA_PRODUCTION_ORIGIN: "http://shop.example.test" }, "production_origin_invalid"],
