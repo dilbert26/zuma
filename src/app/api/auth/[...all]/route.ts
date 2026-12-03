@@ -5,6 +5,8 @@ import {
 } from "../../../../lib/administration-runtime";
 import { handleAdministrativeAuth, safeJson } from "../../../../services/auth/http";
 import { withClient } from "../../../../repositories/database";
+import { productionAdministrationEnabled } from "../../../../config/production-runtime";
+import { logAdministrationRuntimeFailure } from "../../../../lib/administration-runtime-diagnostics";
 export const maxDuration = 60;
 
 export async function POST(request: Request, context: { params: Promise<{ all: string[] }> }) {
@@ -29,8 +31,19 @@ export async function POST(request: Request, context: { params: Promise<{ all: s
   ) {
     return safeJson({ error: "No disponible" }, 404);
   }
+  let runtime: Awaited<ReturnType<typeof getAdministrationRuntime>>;
   try {
-    const runtime = await getAdministrationRuntime();
+    runtime = await getAdministrationRuntime();
+  } catch (error: unknown) {
+    if (productionAdministrationEnabled()) {
+      logAdministrationRuntimeFailure(error);
+    }
+    return safeJson(
+      { error: "Administración de desarrollo no disponible. Revisa la configuración local" },
+      503,
+    );
+  }
+  try {
     return await handleAdministrativeAuth(request, operation, {
       origin: runtime.origin,
       handler: (input) => runtime.auth.handler(input),
