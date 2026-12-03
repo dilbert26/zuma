@@ -15,6 +15,7 @@ import {
 import {
   productionAdministrationEnabled,
   loadProductionRuntimeConfiguration,
+  ProductionRuntimeConfigurationError,
 } from "../config/production-runtime.ts";
 import { assertDevelopmentRuntimeIdentity } from "../config/development-database.ts";
 import { withCommunications } from "./communications.ts";
@@ -68,9 +69,15 @@ export async function getAdministrationRuntime() {
   if (!productionAdministrationEnabled()) {
     return getDevelopmentAdmin();
   }
-  const configuration = await atAdministrationRuntimeStage("production_config_validation", () =>
-    loadProductionRuntimeConfiguration(process.env),
-  );
+  let configuration: ReturnType<typeof loadProductionRuntimeConfiguration>;
+  try {
+    configuration = loadProductionRuntimeConfiguration(process.env);
+  } catch (error) {
+    if (error instanceof ProductionRuntimeConfigurationError) {
+      throw new AdministrationRuntimeDiagnosticError(error.code);
+    }
+    throw new AdministrationRuntimeDiagnosticError("production_configuration_unknown");
+  }
   if (!globalState.zumaProductionRuntime) {
     globalState.zumaProductionRuntime = (async () => {
       await atAdministrationRuntimeStage("better_auth_package_check", async () => {

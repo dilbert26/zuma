@@ -60,20 +60,32 @@ test("Producción: ausencia de configuración no recurre a desarrollo o DATABASE
   delete input.ZUMA_PRODUCTION_RUNTIME_URL;
   input.ZUMA_DEV_RUNTIME_URL = "synthetic";
   input.DATABASE_URL = "synthetic";
-  assert.throws(() => loadProductionRuntimeConfiguration(input));
+  assert.throws(
+    () => loadProductionRuntimeConfiguration(input),
+    (error) => error.code === "production_runtime_url_invalid",
+  );
 });
 test("Producción: rechaza destino de desarrollo, rol administrativo, HTTP y parámetros TLS externos", () => {
-  for (const change of [
-    { ZUMA_PRODUCTION_PROJECT_REF: "emdbwbiybqbotwdtlula" },
-    { ZUMA_PRODUCTION_ORIGIN: "http://shop.example.test" },
-    { ZUMA_PRODUCTION_ORIGIN: "https://127.0.0.1" },
-    { ZUMA_PRODUCTION_ORIGIN: "https://[::1]" },
-    { NODE_TLS_REJECT_UNAUTHORIZED: "0" },
-    { ZUMA_PRODUCTION_ORIGIN: "https://shop.example.test/path" },
-    { ZUMA_PRODUCTION_DATABASE_CA: "invalid" },
-    { ZUMA_PRODUCTION_AUTH_SECRET: "invalid" },
+  for (const [change, code] of [
+    [
+      { ZUMA_PRODUCTION_PROJECT_REF: "emdbwbiybqbotwdtlula" },
+      "production_project_reference_invalid",
+    ],
+    [{ ZUMA_PRODUCTION_ORIGIN: "http://shop.example.test" }, "production_origin_invalid"],
+    [{ ZUMA_PRODUCTION_ORIGIN: "https://127.0.0.1" }, "production_origin_invalid"],
+    [{ ZUMA_PRODUCTION_ORIGIN: "https://[::1]" }, "production_origin_invalid"],
+    [{ NODE_TLS_REJECT_UNAUTHORIZED: "0" }, "production_tls_policy_invalid"],
+    [{ ZUMA_PRODUCTION_ORIGIN: "https://shop.example.test/path" }, "production_origin_invalid"],
+    [{ ZUMA_PRODUCTION_DATABASE_CA: "invalid" }, "production_database_ca_invalid"],
+    [{ ZUMA_PRODUCTION_AUTH_SECRET: "invalid" }, "production_auth_secret_invalid"],
   ]) {
-    assert.throws(() => loadProductionRuntimeConfiguration({ ...fixture(), ...change }));
+    assert.throws(
+      () => loadProductionRuntimeConfiguration({ ...fixture(), ...change }),
+      (error) => {
+        assert.equal(error.code, code);
+        return true;
+      },
+    );
   }
   for (const mutate of [
     (u) => (u.username = "postgres"),
@@ -85,7 +97,10 @@ test("Producción: rechaza destino de desarrollo, rol administrativo, HTTP y par
       url = new URL(input.ZUMA_PRODUCTION_RUNTIME_URL);
     mutate(url);
     input.ZUMA_PRODUCTION_RUNTIME_URL = url.href;
-    assert.throws(() => loadProductionRuntimeConfiguration(input));
+    assert.throws(
+      () => loadProductionRuntimeConfiguration(input),
+      (error) => error.code === "production_runtime_url_invalid",
+    );
   }
 });
 test("Producción: Better Auth conserva registro bloqueado y cookies Secure revocables", async () => {

@@ -10,6 +10,15 @@ export const ADMINISTRATION_RUNTIME_FAILURE_CODES = [
   "postgres_role_policy_validation",
   "communications_initialization",
   "runtime_initialization_unknown",
+  "production_environment_invalid",
+  "production_tls_policy_invalid",
+  "production_project_reference_invalid",
+  "production_origin_invalid",
+  "production_auth_secret_invalid",
+  "production_runtime_url_invalid",
+  "production_database_ca_invalid",
+  "production_schema_marker_invalid",
+  "production_configuration_unknown",
 ] as const;
 
 export type AdministrationRuntimeFailureCode =

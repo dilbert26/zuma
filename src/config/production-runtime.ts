@@ -3,11 +3,47 @@ import { createHash } from "node:crypto";
 import { isIP } from "node:net";
 import { z } from "zod";
 import type { PoolConfig } from "pg";
-import { DEVELOPMENT_PROJECT_REF, DevelopmentConfigurationError } from "./development-database.ts";
+import { DEVELOPMENT_PROJECT_REF } from "./development-database.ts";
 import { DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER } from "./development-schema.ts";
 import { developmentAuthenticationSchema } from "../schemas/auth.ts";
 
 const originalProjectHash = "d2117ed701104924fa1d45a297c6e9e0494919c1a121cdddc345d9f132b9f0f2";
+export const PRODUCTION_RUNTIME_CONFIGURATION_FAILURE_CODES = [
+  "production_environment_invalid",
+  "production_tls_policy_invalid",
+  "production_project_reference_invalid",
+  "production_origin_invalid",
+  "production_auth_secret_invalid",
+  "production_runtime_url_invalid",
+  "production_database_ca_invalid",
+  "production_schema_marker_invalid",
+  "production_configuration_unknown",
+] as const;
+export type ProductionRuntimeConfigurationFailureCode =
+  (typeof PRODUCTION_RUNTIME_CONFIGURATION_FAILURE_CODES)[number];
+
+export class ProductionRuntimeConfigurationError extends Error {
+  readonly code: ProductionRuntimeConfigurationFailureCode;
+
+  constructor(code: ProductionRuntimeConfigurationFailureCode) {
+    super("La configuración de administración de producción no es válida");
+    this.name = "ProductionRuntimeConfigurationError";
+    this.code = code;
+  }
+}
+
+function parseConfiguration<T>(
+  schema: z.ZodType<T>,
+  value: unknown,
+  code: ProductionRuntimeConfigurationFailureCode,
+): T {
+  const result = schema.safeParse(value);
+  if (!result.success) {
+    throw new ProductionRuntimeConfigurationError(code);
+  }
+  return result.data;
+}
+
 export function productionAdministrationEnabled(environment = process.env) {
   return (
     environment.NODE_ENV === "production" &&
@@ -21,25 +57,30 @@ export function loadProductionRuntimeConfiguration(
 ) {
   try {
     if (!productionAdministrationEnabled(environment as NodeJS.ProcessEnv)) {
-      throw new Error();
+      throw new ProductionRuntimeConfigurationError("production_environment_invalid");
     }
     if (
       environment.NODE_TLS_REJECT_UNAUTHORIZED !== undefined &&
       environment.NODE_TLS_REJECT_UNAUTHORIZED !== "1"
     ) {
-      throw new Error();
+      throw new ProductionRuntimeConfigurationError("production_tls_policy_invalid");
     }
-    const reference = z
-      .string()
-      .regex(/^[a-z]{20}$/)
-      .parse(environment.ZUMA_PRODUCTION_PROJECT_REF);
+    const reference = parseConfiguration(
+      z.string().regex(/^[a-z]{20}$/),
+      environment.ZUMA_PRODUCTION_PROJECT_REF,
+      "production_project_reference_invalid",
+    );
     if (
       reference === DEVELOPMENT_PROJECT_REF ||
       createHash("sha256").update(reference).digest("hex") === originalProjectHash
     ) {
-      throw new Error();
+      throw new ProductionRuntimeConfigurationError("production_project_reference_invalid");
     }
-    const origin = z.url().parse(environment.ZUMA_PRODUCTION_ORIGIN),
+    const origin = parseConfiguration(
+        z.url(),
+        environment.ZUMA_PRODUCTION_ORIGIN,
+        "production_origin_invalid",
+      ),
       url = new URL(origin);
     if (
       url.protocol !== "https:" ||
@@ -52,21 +93,35 @@ export function loadProductionRuntimeConfiguration(
       url.hostname.endsWith(".local") ||
       !url.hostname.includes(".")
     ) {
-      throw new Error();
+      throw new ProductionRuntimeConfigurationError("production_origin_invalid");
     }
-    const signingKey = developmentAuthenticationSchema.shape.signingKey.parse(
+    const signingKey = parseConfiguration(
+      developmentAuthenticationSchema.shape.signingKey,
       environment.ZUMA_PRODUCTION_AUTH_SECRET,
+      "production_auth_secret_invalid",
     );
-    const connection = new URL(
-      z.string().min(1).max(4096).parse(environment.ZUMA_PRODUCTION_RUNTIME_URL),
+    const connectionValue = parseConfiguration(
+      z.string().min(1).max(4096),
+      environment.ZUMA_PRODUCTION_RUNTIME_URL,
+      "production_runtime_url_invalid",
     );
+    let connection: URL;
+    try {
+      connection = new URL(connectionValue);
+    } catch {
+      throw new ProductionRuntimeConfigurationError("production_runtime_url_invalid");
+    }
     const user = decodeURIComponent(connection.username),
       password = decodeURIComponent(connection.password);
     const direct = connection.hostname === `db.${reference}.supabase.co` && user === "zuma_app";
     const session =
       /^[a-z0-9-]+\.pooler\.supabase\.com$/.test(connection.hostname) &&
       user === `zuma_app.${reference}`;
-    const ca = z.string().min(1).max(65536).parse(environment.ZUMA_PRODUCTION_DATABASE_CA);
+    const ca = parseConfiguration(
+      z.string().min(1).max(65536),
+      environment.ZUMA_PRODUCTION_DATABASE_CA,
+      "production_database_ca_invalid",
+    );
     if (
       !["postgres:", "postgresql:"].includes(connection.protocol) ||
       connection.port !== "5432" ||
@@ -75,12 +130,16 @@ export function loadProductionRuntimeConfiguration(
       connection.hash ||
       (!direct && !session) ||
       !password ||
-      /[\x00-\x1f\x7f]/.test(password) ||
+      /[\x00-\x1f\x7f]/.test(password)
+    ) {
+      throw new ProductionRuntimeConfigurationError("production_runtime_url_invalid");
+    }
+    if (
       !/^-----BEGIN CERTIFICATE-----\r?\n/.test(ca) ||
       !ca.trimEnd().endsWith("-----END CERTIFICATE-----") ||
       ca.includes("PRIVATE KEY")
     ) {
-      throw new Error();
+      throw new ProductionRuntimeConfigurationError("production_database_ca_invalid");
     }
     const poolConfig: PoolConfig = {
       host: connection.hostname,
@@ -96,13 +155,21 @@ export function loadProductionRuntimeConfiguration(
       connectionTimeoutMillis: 10000,
       query_timeout: 20000,
     };
-    const marker = JSON.stringify({
-      ...JSON.parse(DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER),
-      purpose: "zuma-production",
-      projectRef: reference,
-    });
+    let marker: string;
+    try {
+      marker = JSON.stringify({
+        ...JSON.parse(DEVELOPMENT_COMMUNICATIONS_SCHEMA_MARKER),
+        purpose: "zuma-production",
+        projectRef: reference,
+      });
+    } catch {
+      throw new ProductionRuntimeConfigurationError("production_schema_marker_invalid");
+    }
     return { poolConfig, authentication: { origin, signingKey }, reference, marker };
-  } catch {
-    throw new DevelopmentConfigurationError();
+  } catch (error) {
+    if (error instanceof ProductionRuntimeConfigurationError) {
+      throw error;
+    }
+    throw new ProductionRuntimeConfigurationError("production_configuration_unknown");
   }
 }
